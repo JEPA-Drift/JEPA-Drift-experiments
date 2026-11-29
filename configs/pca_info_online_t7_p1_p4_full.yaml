@@ -1,0 +1,52 @@
+schema_version: pca_info_online/t7_p1_p4/1
+campaign: T7_P1_P4_FULL
+seed: 323201
+setup_seed_convention: B
+parameters:
+  H: 250
+  K: 20
+  alpha: 0.05
+  T_fit: 1000
+  I_star: 0.25
+  gamma_M: 504
+  windows: [128]
+  primary_window: 128
+  s2_rule: "2*ln(H/alpha)/(H*K)"
+  affine: AFF_OLS_1_16
+  frame: QR_FIRST_COLUMN_ONES
+  spectrum: {lambda_1: 16.0, floor: 0.05, scale: 6.0, decay: 8.0}
+applications:
+  RESIDUAL: [2, 21]
+families:
+  F0_ISOTROPIC_RESIDUAL: {application: RESIDUAL, support: UNIFORM_SPHERE}
+  F1_TAIL_RESIDUAL: {application: RESIDUAL, support: [18, 19, 20, 21], q: "I_star/4", signs: RADEMACHER_PER_AXIS_AND_PATH}
+  F2_STRUCTURED_RESIDUAL: {application: RESIDUAL, support: [3, 9, 17, 21], q: "I_star/4", signs: RADEMACHER_PER_AXIS_AND_PATH}
+  F_HEAD_RESIDUAL: {application: RESIDUAL, support: [2, 3, 4, 5], q: "I_star/4", signs: RADEMACHER_PER_AXIS_AND_PATH}
+policies:
+  online: {orders: [INFO, PREFIX], costs: [MIX], windows: [128]}
+  static: [FULL_K]
+dev:
+  families: [F0_ISOTROPIC_RESIDUAL, F1_TAIL_RESIDUAL, F2_STRUCTURED_RESIDUAL, F_HEAD_RESIDUAL]
+  n_lib: 100
+  d_grid: [1, 2, 4, 8, 16, 20]
+  s2_grid: [1, 4, 16, 64]
+  select_s2: true
+  criterion: MEAN_RMST_H_EQUAL_POLICY_AND_FAMILY_WEIGHTS
+  ties: SMALLEST
+null_status: {tail: 0.05, eps_v: 0.01}
+bootstrap: {B: 10000}
+head: {kappa_geo: 0.80, kappa_det: 0.80, delta_NI: 0.10}
+inference: DESCRIPTIVE_NOMINAL
+fit_scope: FIT_CONDITIONAL
+modes:
+  full:
+    sizes: {DEV_LIB: 100, DEV_NULL: 1000, DEV_ALT: 200, CAL_NULL: 10000, HOLD_NULL: 2000, ALT: 2000}
+    allocation: {cal_groups: [COMMON, S2_DEV], hold_block_rows: 1000}
+    null_plan: {m: 3, eps: 0.01, eps_v: 0.01, eta: 0.10, beta: 0.20, n_plan: 2000, n_min: 2000, n_cap: 20000}
+scope:
+  setups: [[FITTED_LW_T7, 239, 0]]
+  applications: [RESIDUAL]
+  families: [F0_ISOTROPIC_RESIDUAL, F1_TAIL_RESIDUAL, F2_STRUCTURED_RESIDUAL, F_HEAD_RESIDUAL]
+  policies: [ONLINE_INFO_MIX_W128, ONLINE_PREFIX_MIX_W128, FULL_K]
+envelope: {memory_max_gib: 8, cpu_hours_max: 6.0, wall_seconds_per_invocation: 2700, jobs_max: 1}
+authorization: null

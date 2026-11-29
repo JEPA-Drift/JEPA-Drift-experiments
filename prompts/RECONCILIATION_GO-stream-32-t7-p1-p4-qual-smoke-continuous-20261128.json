@@ -1,0 +1,1 @@
+{"approval":{"cpu_debited_usec":2722000000,"credit_remaining_usec":4478000000,"inventory":{"output":{},"staging":{}},"receipt_sha256":"ecbc69441f08bc8460a2ec5f58449e89d6ec30dd218d7e1dde506140eda2ec9b","reconciled":true,"token":"dec0fcd48cf74e8caa64c1aa00ee8c29"},"binding":"9d04818ff9ceb03cd4028c233fd77f63e60d9b707e61834b92c45386d6d5759b","decision":"RECONCILIATION_GO"}

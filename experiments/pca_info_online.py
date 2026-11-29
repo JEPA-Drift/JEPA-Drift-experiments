@@ -283,6 +283,13 @@ SIZE_ROLES = ("DEV_LIB", "DEV_NULL", "DEV_ALT", "CAL_NULL", "HOLD_NULL", "ALT")
 PATH_ROLES = ("DEV_NULL", "DEV_ALT", "CAL_NULL", "NULL_PLAN", "HOLD_NULL", "ALT")
 DEV_FAMILIES = ("F0_ISOTROPIC_RESIDUAL", "F1_TAIL_RESIDUAL", "F2_STRUCTURED_RESIDUAL", "F_HEAD_RESIDUAL")
 ENVELOPE = ("memory_max_gib", "cpu_hours_max", "wall_seconds_per_invocation", "jobs_max")
+T7_P1_P4_SCHEMA = "pca_info_online/t7_p1_p4/1"
+T7_P1_P4_SCIENCE = (*(key for key in SCIENCE if key != "phi"), "inference", "fit_scope")
+T7_P1_P4_KEYS = frozenset({*T7_P1_P4_SCIENCE, "schema_version", "campaign", "seed", "setup_seed_convention", "modes",
+                           "scope", "envelope"})
+_CAL10K_CAMPAIGN = "T7_P1_P4_QUAL_CAL10K"
+T7_P1_P4_QUAL = {_CAL10K_CAMPAIGN: 323203, "T7_P1_P4_QUAL_SMOKE": 323204}
+T7_P1_P4_SETUP = ("FITTED_LW_T7", 239, 0)
 CODE_ROOT = REPO_ROOT = pdb.REPO_ROOT
 CODE_FILES = ("experiments/pca_info_online.py", "experiments/pca_drift_benchmark.py",
               *(module.replace(".", "/") + ".py" for module in pdb.CODE_MODULES))
@@ -295,6 +302,8 @@ def _word(v, name):
 
 
 def _check_cfg(cfg, mode):
+    if isinstance(cfg, dict) and "schema_version" in cfg:
+        return _check_t7_p1_p4(cfg, mode)
     if not (isinstance(cfg, dict) and set(cfg) - {"authorization"} == CFG_KEYS and mode in MODES):
         raise ValueError(f"need a mode in {MODES} and exactly the keys {sorted(CFG_KEYS)} plus authorization")
     run, scope, dev = cfg["modes"].get(mode), cfg["scope"], cfg["dev"]
@@ -350,6 +359,77 @@ def _check_allocation(cfg, mode, run):
         raise ValueError("allocation requires Gaussian fit 0, positive n_plan and HOLD_NULL = n_min <= n_cap")
 
 
+def _t7_p1_p4_design(mode, block, campaign=None):
+    full, smoke, probe = mode == "full", mode == "smoke", campaign == _CAL10K_CAMPAIGN
+    signed = {"application": "RESIDUAL", "q": "I_star/4", "signs": "RADEMACHER_PER_AXIS_AND_PATH"}
+    plan = {"m": 3, "eps": 0.01, "eps_v": 0.01, "eta": 0.10, "beta": 0.20, "n_plan": 2000, "n_min": 2000,
+            "n_cap": 20000}
+    allocation = {"cal_groups": ["COMMON", "S2_DEV"], "hold_block_rows": block}
+    run = ({"sizes": {"DEV_LIB": 100, "DEV_NULL": 1000, "DEV_ALT": 200, "CAL_NULL": 10000, "HOLD_NULL": 2000,
+                      "ALT": 2000},
+            "allocation": allocation, "null_plan": plan}
+           if full else
+           {"sizes": {"DEV_LIB": 8, "DEV_NULL": 39, "DEV_ALT": 4, "CAL_NULL": 10000 if probe else 200,
+                      "HOLD_NULL": 0 if probe else 200, "ALT": 0 if probe else 6},
+            "allocation": allocation,
+            "null_plan": None if probe else {**plan, "n_plan": 200, "n_min": 200, "n_cap": 400}}
+           if smoke else
+           {"sizes": {"DEV_LIB": 100, "DEV_NULL": 200, "DEV_ALT": 50, "CAL_NULL": 200, "HOLD_NULL": 200, "ALT": 200},
+            "null_plan": None})
+    return {"schema_version": T7_P1_P4_SCHEMA, "campaign": campaign if smoke else f"T7_P1_P4_{mode.upper()}",
+            "seed": T7_P1_P4_QUAL.get(campaign) if smoke else 323201 if full else 323202,
+            "setup_seed_convention": "B",
+            "parameters": {"H": 250, "K": 20, "alpha": 0.05, "T_fit": 1000, "I_star": 0.25, "gamma_M": 504,
+                           "windows": [128], "primary_window": 128, "s2_rule": "2*ln(H/alpha)/(H*K)",
+                           "affine": "AFF_OLS_1_16", "frame": "QR_FIRST_COLUMN_ONES",
+                           "spectrum": {"lambda_1": 16.0, "floor": 0.05, "scale": 6.0, "decay": 8.0}},
+            "applications": {"RESIDUAL": [2, 21]},
+            "families": {"F0_ISOTROPIC_RESIDUAL": {"application": "RESIDUAL", "support": "UNIFORM_SPHERE"},
+                         "F1_TAIL_RESIDUAL": {**signed, "support": [18, 19, 20, 21]},
+                         "F2_STRUCTURED_RESIDUAL": {**signed, "support": [3, 9, 17, 21]},
+                         "F_HEAD_RESIDUAL": {**signed, "support": [2, 3, 4, 5]}},
+            "policies": {"online": {"orders": ["INFO", "PREFIX"], "costs": ["MIX"], "windows": [128]},
+                         "static": ["FULL_K"]},
+            "dev": {"families": list(DEV_FAMILIES), "n_lib": 8 if smoke else 100, "d_grid": [1, 2, 4, 8, 16, 20],
+                    "s2_grid": [1, 4, 16, 64], "select_s2": True,
+                    "criterion": "MEAN_RMST_H_EQUAL_POLICY_AND_FAMILY_WEIGHTS", "ties": "SMALLEST"},
+            "null_status": {"tail": 0.05, "eps_v": 0.01}, "bootstrap": {"B": 10000},
+            "head": {"kappa_geo": 0.80, "kappa_det": 0.80, "delta_NI": 0.10},
+            "inference": "DESCRIPTIVE_NOMINAL" if full else "QUALIFICATION_ONLY" if smoke else "PILOT_ONLY",
+            "fit_scope": "FIT_CONDITIONAL",
+            "modes": {mode: run},
+            "scope": {"setups": [["FITTED_LW_T7", 239, 0]], "applications": ["RESIDUAL"],
+                      "families": list(DEV_FAMILIES),
+                      "policies": ["ONLINE_INFO_MIX_W128", "ONLINE_PREFIX_MIX_W128", "FULL_K"]}}
+
+
+def _check_t7_p1_p4(cfg, mode):
+    smoke = (mode == "smoke" and type(cfg.get("campaign")) is str and cfg["campaign"] in T7_P1_P4_QUAL
+             and type(cfg.get("seed")) is int)
+    if not (cfg["schema_version"] == T7_P1_P4_SCHEMA and set(cfg) - {"authorization"} == T7_P1_P4_KEYS
+            and (mode in ("full", "pilot") or smoke)):
+        raise ValueError(f"need the schema {T7_P1_P4_SCHEMA}, mode full or pilot or a smoke campaign in "
+                         f"{sorted(T7_P1_P4_QUAL)} with a Python int seed and exactly the keys "
+                         f"{sorted(T7_P1_P4_KEYS)} plus authorization")
+    run = cfg["modes"].get(mode) if isinstance(cfg["modes"], dict) else None
+    allocation = run.get("allocation") if isinstance(run, dict) else None
+    block = allocation.get("hold_block_rows") if isinstance(allocation, dict) else None
+    approved = _t7_p1_p4_design(mode, block, cfg["campaign"])
+    try:
+        same = pdb.canon({key: cfg[key] for key in approved}) == pdb.canon(approved)
+    except (TypeError, ValueError):
+        same = False
+    if not same or (mode != "pilot" and not (type(block) is int and 1 <= block <= 1000)):
+        raise ValueError(f"{mode} must match the approved {T7_P1_P4_SCHEMA} campaign, seed, convention B, sizes, "
+                         "NULL_PLAN, scope and science, with COMMON/S2_DEV and hold_block_rows in [1, 1000] in full "
+                         "and smoke")
+    envelope = cfg["envelope"]
+    if not (isinstance(envelope, dict) and set(envelope) == set(ENVELOPE) and type(envelope["jobs_max"]) is int
+            and all(type(envelope[key]) in (int, float) and 0 < envelope[key] < float("inf") for key in ENVELOPE)):
+        raise ValueError(f"envelope needs exactly {ENVELOPE} with positive finite values and an integer jobs_max")
+    return True
+
+
 def _environment():
     blas = np.show_config(mode="dicts")["Build Dependencies"]["blas"]
     return {"python": sys.version.split()[0], "numpy": np.__version__, "scipy": scipy.__version__,
@@ -360,45 +440,57 @@ def _environment():
 
 def seed_plan(cfg, mode):
     """All seed keys of a design known before any draw: sorted primitive tuples and the SHA-256 of their entropies."""
-    _check_cfg(cfg, mode)
-    campaign, seed, scope, dev = mode.upper(), int(cfg["seed"]), cfg["scope"], cfg["dev"]["families"]
+    t7 = _check_cfg(cfg, mode)
+    campaign = cfg["campaign"] if t7 else mode.upper()
+    seed, scope, dev = int(cfg["seed"]), cfg["scope"], cfg["dev"]["families"]
     run = cfg["modes"][mode]
     sizes, null_plan, allocation = run["sizes"], run["null_plan"], run.get("allocation")
-    setups, primary = [(arm, int(N), int(fid)) for arm, N, fid in scope["setups"]], tuple(cfg["phi"]["setup"])
+    setups = [(arm, int(N), int(fid)) for arm, N, fid in scope["setups"]]
+    primary = setups[0] if t7 else tuple(cfg["phi"]["setup"])
+    meta_roles = ("ALT",) if t7 else ("CAL_NULL", "HOLD_NULL", "ALT")
     keys = [("frame", campaign, N) for N in sorted({s[1] for s in setups})]
     for s in setups:
         n = {role: int(sizes.get(role, 0)) for role in PATH_ROLES}
         if null_plan is not None and s == primary:
             n.update(NULL_PLAN=int(null_plan["n_plan"]), HOLD_NULL=int(null_plan["n_cap"]))
-            if allocation is not None:
+            if allocation is not None and not t7:
                 n["CAL_NULL"] = int(allocation["primary_cal_null"])
         keys += [("fit", campaign, *s)] if s[0] != "EXACT" else []
         keys += [("path", campaign, *s, r, i) for r in PATH_ROLES for i in range(n[r])]
         keys += [("meta", campaign, *s, "DEV_ALT", f, i) for f in dev for i in range(n["DEV_ALT"])]
-        keys += [("meta", campaign, *s, r, f, i) for r in ("CAL_NULL", "HOLD_NULL", "ALT")
+        keys += [("meta", campaign, *s, r, f, i) for r in meta_roles
                  for f in scope["families"] for i in range(int((sizes if allocation is not None else n)[r]))]
         keys += [("devlib", campaign, *s, f, i) for f in dev for i in range(int(sizes["DEV_LIB"]))]
-        keys += [("boot", campaign, *s, a, f) for a in scope["applications"] for f in scope["families"]]
+        keys += [("boot", campaign, *s, a, f) for a in scope["applications"] for f in scope["families"]
+                 if not t7 or n["ALT"]]
     keys = sorted(keys, key=pdb.canon)
     labels = sorted({p for k in keys for p in k if isinstance(p, str)})
     if len({pdb.label_code(label) for label in labels}) != len(labels):
         raise ValueError(f"CRC32 collision among the seed labels {labels}: rename a label")
-    words = [[32, seed, pdb.label_code(k[1]), pdb.label_code(k[0]),
-              *(pdb.label_code(p) if isinstance(p, str) else p for p in k[2:])] for k in keys]
+    words = [_primitive_seed_words(seed, k) for k in keys]
     entropies = sorted(list(e) for e in pdb.check_entropies(words))
     return {"keys": keys, "sha256": hashlib.sha256(pdb.canon(entropies).encode()).hexdigest()}
 
 
+def _primitive_seed_words(seed, key):
+    return [32, seed, pdb.label_code(key[1]), pdb.label_code(key[0]),
+            *(pdb.label_code(part) if isinstance(part, str) else int(part) for part in key[2:])]
+
+
 def design_descriptor(cfg, mode):
     """Pre-execution design: science, mode sizes, scope, envelope, seed plan, spectrum, code bytes and environment."""
-    _check_cfg(cfg, mode)
+    t7 = _check_cfg(cfg, mode)
     run = cfg["modes"][mode]
-    desc = {"schema_version": SCHEMA_VERSION, "mode": mode, "campaign": mode.upper(),
-            "science": {key: cfg[key] for key in SCIENCE}, "sizes": run["sizes"], "null_plan": run["null_plan"],
+    desc = {"schema_version": T7_P1_P4_SCHEMA if t7 else SCHEMA_VERSION, "mode": mode,
+            "campaign": cfg["campaign"] if t7 else mode.upper(),
+            "science": {key: cfg[key] for key in (T7_P1_P4_SCIENCE if t7 else SCIENCE)}, "sizes": run["sizes"],
+            "null_plan": run["null_plan"],
             "scope": cfg["scope"], "envelope": cfg["envelope"], "seed": cfg["seed"],
             "seed_plan_sha256": seed_plan(cfg, mode)["sha256"],
             "spectrum_sha": hashlib.sha256(pdb.canon(cfg["parameters"]["spectrum"]).encode()).hexdigest(),
             "code": {rel: pdb.file_sha256(CODE_ROOT / rel) for rel in CODE_FILES}, "environment": _environment()}
+    if t7:
+        desc["setup_seed_convention"] = cfg["setup_seed_convention"]
     if "allocation" in run:
         desc["allocation"] = run["allocation"]
     return json.loads(json.dumps(desc, allow_nan=False))
@@ -439,7 +531,7 @@ def authorize(mode, cfg, desc, jobs):
     if not 1 <= jobs <= current["envelope"]["jobs_max"] or pdb.canon(desc) != pdb.canon(current):
         raise AuthorizationRefused("jobs outside [1, jobs_max] or a descriptor that is not the current design")
     did, block = design_id(current), cfg.get("authorization")
-    if block is None and mode == "smoke":
+    if block is None and mode == "smoke" and current["schema_version"] != T7_P1_P4_SCHEMA:
         return {"stage": "smoke", "design_id": did, "go_reference": None}
     if not (isinstance(block, dict) and set(block) == {"stage", "design_id", "go_reference"}
             and block["stage"] == mode and block["design_id"] == did):
@@ -469,23 +561,32 @@ def _write_atomic(path, data):
         raise
 
 
+def _byte_bound(desc, size, what, error):
+    if size >= MAX_PUBLISHED_BYTES and isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA:
+        raise error(f"{what} is {size} bytes, at or above the published bound")
+
+
 def open_staging(log_dir, desc, resume):
     """<log_dir>/staging/<design_id[:16]> holding design.json; an existing staging needs resume and the same full id."""
-    if not (isinstance(desc, dict) and desc.get("schema_version") == SCHEMA_VERSION):
+    if not (isinstance(desc, dict) and desc.get("schema_version") in (SCHEMA_VERSION, T7_P1_P4_SCHEMA)):
         raise ValueError("open_staging needs a descriptor built by design_descriptor")
     did = design_id(desc)
     staging = Path(log_dir) / "staging" / did[:16]
-    staging.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        staging.mkdir()
-    except FileExistsError:
-        pass
-    else:
-        _write_atomic(staging / "design.json", pdb.canon({"design_id": did, "descriptor": desc}) + "\n")
-        return staging
+    if not staging.exists():
+        data = (pdb.canon({"design_id": did, "descriptor": desc}) + "\n").encode("utf-8")
+        _byte_bound(desc, len(data), f"{staging}/design.json", ValueError)
+        staging.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            staging.mkdir()
+        except FileExistsError:
+            pass
+        else:
+            _write_atomic(staging / "design.json", data)
+            return staging
     if not resume:
         raise OutputExists(f"{staging} already exists: pass resume or use a distinct log directory")
     try:
+        _byte_bound(desc, (staging / "design.json").stat().st_size, f"{staging}/design.json", StagingMismatch)
         stored = json.loads((staging / "design.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise StagingMismatch(f"{staging}/design.json is missing or malformed") from exc
@@ -505,12 +606,14 @@ class PhaseOrderError(RuntimeError):
 
 def _staged_design(staging):
     try:
-        stored = json.loads((staging / "design.json").read_text(encoding="utf-8"))
+        data = (staging / "design.json").read_bytes()
+        stored = json.loads(data.decode("utf-8"))
     except (OSError, ValueError) as exc:
         raise StagingMismatch(f"{staging}/design.json is missing or malformed") from exc
     did = stored.get("design_id") if isinstance(stored, dict) and set(stored) == {"design_id", "descriptor"} else None
     if not (isinstance(did, str) and staging.name == did[:16] and design_id(stored["descriptor"]) == did):
         raise StagingMismatch(f"{staging}/design.json is not a consistent design record for its tag")
+    _byte_bound(stored["descriptor"], len(data), f"{staging}/design.json", StagingMismatch)
     return did, stored["descriptor"]
 
 
@@ -526,14 +629,21 @@ def _partition_path(staging, did, upstream, key):
     return staging / "partitions" / hashlib.sha256(identity.encode()).hexdigest()
 
 
+def _strictly_bounded(desc):
+    return isinstance(desc, dict) and ("allocation" in desc or desc.get("schema_version") == T7_P1_P4_SCHEMA)
+
+
 def _verify_partition(staging, did, upstream, key):
     stem = _partition_path(staging, did, upstream, key)
     fingerprint = stem.name
     try:
+        size = stem.with_suffix(".json").stat().st_size
+        if size >= MAX_PUBLISHED_BYTES:
+            _byte_bound(_staged_design(staging)[1], size, f"partition {key} sidecar", PartitionMismatch)
         sidecar = json.loads(stem.with_suffix(".json").read_text(encoding="utf-8"))
         payload = stem.with_suffix(".npz")
         size = payload.stat().st_size
-        if size >= MAX_PUBLISHED_BYTES and "allocation" in _staged_design(staging)[1]:
+        if size >= MAX_PUBLISHED_BYTES and _strictly_bounded(_staged_design(staging)[1]):
             raise PartitionMismatch(f"partition {key} holds {size} bytes at or above the published bound")
         data = payload.read_bytes()
     except (OSError, ValueError) as exc:
@@ -574,8 +684,19 @@ def _is_sha(value):
     return isinstance(value, str) and len(value) == 64 and set(value) <= set("0123456789abcdef")
 
 
+def _primary_setup(desc):
+    if desc.get("schema_version") != T7_P1_P4_SCHEMA:
+        return desc["science"]["phi"]["setup"]
+    scope = desc["scope"]
+    if not (type(scope["setups"]) is list and len(scope["setups"]) == 1 and scope["applications"] == ["RESIDUAL"]
+            and "phi" not in desc["science"] and "phi" not in desc):
+        raise ValueError(f"the {T7_P1_P4_SCHEMA} design needs exactly one scoped RESIDUAL setup and no phi")
+    return scope["setups"][0]
+
+
 def _plan_applies(desc):
-    return desc["null_plan"] is not None and desc["science"]["phi"]["setup"] in desc["scope"]["setups"]
+    return desc["null_plan"] is not None and (desc.get("schema_version") == T7_P1_P4_SCHEMA
+                                              or desc["science"]["phi"]["setup"] in desc["scope"]["setups"])
 
 
 def _check_plan(desc, derived, keys):
@@ -588,6 +709,8 @@ def _check_plan(desc, derived, keys):
     if (isinstance(n_hold, bool) or not isinstance(n_hold, int) or not bounds["n_min"] <= n_hold <= bounds["n_cap"]
             or derived["status"] not in ("PLAN_ADEQUATE", "PLAN_CAPPED_EXPECT_INCONCLUSIVE")
             or (derived["status"] == "PLAN_CAPPED_EXPECT_INCONCLUSIVE" and n_hold != bounds["n_cap"])
+            or (desc.get("schema_version") == T7_P1_P4_SCHEMA and desc["mode"] == "full"
+                and n_hold == bounds["n_cap"] and derived["status"] != "PLAN_CAPPED_EXPECT_INCONCLUSIVE")
             or not _is_sha(derived["plan_id"]) or not keys):
         raise ValueError(f"invalid applicable NULL_PLAN state (status, n_hold, plan_id, partitions): {derived!r}")
 
@@ -600,8 +723,8 @@ def _hold_spans(desc, total):
 
 
 def _expected_rows(desc, phase, key, records):
-    primary = desc["science"]["phi"]["setup"]
-    if phase == "CAL" and "allocation" in desc:
+    primary = _primary_setup(desc)
+    if phase == "CAL" and ("allocation" in desc or desc.get("schema_version") == T7_P1_P4_SCHEMA):
         if key not in _cal_keys(desc):
             raise ValueError(f"{key} is not a CAL_NULL partition of this design")
         if len(key) == 7 and key[6] == "P_CONF":
@@ -634,6 +757,10 @@ def _expected_rows(desc, phase, key, records):
 def _state_limits(desc, phase, keys, derived, records):
     if phase == "NULL_PLAN":
         _check_plan(desc, derived, keys)
+    if phase == "CAL" and desc.get("schema_version") == T7_P1_P4_SCHEMA:
+        active = _scheduled_keys(desc, phase, _cal_keys(desc), records)
+        if sorted(map(pdb.canon, keys)) != list(map(pdb.canon, active)):
+            raise ValueError("CAL needs exactly the effective groups of the committed DEV s2_status")
     if phase == "HOLD" and "allocation" in desc:
         active = _scheduled_keys(desc, phase, _hold_plan_keys(desc), records)
         if sorted(map(pdb.canon, keys)) != list(map(pdb.canon, active)):
@@ -659,6 +786,7 @@ def _load_phase(staging, desc, did, phase, records):
     lineage = {p: r["phase_digest"] for p, r in records.items()}
     path = staging / "phases" / f"{phase}.json"
     try:
+        _byte_bound(desc, path.stat().st_size, path, PartitionMismatch)
         record = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError as exc:
         raise PhaseOrderError(f"no {phase} record under {path.parent}") from exc
@@ -715,8 +843,10 @@ def phase_record(staging, phase, upstream, partitions, derived):
     _check_rows(rows, limits)
     record = {"design_id": did, "phase": phase, "upstream": lineage, "partitions": rows,
               "derived": json.loads(pdb.canon(derived)), "phase_digest": _phase_digest(did, phase, lineage, rows, derived)}
+    data = (pdb.canon(record) + "\n").encode("utf-8")
+    _byte_bound(desc, len(data), path, ValueError)
     path.parent.mkdir(exist_ok=True)
-    _write_atomic(path, pdb.canon(record) + "\n")
+    _write_atomic(path, data)
     return record
 
 
@@ -764,15 +894,17 @@ def partition(staging, phase, upstream, key, produce, *, before_commit=None):
     payload, n_rows = _npz_payload(produce())
     if expected is not None and n_rows != expected:
         raise ValueError(f"partition {key} must hold the frozen {expected} rows, the producer gave {n_rows}")
-    if "allocation" in desc and len(payload) >= MAX_PUBLISHED_BYTES:
+    if _strictly_bounded(desc) and len(payload) >= MAX_PUBLISHED_BYTES:
         raise ValueError(f"partition {key} would hold {len(payload)} bytes at or above the published bound")
+    sidecar = {"design_id": did, "key": key, "upstream": upstream, "fingerprint": stem.name,
+               "payload_sha256": hashlib.sha256(payload).hexdigest(), "n_rows": n_rows}
+    data = (pdb.canon(sidecar) + "\n").encode("utf-8")
+    _byte_bound(desc, len(data), f"partition {key} sidecar", ValueError)
     if before_commit is not None:
         before_commit()
     stem.parent.mkdir(exist_ok=True)
     _write_atomic(stem.with_suffix(".npz"), payload)
-    sidecar = {"design_id": did, "key": key, "upstream": upstream, "fingerprint": stem.name,
-               "payload_sha256": hashlib.sha256(payload).hexdigest(), "n_rows": n_rows}
-    _write_atomic(stem.with_suffix(".json"), pdb.canon(sidecar) + "\n")
+    _write_atomic(stem.with_suffix(".json"), data)
     return _verify_partition(staging, did, upstream, key)[2]
 
 
@@ -869,8 +1001,9 @@ def _authority_ok(auth, did, desc):
     shaped = isinstance(auth, dict) and set(auth) == {"stage", "design_id", "go_reference"}
     go = auth["go_reference"] if shaped else None
     cited = isinstance(go, dict) and set(go) == {"path", "sha256"} and _relative_posix(go["path"]) and _is_sha(go["sha256"])
+    legacy = isinstance(desc, dict) and desc.get("schema_version") != T7_P1_P4_SCHEMA
     return bool(shaped and auth["design_id"] == did and isinstance(desc, dict) and auth["stage"] == desc.get("mode")
-                and (cited or (go is None and auth["stage"] == "smoke")))
+                and (cited or (go is None and auth["stage"] == "smoke" and legacy)))
 
 
 def _verified_publication(temp, out=None):
@@ -893,7 +1026,7 @@ def _verified_publication(temp, out=None):
     if not (_is_sha(did) and design_id(desc) == did and isinstance(real, dict) and real.get("design_id") == did
             and _is_sha(rid) and hashlib.sha256(pdb.canon(real).encode()).hexdigest() == rid):
         raise ValueError(f"design_id {did!r} or realization_id {rid!r} disagrees with its descriptor")
-    if "allocation" in desc and any(path.lstat().st_size >= MAX_PUBLISHED_BYTES for path in files.values()):
+    if _strictly_bounded(desc) and any(path.lstat().st_size >= MAX_PUBLISHED_BYTES for path in files.values()):
         raise ValueError(f"{temp} must hold files strictly below {MAX_PUBLISHED_BYTES} bytes")
     if out is not None and (temp.parent != out.parent or temp.name != f".{out.name}.publish-{did[:16]}.tmp"):
         raise ValueError(f"{temp} is not the prepared sibling .{out.name}.publish-{did[:16]}.tmp of {out}")
@@ -1033,8 +1166,9 @@ def finalize(staging, output_dir, authority, build):
     if os.path.lexists(final_path):
         manifest = _matching_publication(out, did, desc, records, authority)
         final = None if manifest is None else _final_record(did, manifest, out)
+        data = b"" if final is None else (pdb.canon(final) + "\n").encode()
         if (final is None or final_path.is_symlink() or not final_path.is_file()
-                or final_path.read_bytes() != (pdb.canon(final) + "\n").encode()):
+                or final_path.lstat().st_size != len(data) or final_path.read_bytes() != data):
             raise PartitionMismatch(f"{final_path} does not match an intact publication of design {did} at {out}")
         return final
     if out.is_symlink() or (out.exists() and not out.is_dir()):
@@ -1070,7 +1204,7 @@ def finalize(staging, output_dir, authority, build):
     if not (strict and files and all(_csv_name(name) and not path.is_symlink() and path.is_file()
                                      for name, path in files.items())):
         raise ValueError(f"the payload builder must write safe regular .csv files into {temp} and return JSON telemetry")
-    limit = MAX_PUBLISHED_BYTES - ("allocation" in desc)
+    limit = MAX_PUBLISHED_BYTES - _strictly_bounded(desc)
     if any(path.lstat().st_size > limit for path in files.values()):
         raise ValueError(f"every payload under {temp} must hold at most {limit} bytes")
     shas = {name: pdb.file_sha256(path) for name, path in files.items()}
@@ -1107,20 +1241,20 @@ def _validated_plan(plan):
 
 def _cal_keys(desc):
     scope, campaign = desc["scope"], desc["campaign"]
-    primary = desc["science"]["phi"]["setup"]
+    primary, t7 = _primary_setup(desc), desc.get("schema_version") == T7_P1_P4_SCHEMA
     keys = []
     for setup in scope["setups"]:
         for app in scope["applications"]:
             key = ["CAL_NULL", campaign, *setup, app]
-            if "allocation" in desc and setup == primary and app == "RESIDUAL":
-                keys.extend([*key, group] for group in ("P_CONF", "OTHER"))
+            if (t7 or "allocation" in desc) and setup == primary and app == "RESIDUAL":
+                keys.extend([*key, group] for group in (("COMMON", "S2_DEV") if t7 else ("P_CONF", "OTHER")))
             else:
                 keys.append(key)
     return sorted(keys, key=pdb.canon)
 
 
 def _hold_plan_keys(desc):
-    scope, primary = desc["scope"], desc["science"]["phi"]["setup"]
+    scope, primary = desc["scope"], _primary_setup(desc)
     keys = []
     for setup in scope["setups"]:
         for app in scope["applications"]:
@@ -1128,7 +1262,7 @@ def _hold_plan_keys(desc):
             if "allocation" not in desc:
                 keys.append(cohort)
                 continue
-            total = (desc["null_plan"]["n_cap"] if [*setup, app] == [*primary, "RESIDUAL"]
+            total = (desc["null_plan"]["n_cap"] if [*setup, app] == [*primary, "RESIDUAL"] and _plan_applies(desc)
                      else desc["sizes"]["HOLD_NULL"])
             keys.extend([*cohort, start] for start, _ in _hold_spans(desc, total))
     return sorted(keys, key=pdb.canon)
@@ -1136,7 +1270,7 @@ def _hold_plan_keys(desc):
 
 def partition_plan(desc):
     """Return the canonical per-phase partition keys scheduled by the accepted design descriptor desc."""
-    scope, campaign = desc["scope"], desc["campaign"]
+    scope, campaign, t7 = desc["scope"], desc["campaign"], desc.get("schema_version") == T7_P1_P4_SCHEMA
     setups, apps, families = scope["setups"], scope["applications"], scope["families"]
     unknown = [f for f in families if f not in DRIFT_FAMILIES]
     if unknown:
@@ -1146,19 +1280,24 @@ def partition_plan(desc):
                      + [["fit", campaign, *s] for s in setups if s[0] != "EXACT"],
             "DEV": [[role, campaign, *s, *tail] for s in setups for role, tail in tails] if "RESIDUAL" in apps else [],
             "CAL": _cal_keys(desc),
-            "NULL_PLAN": [["NULL_PLAN", *desc["science"]["phi"]["setup"]]] if _plan_applies(desc) else [],
+            "NULL_PLAN": [["NULL_PLAN", *_primary_setup(desc)]] if _plan_applies(desc) else [],
             "HOLD": _hold_plan_keys(desc),
             "ALT": [["ALT", *s, app, f] for s in setups for app in apps for f in families
-                    if DRIFT_FAMILIES[f][0] == app]}
+                    if DRIFT_FAMILIES[f][0] == app and (not t7 or desc["sizes"]["ALT"])]}
     plan = {phase: sorted(keys[phase], key=pdb.canon) for phase in PHASES}
     _validated_plan(plan)
     return plan
 
 
 def _scheduled_keys(desc, phase, keys, records):
+    if phase == "CAL" and desc.get("schema_version") == T7_P1_P4_SCHEMA and "DEV" in records:
+        status = records["DEV"]["derived"]["setups"][pdb.canon(_primary_setup(desc))]["RESIDUAL"]["s2_status"]
+        if status not in ("S2_DEV_EQUALS_COMMON", "S2_DEV_DISTINCT"):
+            raise ValueError(f"the validated DEV s2_status {status!r} neither aliases nor separates S2_DEV")
+        return [key for key in keys if status == "S2_DEV_DISTINCT" or key[6:] != ["S2_DEV"]]
     if phase != "HOLD" or "allocation" not in desc or "NULL_PLAN" not in records:
         return keys
-    primary = ["HOLD_NULL", *desc["science"]["phi"]["setup"], "RESIDUAL"]
+    primary = ["HOLD_NULL", *_primary_setup(desc), "RESIDUAL"]
     n_hold = records["NULL_PLAN"]["derived"]["n_hold"]
     starts = {start for start, _ in _hold_spans(desc, n_hold)}
     return [key for key in keys if key[:5] != primary or len(key) != 6 or key[5] in starts]
@@ -1271,13 +1410,22 @@ def charge_cpu(staging, token, cpu_seconds):
     return total
 
 
-def require_budget(staging, authority, plan, started, progress=None):
+def _positive_reserve(reserve):
+    return (isinstance(reserve, dict) and set(reserve) == {"cpu_seconds", "wall_seconds"}
+            and all(_finite_nonnegative(seconds) and seconds > 0 for seconds in reserve.values()))
+
+
+def require_budget(staging, authority, plan, started, progress=None, *, reserve=None, deadline=None):
     """Remaining CPU of the staged envelope, else a BLOCKED_RESOURCE status and ResourceBlocked; no other write."""
     staging = Path(staging)
     did, desc = _staged_design(staging)
     if not _authority_ok(authority, did, desc):
         raise ValueError(f"authority {authority!r} is not the verified authorization handoff of design {did}")
     _validated_plan(plan)
+    if reserve is not None and not _positive_reserve(reserve):
+        raise ValueError(f"a reserve needs exactly finite positive cpu_seconds and wall_seconds, got {reserve!r}")
+    if deadline is not None and not _finite_nonnegative(deadline):
+        raise ValueError(f"invalid monotonic wall deadline: {deadline!r}")
     spent = _cpu_journal(staging, did)
     if spent is None:
         raise PartitionMismatch(f"{staging} has no resource journal: its spent CPU is unknown")
@@ -1287,7 +1435,9 @@ def require_budget(staging, authority, plan, started, progress=None):
         raise ValueError(f"the invocation start {started!r} is not a finite monotonic time before now")
     total, envelope = _cpu_total(spent.values()), desc["envelope"]
     cap, wall = envelope["cpu_hours_max"] * 3600, envelope["wall_seconds_per_invocation"]
-    if total < cap and now < started + wall:
+    horizon = started + wall if deadline is None else min(started + wall, deadline)
+    if total < cap and now < horizon and (reserve is None or (
+            cap - total >= reserve["cpu_seconds"] and horizon - now >= reserve["wall_seconds"])):
         return cap - total
     if progress is None or ("allocation" in desc and os.path.lexists(staging / "phases" / "NULL_PLAN.json")):
         records, missing = _planned_progress(staging, did, desc, plan, None)
@@ -1295,7 +1445,8 @@ def require_budget(staging, authority, plan, started, progress=None):
     last, missing = progress
     status = {"status": "BLOCKED_RESOURCE", "design_id": did, "last_complete_phase": last, "missing_partitions": missing}
     _write_atomic(staging / "status.json", pdb.canon(status) + "\n")
-    raise ResourceBlocked(f"design {did}: CPU {total} s of {cap} s or wall {elapsed} s of {wall} s is exhausted")
+    reason = "is exhausted" if reserve is None else f"is short of the reserve {pdb.canon(reserve)}"
+    raise ResourceBlocked(f"design {did}: CPU {total} s of {cap} s or wall {elapsed} s of {horizon - started} s {reason}")
 
 
 def _cpu_now():
@@ -1330,8 +1481,19 @@ def guarded_partition(context, phase, upstream, key, produce):
     staging, token, cpu_start = context["staging"], context["token"], context["cpu_start"]
     def admit():
         charge_cpu(staging, token, _cpu_now() - cpu_start)
-        require_budget(staging, context["authority"], context["plan"], context["started"])
+        require_budget(staging, context["authority"], context["plan"], context["started"], deadline=context.get("deadline"))
+    def admit_group():
+        if phase != "CAL" or _staged_design(Path(staging))[1].get("schema_version") != T7_P1_P4_SCHEMA:
+            return
+        reserves, k = context.get("cal_reserves"), pdb.canon(_partition_key(key))
+        planned = {pdb.canon(item) for item in context["plan"]["CAL"]}
+        if not (isinstance(reserves, dict) and set(reserves) <= planned and _positive_reserve(reserves.get(k))):
+            raise ValueError(f"the T7 CAL group {key} needs a finite positive reserve under its scheduled key")
+        charge_cpu(staging, token, _cpu_now() - cpu_start)
+        require_budget(staging, context["authority"], context["plan"], context["started"],
+                       reserve=reserves[k], deadline=context.get("deadline"))
     def producer(*args, **kwargs):
+        admit_group()
         try:
             return produce(*args, **kwargs)
         except ResourceBlocked:
@@ -1349,8 +1511,8 @@ def guarded_partition(context, phase, upstream, key, produce):
 
 def population_frame(cfg, mode, N):
     """Population frame V, first column +1/sqrt(N) fixed before QR, and the configured spectrum lam for one N."""
-    _check_cfg(cfg, mode)
-    campaign = mode.upper()
+    t7 = _check_cfg(cfg, mode)
+    campaign = cfg["campaign"] if t7 else mode.upper()
     if isinstance(N, bool) or not isinstance(N, int) or ("frame", campaign, N) not in seed_plan(cfg, mode)["keys"]:
         raise ValueError(f"N must be an integer frame size planned for {mode}, got {N!r}")
     try:
@@ -1361,7 +1523,7 @@ def population_frame(cfg, mode, N):
         raise ValueError("the configured spectrum parameters cannot be evaluated") from exc
     if not (np.isfinite(lam).all() and (lam > 0).all() and (np.diff(lam) < 0).all()):
         raise ValueError(f"the configured spectrum is not finite, positive and strictly decreasing: {spec!r}")
-    seq = np.random.SeedSequence([32, int(cfg["seed"]), pdb.label_code(campaign), pdb.label_code("frame"), N])
+    seq = np.random.SeedSequence(_primitive_seed_words(int(cfg["seed"]), ("frame", campaign, N)))
     A = np.column_stack([np.full(N, 1.0 / math.sqrt(N)), np.random.default_rng(seq).standard_normal((N, N - 1))])
     Q, R = np.linalg.qr(A)
     return Q * np.sign(np.diag(R)), lam
@@ -1529,6 +1691,16 @@ def projection_diagnostics(frame, fit, eligible, deltas, arm):
             "oracle_basis": PROJECTION_ARMS[arm]}
 
 
+def _head_fractions(I_E, I_P4, istar):
+    f_E, f_pop = [p / e if e > 0 else None for p, e in zip(I_P4, I_E)], [p / istar for p in I_P4]
+    if not all(math.isfinite(x) for x in [*f_pop, *(x for x in f_E if x is not None)]):
+        raise ValueError("a HEAD geometry fraction is not finite in float64")
+    summary = {name: {"min": None, "mean": None, "max": None} if None in values
+               else {"min": min(values), "mean": math.fsum(values) / len(values), "max": max(values)}
+               for name, values in (("f_E", f_E), ("f_pop", f_pop))}
+    return f_E, f_pop, summary
+
+
 def head_geometry(frame, fit, istar, universe):
     """Joint HEAD geometry of the 16 sign profiles on frozen orthonormal bases; no kappa classification."""
     N = _frozen_record(frame, "frame")[1].size
@@ -1545,12 +1717,7 @@ def head_geometry(frame, fit, istar, universe):
     delta = drift["delta"]
     I_E = projection_diagnostics(frame, fit, universe, delta, "FITTED_LW_GAUSSIAN")["I_joint"].tolist()
     I_P4 = projection_diagnostics(frame, fit, universe[:4], delta, "FITTED_LW_GAUSSIAN")["I_joint"].tolist()
-    f_E, f_pop = [p / e if e > 0 else None for p, e in zip(I_P4, I_E)], [p / istar for p in I_P4]
-    if not all(math.isfinite(x) for x in [*f_pop, *(x for x in f_E if x is not None)]):
-        raise ValueError("a HEAD geometry fraction is not finite in float64")
-    summary = {name: {"min": None, "mean": None, "max": None} if None in values
-               else {"min": min(values), "mean": math.fsum(values) / len(values), "max": max(values)}
-               for name, values in (("f_E", f_E), ("f_pop", f_pop))}
+    f_E, f_pop, summary = _head_fractions(I_E, I_P4, istar)
     return {"support": drift["support"], "signs": signs, "delta": delta, "I_E": I_E, "I_P4": I_P4, "f_E": f_E,
             "f_pop": f_pop, "summary": summary, "all_I_E_positive": all(e > 0 for e in I_E)}
 
@@ -1580,10 +1747,12 @@ def _setup_parameters(desc, setup):
         K, T_fit, istar = params["K"], params["T_fit"], params["I_star"]
         planned = type(setup) is list and pdb.canon(setup) in [pdb.canon(s) for s in desc["scope"]["setups"]]
         canonical = all(pdb.canon(science["applications"][app]) == pdb.canon(list(UNIVERSES[app])) for app in apps)
+        t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+        approved = t7 and pdb.canon(_primary_setup(desc)) == pdb.canon(T7_P1_P4_SETUP)
     except (KeyError, TypeError) as exc:
         raise ValueError("desc must be a pre-execution descriptor and setup a planned JSON coordinate") from exc
-    if not (desc.get("schema_version") == SCHEMA_VERSION and planned
-            and setup[0] in ("EXACT", "FITTED_LW_GAUSSIAN", "FITTED_LW_T7")
+    if not (planned and (approved if t7 else (desc.get("schema_version") == SCHEMA_VERSION
+                                              and setup[0] in ("EXACT", "FITTED_LW_GAUSSIAN", "FITTED_LW_T7")))
             and canonical and type(K) is int and K == 20 and type(T_fit) is int and T_fit >= 2
             and _finite_nonnegative(istar) and istar > 0 and _finite_nonnegative(kappa)):
         raise ValueError("need a planned supported setup and valid K, T_fit, I_star, kappa_geo and universes in desc")
@@ -1711,23 +1880,24 @@ def _planned_null_key(desc, key, arms):
     try:
         seed, coordinate = _word(desc["seed"], "seed"), pdb.canon([arm, N, fit_id])
         planned = coordinate in [pdb.canon(setup) for setup in desc["scope"]["setups"]]
-        primary = _plan_applies(desc) and coordinate == pdb.canon(desc["science"]["phi"]["setup"])
+        t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+        primary = _plan_applies(desc) and coordinate == pdb.canon(
+            desc["scope"]["setups"][0] if t7 else desc["science"]["phi"]["setup"])
         cap = desc["sizes"].get(role, 0) if role in PATH_ROLES else 0
         if primary and role in ("NULL_PLAN", "HOLD_NULL"):
             cap = desc["null_plan"]["n_plan" if role == "NULL_PLAN" else "n_cap"]
-        if primary and role == "CAL_NULL" and "allocation" in desc:
+        if primary and role == "CAL_NULL" and "allocation" in desc and not t7:
             cap = desc["allocation"]["primary_cal_null"]
         rows = desc["science"]["parameters"]["T_fit" if domain == "fit" else "H"]
         same = desc["campaign"] == campaign
-    except (KeyError, TypeError, AttributeError) as exc:
+    except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("desc must be a pre-execution design descriptor") from exc
     if not (same and arm in arms and planned
             and ((domain == "fit" and arm != "EXACT") or (role in PATH_ROLES and i < _word(cap, "cap")))):
         raise ValueError(f"{key!r} is not a planned {arms} fit or path key of this design within its plan cap")
     rows = _count(rows, "T_fit" if domain == "fit" else "H", 1)
     parts = (arm, N, fit_id) if domain == "fit" else (arm, N, fit_id, role, i)
-    words = [32, seed, pdb.label_code(campaign), pdb.label_code(domain),
-             *(pdb.label_code(part) if isinstance(part, str) else part for part in parts)]
+    words = _primitive_seed_words(seed, (domain, campaign, *parts))
     return words, rows, N, arm
 
 
@@ -1768,21 +1938,23 @@ def direction_draws(desc, key):
     try:
         seed, coordinate = _word(desc["seed"], "seed"), pdb.canon([arm, N, fit_id])
         planned = coordinate in [pdb.canon(setup) for setup in desc["scope"]["setups"]]
-        primary = _plan_applies(desc) and coordinate == pdb.canon(desc["science"]["phi"]["setup"])
+        t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+        primary = _plan_applies(desc) and coordinate == pdb.canon(
+            desc["scope"]["setups"][0] if t7 else desc["science"]["phi"]["setup"])
+        meta_roles = ("DEV_ALT", "ALT") if t7 else ("DEV_ALT", "CAL_NULL", "HOLD_NULL", "ALT")
         pool = desc["science"]["dev"]["families"] if role in ("DEV_LIB", "DEV_ALT") else desc["scope"]["families"]
         cap = desc["sizes"].get(role, 0)
         if primary and role == "HOLD_NULL" and "allocation" not in desc:
             cap = desc["null_plan"]["n_cap"]
         K, same = desc["science"]["parameters"].get("K"), desc["campaign"] == campaign
-    except (KeyError, TypeError, AttributeError) as exc:
+    except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("desc must be a pre-execution design descriptor") from exc
     if not (same and arm in ("EXACT", "FITTED_LW_GAUSSIAN", "FITTED_LW_T7") and planned and type(K) is int
-            and K == 20 and N >= K + 1 and (not meta or role in ("DEV_ALT", "CAL_NULL", "HOLD_NULL", "ALT"))
+            and K == 20 and N >= K + 1 and (not meta or role in meta_roles)
             and isinstance(family, str) and family in DRIFT_FAMILIES and family in pool and index < _word(cap, "cap")):
         raise ValueError(f"{key!r} is not a planned meta or devlib key of this design within its plan cap")
     parts = (arm, N, fit_id, role, family, index) if meta else (arm, N, fit_id, family, index)
-    words = [32, seed, pdb.label_code(campaign), pdb.label_code(domain),
-             *(pdb.label_code(part) if isinstance(part, str) else part for part in parts)]
+    words = _primitive_seed_words(seed, (domain, campaign, *parts))
     fixed = DRIFT_FAMILIES[family][1]
     rng = np.random.default_rng(np.random.SeedSequence(words))
     row = rng.standard_normal((1, K)) if fixed is None else rng.choice((-1.0, 1.0), size=(1, len(fixed)))
@@ -1965,9 +2137,11 @@ def common_prior(desc):
 def frozen_policy(desc, application, label, baselines=None, qbar=None, d_dev=None):
     """Declared frozen policy of one application: outer label/status/prior bundle around the received mask schema."""
     s2, science = common_prior(desc), desc["science"]
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
     try:
         params, policies, grid = science["parameters"], science["policies"], science["dev"]["d_grid"]
-        online, oracle, static = policies["online"], policies["oracle"], list(policies["static"])
+        online, static = policies["online"], [*policies["static"], *(("FIXED_DEV_PREFIX",) if t7 else ())]
+        oracle = {"orders": (), "costs": ()} if t7 else policies["oracle"]
         declared = {f"ONLINE_{o}_{c}_W{w}": ("ONLINE", o, c, w) for o in online["orders"] for c in online["costs"]
                     for w in online["windows"]}
         declared.update({f"ORACLE_{o}_{c}": ("ORACLE", o, c, None) for o in oracle["orders"] for c in oracle["costs"]})
@@ -2101,9 +2275,11 @@ def policy_rule(desc, label, gamma_sensitivity=False, s2_sensitivity=False):
         raise ValueError(f"s2_sensitivity must be a bool, got {s2_sensitivity!r}")
     try:
         science = desc["science"]
+        t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
         params, policies = science["parameters"], science["policies"]
-        s2_rule, online, oracle = params["s2_rule"], policies["online"], policies["oracle"]
-        static = list(policies["static"])
+        s2_rule, online = params["s2_rule"], policies["online"]
+        oracle = {"orders": (), "costs": ()} if t7 else policies["oracle"]
+        static = [*policies["static"], *(("FIXED_DEV_PREFIX",) if t7 else ())]
         declared = {f"ONLINE_{o}_{c}_W{w}": ("ONLINE", o, c, w) for o in online["orders"] for c in online["costs"]
                     for w in online["windows"]}
         declared.update({f"ORACLE_{o}_{c}": ("ORACLE", o, c, None) for o in oracle["orders"] for c in oracle["costs"]})
@@ -2307,6 +2483,15 @@ def _dev_grid(values, high):
             and len(set(values)) == len(values))
 
 
+def _s2_dev_setup(desc):
+    if desc.get("schema_version") != T7_P1_P4_SCHEMA:
+        return pdb.canon(desc["science"]["phi"]["setup"])
+    science, setups = desc["science"], desc["scope"]["setups"]
+    if not (type(setups) is list and len(setups) == 1 and "phi" not in science and "phi" not in desc):
+        raise ValueError(f"the {T7_P1_P4_SCHEMA} DEV selection needs exactly one scoped setup and no phi")
+    return pdb.canon(setups[0]) if science["dev"]["select_s2"] is True else None
+
+
 def _dev_candidate(Y_null, alts, bundle, alpha, H):
     h, r, alarms = pdb.rank_threshold(nonoracle_scan(Y_null, bundle)["W"].max(axis=1), alpha, "GE")
     rmst = {}
@@ -2325,6 +2510,7 @@ def dev_choices(desc, Y_null, Y_alt_by_family, *, primary=False):
         params, sizes, dev = desc["science"]["parameters"], desc["sizes"], desc["science"]["dev"]
         H, K, alpha, grid = _count(params["H"], "H", 1), params["K"], params["alpha"], dev["d_grid"]
         n_null, n_alt = _count(sizes["DEV_NULL"], "DEV_NULL", 1), _count(sizes["DEV_ALT"], "DEV_ALT", 1)
+        primary = primary or (desc.get("schema_version") == T7_P1_P4_SCHEMA and _s2_dev_setup(desc) is not None)
         multipliers = dev["s2_grid"] if primary else []
     except (KeyError, TypeError) as exc:
         raise ValueError("desc must declare H, K, alpha, DEV_NULL, DEV_ALT, d_grid and, if primary, s2_grid") from exc
@@ -2365,6 +2551,11 @@ def _dev_scores(arrays, n, H, key):
 def _dev_row(rule_id, status, subset, s2):
     identity = {"policy_rule_id": rule_id, "subset": subset, "prior": DEV_PRIOR, "s2": s2}
     return {"status": status, **identity, "policy_id": pdb.sha16(identity) if status == "RUNNABLE" else None}
+
+
+def _dev_calibration_id(setup_id, null_sha, policy_id, n, row):
+    return pdb.sha16({"setup_id": setup_id, "dev_null_sha": null_sha, "policy_id": policy_id, "rule": "GE", "n": n,
+                      "h": row["h"], "r": row["r"], "alarms": row["alarms"]})
 
 
 def _dev_choice_check(desc, choice, primary):
@@ -2412,7 +2603,9 @@ def _dev_choice_check(desc, choice, primary):
 
 def _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices, fixed=None):
     prior, campaign, n_null = common_prior(desc), desc["campaign"], desc["sizes"]["DEV_NULL"]
-    main, lo = pdb.canon(desc["science"]["phi"]["setup"]), UNIVERSES["RESIDUAL"][0]
+    main, lo = _s2_dev_setup(desc), UNIVERSES["RESIDUAL"][0]
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+    gammas = () if t7 else P_CONF[:2]
 
     def primary(name, app, label, meta, qbar, d_dev):
         rule_id = policy_rule(desc, label)["policy_rule_id"]
@@ -2437,7 +2630,7 @@ def _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices, 
     for name, setup in scoped.items():
         setups[name] = {}
         for app in desc["scope"]["applications"]:
-            meta, choice, library, cal_ids, status = metas[name][app], None, None, [], None
+            meta, choice, library, cal_ids, status, extra = metas[name][app], None, None, [], None, {}
             policies = {"PRIMARY": {}, "GAMMA_M": {}, "S2_DEV": {}}
             if app == "RESIDUAL":
                 choice, library = choices[name], handoff[name]
@@ -2447,13 +2640,18 @@ def _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices, 
                          for c in choice["d_candidates"]]
                 cands += [(effective(name, label, c["s2"], meta)["policy_id"], p)
                           for c in choice["s2_candidates"] for label, p in c["policies"].items()]
-                cal_ids = sorted(pdb.sha16({"setup_id": meta["setup_id"], "dev_null_sha": null_sha, "policy_id": pid,
-                                            "rule": "GE", "n": n_null, "h": c["h"], "r": c["r"], "alarms": c["alarms"]})
-                                 for pid, c in cands)
+                cal_ids = sorted(_dev_calibration_id(meta["setup_id"], null_sha, pid, n_null, c) for pid, c in cands)
                 if name == main:
                     status = "S2_DEV_EQUALS_COMMON" if choice["s2_dev"] == prior else "S2_DEV_DISTINCT"
+                    if t7:
+                        multiplier = next((m for m in sorted(desc["science"]["dev"]["s2_grid"])
+                                           if type(m) is int and m * prior == choice["s2_dev"]), None)
+                        if multiplier is None:
+                            raise ValueError(f"the chosen s2_dev {choice['s2_dev']!r} is not a declared integer "
+                                             f"multiplier of the common prior {prior!r}")
+                        extra = {"s2_common": prior, "multiplier": multiplier}
                     policies["GAMMA_M"] = {label: _dev_row(policy_rule(desc, label, gamma_sensitivity=True)["policy_rule_id"],
-                                                         "RUNNABLE", None, prior) for label in P_CONF[:2]}
+                                                         "RUNNABLE", None, prior) for label in gammas}
                     policies["S2_DEV"] = {label: effective(name, label, choice["s2_dev"], meta) for label in P_CONF}
             qbar = None if library is None else library["qbar"]
             d_dev = None if choice is None else choice["d_dev"]
@@ -2461,11 +2659,11 @@ def _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices, 
                                    for label in desc["scope"]["policies"]}
             identity = {"setup_id": meta["setup_id"], "dev_library_id": None if library is None else library["dev_library_id"],
                         "qbar_sha": None if library is None else library["qbar_sha"], "d_dev": d_dev,
-                        "s2_dev": None if choice is None else choice["s2_dev"], "dev_calibration_ids": cal_ids}
+                        "s2_dev": None if choice is None else choice["s2_dev"], "dev_calibration_ids": cal_ids, **extra}
             setups[name][app] = {"applicability": "NOT_APPLICABLE" if library is None else "SELECTED",
                                  "setup_id": meta["setup_id"], "library": library, "choices": choice,
                                  "s2_status": status, "dev_calibration_ids": cal_ids, "policies": policies,
-                                 "dev_id": pdb.sha16(identity)}
+                                 "dev_id": pdb.sha16(identity), **extra}
             dev_ids[pdb.canon([*setup, app])] = setups[name][app]["dev_id"]
     return {"setups": setups, "dev_ids": dev_ids}
 
@@ -2473,7 +2671,7 @@ def _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices, 
 def _dev_reload(desc, staging, did, setup_record, logical, scoped, metas, n, H):
     record = _load_phase(staging, desc, did, "DEV", {"SETUP": setup_record})
     upstream, n_lib = record["upstream"], desc["sizes"]["DEV_LIB"]
-    main = pdb.canon(desc["science"]["phi"]["setup"])
+    main = _s2_dev_setup(desc)
     if [pdb.canon(row["key"]) for row in record["partitions"]] != [pdb.canon(key) for key in logical]:
         raise PartitionMismatch(f"the committed DEV partitions of design {did} differ from its planned keys")
     handoff, choices, fixed = {}, {}, {}
@@ -2601,7 +2799,7 @@ def dev_phase(cfg, mode, context):
         for name, setup in (scoped.items() if residual else ()):
             alts = {f: scores[pdb.canon(["DEV_ALT", campaign, *setup, f])] for f in DEV_FAMILIES}
             choices[name] = dev_choices(desc, scores[pdb.canon(["DEV_NULL", campaign, *setup])], alts,
-                                        primary=name == pdb.canon(desc["science"]["phi"]["setup"]))
+                                        primary=name == _s2_dev_setup(desc))
         derived = _dev_derived(desc, staging, did, upstream, scoped, metas, handoff, choices)
     finally:
         checkpoint()
@@ -2836,6 +3034,7 @@ def cal_phase(cfg, mode, context):
         dev_record = dev_phase(cfg, mode, context)
         upstream = {"SETUP": setup_record["phase_digest"], "DEV": dev_record["phase_digest"]}
         try:
+            keys = _scheduled_keys(desc, "CAL", keys, {"SETUP": setup_record, "DEV": dev_record})
             for key in keys:
                 name, k, app = pdb.canon(key[2:5]), pdb.canon(key), key[5]
                 meta = setup_record["derived"]["setups"][name]["applications"][app]
@@ -2843,7 +3042,18 @@ def cal_phase(cfg, mode, context):
                 if dev["setup_id"] != meta["setup_id"]:
                     raise ValueError(f"the DEV row of {key} names another setup_id than its SETUP metadata")
                 ids[k], group = meta["setup_id"], _cal_cells(desc, app, dev)
-                if len(key) == 7:
+                if len(key) == 7 and desc.get("schema_version") == T7_P1_P4_SCHEMA:
+                    frozen = {variant: {row["policy_id"] for row in dev["policies"][variant].values()}
+                              for variant in ("PRIMARY", "S2_DEV")}
+                    wanted = frozen["PRIMARY" if key[6] == "COMMON" else "S2_DEV"]
+                    every, group = {cell[1] for cell in group}, [cell for cell in group if cell[1] in wanted]
+                    if not (len(wanted) == len(P_CONF) and None not in wanted
+                            and (key[6] == "COMMON" or not wanted & frozen["PRIMARY"])
+                            and every <= frozen["PRIMARY"] | frozen["S2_DEV"]
+                            and sorted(cell[1] for cell in group) == sorted(wanted)
+                            and all(cell[2] is None for cell in group)):
+                        raise ValueError(f"the T7 CAL group {key[6]} breaks its frozen non-oracle identities")
+                elif len(key) == 7:
                     conf_ids = {dev["policies"]["PRIMARY"][label]["policy_id"] for label in P_CONF}
                     if len(conf_ids) != len(P_CONF) or None in conf_ids:
                         raise ValueError("primary CAL needs distinct RUNNABLE P_CONF identities")
@@ -2851,6 +3061,11 @@ def cal_phase(cfg, mode, context):
                 cells[k] = group
         except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
             raise PartitionMismatch(f"the committed SETUP and DEV records of {did} do not define its CAL cells") from exc
+        active = {pdb.canon(key) for key in keys}
+        for key in plan["CAL"]:
+            if pdb.canon(key) not in active and os.path.lexists(
+                    _partition_path(staging, did, upstream, key).with_suffix(".json")):
+                raise PartitionMismatch(f"the inactive CAL group {key} of design {did} holds a partition sidecar")
         min_rows = min((ns[k] for k, group in cells.items() if group), default=math.inf)
         if min_rows < pdb.min_calibration_n(alpha):
             raise pdb.InsufficientCalibration(f"CAL holds {min_rows} admissible rows, below the sealed minimum "
@@ -2900,14 +3115,48 @@ def cal_phase(cfg, mode, context):
     return phase_record(staging, "CAL", upstream, keys, derived)
 
 
-def _null_plan_alarms(arrays, n, key):
+def _null_plan_alarms(arrays, n, key, width):
     alarm = arrays.get("alarm") if isinstance(arrays, dict) and set(arrays) == {"alarm"} else None
-    if not (isinstance(alarm, np.ndarray) and alarm.dtype == np.bool_ and alarm.shape == (n, len(P_CONF))):
-        raise PartitionMismatch(f"NULL_PLAN partition {key} does not hold exactly the bool ({n}, {len(P_CONF)}) alarms")
+    if not (isinstance(alarm, np.ndarray) and alarm.dtype == np.bool_ and alarm.shape == (n, width)):
+        raise PartitionMismatch(f"NULL_PLAN partition {key} does not hold exactly the bool ({n}, {width}) alarms")
     return alarm
 
 
+T7_NULL_PLAN_M = 3
+
+
+def _t7_null_plan(desc, cal_digest, ids, alarm):
+    rule, k = desc["null_plan"], len(P_CONF)
+    groups = [g for g in ("COMMON", "S2_DEV") if isinstance(ids, dict) and g in ids]
+    cols = [[g, label, ids[g][label]] for g in groups for label in P_CONF
+            if isinstance(ids[g], dict) and set(ids[g]) == set(P_CONF)]
+    cids = [cid for _, _, cid in cols]
+    hex16 = [isinstance(cid, str) and len(cid) == 16 and set(cid) <= set("0123456789abcdef") for cid in cids]
+    if not (groups[:1] == ["COMMON"] and set(ids) == set(groups) and len(cols) == k * len(groups) and all(hex16)
+            and len(set(cids)) == len(cids)):
+        raise ValueError("T7 NULL_PLAN ids need COMMON and an optional S2_DEV, each mapping exactly P_CONF to "
+                         "calibration IDs that are unique 16-hex strings")
+    if not (isinstance(rule, dict) and _is_sha(cal_digest) and type(alarm) is np.ndarray
+            and alarm.dtype == np.bool_ and alarm.shape == (rule["n_plan"], len(cids))):
+        raise ValueError(f"T7 NULL_PLAN needs a CAL SHA-256 digest and a bool (n_plan, {len(cids)}) alarm ndarray")
+    pairs = {f"{cids[j - j % k]}|{cids[j]}": {"b": int((alarm[:, j - j % k] & ~alarm[:, j]).sum()),
+                                              "c": int((~alarm[:, j - j % k] & alarm[:, j]).sum())}
+             for j in range(len(cids)) if j % k}
+    counts = {"n": alarm.shape[0], "pairs": pairs,
+              "alarms": {cid: int(alarm[:, j].sum()) for j, cid in enumerate(cids)}}
+    n_hold, raw, details = plan_holdout(counts, desc["science"]["parameters"]["alpha"], T7_NULL_PLAN_M, rule["eps"],
+                                        rule["eps_v"], rule["beta"], rule["eta"], rule["n_min"], rule["n_cap"])
+    at_cap = n_hold == rule["n_cap"]
+    status = "PLAN_CAPPED_EXPECT_INCONCLUSIVE" if desc["mode"] == "full" and at_cap else raw
+    content = {"cal_digest": cal_digest, "calibration_ids": cols, "counts": counts, "details": details,
+               "raw_plan_status": raw, "at_cap": at_cap, "status": status, "n_hold": n_hold}
+    plan_id = hashlib.sha256(pdb.canon(content).encode()).hexdigest()
+    return {"status": status, "n_hold": n_hold, "plan_id": plan_id}, content
+
+
 def _null_plan_derived(desc, cal_digest, ids, alarm):
+    if desc.get("schema_version") == T7_P1_P4_SCHEMA:
+        return _t7_null_plan(desc, cal_digest, ids, alarm)[0]
     n, rule, science = alarm.shape[0], desc["null_plan"], desc["science"]
     pairs = {f"{P_CONF[0]}|{P_CONF[j]}": {"b": int((alarm[:, 0] & ~alarm[:, j]).sum()),
                                           "c": int((~alarm[:, 0] & alarm[:, j]).sum())}
@@ -2932,7 +3181,8 @@ def null_plan_phase(cfg, mode, context):
         raise AuthorizationRefused(f"the invocation authority is not the current authorization of design {did}")
     plan = context["plan"]
     _validated_plan(plan)
-    applies, primary, campaign = _plan_applies(desc), desc["science"]["phi"]["setup"], desc["campaign"]
+    applies, primary, campaign = _plan_applies(desc), _primary_setup(desc), desc["campaign"]
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
     keys, n = ([["NULL_PLAN", *primary]], desc["null_plan"]["n_plan"]) if applies else ([], 0)
     if pdb.canon(plan["NULL_PLAN"]) != pdb.canon(keys):
         raise ValueError(f"the NULL_PLAN plan must schedule exactly the keys {keys}")
@@ -2941,7 +3191,7 @@ def null_plan_phase(cfg, mode, context):
         raise ValueError("an applicable NULL_PLAN needs a positive n_plan and the scoped RESIDUAL primary setup")
     H, phases = desc["science"]["parameters"]["H"], staging / "phases"
     later = [{"phase": p, "key": key} for p in PHASES[4:] for key in plan[p]]
-    bundles, ids, hs, alarm, committed = {}, {}, {}, None, None
+    columns, ids, alarm, committed = [], {}, None, None
 
     def checkpoint():
         charge_cpu(staging, context["token"], _cpu_now() - context["cpu_start"])
@@ -2958,11 +3208,12 @@ def null_plan_phase(cfg, mode, context):
                             [(("path", campaign, *primary, "NULL_PLAN", i), None) for i in range(n)], context)
         if not (Y.dtype == np.float64 and Y.shape == (n, H, 20) and np.isfinite(Y).all()):
             raise ValueError(f"the NULL_PLAN scores of {primary} are not a finite float64 Y of shape ({n}, {H}, 20)")
-        out = np.zeros((n, len(P_CONF)), dtype=bool)
-        for j, label in enumerate(P_CONF):
-            first = nonoracle_scan(Y, bundles[label], hs[label])["first"]
+        out = np.zeros((n, len(columns)), dtype=bool)
+        for j, (bundle, h) in enumerate(columns):
+            first = nonoracle_scan(Y, bundle, h)["first"]
             if not (isinstance(first, np.ndarray) and first.shape == (n,)):
-                raise ValueError(f"the NULL_PLAN scan of {label} does not give ({n},) first alarm times")
+                raise ValueError(f"the NULL_PLAN scan of column {j} ({bundle['label']}) does not give ({n},) "
+                                 "first alarm times")
             out[:, j] = first > 0
         return {"alarm": out}
 
@@ -2982,16 +3233,21 @@ def null_plan_phase(cfg, mode, context):
                 if dev["setup_id"] != meta["setup_id"]:
                     raise ValueError("the primary DEV row names another setup_id than its SETUP metadata")
                 cells, thresholds = _cal_cells(desc, "RESIDUAL", dev), cal["derived"]["thresholds"]
-                for label in P_CONF:
-                    pid = dev["policies"]["PRIMARY"][label]["policy_id"]
-                    if pid is None:
-                        raise ValueError(f"the primary P_CONF policy {label} is not RUNNABLE")
-                    [bundle] = [c[3] for c in cells if c[1] == pid and c[2] is None]
-                    [(cid, row)] = [(c, r) for c, r in thresholds.items()
-                                    if (r["setup_id"], r["policy_id"], "family" in r) == (meta["setup_id"], pid, False)]
-                    if bundle["label"] != label:
-                        raise ValueError(f"the CAL cell of {pid} is not the PRIMARY bundle of {label}")
-                    bundles[label], ids[label], hs[label] = bundle, cid, row["h"]
+                groups, sid = [(None, "PRIMARY")], meta["setup_id"]
+                if t7:
+                    groups = [("COMMON", "PRIMARY")] + [("S2_DEV", "S2_DEV")] * (dev["s2_status"] == "S2_DEV_DISTINCT")
+                for group, variant in groups:
+                    for label in P_CONF:
+                        pid = dev["policies"][variant][label]["policy_id"]
+                        if pid is None:
+                            raise ValueError(f"the {variant} P_CONF policy {label} is not RUNNABLE")
+                        [bundle] = [c[3] for c in cells if c[1] == pid and c[2] is None]
+                        [(cid, row)] = [(c, r) for c, r in thresholds.items()
+                                        if (r["setup_id"], r["policy_id"], "family" in r) == (sid, pid, False)]
+                        if bundle["label"] != label:
+                            raise ValueError(f"the CAL cell of {pid} is not the {variant} bundle of {label}")
+                        (ids.setdefault(group, {}) if t7 else ids)[label] = cid
+                        columns.append((bundle, row["h"]))
             except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
                 raise PartitionMismatch(f"the committed SETUP, DEV and CAL records of {did} do not define the "
                                         f"primary P_CONF calibrations") from exc
@@ -3002,7 +3258,8 @@ def null_plan_phase(cfg, mode, context):
             rebuilt = {"status": "NOT_APPLICABLE"}
             if applies:
                 try:
-                    stored = _null_plan_alarms(_verify_partition(staging, did, upstream, keys[0])[2], n, keys[0])
+                    stored = _null_plan_alarms(_verify_partition(staging, did, upstream, keys[0])[2], n, keys[0],
+                                               len(columns))
                     rebuilt = _null_plan_derived(desc, cal["phase_digest"], ids, stored)
                 except (KeyError, TypeError, ValueError, AttributeError) as exc:
                     raise PartitionMismatch(f"the committed NULL_PLAN alarms of design {did} do not verify") from exc
@@ -3015,7 +3272,7 @@ def null_plan_phase(cfg, mode, context):
             _, rows, arrays = _verify_partition(staging, did, upstream, keys[0])
             if rows != n:
                 raise PartitionMismatch(f"cached NULL_PLAN partition {keys[0]} holds {rows} rows instead of {n}")
-            alarm = _null_plan_alarms(arrays, n, keys[0])
+            alarm = _null_plan_alarms(arrays, n, keys[0], len(columns))
     finally:
         checkpoint()
     if committed is not None:
@@ -3024,7 +3281,8 @@ def null_plan_phase(cfg, mode, context):
     pending = [{"phase": "NULL_PLAN", "key": key} for key in keys if alarm is None]
     require_budget(staging, context["authority"], plan, context["started"], ("CAL", pending + later))
     if applies and alarm is None:
-        alarm = _null_plan_alarms(guarded_partition(context, "NULL_PLAN", upstream, keys[0], produce), n, keys[0])
+        alarm = _null_plan_alarms(guarded_partition(context, "NULL_PLAN", upstream, keys[0], produce), n, keys[0],
+                                  len(columns))
     try:
         derived = _null_plan_derived(desc, cal["phase_digest"], ids, alarm) if applies else {"status": "NOT_APPLICABLE"}
     finally:
@@ -3170,7 +3428,7 @@ def hold_phase(cfg, mode, context):
                     raise ValueError(f"the CAL identity {ident} repeats")
                 index[ident] = cid
             cohorts, primary_ids = {}, set()
-            primary = desc["science"]["phi"]["setup"]
+            primary, mixed = _primary_setup(desc), allocated and desc.get("schema_version") != T7_P1_P4_SCHEMA
             for setup, app in itertools.product(setups, apps):
                 name = pdb.canon(setup)
                 meta = records["SETUP"]["derived"]["setups"][name]["applications"][app]
@@ -3185,7 +3443,7 @@ def hold_phase(cfg, mode, context):
                         raise ValueError(f"the CAL threshold {cid} is not a finite float h")
                     cohort.append((cid, meta["setup_id"], pid, family, bundle, h))
                     used.append(cid)
-                if allocated and setup == primary and app == "RESIDUAL":
+                if mixed and setup == primary and app == "RESIDUAL":
                     primary_ids = {dev["policies"]["PRIMARY"][label]["policy_id"] for label in P_CONF}
                     if len(primary_ids) != len(P_CONF) or not primary_ids <= {
                             pid for _, _, pid, family, _, _ in cohort if family is None}:
@@ -3195,7 +3453,7 @@ def hold_phase(cfg, mode, context):
                 raise ValueError("the planned HOLD cells do not match the CAL thresholds one to one")
             for key in keys:
                 cohort = cohorts[pdb.canon(key[1:4]), key[4]]
-                if allocated and key[5] >= ordinary:
+                if mixed and key[5] >= ordinary:
                     cohort = [cell for cell in cohort if cell[3] is None and cell[2] in primary_ids]
                 cells[pdb.canon(key)] = cohort
         except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
@@ -3244,12 +3502,14 @@ def hold_phase(cfg, mode, context):
     return phase_record(staging, "HOLD", upstream, keys, derived)
 
 
-def _alt_valid(cells, arrays, n, H, K):
+def _alt_valid(cells, arrays, n, H, K, start=None):
     joint = arrays.get("I_joint") if isinstance(arrays, dict) else None
     if not (isinstance(joint, np.ndarray) and joint.dtype == np.float64 and joint.shape == (n,)
             and np.isfinite(joint).all() and (joint >= 0).all()):
         return False
     scans = {name: value for name, value in arrays.items() if name != "I_joint"}
+    if start is not None:
+        return _hold_valid(cells, scans, n, H, K, start)
     return _hold_valid(cells, scans, n, H, K) if cells else not scans
 
 
@@ -3257,6 +3517,9 @@ ALT_CLAIMS = {"H1": "F2_STRUCTURED_RESIDUAL", "H2": "F_HEAD_RESIDUAL", "H3": "F2
 
 
 def _alt_confirmatory(desc):
+    if isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA:
+        raise ValueError(f"the T7 design {T7_P1_P4_SCHEMA} is descriptive only and refuses the H1-H3 "
+                         "confirmatory decision before any phi block")
     phi = desc["science"]["phi"]
     declared = {"setup": phi.get("setup") if isinstance(phi, dict) else None, "application": "RESIDUAL",
                 "window": 128, "cost": "MIX", "m": 3, "delta_NI": 0.1, "claims": ALT_CLAIMS}
@@ -3276,8 +3539,8 @@ def alt_phase(cfg, mode, context):
         raise AuthorizationRefused(f"the invocation authority is not the current authorization of design {did}")
     plan = context["plan"]
     _validated_plan(plan)
-    scope, campaign = desc["scope"], desc["campaign"]
-    setups, apps = scope["setups"], scope["applications"]
+    scope, campaign, t7 = desc["scope"], desc["campaign"], desc.get("schema_version") == T7_P1_P4_SCHEMA
+    setups, apps, start = scope["setups"], scope["applications"], 0 if t7 else None
     unknown = [f for f in scope["families"] if f not in DRIFT_FAMILIES]
     if unknown:
         raise ValueError(f"the scoped families {unknown} are not in DRIFT_FAMILIES")
@@ -3289,7 +3552,7 @@ def alt_phase(cfg, mode, context):
     H, K, scoped = params["H"], params["K"], {pdb.canon(s): s for s in setups}
     if keys and not (type(n) is int and n > 0):
         raise ValueError(f"the planned ALT partitions need a positive integer n_alt, got {n!r}")
-    if desc["science"]["phi"]["setup"] in setups:
+    if not t7 and desc["science"]["phi"]["setup"] in setups:
         _alt_confirmatory(desc)
     cells, trials, loaded, inputs, committed = {}, {}, {}, {}, None
 
@@ -3321,7 +3584,7 @@ def alt_phase(cfg, mode, context):
         if not (deltas.shape == (n, setup[1]) and np.isfinite(deltas).all() and deltas.any(axis=1).all()):
             raise ValueError(f"the raw ALT deltas of {key} are not finite real ({n}, {setup[1]}) deltas "
                              "that are nonzero in every row")
-        out = {}
+        out = {"path_index": np.arange(n, dtype=np.int64)} if t7 else {}
         if cells[k]:
             q = None
             if any(cell[3] is not None for cell in cells[k]):
@@ -3337,7 +3600,7 @@ def alt_phase(cfg, mode, context):
                 result = nonoracle_scan(Y, bundle, h) if cell_family is None else oracle_scan(Y, q, bundle, h)
                 out["first_" + cid], out["mask_" + cid] = result["first"], result["mask_bits"]
         out["I_joint"] = _real_array([info["I_joint"] for info in infos], f"the I_joint of {key}", 1)
-        if not _alt_valid(cells[k], out, n, H, K):
+        if not _alt_valid(cells[k], out, n, H, K, start):
             raise ValueError(f"the ALT scans of {key} are not valid ({n},) first alarms, ({n}, {H}) uint32 masks "
                              f"and a ({n},) I_joint")
         return out
@@ -3389,7 +3652,7 @@ def alt_phase(cfg, mode, context):
                 raise PartitionMismatch(f"the committed ALT partitions of design {did} differ from its planned keys")
             for key in keys:
                 _, rows, arrays = _verify_partition(staging, did, upstream, key)
-                if rows != n or not _alt_valid(cells[pdb.canon(key)], arrays, rows, H, K):
+                if rows != n or not _alt_valid(cells[pdb.canon(key)], arrays, rows, H, K, start):
                     raise PartitionMismatch(f"the committed ALT partition {key} does not hold its exact cell arrays")
             if pdb.canon({"trials": trials}) != pdb.canon(record["derived"]):
                 raise PartitionMismatch(f"the committed ALT record of design {did} disagrees with its frozen trials")
@@ -3401,7 +3664,7 @@ def alt_phase(cfg, mode, context):
                 if os.path.lexists(_partition_path(staging, did, upstream, key).with_suffix(".json")):
                     k = pdb.canon(key)
                     _, rows, arrays = _verify_partition(staging, did, upstream, key)
-                    if rows != n or not _alt_valid(cells[k], arrays, rows, H, K):
+                    if rows != n or not _alt_valid(cells[k], arrays, rows, H, K, start):
                         raise PartitionMismatch(f"cached ALT partition {key} does not hold its exact {n} rows")
                     loaded[k] = arrays
     finally:
@@ -3415,7 +3678,7 @@ def alt_phase(cfg, mode, context):
         k = pdb.canon(key)
         if k not in loaded:
             arrays = guarded_partition(context, "ALT", upstream, key, lambda key=key: produce(key))
-            if not _alt_valid(cells[k], arrays, n, H, K):
+            if not _alt_valid(cells[k], arrays, n, H, K, start):
                 raise PartitionMismatch(f"ALT partition {key} does not hold its exact cell arrays")
             loaded[k] = arrays
     checkpoint()
@@ -3436,6 +3699,9 @@ def run_phases(cfg, mode, context):
     _validated_plan(plan)
     if plan != partition_plan(desc):
         raise StagingMismatch("partition plan does not match the staged design")
+    if desc["campaign"] == _CAL10K_CAMPAIGN:
+        return {phase: controller(cfg, mode, context)
+                for phase, controller in (("SETUP", setup_phase), ("DEV", dev_phase), ("CAL", cal_phase))}
     for controller in (setup_phase, dev_phase, cal_phase, null_plan_phase, hold_phase, alt_phase):
         controller(cfg, mode, context)
     records, missing = _planned_progress(staging, did, desc, plan, None)
@@ -3466,6 +3732,13 @@ def head_control(u_prefix, geometry, kappa_det, kappa_geo, H):
             "all_I_E_positive": positive, "f_E_min": low}
 
 
+def _bootstrap_bound(v, idx, p, n):
+    B = idx.shape[0]
+    s, r = np.sort(v[idx].sum(axis=1)), (B - 1) * p
+    k = int(r)
+    return float((int(s[k]) + (r - k) * int(s[min(k + 1, B - 1)] - s[k])) / n)
+
+
 def confirmatory_inference(desc, hold_first, alt_first, null_states, boot_indices, geometry, *, preconditions=True):
     """Independent H1-H3 rows: Tango HOLD FPR contrast, paired bootstrap RMST_H bounds and the H2 HEAD control."""
     try:
@@ -3493,11 +3766,6 @@ def confirmatory_inference(desc, hold_first, alt_first, null_states, boot_indice
     def firsts(v, n):
         return (v.ndim == 1 and v.size == n > 0 and v.dtype.kind == "i"
                 and bool(((v == -1) | ((v >= 1) & (v <= H))).all()))
-
-    def bound(v, idx, p, n):
-        s, r = np.sort(v[idx].sum(axis=1)), (B - 1) * p
-        k = int(r)
-        return float((int(s[k]) + (r - k) * int(s[min(k + 1, B - 1)] - s[k])) / n)
 
     q = Fraction(str(alpha)) / m
     known = ("NULL_VALIDATED", "NULL_INCONCLUSIVE", "NULL_FAILED")
@@ -3532,13 +3800,13 @@ def confirmatory_inference(desc, hold_first, alt_first, null_states, boot_indice
             row[name + "_censored_fraction"] = (n_alt[family] - hits.size) / n_alt[family]
             row[name + "_median_given_detection"] = float(np.median(hits)) if hits.size else None
         if key == "H2":
-            ni = bound(10 * a - 11 * c, idx, 1 - q, 10 * n_alt[family])
-            u = bound(c, idx, 1 - q, n_alt[family])
+            ni = _bootstrap_bound(10 * a - 11 * c, idx, 1 - q, 10 * n_alt[family])
+            u = _bootstrap_bound(c, idx, 1 - q, n_alt[family])
             control = head_control(u, geometry, kappa_det, kappa_geo, H)
             row.update(delta_NI=delta, ni_upper=ni, u_prefix=u, control=control)
             success, probative = ni < 0, control["valid"]
         else:
-            row["gain_bound"] = bound(c - a, idx, q, n_alt[family])
+            row["gain_bound"] = _bootstrap_bound(c - a, idx, q, n_alt[family])
             success, probative = row["gain_bound"] > 0, True
         valid = preconditions and "NULL_FAILED" not in (states[info], states[comp])
         row["status"] = ("INVALID_NULL_FAILED" if not valid else "NOT_ESTABLISHED" if not success
@@ -3549,48 +3817,114 @@ def confirmatory_inference(desc, hold_first, alt_first, null_states, boot_indice
     return rows
 
 
-def _staged_hold_cells(staging, did, desc, records, base, kind, cids):
+def _head_diagnostics(desc, info_first, prefix_first, boot_indices, geometry):
+    try:
+        science, approved = desc["science"], _t7_p1_p4_design(desc["mode"], None, desc["campaign"])
+        frozen = [(s["parameters"]["H"], s["parameters"]["I_star"], s["bootstrap"]["B"], s["head"]["kappa_det"],
+                   s["head"]["kappa_geo"]) for s in (science, approved)]
+        t7 = desc["schema_version"] == T7_P1_P4_SCHEMA and pdb.canon(frozen[0]) == pdb.canon(frozen[1])
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(f"desc must be a {T7_P1_P4_SCHEMA} descriptor with H, I_star, bootstrap B and the HEAD "
+                         "kappas") from exc
+    if not t7:
+        raise ValueError(f"desc must bind the approved {T7_P1_P4_SCHEMA} H, I_star, bootstrap B and HEAD kappas")
+    H, istar, B, kappa_det, kappa_geo = frozen[0]
+    try:
+        profiles, summary, positive = geometry["signs"], geometry["summary"], geometry["all_I_E_positive"]
+        I_E, I_P4, f_E, f_pop = (geometry[key] for key in ("I_E", "I_P4", "f_E", "f_pop"))
+    except (KeyError, TypeError) as exc:
+        raise ValueError("geometry must carry the SETUP signs, I_E, I_P4, f_E, f_pop, summary and "
+                         "all_I_E_positive") from exc
+    if not (type(profiles) is list and len(profiles) == 16
+            and all(type(s) is list and len(s) == 4 and all(type(x) is int for x in s) for s in profiles)
+            and {tuple(s) for s in profiles} == set(itertools.product((-1, 1), repeat=4))
+            and all(type(v) is list and len(v) == 16 for v in (I_E, I_P4, f_E, f_pop))
+            and all(_finite_nonnegative(x) for x in (*I_E, *I_P4))):
+        raise ValueError("geometry needs 16 unique signed SETUP profiles and 16-entry I_E, I_P4, f_E and f_pop "
+                         "lists with finite nonnegative I_E and I_P4")
+    fractions = _head_fractions(I_E, I_P4, istar)
+    if not ((f_E, f_pop, summary) == fractions and positive is all(e > 0 for e in I_E)):
+        raise ValueError("geometry f_E, f_pop, summary and all_I_E_positive must follow its I_E, I_P4 and I_star")
+    info, prefix, boot = (np.asarray(v) for v in (info_first, prefix_first, boot_indices))
+    n = info.size
+    if not all(v.ndim == 1 and v.size == n > 0 and v.dtype.kind == "i"
+               and bool(((v == -1) | ((v >= 1) & (v <= H))).all()) for v in (info, prefix)):
+        raise ValueError("INFO and PREFIX first hits must be nonempty aligned signed integer vectors of "
+                         f"-1 or 1..{H}")
+    if not (boot.shape == (B, n) and boot.dtype.kind == "i" and bool(((boot >= 0) & (boot < n)).all())):
+        raise ValueError(f"the bootstrap must be a signed integer ({B}, {n}) matrix of in-range indices")
+    a, c = (np.where(v == -1, H, v).astype(np.int64) for v in (info, prefix))
+    ni, bounds = 10 * a - 11 * c, {}
+    for name, tail in (("nominal", Fraction(1, 20)), ("historical_parity", Fraction(1, 60))):
+        u = _bootstrap_bound(c, boot, 1 - tail, n)
+        bounds[name] = {"tail": float(tail), "d_ni_upper": _bootstrap_bound(ni, boot, 1 - tail, 10 * n),
+                        "u_prefix": u, "control": head_control(u, geometry, kappa_det, kappa_geo, H)}
+    return {"rmst_info": int(a.sum()) / n, "rmst_prefix": int(c.sum()) / n, "d_ni": int(ni.sum()) / (10 * n),
+            "n_alt": n, "B": B, "method": "BOOTSTRAP_PERCENTILE_APPROX", "bounds": bounds,
+            "geometry_summary": fractions[2], "all_I_E_positive": positive, "n_profiles": len(profiles)}
+
+
+def _staged_hold_blocks(staging, did, desc, records, base, cids):
     hold = records["HOLD"]
     setup, app = base[1:4], base[4]
     name = pdb.canon(setup)
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+    primary = setup == _primary_setup(desc) and app == "RESIDUAL"
+    if t7 and not primary:
+        raise PartitionMismatch(f"HOLD cohort {base} is not the one scoped cohort of this design")
     sid = records["SETUP"]["derived"]["setups"][name]["applications"][app]["setup_id"]
     dev = records["DEV"]["derived"]["setups"][name][app]
     thresholds = records["CAL"]["derived"]["thresholds"]
     checks = hold["derived"]["null_checks"]
     ordinary = desc["sizes"]["HOLD_NULL"]
     n_hold = records["NULL_PLAN"]["derived"]["n_hold"]
-    primary = setup == desc["science"]["phi"]["setup"] and app == "RESIDUAL"
-    conf = {dev["policies"]["PRIMARY"][label]["policy_id"] for label in P_CONF} if primary else set()
+    H, K = desc["science"]["parameters"]["H"], desc["science"]["parameters"]["K"]
+    conf = {dev["policies"]["PRIMARY"][label]["policy_id"] for label in P_CONF} if primary and not t7 else set()
     sizes = {}
     for cid, row in thresholds.items():
-        if row["setup_id"] == sid:
+        if t7 or row["setup_id"] == sid:
             check = checks.get(cid)
-            n = n_hold if row["policy_id"] in conf and row.get("family") is None else ordinary
-            if check is None or (check["setup_id"], check["policy_id"], check.get("family"), check["n"]) != (
-                    sid, row["policy_id"], row.get("family"), n):
+            n = n_hold if t7 or (row["policy_id"] in conf and row.get("family") is None) else ordinary
+            if check is None or (row["setup_id"], check["setup_id"], check["policy_id"], check.get("family"),
+                                 check["n"]) != (sid, sid, row["policy_id"], row.get("family"), n):
                 raise PartitionMismatch(f"HOLD cell {cid} does not match its frozen cohort")
             sizes[cid] = n
-    cells = {cid: {"values": [], "paths": [], "blocks": []} for cid in cids}
-    if not set(cells) <= sizes.keys():
+    if not set(cids) <= sizes.keys():
         raise PartitionMismatch(f"HOLD cells of {base} refer to another setup or calibration")
-    parts = sorted((part for part in hold["partitions"] if part["key"][:5] == base),
-                   key=lambda part: part["key"][5])
+    parts = [part for part in hold["partitions"] if t7 or part["key"][:5] == base]
+    if t7 and not all(type(part["key"]) is list and len(part["key"]) == 6 and type(part["key"][5]) is int
+                      for part in parts):
+        raise PartitionMismatch(f"HOLD inventory of {base} holds a foreign or malformed block key")
+    parts.sort(key=lambda part: part["key"][5])
     starts = [start for start, _ in _hold_spans(desc, n_hold if primary else ordinary)]
-    if [part["key"] for part in parts] != [[*base, start] for start in starts]:
+    if [pdb.canon(part["key"]) for part in parts] != [pdb.canon([*base, start]) for start in starts]:
         raise PartitionMismatch(f"HOLD inventory of {base} does not match its realized block plan")
-    for part in parts:
-        key = part["key"]
-        sha, n, arrays = _verify_partition(staging, did, hold["upstream"], key)
-        index = arrays.get("path_index")
-        start = key[5]
-        expected = {"path_index"} | {f"{field}_{cid}" for cid, size in sizes.items() if start < size
-                                     for field in ("first", "mask")}
-        if (sha != part["sha256"] or n != part["n_rows"] or n != _expected_rows(desc, "HOLD", key, records)
-                or set(arrays) != expected or index.dtype.kind != "i"
-                or not np.array_equal(index, np.arange(start, start + n))):
-            raise PartitionMismatch(f"HOLD block {key} does not match its verified paths and cells")
+
+    def blocks():
+        for part in parts:
+            key = part["key"]
+            sha, n, arrays = _verify_partition(staging, did, hold["upstream"], key)
+            index = arrays.get("path_index")
+            start = key[5]
+            expected = {"path_index"} | {f"{field}_{cid}" for cid, size in sizes.items() if start < size
+                                         for field in ("first", "mask")}
+            if (sha != part["sha256"] or n != part["n_rows"] or n != _expected_rows(desc, "HOLD", key, records)
+                    or set(arrays) != expected or index.dtype.kind != "i"
+                    or not np.array_equal(index, np.arange(start, start + n))
+                    or (t7 and not _hold_valid(sizes.items(), arrays, n, H, K, start))):
+                raise PartitionMismatch(f"HOLD block {key} does not match its verified paths and cells")
+            yield key, sha, n, index, arrays
+            del arrays
+
+    return sizes, blocks()
+
+
+def _staged_hold_cells(staging, did, desc, records, base, kind, cids):
+    cells = {cid: {"values": [], "paths": [], "blocks": []} for cid in cids}
+    sizes, blocks = _staged_hold_blocks(staging, did, desc, records, base, cells)
+    for key, sha, n, index, arrays in blocks:
         for cid, cell in cells.items():
-            if start < sizes[cid]:
+            if key[5] < sizes[cid]:
                 values = arrays[f"{kind}_{cid}"]
                 if kind == "first" and (values.shape != (n,) or values.dtype.kind != "i"):
                     raise PartitionMismatch(f"HOLD block {key} has invalid first hits for {cid}")
@@ -3608,6 +3942,9 @@ def _staged_hold_cells(staging, did, desc, records, base, kind, cids):
 
 def confirmatory_from_staging(cfg, mode, context):
     """Full-mode H1-H3 rows from the verified committed primary RESIDUAL lineage and one planned bootstrap per family."""
+    if isinstance(cfg, dict) and cfg.get("schema_version") == T7_P1_P4_SCHEMA:
+        raise ValueError(f"the T7 configuration {T7_P1_P4_SCHEMA} is descriptive only and has no staged H1-H3 "
+                         "confirmatory evaluation")
     if mode != "full":
         raise ValueError(f"confirmatory evaluation is full-mode only, got {mode!r}")
     staging = Path(context["staging"])
@@ -3710,7 +4047,7 @@ def confirmatory_from_staging(cfg, mode, context):
     return result
 
 
-def _common_hold_prefix(mode, hold, hold_paths):
+def _common_hold_prefix(mode, hold, hold_paths, scoped=None):
     if not isinstance(hold_paths, dict) or set(hold_paths) != set(hold):
         raise ValueError("hold_paths needs exactly the calibration ids of hold_first")
     common = None
@@ -3720,12 +4057,15 @@ def _common_hold_prefix(mode, hold, hold_paths):
         prefix, indices = evidence
         if not (isinstance(prefix, (list, tuple)) and len(prefix) == 6
                 and all(type(prefix[i]) is str for i in (0, 1, 2, 5))
-                and prefix[0] == "path" and prefix[1] == mode.upper() and prefix[5] == "HOLD_NULL"
+                and prefix[0] == "path" and prefix[1] == (mode.upper() if scoped is None else scoped[1])
+                and prefix[5] == "HOLD_NULL"
                 and prefix[2] in PROJECTION_ARMS and type(prefix[3]) is int and type(prefix[4]) is int
                 and _word(prefix[3], "HOLD dimension") >= 21):
             raise ValueError(f"hold_paths of {cell!r} has an invalid primitive HOLD_NULL prefix")
         _word(prefix[4], "HOLD fit_id")
         prefix = tuple(prefix)
+        if scoped is not None and prefix != scoped:
+            raise ValueError(f"hold_paths of {cell!r} is not the scoped RESIDUAL HOLD_NULL prefix {list(scoped)}")
         if common is not None and common != prefix:
             raise ValueError("hold_paths cells must refer to one common path namespace")
         if not (isinstance(indices, np.ndarray) and indices.dtype.kind == "i"
@@ -3735,7 +4075,7 @@ def _common_hold_prefix(mode, hold, hold_paths):
     return common
 
 
-def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_indices, *, hold_paths=None):
+def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_indices, *, hold_paths=None, desc=None):
     """Nominal paired contrasts of one study group versus its PRIMARY W128 baselines plus the separate oracle pair."""
     H = _count(H, "H", 1)
     if not (type(mode) is str and mode in MODES and type(family) is str and family in DRIFT_FAMILIES):
@@ -3761,9 +4101,34 @@ def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_in
     if not (meta and set(meta) == set(hold) == set(alt)):
         raise ValueError("cells, hold_first and alt_first need the same nonempty calibration ids")
     n_hold, n_alt = (next(iter(d.values())).size for d in (hold, alt))
-    path_prefix = None
+    path_prefix = scoped = None
+    if desc is not None:
+        try:
+            if desc["schema_version"] != T7_P1_P4_SCHEMA:
+                raise ValueError(f"desc selects the T7 contrasts and must carry the schema {T7_P1_P4_SCHEMA}")
+            scoped = ("path", desc["campaign"], *_primary_setup(desc), "HOLD_NULL")
+            bound = (mode == desc["mode"] and H == desc["science"]["parameters"]["H"]
+                     and family in desc["scope"]["families"] and type(desc["campaign"]) is str)
+            frozen = {c: (v["h"], v["prior_status"]) for c, v in cells.items()}
+        except (KeyError, TypeError, AttributeError) as exc:
+            raise ValueError(f"desc must be a {T7_P1_P4_SCHEMA} descriptor with one scoped RESIDUAL setup and "
+                             "every T7 cell needs a frozen h and a prior_status") from exc
+        if not bound:
+            raise ValueError(f"desc must bind mode {mode!r}, H = {H} and the scoped family {family}")
+        prior_state = next(iter(frozen.values()))[1]
+        if not (type(prior_state) is str and prior_state in ("S2_DEV_EQUALS_COMMON", "S2_DEV_DISTINCT")
+                and all(type(s) is str and s == prior_state and isinstance(h, float) and math.isfinite(h)
+                        for h, s in frozen.values())):
+            raise ValueError("T7 cells need finite frozen float thresholds h and one consistent DEV prior_status")
+        groups = ("COMMON",) if prior_state == "S2_DEV_EQUALS_COMMON" else ("COMMON", "S2_DEV")
+        effective = {({"PRIMARY": "COMMON", "S2_DEV": "S2_DEV"}.get(m[1]), m[0]): c for c, m in meta.items()}
+        if not (len(effective) == len(meta) and set(effective) == {(g, p) for g in groups for p in P_CONF}):
+            raise ValueError(f"T7 contrasts need exactly one PRIMARY or S2_DEV cell per P_CONF policy of {groups} "
+                             "with unique effective ids, without GAMMA_M or oracle cells")
+        if hold_paths is None or len({v.size for v in hold.values()}) != 1:
+            raise ValueError("T7 contrasts need equal full HOLD arrays and explicit HOLD_NULL path evidence")
     if hold_paths is not None:
-        path_prefix = _common_hold_prefix(mode, hold, hold_paths)
+        path_prefix = _common_hold_prefix(mode, hold, hold_paths, scoped)
         conf_sizes = {hold[c].size for c, (label, variant, _, fam, _) in meta.items()
                       if label in P_CONF and variant == "PRIMARY" and fam is None}
         if len(conf_sizes) > 1:
@@ -3787,13 +4152,20 @@ def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_in
             raise ValueError(f"ambiguous PRIMARY {label} cells {found}")
         return found[0] if found else None
 
-    info, prefix, oracle = pick(P_CONF[0], None), pick(P_CONF[1], None), pick("ORACLE_INFO_MIX", family)
-    nonoracle = sorted(c for c, m in meta.items() if m[3] is None)
-    pairs = [(c, r) for r in (info, prefix) if r is not None for c in nonoracle if c != r]
-    pairs += [(oracle, info)] if oracle is not None and info is not None else []
+    if scoped is None:
+        info, prefix, oracle = pick(P_CONF[0], None), pick(P_CONF[1], None), pick("ORACLE_INFO_MIX", family)
+        nonoracle = sorted(c for c, m in meta.items() if m[3] is None)
+        pairs = [(c, r, None) for r in (info, prefix) if r is not None for c in nonoracle if c != r]
+        pairs += [(oracle, info, None)] if oracle is not None and info is not None else []
+    else:
+        oracle, sized = None, _plan_applies(desc)
+        logical = [((g, P_CONF[0]), (g, p)) for g in ("COMMON", "S2_DEV") for p in P_CONF[1:]]
+        logical += [(("S2_DEV", p), ("COMMON", p)) for p in P_CONF]
+        pairs = [(effective[cg if cg in groups else "COMMON", cp], effective[rg if rg in groups else "COMMON", rp],
+                  (cg, rg)) for (cg, cp), (rg, rp) in logical]
     status = "PILOT_ONLY" if mode == "pilot" else "DESCRIPTIVE_NOMINAL"
     T, rows = {c: np.where(v == -1, H, v).astype(np.int64) for c, v in alt.items()}, []
-    for cand, ref in pairs:
+    for cand, ref, priors in pairs:
         a, r = T[cand], T[ref]
         diff = (a - r)[boot].mean(axis=1)
         n_pair = min(hold[cand].size, hold[ref].size)
@@ -3806,6 +4178,10 @@ def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_in
         if path_prefix is not None:
             row.update(candidate_n_hold=hold[cand].size, reference_n_hold=hold[ref].size,
                        hold_pairing={"path_key_prefix": list(path_prefix), "start": 0, "stop": n_pair})
+        if priors is not None:
+            row.update(candidate_prior=priors[0], reference_prior=priors[1], candidate_h=float(frozen[cand][0]),
+                       reference_h=float(frozen[ref][0]), prior_status=prior_state,
+                       in_null_plan=sized and priors[0] == priors[1])
         for name, c in (("candidate", cand), ("reference", ref)):
             label, variant, pid, fam, state = meta[c]
             hits = alt[c][alt[c] != -1]
@@ -3823,14 +4199,26 @@ def descriptive_contrasts(mode, H, family, cells, hold_first, alt_first, boot_in
             row.update(fpr_status="DESCRIPTIVE_NOMINAL", fpr_interval_label="TANGO_SCORE_ASYMPTOTIC", tail=0.025,
                        fpr_b=b_n, fpr_c=c_n, fpr_delta=(b_n - c_n) / n_pair,
                        fpr_ci=tuple(tango_interval(b_n, c_n, n_pair, 0.025)))
+            if priors is not None:
+                states, readings = (row["candidate_null_status"], row["reference_null_status"]), {}
+                for name, tail in (("nominal_95", 0.025), ("nominal_tost_90", 0.05), ("historical_parity", 0.05 / 3)):
+                    lo, hi = row["fpr_ci"] if name == "nominal_95" else tango_interval(b_n, c_n, n_pair, tail)
+                    entry = {"tail": tail, "level": 1 - 2 * tail, "lo": lo, "hi": hi,
+                             "method": "TANGO_SCORE_ASYMPTOTIC", "coverage_claim": "NONE_FINITE", "n_hold": n_pair,
+                             "b": b_n, "c": c_n, "delta": row["fpr_delta"], "candidate_null_status": states[0],
+                             "reference_null_status": states[1]}
+                    if name != "nominal_95":
+                        entry["equivalent"] = bool(-0.01 <= lo and hi <= 0.01)
+                    readings[name] = entry
+                row["tango_intervals"] = readings
+                if "NULL_FAILED" in states:
+                    row["claimability"] = "NULL_FAILED — NOT_CLAIMABLE"
         rows.append(row)
     return rows
 
 
 def _bootstrap_indices(seed, key, B, n_alt):
-    words = [32, seed, pdb.label_code(key[1]), pdb.label_code(key[0]),
-             *(pdb.label_code(p) if isinstance(p, str) else int(p) for p in key[2:])]
-    rng = np.random.default_rng(np.random.SeedSequence(words))
+    rng = np.random.default_rng(np.random.SeedSequence(_primitive_seed_words(seed, key)))
     return rng.integers(0, n_alt, size=(B, n_alt), dtype=np.int64)
 
 
@@ -3845,7 +4233,37 @@ def _staged_descriptive_rows(staging, did, records, desc, bootstrap_cache, check
     seed = int(desc["seed"])
     digest = alt_rec["phase_digest"]
     allocated = "allocation" in desc
-    group = hold = by_id = None
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+    group = hold = by_id = index = None
+    if t7:
+        try:
+            dev, K = setups[pdb.canon(_primary_setup(desc))]["RESIDUAL"], desc["science"]["parameters"]["K"]
+            sid, prior_status, effective = dev["setup_id"], dev["s2_status"], []
+            variants = {"S2_DEV_EQUALS_COMMON": ("PRIMARY",), "S2_DEV_DISTINCT": ("PRIMARY", "S2_DEV")}[prior_status]
+            for variant in variants:
+                for label in P_CONF:
+                    pid = dev["policies"][variant][label]["policy_id"]
+                    [cid] = [c for c, t in thresholds.items()
+                             if (t["setup_id"], t["policy_id"], t.get("family")) == (sid, pid, None)]
+                    h = thresholds[cid]["h"]
+                    if not (type(h) is float and math.isfinite(h)):
+                        raise ValueError(f"the CAL threshold {cid} is not a finite float h")
+                    effective.append(cid)
+            plan = partition_plan(desc)
+            planned = [pdb.canon(k) for k in plan["ALT"]]
+            if not (len(set(effective)) == len(effective) and sorted(trials) == sorted(planned)
+                    and [pdb.canon(part["key"]) for part in alt_rec["partitions"]] == planned
+                    and all(trials[k]["setup_id"] == sid and sorted(trials[k]["calibration_ids"]) == sorted(effective)
+                            for k in planned)):
+                raise ValueError("the ALT inventory is not every scoped family over the exact effective cells")
+            if not allocated:
+                [hold_key], [hold_part] = plan["HOLD"], hold_rec["partitions"]
+                n_hold = _expected_rows(desc, "HOLD", hold_key, records)
+                if not (pdb.canon(hold_part["key"]) == pdb.canon(hold_key)
+                        and n_hold == hold_part["n_rows"] == desc["sizes"]["HOLD_NULL"]):
+                    raise ValueError("the HOLD inventory is not the one ordinary scoped cohort")
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+            raise PartitionMismatch(f"the sealed T7 records of {did} do not define its effective cells") from exc
     for part in alt_rec["partitions"]:
         key = list(part["key"])
         trial = trials[pdb.canon(key)]
@@ -3860,14 +4278,22 @@ def _staged_descriptive_rows(staging, did, records, desc, bootstrap_cache, check
                 ids = [cid for cid, check in null_checks.items() if check["setup_id"] == trial["setup_id"]]
                 hold = _staged_hold_cells(staging, did, desc, records, base, "first", ids)
             else:
-                _, _, hold = _verify_partition(staging, did, hold_rec["upstream"], base)
+                sha, n_hold, hold = _verify_partition(staging, did, hold_rec["upstream"], base)
+                if t7 and not (pdb.canon(base) == pdb.canon(hold_part["key"]) and sha == hold_part["sha256"]
+                               and n_hold == hold_part["n_rows"]
+                               and _hold_valid([(cid,) for cid in effective], hold, n_hold, H, K)):
+                    raise PartitionMismatch(f"the sealed HOLD partition {base} does not hold its effective cells")
+                index = np.arange(n_hold, dtype=np.int64)
             policies = setups[pdb.canon(key[1:4])][key[4]]["policies"]
             by_id = {}
             for variant in ("PRIMARY", "GAMMA_M", "S2_DEV"):
                 for label, row in policies[variant].items():
                     by_id.setdefault(row["policy_id"], (label, variant))
             group = tuple(key[1:5])
-        _, n_alt, alt = _verify_partition(staging, did, alt_rec["upstream"], key)
+        sha, n_alt, alt = _verify_partition(staging, did, alt_rec["upstream"], key)
+        if t7 and not (sha == part["sha256"] and n_alt == part["n_rows"] == desc["sizes"]["ALT"]
+                       and _alt_valid([(cid,) for cid in effective], alt, n_alt, H, K, 0)):
+            raise PartitionMismatch(f"the sealed ALT partition {key} does not hold its verified effective cells")
         cells, hold_first, alt_first, paths = {}, {}, {}, {}
         for cid in trial["calibration_ids"]:
             cal = thresholds[cid]
@@ -3880,21 +4306,36 @@ def _staged_descriptive_rows(staging, did, records, desc, bootstrap_cache, check
                 "calibration_family": cal.get("family"),
                 "null_status": null_checks[cid]["status"],
             }
+            if t7:
+                cells[cid].update(h=cal["h"], prior_status=prior_status)
             if allocated:
                 hold_first[cid] = hold[cid]["values"]
                 paths[cid] = (("path", desc["campaign"], *key[1:4], "HOLD_NULL"), hold[cid]["paths"])
             else:
                 hold_first[cid] = hold["first_" + cid]
+                if t7:
+                    paths[cid] = (("path", desc["campaign"], *key[1:4], "HOLD_NULL"), index)
             alt_first[cid] = alt["first_" + cid]
         bkey = ("boot", desc["campaign"], *key[1:])
         boot = bootstrap_cache.pop(bkey, None)
         if boot is None:
             boot = _bootstrap_indices(seed, bkey, B, n_alt)
         bkey_json = json.dumps(list(bkey), sort_keys=True, separators=(",", ":"), allow_nan=False)
-        pairing = {"hold_paths": paths} if allocated else {}
+        pairing = {"hold_paths": paths, "desc": desc} if t7 else {"hold_paths": paths} if allocated else {}
+        heads = {}
         for row in descriptive_contrasts(desc["mode"], H, key[5], cells, hold_first, alt_first, boot, **pairing):
-            if allocated:
+            if allocated or t7:
                 row["hold_phase_digest"] = hold_rec["phase_digest"]
+            if (t7 and key[5] == "F_HEAD_RESIDUAL" and row["candidate_prior"] == row["reference_prior"]
+                    and (row["candidate_policy_label"], row["reference_policy_label"]) == P_CONF[:2]):
+                pair = row["candidate_calibration_id"], row["reference_calibration_id"]
+                if pair not in heads:
+                    setup = records["SETUP"]["derived"]["setups"][pdb.canon(key[1:4])]["applications"][key[4]]
+                    heads[pair] = _head_diagnostics(desc, alt_first[pair[0]], alt_first[pair[1]], boot,
+                                                    setup["head"]["geometry"])
+                row["head"] = dict(heads[pair])
+                if "claimability" in row:
+                    row["head"]["claimability"] = row["claimability"]
             yield {
                 "design_id": did,
                 "setup_id": trial["setup_id"],
@@ -3908,7 +4349,7 @@ def _staged_descriptive_rows(staging, did, records, desc, bootstrap_cache, check
                 "inference_json": json.dumps(row, sort_keys=True, separators=(",", ":"), allow_nan=False),
             }
         boot = alt = cells = hold_first = alt_first = None
-    hold = by_id = None
+    hold = by_id = index = None
     checkpoint()
 
 
@@ -3935,6 +4376,196 @@ def selection_telemetry(mask_bits, K, h):
            "axis_frequencies": [a / (n * H) for a in axes], "d_counts": [int(c) for c in sizes],
            "switches_per_path": [int(s) for s in switches]}
     return {**out, **{k + "_per_path": v for k, v in per.items()}, **{k: n * v for k, v in per.items()}}
+
+
+def _t7_selection_add(counts, block, K, h):
+    t = selection_telemetry(block, K, h)
+    if counts is None:
+        return t["n"], t["H"], t["axis_counts"], t["d_counts"], sum(t["switches_per_path"])
+    n, H, axes, sizes, switches = counts
+    if t["H"] != H:
+        raise ValueError(f"every mask block must share H = {H}, got {t['H']}")
+    return (n + t["n"], H, [a + b for a, b in zip(axes, t["axis_counts"])],
+            [a + b for a, b in zip(sizes, t["d_counts"])], switches + sum(t["switches_per_path"]))
+
+
+def _t7_selection_finish(counts, h):
+    if counts is None:
+        raise ValueError("mask_blocks must yield at least one nonempty (n, H) uint32 block")
+    n, H, axes, sizes, switches = counts
+    K, nH, transitions = len(axes), n * H, n * (H - 1)
+    return {"n": n, "H": H, "K": K, "h": float(h), "pc_axes": list(range(2, K + 2)), "axis_counts": axes,
+            "axis_frequencies": [a / nH for a in axes], "d_counts": sizes,
+            "mean_dimension": sum(d * c for d, c in enumerate(sizes)) / nH, "axis_denominator": nH,
+            "switch_count": switches, "switch_denominator": transitions,
+            "switch_rate": switches / transitions if H > 1 else None}
+
+
+def _t7_selection_totals(mask_blocks, K, h):
+    counts = None
+    for block in mask_blocks:
+        counts = _t7_selection_add(counts, block, K, h)
+    return _t7_selection_finish(counts, h)
+
+
+def _t7_effective_cells(did, records, desc, phase):
+    setup, params, record = _primary_setup(desc), desc["science"]["parameters"], records[phase]
+    name, H, K, thresholds = pdb.canon(setup), params["H"], params["K"], records["CAL"]["derived"]["thresholds"]
+    digests = {p: records[p]["phase_digest"] for p in PHASES[:PHASES.index(phase) + 1]}
+    meta = records["SETUP"]["derived"]["setups"][name]["applications"]["RESIDUAL"]
+    dev = records["DEV"]["derived"]["setups"][name]["RESIDUAL"]
+    sid, status, prior = dev["setup_id"], dev["s2_status"], common_prior(desc)
+    common, multiplier, grid = dev["s2_common"], dev["multiplier"], desc["science"]["dev"]["s2_grid"]
+    groups = {"S2_DEV_EQUALS_COMMON": ("COMMON",), "S2_DEV_DISTINCT": ("COMMON", "S2_DEV")}[status]
+    upstream, alias = {p: digests[p] for p in PHASES[:PHASES.index(phase)]}, len(groups) == 1
+    if not (design_id(desc) == did and type(sid) is str and meta["setup_id"] == sid and type(H) is int
+            and H >= 1 and type(K) is int and UNIVERSES["RESIDUAL"] == (2, K + 1)
+            and all(_is_sha(digest) for digest in digests.values())
+            and (record["design_id"], record["phase"]) == (did, phase)
+            and pdb.canon(record["upstream"]) == pdb.canon(upstream)
+            and _phase_digest(did, phase, record["upstream"], record["partitions"], record["derived"])
+            == digests[phase]):
+        raise ValueError(f"the sealed records of {did} are not one bound T7 RESIDUAL {phase} lineage")
+    if not (type(common) is float and common == prior and _dev_grid(grid, math.inf) and type(multiplier) is int
+            and multiplier in grid and (multiplier == 1) is alias):
+        raise ValueError(f"the DEV prior {status} of {did} is not a declared integer multiplier {multiplier!r} "
+                         f"of the common prior {prior!r}")
+    rules, effective, hs = {}, {}, {}
+    for label in P_CONF:
+        pair = [(dev["policies"][v][label]["policy_id"], dev["policies"][v][label]["s2"])
+                for v in ("PRIMARY", "S2_DEV")]
+        if not (all(type(pid) is str and type(s2) is float and math.isfinite(s2) for pid, s2 in pair)
+                and [s2 for _, s2 in pair] == [prior, multiplier * prior]
+                and (pair[1][0] == pair[0][0]) is alias):
+            raise ValueError(f"the DEV {label} policies do not carry the COMMON and {multiplier} x COMMON s2 "
+                             f"and policy ids of {status}")
+        rules["COMMON", label], rules["S2_DEV", label] = pair
+    for g in groups:
+        for label in P_CONF:
+            pid = rules[g, label][0]
+            [cid] = [c for c, t in thresholds.items()
+                     if (t["setup_id"], t["policy_id"], t.get("family")) == (sid, pid, None)]
+            h = thresholds[cid]["h"]
+            if not (type(h) is float and math.isfinite(h)):
+                raise ValueError(f"the CAL threshold {cid} is not a frozen effective cell")
+            effective[g, label], hs[cid] = cid, h
+    cids = list(effective.values())
+    if not (len(set(cids)) == len(cids) and sorted(thresholds) == sorted(cids)):
+        raise ValueError(f"the CAL cells of {did} are not exactly its effective {status} cells")
+    return setup, H, K, digests, sid, status, rules, effective, hs
+
+
+def _t7_hold_selection_rows(staging, did, records, desc):
+    if not (isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA):
+        raise ValueError(f"the HOLD selection rows need a {T7_P1_P4_SCHEMA} descriptor")
+    known = ("NULL_VALIDATED", "NULL_INCONCLUSIVE", "NULL_FAILED")
+    try:
+        setup, H, K, digests, sid, status, rules, effective, hs = _t7_effective_cells(did, records, desc, "HOLD")
+        allocated, hold, null = "allocation" in desc, records["HOLD"], records["NULL_PLAN"]
+        cids, checks = list(effective.values()), hold["derived"]["null_checks"]
+        _check_plan(desc, null["derived"], [row["key"] for row in null["partitions"]])
+        n_hold = null["derived"]["n_hold"] if allocated else desc["sizes"]["HOLD_NULL"]
+        if not (type(n_hold) is int and n_hold > 0 and sorted(checks) == sorted(cids)):
+            raise ValueError(f"the HOLD null checks of {did} are not exactly its effective {status} cells")
+        for (g, label), cid in effective.items():
+            check = checks[cid]
+            if not (check["status"] in known and (check["setup_id"], check["policy_id"], check.get("family"),
+                                                  check["n"]) == (sid, rules[g, label][0], None, n_hold)):
+                raise ValueError(f"the HOLD null check {cid} is not a frozen effective cell")
+        if allocated:
+            blocks = _staged_hold_blocks(staging, did, desc, records, ["HOLD_NULL", *setup, "RESIDUAL"], cids)[1]
+        else:
+            [part], [key] = hold["partitions"], _hold_plan_keys(desc)
+            if not (pdb.canon(part["key"]) == pdb.canon(key) and _is_sha(part["sha256"])
+                    and part["n_rows"] == n_hold == _expected_rows(desc, "HOLD", key, records)):
+                raise ValueError(f"the HOLD inventory of {did} is not its one ordinary scoped cohort")
+            sha, n, arrays = _verify_partition(staging, did, hold["upstream"], key)
+            if not (sha == part["sha256"] and n == part["n_rows"]
+                    and _hold_valid([(cid,) for cid in cids], arrays, n, H, K)):
+                raise PartitionMismatch(f"the sealed HOLD partition {key} does not hold its effective cells")
+            blocks = [(key, sha, n, None, arrays)]
+            del arrays
+        totals, inventory, covered = dict.fromkeys(cids), [], 0
+        for key, sha, n, _, arrays in blocks:
+            if (key[5] if allocated else 0) != covered:
+                raise PartitionMismatch(f"HOLD block {key} does not continue the realized index prefix at {covered}")
+            for cid in cids:
+                totals[cid] = _t7_selection_add(totals[cid], arrays["mask_" + cid], K, hs[cid])
+            inventory.append([list(key), sha])
+            covered += n
+            del arrays
+        blocks = None
+        if covered != n_hold:
+            raise PartitionMismatch(f"the HOLD blocks of {did} cover {covered} rows instead of {n_hold}")
+        base = {"design_id": did, "setup_id": sid, "application": "RESIDUAL", "phase": "HOLD", "family": None,
+                "prior_status": status, "setup_phase_digest": digests["SETUP"], "dev_phase_digest": digests["DEV"],
+                "cal_phase_digest": digests["CAL"], "phase_digest": digests["HOLD"],
+                "partition_inventory_sha256": hashlib.sha256(pdb.canon(inventory).encode()).hexdigest(),
+                "jaccard_status": "NOT_APPLICABLE_H0", "jaccard_counts": None, "jaccard_sum": None,
+                "jaccard_denominator": None, "jaccard_mean": None}
+        rows = [{**base, "policy_label": label, "policy_id": rules[g, label][0], "calibration_id": cid, "prior": g,
+                 "s2": rules[g, label][1], **_t7_selection_finish(totals[cid], hs[cid])}
+                for (g, label), cid in effective.items()]
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        raise PartitionMismatch(f"the sealed T7 HOLD selection records of {did} do not verify") from exc
+    yield from rows
+
+
+def _t7_alt_selection_rows(staging, did, records, desc):
+    if not (isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA):
+        raise ValueError(f"the ALT selection rows need a {T7_P1_P4_SCHEMA} descriptor")
+    try:
+        setup, H, K, digests, sid, status, rules, effective, hs = _t7_effective_cells(did, records, desc, "ALT")
+        alt, campaign, n_alt = records["ALT"], desc["campaign"], desc["sizes"]["ALT"]
+        keys, cids, basis = partition_plan(desc)["ALT"], list(effective.values()), PROJECTION_ARMS[setup[0]]
+        trials = alt["derived"]["trials"]
+        if not (keys and type(n_alt) is int and n_alt > 0 and basis == INFO_BASES[2]
+                and set(alt["derived"]) == {"trials"} and sorted(trials) == sorted(pdb.canon(key) for key in keys)
+                and [pdb.canon(row["key"]) for row in alt["partitions"]] == [pdb.canon(key) for key in keys]
+                and all(_is_sha(row["sha256"]) and row["n_rows"] == n_alt for row in alt["partitions"])):
+            raise ValueError(f"the sealed ALT inventory of {did} is not its planned {basis} family partitions")
+        for key in keys:
+            trial = trials[pdb.canon(key)]
+            ids = trial["calibration_ids"]
+            if not (set(trial) == {"setup_id", "family", "calibration_ids", "oracle_basis"}
+                    and (trial["setup_id"], trial["family"], trial["oracle_basis"]) == (sid, key[5], basis)
+                    and type(ids) is list and len(ids) == len(cids) and sorted(ids) == sorted(cids)):
+                raise ValueError(f"the sealed ALT trial {key} does not name each effective {status} cell once")
+        frame_key, fit_key = ["frame", campaign, setup[1]], ["fit", campaign, *setup]
+        frame = _setup_cache(_verify_partition(staging, did, {}, frame_key)[2], frame_key)
+        fit = frame if setup[0] == "EXACT" else _setup_cache(_verify_partition(staging, did, {}, fit_key)[2], fit_key)
+        mix, listed, rows = cost_vectors(504, K)["MIX"], [(cid,) for cid in cids], []
+        for key, part in zip(keys, alt["partitions"]):
+            family = key[5]
+            sha, n, arrays = _verify_partition(staging, did, alt["upstream"], key)
+            if not (sha == part["sha256"] and n == part["n_rows"] == n_alt and _alt_valid(listed, arrays, n, H, K, 0)):
+                raise PartitionMismatch(f"the sealed ALT partition {key} does not hold its effective cells")
+            infos = [direction_information(desc, frame, fit, setup, "RESIDUAL",
+                                           ("meta", campaign, *setup, "ALT", family, i))
+                     for i in arrays["path_index"].tolist()]
+            if not all(isinstance(info, dict) and info.get("status") == "SUPPORTED" and info.get("family") == family
+                       and info.get("oracle_basis") == basis for info in infos):
+                raise ValueError(f"the ALT information of {key} is not SUPPORTED {family} on the {basis} basis")
+            q = _real_array([info["q"] for info in infos], f"the true q of {key}", 2)
+            if q.shape != (n, K):
+                raise ValueError(f"the true q of {key} is not an ({n}, {K}) array")
+            chosen = best_sets(q, mix, "INFO")[1].astype(np.uint32) << np.arange(K, dtype=np.uint32)
+            oracle = np.broadcast_to(chosen.sum(axis=1, dtype=np.uint32)[:, None], (n, H))
+            inventory = hashlib.sha256(pdb.canon([[list(key), sha]]).encode()).hexdigest()
+            base = {"design_id": did, "setup_id": sid, "application": "RESIDUAL", "phase": "ALT", "family": family,
+                    "prior_status": status, "setup_phase_digest": digests["SETUP"],
+                    "dev_phase_digest": digests["DEV"], "cal_phase_digest": digests["CAL"],
+                    "phase_digest": digests["ALT"], "partition_inventory_sha256": inventory,
+                    "jaccard_status": "COMPUTED"}
+            for (g, label), cid in effective.items():
+                mask = arrays["mask_" + cid]
+                rows.append({**base, "policy_label": label, "policy_id": rules[g, label][0], "calibration_id": cid,
+                             "prior": g, "s2": rules[g, label][1], **_t7_selection_totals([mask], K, hs[cid]),
+                             **_t7_jaccard_totals(mask, oracle, K)})
+            infos = q = chosen = mask = oracle = arrays = None
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        raise PartitionMismatch(f"the sealed T7 ALT selection records of {did} do not verify") from exc
+    yield from rows
 
 
 def hold_selection_telemetry(cfg, mode, context, key, calibration_id):
@@ -4368,8 +4999,7 @@ def masked_alt_prior_ratio(mask_bits, projection, s2_common):
     return _masked_alt_paths(mask_bits, projection, ("rho_surrogate", "rho_joint"), daily)
 
 
-def oracle_mask_alignment(mask_bits, oracle_mask_bits, K):
-    """Return per-path first exact match day with a static oracle mask and full-horizon mean daily Jaccard overlap."""
+def _oracle_target(mask_bits, oracle_mask_bits, K):
     if isinstance(K, bool) or not isinstance(K, (int, np.integer)) or not 1 <= K <= 32:
         raise ValueError(f"K must be an integer in 1..32, got {K!r}")
     mask, oracle = mask_bits, oracle_mask_bits
@@ -4384,6 +5014,12 @@ def oracle_mask_alignment(mask_bits, oracle_mask_bits, K):
     target = oracle[:, :1]
     if not (oracle == target).all():
         raise ValueError("oracle_mask_bits must hold one constant word per path over H")
+    return mask, target
+
+
+def oracle_mask_alignment(mask_bits, oracle_mask_bits, K):
+    """Return per-path first exact match day with a static oracle mask and full-horizon mean daily Jaccard overlap."""
+    mask, target = _oracle_target(mask_bits, oracle_mask_bits, K)
     equal = mask == target
     first = np.where(equal.any(axis=1), equal.argmax(axis=1) + 1, -1).astype(np.int64)
     inter = np.bitwise_count(mask & target).astype(np.float64)
@@ -4391,6 +5027,19 @@ def oracle_mask_alignment(mask_bits, oracle_mask_bits, K):
     H = mask.shape[1]
     jaccard = np.array([math.fsum(row) / H for row in (inter / union).tolist()], dtype=np.float64)
     return {"first_match": first, "jaccard_mean": jaccard}
+
+
+def _t7_jaccard_totals(mask_bits, oracle_mask_bits, K):
+    mask, target = _oracle_target(mask_bits, oracle_mask_bits, K)
+    n, H = (int(v) for v in mask.shape)
+    width = int(K) + 1
+    inter = np.bitwise_count(mask & target).astype(np.int64)
+    union = np.bitwise_count(mask | target).astype(np.int64)
+    pairs, counts = np.unique((inter * width + union).ravel(), return_counts=True)
+    bins = [[p // width, p % width, c] for p, c in zip(pairs.tolist(), counts.tolist())]
+    total = sum((Fraction(i * c, u) for i, u, c in bins), Fraction(0))
+    return {"jaccard_counts": bins, "jaccard_sum": float(total), "jaccard_denominator": n * H,
+            "jaccard_mean": float(total / (n * H))}
 
 
 def v_rmst_diagnostic(cells):
@@ -4603,10 +5252,283 @@ def null_axis_bias_diagnostic(fitted_hold, exact_hold, projection, m):
             "bias": [float(x) for x in bias]}
 
 
+SELECTION_DYNAMICS_COLUMNS = (
+    "design_id", "setup_id", "application", "phase", "family", "policy_label", "policy_id", "calibration_id", "prior",
+    "prior_status", "s2", "h", "setup_phase_digest", "dev_phase_digest", "cal_phase_digest", "phase_digest",
+    "partition_inventory_sha256", "n", "H", "K", "axis_denominator", "pc_axes", "axis_counts", "axis_frequencies",
+    "d_counts", "mean_dimension", "switch_count", "switch_denominator", "switch_rate", "jaccard_status",
+    "jaccard_counts", "jaccard_sum", "jaccard_denominator", "jaccard_mean")
+SELECTION_DYNAMICS_LISTS = ("pc_axes", "axis_counts", "axis_frequencies", "d_counts", "jaccard_counts")
+SELECTION_DYNAMICS_INTS = ("n", "H", "K", "axis_denominator", "switch_count", "switch_denominator",
+                           "jaccard_denominator")
+SELECTION_DYNAMICS_FLOATS = ("s2", "h", "mean_dimension", "switch_rate", "jaccard_sum", "jaccard_mean")
+
+
+def _selection_dynamics_cell(key, value):
+    if value is None:
+        return ""
+    if key in SELECTION_DYNAMICS_LISTS:
+        if type(value) is not list:
+            raise ValueError(f"the selection dynamics field {key} = {value!r} is not a list")
+        return json.dumps(value, separators=(",", ":"), allow_nan=False)
+    if key in SELECTION_DYNAMICS_INTS:
+        ok = type(value) is int
+    elif key in SELECTION_DYNAMICS_FLOATS:
+        ok = type(value) is float and math.isfinite(value)
+    else:
+        ok = type(value) is str
+    if not ok:
+        raise ValueError(f"the selection dynamics field {key} = {value!r} is not of its pinned plain type")
+    return value
+
+
+def export_selection_dynamics(out_dir, staging, did, records):
+    staging = Path(staging)
+    staged, desc = _staged_design(staging)
+    if not (_is_sha(did) and staged == did):
+        raise StagingMismatch(f"the requested design {did!r} is not the staged design {staged}")
+    if not (isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA):
+        raise ValueError(f"selection_dynamics.csv is exported only for a {T7_P1_P4_SCHEMA} design")
+    rows = []
+    for rows_of in (_t7_hold_selection_rows, _t7_alt_selection_rows):
+        for row in rows_of(staging, did, records, desc):
+            if not (isinstance(row, dict) and set(row) == set(SELECTION_DYNAMICS_COLUMNS)
+                    and row["design_id"] == did):
+                raise ValueError(f"a selection dynamics row of {did} does not carry exactly the pinned columns")
+            rows.append({k: _selection_dynamics_cell(k, row[k]) for k in SELECTION_DYNAMICS_COLUMNS})
+    path = Path(out_dir) / "selection_dynamics.csv"
+    pipelines.save_fair_csv(pandas.DataFrame(rows, columns=list(SELECTION_DYNAMICS_COLUMNS)), path)
+    return pdb.file_sha256(path)
+
+
+DEV_SUMMARY_COLUMNS = (
+    "design_id", "setup_id", "application", "dev_id", "prior_status", "candidate_kind", "d", "multiplier",
+    "policy_label", "policy_rule_id", "policy_id", "dev_calibration_id", "calibration_id", "family", "J", "RMST",
+    "h_dev", "r_dev", "cal_alarms", "n_dev_null", "n_dev_alt", "s2_common", "s2_candidate", "s2_dev", "selected",
+    "dev_null_key", "dev_null_sha256", "dev_alt_key", "dev_alt_sha256", "setup_phase_digest", "dev_phase_digest",
+    "cal_phase_digest")
+DEV_SUMMARY_INTS = ("d", "multiplier", "r_dev", "cal_alarms", "n_dev_null", "n_dev_alt")
+DEV_SUMMARY_FLOATS = ("J", "RMST", "h_dev", "s2_common", "s2_candidate", "s2_dev")
+DEV_SUMMARY_BLANKS = ("d", "multiplier", "calibration_id")
+
+
+def _dev_summary_cell(key, value):
+    if value is None and key in DEV_SUMMARY_BLANKS:
+        return ""
+    if key in DEV_SUMMARY_INTS:
+        ok = type(value) is int
+    elif key in DEV_SUMMARY_FLOATS:
+        ok = type(value) is float and math.isfinite(value)
+    else:
+        ok = type(value) is (bool if key == "selected" else str)
+    if not ok:
+        raise ValueError(f"the dev summary field {key} = {value!r} is not of its pinned plain type")
+    return value
+
+
+def export_dev_summary(out_dir, staging, did, records):
+    staging = Path(staging)
+    staged, desc = _staged_design(staging)
+    if not (_is_sha(did) and staged == did):
+        raise StagingMismatch(f"the requested design {did!r} is not the staged design {staged}")
+    if not (isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA):
+        raise ValueError(f"dev_summary.csv is exported only for a {T7_P1_P4_SCHEMA} design")
+    try:
+        setup, campaign, sizes, lo = _primary_setup(desc), desc["campaign"], desc["sizes"], UNIVERSES["RESIDUAL"][0]
+        name, prior, grid = pdb.canon(setup), common_prior(desc), sorted(desc["science"]["dev"]["s2_grid"])
+        setup_record, dev, cal = records["SETUP"], records["DEV"], records["CAL"]
+        lineage = {"SETUP": setup_record["phase_digest"]}
+        for phase, record in (("DEV", dev), ("CAL", cal)):
+            digest = _phase_digest(did, phase, lineage, record["partitions"], record["derived"])
+            if not (_is_sha(lineage["SETUP"]) and record["design_id"] == did and record["phase"] == phase
+                    and pdb.canon(record["upstream"]) == pdb.canon(lineage) and record["phase_digest"] == digest):
+                raise ValueError(f"the supplied {phase} record is not bound to design {did} and lineage {lineage}")
+            lineage[phase] = digest
+        inventory = [pdb.canon(row["key"]) for row in dev["partitions"]]
+        parts = dict(zip(inventory, dev["partitions"]))
+        if not (inventory == list(map(pdb.canon, partition_plan(desc)["DEV"])) and all(
+                set(row) == {"key", "sha256", "n_rows"} and _is_sha(row["sha256"]) and type(row["n_rows"]) is int
+                and row["n_rows"] == sizes[row["key"][0]] for row in dev["partitions"])):
+            raise ValueError(f"the sealed DEV inventory of {did} differs from its planned keys, SHA-256 or role sizes")
+        cell = dev["derived"]["setups"][name]["RESIDUAL"]
+        choice, policies, setup_id, dev_id = cell["choices"], cell["policies"], cell["setup_id"], cell["dev_id"]
+        _dev_choice_check(desc, choice, name == _s2_dev_setup(desc))
+        status = "S2_DEV_EQUALS_COMMON" if choice["s2_dev"] == prior else "S2_DEV_DISTINCT"
+        if not (setup_id == setup_record["derived"]["setups"][name]["applications"]["RESIDUAL"]["setup_id"]
+                and dev_id == dev["derived"]["dev_ids"][pdb.canon([*setup, "RESIDUAL"])]
+                and type(cell["s2_common"]) is float and cell["s2_common"] == prior and cell["s2_status"] == status
+                and type(cell["multiplier"]) is int and cell["multiplier"] in grid
+                and cell["multiplier"] * prior == choice["s2_dev"]):
+            raise ValueError(f"the sealed DEV cell of {did} breaks its setup, dev_id, prior, multiplier or status")
+        active = _scheduled_keys(desc, "CAL", _cal_keys(desc), {"DEV": dev})
+        wanted = {row["policy_id"] for key in active
+                  for row in policies["PRIMARY" if key[6] == "COMMON" else "S2_DEV"].values()}
+        effective = {c[1] for c in _cal_cells(desc, "RESIDUAL", cell) if c[1] in wanted and c[2] is None}
+        thresholds, joined = cal["derived"]["thresholds"], {}
+        if not ([pdb.canon(row["key"]) for row in cal["partitions"]] == list(map(pdb.canon, active))
+                and set(cal["derived"]) == {"rule", "thresholds"} and cal["derived"]["rule"] == CAL_RULE
+                and len(effective) == len(wanted) == len(P_CONF) * len(active)):
+            raise ValueError(f"the CAL record of {did} does not hold exactly the effective groups of its sealed DEV")
+        for cid, row in thresholds.items():
+            pair = (row["setup_id"], row["policy_id"])
+            if "family" in row or pair in joined or pair[0] != setup_id or pair[1] not in effective:
+                raise ValueError(f"the CAL calibration {cid} is not a unique family-free cell of an effective policy")
+            joined[pair] = cid
+        if len(joined) != len(effective):
+            raise ValueError(f"the CAL thresholds of {did} do not cover exactly its effective DEV policies")
+        prefix, candidates = policy_rule(desc, "FIXED_DEV_PREFIX")["policy_rule_id"], []
+        for c in choice["d_candidates"]:
+            fields = {"candidate_kind": "DEPTH", "d": c["d"], "multiplier": None, "policy_label": "FIXED_DEV_PREFIX",
+                      "policy_rule_id": prefix, "selected": c["d"] == choice["d_dev"]}
+            pid = _dev_row(prefix, "RUNNABLE", list(range(lo, lo + c["d"])), prior)["policy_id"]
+            candidates.append((fields, pid, c, c))
+        for m, c in zip(grid, choice["s2_candidates"]):
+            for label in P_CONF:
+                rule = policy_rule(desc, label, s2_sensitivity=c["s2"] != prior)["policy_rule_id"]
+                row = _dev_row(rule, "RUNNABLE", policies["PRIMARY"][label]["subset"], c["s2"])
+                if (c["s2"] == prior and row != policies["PRIMARY"][label]) or (
+                        c["s2"] == choice["s2_dev"] and row != policies["S2_DEV"][label]):
+                    raise ValueError(f"the rebuilt {label} identity at s2 {c['s2']!r} differs from its sealed DEV row")
+                fields = {"candidate_kind": "S2_MULTIPLIER", "d": None, "multiplier": m, "policy_label": label,
+                          "policy_rule_id": rule, "selected": c["s2"] == choice["s2_dev"]}
+                candidates.append((fields, row["policy_id"], c, c["policies"][label]))
+        null_key = pdb.canon(["DEV_NULL", campaign, *setup])
+        null_sha, n_null, n_alt = parts[null_key]["sha256"], sizes["DEV_NULL"], sizes["DEV_ALT"]
+        digests = {f"{p.lower()}_phase_digest": value for p, value in lineage.items()}
+        provisional, out = [], []
+        for fields, pid, c, scored in candidates:
+            provisional.append(_dev_calibration_id(setup_id, null_sha, pid, n_null, scored))
+            final = joined.get((setup_id, pid)) if fields["candidate_kind"] == "S2_MULTIPLIER" else None
+            base = {"design_id": did, "setup_id": setup_id, "application": "RESIDUAL", "dev_id": dev_id,
+                    "prior_status": status, **fields, "policy_id": pid, "dev_calibration_id": provisional[-1],
+                    "calibration_id": final, "J": c["J"], "h_dev": scored["h"], "r_dev": scored["r"],
+                    "cal_alarms": scored["alarms"], "n_dev_null": n_null, "n_dev_alt": n_alt, "s2_common": prior,
+                    "s2_candidate": c["s2"], "s2_dev": choice["s2_dev"], "dev_null_key": null_key,
+                    "dev_null_sha256": null_sha, **digests}
+            for family in DEV_FAMILIES:
+                alt_key = pdb.canon(["DEV_ALT", campaign, *setup, family])
+                out.append({**base, "family": family, "RMST": scored["rmst_by_family"][family],
+                            "dev_alt_key": alt_key, "dev_alt_sha256": parts[alt_key]["sha256"]})
+        if not (sorted(provisional) == cell["dev_calibration_ids"]
+                and {row["calibration_id"] for row in out} - {None} == set(thresholds)):
+            raise ValueError(f"the rebuilt DEV calibration ids or CAL joins of {did} differ from the sealed inventory")
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        raise PartitionMismatch(f"the records of {did} do not define its dev_summary.csv rows") from exc
+    table = [{k: _dev_summary_cell(k, row[k]) for k in DEV_SUMMARY_COLUMNS} for row in out]
+    path = Path(out_dir) / "dev_summary.csv"
+    pipelines.save_fair_csv(pandas.DataFrame(table, columns=list(DEV_SUMMARY_COLUMNS)), path)
+    return pdb.file_sha256(path)
+
+
+NULL_PLAN_SUMMARY_COLUMNS = (
+    "design_id", "setup_id", "application", "record_kind", "prior", "prior_status", "policy_label", "policy_id",
+    "calibration_id", "peer_policy_label", "peer_policy_id", "peer_calibration_id", "plan_id", "n_plan", "m", "alpha",
+    "eps", "eps_v", "eta", "beta", "k", "b", "c", "D_plus", "delta_abs_plus", "F_plus", "n_eq", "n_eq_status", "n_v",
+    "n_v_status", "n_req", "n_req_status", "n_hold", "n_min", "n_cap", "at_cap", "status", "raw_plan_status", "z_a",
+    "z_eq", "z_b", "z_v", "null_plan_key", "null_plan_sha256", "setup_phase_digest", "dev_phase_digest",
+    "cal_phase_digest", "null_plan_phase_digest")
+NULL_PLAN_SUMMARY_INTS = ("n_plan", "m", "k", "b", "c", "n_eq", "n_v", "n_req", "n_hold", "n_min", "n_cap")
+NULL_PLAN_SUMMARY_FLOATS = ("alpha", "eps", "eps_v", "eta", "beta", "D_plus", "delta_abs_plus", "F_plus", "z_a",
+                            "z_eq", "z_b", "z_v")
+
+
+def _null_plan_summary_cell(key, value):
+    if value is None:
+        return ""
+    if key in NULL_PLAN_SUMMARY_INTS:
+        ok = type(value) is int
+    elif key in NULL_PLAN_SUMMARY_FLOATS:
+        ok = type(value) is float and math.isfinite(value)
+    else:
+        ok = type(value) is (bool if key == "at_cap" else str)
+    if not ok:
+        raise ValueError(f"the null plan summary field {key} = {value!r} is not of its pinned plain type")
+    return value
+
+
+def _null_plan_size_status(value):
+    return "INFINITE" if value is None else "FINITE"
+
+
+def export_null_plan_summary(out_dir, staging, did, records):
+    staging = Path(staging)
+    staged, desc = _staged_design(staging)
+    if not (_is_sha(did) and staged == did):
+        raise StagingMismatch(f"the requested design {did!r} is not the staged design {staged}")
+    if not (isinstance(desc, dict) and desc.get("schema_version") == T7_P1_P4_SCHEMA):
+        raise ValueError(f"null_plan_summary.csv is exported only for a {T7_P1_P4_SCHEMA} design")
+    try:
+        _, _, _, digests, sid, prior_status, rules, effective, _ = _t7_effective_cells(did, records, desc, "NULL_PLAN")
+        null, keys = records["NULL_PLAN"], partition_plan(desc)["NULL_PLAN"]
+        if any("family" in records["CAL"]["derived"]["thresholds"][cid] for cid in effective.values()):
+            raise ValueError(f"the CAL cells of {did} are not its family-free effective cells")
+        if [pdb.canon(row["key"]) for row in null["partitions"]] != [pdb.canon(key) for key in keys]:
+            raise ValueError(f"the sealed NULL_PLAN inventory of {did} differs from its planned keys")
+        _check_plan(desc, null["derived"], keys)
+        base = {**dict.fromkeys(NULL_PLAN_SUMMARY_COLUMNS), "design_id": did, "setup_id": sid,
+                "application": "RESIDUAL", **{f"{p.lower()}_phase_digest": digests[p] for p in PHASES[:4]}}
+        if not keys:
+            out = [{**base, "record_kind": "NOT_APPLICABLE", "status": "NOT_APPLICABLE"}]
+        else:
+            [row], [key], rule = null["partitions"], keys, desc["null_plan"]
+            n = _expected_rows(desc, "NULL_PLAN", key, {})
+            if not (set(row) == {"key", "sha256", "n_rows"} and _is_sha(row["sha256"]) and type(row["n_rows"]) is int
+                    and row["n_rows"] == n == rule["n_plan"]):
+                raise ValueError(f"the sealed NULL_PLAN partition {key} of {did} is not its planned n_plan cohort")
+            sha, size, arrays = _verify_partition(staging, did, null["upstream"], key)
+            if (sha, size) != (row["sha256"], row["n_rows"]):
+                raise PartitionMismatch(f"NULL_PLAN partition {key} of {did} differs from its sealed SHA-256 or size")
+            ids = {}
+            for (prior, label), cid in effective.items():
+                ids.setdefault(prior, {})[label] = cid
+            alarm = _null_plan_alarms(arrays, n, key, len(effective))
+            plan, content = _t7_null_plan(desc, digests["CAL"], ids, alarm)
+            if pdb.canon(plan) != pdb.canon(null["derived"]):
+                raise PartitionMismatch(f"the sealed NULL_PLAN projection of {did} differs from its verified alarms")
+            counts, details = content["counts"], content["details"]
+            shared = {**base, "prior_status": prior_status, "plan_id": plan["plan_id"], "n_plan": n,
+                      "m": T7_NULL_PLAN_M, "alpha": desc["science"]["parameters"]["alpha"],
+                      **{f: rule[f] for f in ("eps", "eps_v", "eta", "beta", "n_min", "n_cap")},
+                      "n_req": details["n_req"], "n_req_status": _null_plan_size_status(details["n_req"]),
+                      **{f: content[f] for f in ("n_hold", "at_cap", "status", "raw_plan_status")},
+                      **{z: details[z] for z in ("z_a", "z_eq", "z_b", "z_v")},
+                      "null_plan_key": pdb.canon(key), "null_plan_sha256": sha}
+            out = []
+            for prior in dict.fromkeys(g for g, _ in effective):
+                info = effective[prior, P_CONF[0]]
+                for label in P_CONF:
+                    cid = effective[prior, label]
+                    sized = details["policies"][cid]
+                    out.append({**shared, "record_kind": "POLICY", "prior": prior, "policy_label": label,
+                                "policy_id": rules[prior, label][0], "calibration_id": cid,
+                                "k": counts["alarms"][cid], "F_plus": sized["F_plus"], "n_v": sized["n_v"],
+                                "n_v_status": _null_plan_size_status(sized["n_v"])})
+                for peer in P_CONF[1:]:
+                    cid = effective[prior, peer]
+                    pair, sized = counts["pairs"][f"{info}|{cid}"], details["pairs"][f"{info}|{cid}"]
+                    out.append({**shared, "record_kind": "PAIR", "prior": prior, "policy_label": P_CONF[0],
+                                "policy_id": rules[prior, P_CONF[0]][0], "calibration_id": info,
+                                "peer_policy_label": peer, "peer_policy_id": rules[prior, peer][0],
+                                "peer_calibration_id": cid, "b": pair["b"], "c": pair["c"],
+                                "D_plus": sized["D_plus"], "delta_abs_plus": sized["delta_abs_plus"],
+                                "n_eq": sized["n_eq"], "n_eq_status": _null_plan_size_status(sized["n_eq"])})
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError) as exc:
+        raise PartitionMismatch(f"the records of {did} do not define its null_plan_summary.csv rows") from exc
+    table = [{k: _null_plan_summary_cell(k, row[k]) for k in NULL_PLAN_SUMMARY_COLUMNS} for row in out]
+    path = Path(out_dir) / "null_plan_summary.csv"
+    pipelines.save_fair_csv(pandas.DataFrame(table, columns=list(NULL_PLAN_SUMMARY_COLUMNS)), path)
+    return pdb.file_sha256(path)
+
+
 def export_payloads(out_dir, staging, did, records, *, confirmation=None, descriptive_rows=()):
-    """Write the five FAIR CSV payloads into the caller-owned sibling temp and return basename to SHA-256."""
+    """Write the five legacy FAIR CSV payloads, plus selection_dynamics.csv, dev_summary.csv and null_plan_summary.csv
+    for a T7 design only, into the caller-owned sibling temp and return basename to SHA-256."""
     _, desc = _staged_design(Path(staging))
-    hold_digest = records["HOLD"]["phase_digest"] if "allocation" in desc else None
+    t7 = desc.get("schema_version") == T7_P1_P4_SCHEMA
+    if t7 and confirmation is not None:
+        raise ValueError(f"the T7 design {T7_P1_P4_SCHEMA} is descriptive only and refuses any H1-H3 "
+                         "confirmatory report before writing")
+    hold_digest = records["HOLD"]["phase_digest"] if "allocation" in desc or t7 else None
     if confirmation is not None:
         if not isinstance(confirmation, dict):
             raise TypeError("confirmatory report must be a dict")
@@ -4625,6 +5547,17 @@ def export_payloads(out_dir, staging, did, records, *, confirmation=None, descri
             raise ValueError("descriptive row design_id does not match the published design")
         if row.get("alt_phase_digest") != records["ALT"]["phase_digest"]:
             raise ValueError("descriptive row is not bound to the committed ALT phase digest")
+        if t7:
+            expected = "PILOT_ONLY" if desc["mode"] == "pilot" else "DESCRIPTIVE_NOMINAL"
+            text = row.get("inference_json")
+            inference = json.loads(text) if isinstance(text, str) else None
+            if not (row.get("record_kind") == "DESCRIPTIVE_CONTRAST" and row.get("hypothesis") == ""
+                    and row.get("status") == expected and isinstance(inference, dict)
+                    and inference.get("status") == expected and inference.get("fpr_status") == "DESCRIPTIVE_NOMINAL"
+                    and inference.get("record_kind", "DESCRIPTIVE_CONTRAST") == "DESCRIPTIVE_CONTRAST"
+                    and inference.get("hypothesis", "") == ""):
+                raise ValueError("a T7 descriptive row must be a DESCRIPTIVE_CONTRAST with a blank hypothesis and "
+                                 f"the {expected} status in both its record and inference_json")
         if hold_digest is not None and json.loads(row["inference_json"]).get("hold_phase_digest") != hold_digest:
             raise ValueError("descriptive row is not bound to the committed HOLD phase digest")
     selections_sha = export_alt_selections(out_dir, staging, did, records)
@@ -4676,13 +5609,18 @@ def export_payloads(out_dir, staging, did, records, *, confirmation=None, descri
         )
     issues_path = Path(out_dir) / "issues.csv"
     pipelines.save_fair_csv(pandas.DataFrame(rows, columns=columns), issues_path)
-    return {
+    shas = {
         "selections.csv": selections_sha,
         "trials_summary.csv": trials_sha,
         "calibration.csv": calibration_sha,
         "aggregates.csv": aggregates_sha,
         "issues.csv": pdb.file_sha256(issues_path),
     }
+    if t7:
+        shas["selection_dynamics.csv"] = export_selection_dynamics(out_dir, staging, did, records)
+        shas["dev_summary.csv"] = export_dev_summary(out_dir, staging, did, records)
+        shas["null_plan_summary.csv"] = export_null_plan_summary(out_dir, staging, did, records)
+    return shas
 
 
 def load_config(path):
@@ -4691,7 +5629,22 @@ def load_config(path):
         return yaml.safe_load(handle)
 
 
-def main(argv=None):
+def _runtime_options(runtime, desc, plan):
+    if runtime is None:
+        return {}
+    if not (desc["schema_version"] == T7_P1_P4_SCHEMA and isinstance(runtime, dict)
+            and set(runtime) == {"token", "cal_reserves", "deadline"}):
+        raise ValueError("runtime options require the native T7 schema, token, CAL reservations and wall deadline")
+    token, reserves, deadline = (runtime[key] for key in ("token", "cal_reserves", "deadline"))
+    if not (isinstance(token, str) and len(token) == 32 and set(token) <= set("0123456789abcdef")
+            and _finite_nonnegative(deadline)
+            and isinstance(reserves, dict) and set(reserves) == {pdb.canon(key) for key in plan["CAL"]}
+            and all(map(_positive_reserve, reserves.values()))):
+        raise ValueError("invalid runtime token, CAL reservations or monotonic wall deadline")
+    return runtime
+
+
+def main(argv=None, *, runtime=None):
     """CLI: python experiments/pca_info_online.py --mode smoke|pilot|full [--describe] [--jobs N] [--resume]."""
     ap = argparse.ArgumentParser(description="PCA-INFO-ONLINE design preflight and campaign runner (stream 32).")
     ap.add_argument("--config", type=Path, default=REPO_ROOT / "configs" / "pca_info_online.yaml",
@@ -4750,27 +5703,34 @@ def main(argv=None):
                     return 2
                 populated = True
         plan = partition_plan(desc)
+        operations = _runtime_options(runtime, desc, plan)
         staging = open_staging(log_dir, desc, args.resume)
         if populated:
             _planned_progress(staging, did, desc, plan, out)
-        token = f"{os.getpid()}-{time.monotonic_ns()}"
+        token = operations["token"] if operations else f"{os.getpid()}-{time.monotonic_ns()}"
         context = start_invocation(staging, grant, plan, token)
         context["jobs"] = args.jobs
+        context.update(operations)
         run_phases(cfg, args.mode, context)
+        if desc["campaign"] == _CAL10K_CAMPAIGN:
+            charge_cpu(staging, context["token"], _cpu_now() - context["cpu_start"])
+            _fsync(staging / "phases")
+            _fsync(staging)
+            return 0
 
         def checkpoint():
             cpu_total = charge_cpu(staging, context["token"], _cpu_now() - context["cpu_start"])
-            require_budget(staging, grant, plan, context["started"], ("ALT", []))
+            require_budget(staging, grant, plan, context["started"], ("ALT", []), deadline=context.get("deadline"))
             return cpu_total
 
         checkpoint()
         out.parent.mkdir(parents=True, exist_ok=True)
 
         def build(temp, design_id, records):
-            if args.mode in ("pilot", "full"):
+            if args.mode in ("pilot", "full") or desc["campaign"] == "T7_P1_P4_QUAL_SMOKE":
                 bootstrap_cache = {}
                 confirmation = None
-                if args.mode == "full" and _plan_applies(desc):
+                if args.mode == "full" and desc["schema_version"] != T7_P1_P4_SCHEMA and _plan_applies(desc):
                     confirmation = confirmatory_from_staging(
                         cfg, args.mode, dict(context, bootstrap_cache=bootstrap_cache),
                     )
@@ -4796,6 +5756,8 @@ def main(argv=None):
         status = finalize_planned(staging, out, grant, plan, build)
     except (AuthorizationRefused, OutputExists, StagingMismatch, PhaseOrderError, PartitionMismatch,
             ResourceBlocked, ValueError, OSError) as exc:
+        if runtime is not None and isinstance(exc, ResourceBlocked):
+            raise
         print(f"refused: {exc}", file=sys.stderr)
         return 2
     if status.get("status") != "PUBLISHED":
