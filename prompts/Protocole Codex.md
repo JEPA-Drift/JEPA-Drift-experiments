@@ -153,7 +153,8 @@ done
 
 ### 4. Clôture et Intégration (`CLAUDE.md`)
 
-Avant toute intégration sur `main` depuis un worktree `stream-[XX]` :
+Avant toute intégration sur `main` depuis un worktree `stream-[XX]`, vérifie l'état distant : un commit ordinaire sur `main` n'est accepté que si `refs/remotes/origin/main` existe, est valide et est un ancêtre de `HEAD` (garde de `tools/pre-commit`, sans accès réseau ni mutation Git). Lance donc `git fetch origin` avant tout commit ordinaire sur `main` ; une branche `stream-[XX]` ou un `HEAD` détaché ne sont pas concernés.
+
 1. Confirme l'extinction du processus : `kill -0 "$(cat .claude.pid)" 2>/dev/null` doit échouer.
 2. Vérifie l'absence de verrous Git résiduels :
    ```bash
@@ -166,5 +167,5 @@ Avant toute intégration sur `main` depuis un worktree `stream-[XX]` :
    - Exécute `tools/reindex_graphify_jcodemunch.sh`.
    - Exécute `make check` (et `make prompts-check` si `prompts/streams/` a été modifié).
    - Effectue le staging **par chemins explicites uniquement** (Conventional Commit sans trailers, anonymisé, incluant `prompts/plans/plan-[XX].md`, `prompts/GO-stream-[XX].md` et `prompts/wrapups/wrapup-[XX].md` ; aucun chemin sous `docs/superpowers/plans/`).
-   - Vérifie qu'aucun fichier > 50 Mo ni aucun chemin `data/raw/eurofidai/` ou `data/derived/d4_eurofidai/` ne figure dans l'historique poussé.
-   - Exécute `git fetch origin`, rebase `stream-[XX]` sur `origin/main` (relance `make check` si la base a avancé), puis `git push origin stream-[XX]:main` (ne jamais pousser la branche `stream-[XX]` elle-même). Supprime ensuite toute copie non suivie du fichier GO dans l'arbre `main` avant `git merge --ff-only origin/main`.
+   - Vérifie qu'aucun chemin `data/raw/eurofidai/` ou `data/derived/d4_eurofidai/` ne figure dans l'historique poussé (les limites de taille natives de GitHub s'appliquent telles quelles).
+   - Exécute `git fetch origin`, rebase `stream-[XX]` sur `origin/main` (relance `make check` si la base a avancé), puis `git push origin stream-[XX]:main` (ne jamais pousser la branche `stream-[XX]` elle-même). Supprime ensuite toute copie non suivie du fichier GO dans l'arbre `main`, puis synchronise le worktree principal : `git fetch origin && git merge --ff-only origin/main`. Si ce worktree est indisponible ou dans un état incompatible, consigne `LOCAL_MAIN_SYNCHRONIZATION = PENDING` et n'interviens pas dans un worktree détenu par un autre agent.

@@ -86,18 +86,24 @@ characteristic determinism subprocesses keep the inherited `PYTHONPATH` (`_det_e
 
 ## Git hooks
 
+Both hooks are versioned in `tools/` and installed as symlinks in the common `.git/hooks`
+directory, so every worktree shares the same scripts.
+
 ### pre-commit (`tools/pre-commit`)
 
-- Runs `make check` (pyflakes + unit tests + contract tests + decoupling tests).
+- Guards ordinary commits on `main`: refuses the commit when `refs/remotes/origin/main` is missing,
+  invalid, or is not an ancestor of `HEAD`. It reads the local remote-tracking ref only — no fetch,
+  no network access, no Git mutation — so it is only as fresh as the last `git fetch origin`.
+  `stream-*` branches and a detached `HEAD` are unaffected.
 - Blocks any file under `data/raw/eurofidai/` or `data/derived/d4_eurofidai/`.
-- Blocks any file larger than 50 MB.
+- Runs no test suite: `make check` stays a manual qualification gate.
 
 ### pre-push (`tools/pre-push`)
 
 - Blocks any push whose commit range contains a file under `data/raw/eurofidai/` or
   `data/derived/d4_eurofidai/`.
-- Reminds that pushes are only authorized while the repository address is not shared publicly
-  and not linked to a publication (anonymous submission).
+
+Neither hook enforces a file-size limit; GitHub's own limits apply as-is.
 
 Install with `make hooks`.
 

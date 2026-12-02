@@ -1,13 +1,27 @@
 #!/usr/bin/env bash
-# pre-commit hook (stream 08): run make check, block eurofidai paths, block files > 50 MB.
+# pre-commit hook (stream 08): guard commits on main against a stale origin/main, block eurofidai paths.
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
-# --- Block eurofidai paths and large files ---
+# --- Synchronization guard (ordinary commits on main only) ---
+# ponytail: reads refs/remotes/origin/main as-is; freshness requires a prior `git fetch origin`,
+# this guard never reaches the network, never fetches and never mutates a ref.
+branch=$(git symbolic-ref --short -q HEAD || true)
+if [ "$branch" = "main" ]; then
+    if ! git rev-parse --verify -q "refs/remotes/origin/main^{commit}" >/dev/null; then
+        echo "pre-commit: refs/remotes/origin/main is unknown or invalid; run 'git fetch origin' before committing on main." >&2
+        exit 1
+    fi
+    if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
+        echo "pre-commit: main is behind or diverged from origin/main; run 'git fetch origin' then rebase main onto origin/main." >&2
+        exit 1
+    fi
+fi
+
+# --- Block eurofidai paths ---
 BLOCKED_PATHS=("data/raw/eurofidai" "data/derived/d4_eurofidai")
-MAX_SIZE=$((50 * 1024 * 1024))  # 50 MB
 
 staged_files=$(git diff --cached --name-only --diff-filter=ACMR)
 if [ -z "$staged_files" ]; then
@@ -25,14 +39,6 @@ while IFS= read -r file; do
             violations=$((violations + 1))
         fi
     done
-    # Check file size (only for files that exist in the working tree)
-    if [ -f "$file" ]; then
-        size=$(stat -c%s "$file" 2>/dev/null || echo 0)
-        if [ "$size" -gt "$MAX_SIZE" ]; then
-            echo "BLOCKED: '$file' is $size bytes (> 50 MB)." >&2
-            violations=$((violations + 1))
-        fi
-    fi
 done <<< "$staged_files"
 
 if [ "$violations" -gt 0 ]; then
@@ -40,12 +46,5 @@ if [ "$violations" -gt 0 ]; then
     echo "pre-commit: $violations violation(s) found. Commit aborted." >&2
     exit 1
 fi
-
-# --- Run make check ---
-# Unset the git hook environment: GIT_DIR would redirect the test fixture's
-# `git -C ~/The-Whitening-Advantage-Experiments rev-parse HEAD` to this repo's HEAD.
-unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_QUARANTINE_PATH
-echo "[pre-commit] running make check..."
-make check
 
 echo "[pre-commit] OK"

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# pre-push hook (stream 08): block pushes containing eurofidai paths or files > 50 MB.
-# Reminds that pushes are only authorized while the repo address is not shared publicly
-# and not linked to a publication (anonymous submission).
+# pre-push hook (stream 08): block pushes containing eurofidai paths.
 set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel)"
@@ -41,6 +39,4 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 done
 
 echo "[pre-push] path check OK"
-echo "[pre-push] REMINDER: pushes are only authorized while the repository address" >&2
-echo "[pre-push] is not shared publicly and not linked to a publication (anonymous submission)." >&2
 echo "[pre-push] OK"

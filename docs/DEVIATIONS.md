@@ -21,6 +21,14 @@ aucune donnée EUROFIDAI suivie par git ; la plage `origin/main..HEAD` ne contie
 eurofidai. Le push est effectué conformément à l'amendement, la condition portant sur le partage
 de l'adresse (et non sur l'accessibilité du dépôt, voulue pour la soumission anonyme).
 
+**Amendement 2026-12-02.** La condition de publicité et la limite de 50 Mo sont retirées : un commit
+ordinaire et un `git push` n'exigent plus ni autorisation de publication distincte ni qualification
+systématique. `make check` demeure la porte de qualification des protocoles expérimentaux et de la
+fin de stream. Les gardes EUROFIDAI sont inchangées. `tools/pre-commit` refuse désormais un commit
+ordinaire sur `main` lorsque `refs/remotes/origin/main` est absente, invalide ou n'est pas un ancêtre
+de `HEAD` ; ce garde ne lit que la référence distante locale et n'effectue aucun accès réseau.
+`pull.ff=only` est configuré localement pour empêcher les fusions implicites.
+
 ## C-eos-protocol — protocole de fin de stream (amendement complémentaire, 2026-10-16)
 
 Complément de `C-push-policy`. Avant **chaque** commit, l'instance chargée de l'implémentation

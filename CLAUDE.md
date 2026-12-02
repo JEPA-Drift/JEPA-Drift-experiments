@@ -75,10 +75,10 @@ The data-processing inequality (DPI) forbids any KL increase: gains come from co
 - Before milestone J4 (2026-11-08) no hyperparameter, threshold, D* or design choice may use, or be
   evaluated on, the monitor window. After J4, test-window runs require the frozen configuration hash.
 - EUROFIDAI data never leave this machine: data/raw/eurofidai/ and data/derived/d4_eurofidai/ are
-  ignored and blocked by the pre-commit hook, and nothing under those paths may ever be committed,
-  logged or pushed. `git push` of the rest of the repository is authorized (end-of-stream
-  workflow, see Engineering rules) while the repository address is not shared publicly and not
-  linked to a publication.
+  ignored and blocked by the `pre-commit` and `pre-push` hooks, and nothing under those paths may
+  ever be committed, logged or pushed. `git push` of the rest of the repository is authorized
+  without a separate publication authorization (end-of-stream workflow, see Engineering rules);
+  GitHub's own size limits apply as-is.
 
 ## Repository layout
 - `jepadrift/`: library — `floors.py` (analytic floors, Article C section 3; frozen lot 1),
@@ -126,10 +126,12 @@ committed with the stream); the master collection `Prompts_Claude_Code_v5.md` (d
 - Every reported number traces to a CSV and a script (docs/MAPPING.md). Deviations from the plan or
   from Article B go to docs/DEVIATIONS.md under an identifier C-<topic>.
 - When an implementation plan is created for a stream [XX] (explicitly requested by the user in text, or directly via the `/plan` directive), it must be recorded at `prompts/plans/plan-[XX].md` BEFORE its execution.
-- Run `make check` before every commit.
-- Before every commit, the implementing instance (Mistral Vibe or Claude Code) invokes its wrap-up
-  directive and records the summary at `prompts/wrapups/wrapup-[XX].md` ([XX] = the number or
-  reference of the stream being processed; the file is refreshed before each commit).
+- `make check` is the scientific qualification gate of the end-of-stream protocol below; ordinary
+  and intermediate commits are not conditional on it.
+- Before every commit, the implementing instance (any coding agent — Claude Code, Mistral Vibe,
+  Codex, or Antigravity) invokes its wrap-up directive and records the summary at
+  `prompts/wrapups/wrapup-[XX].md` ([XX] = the number or reference of the stream being processed;
+  the file is refreshed before each commit).
 - End of stream (once a stream's processing is finished), in this exact order: (1) the wrap-up
   summary is generated and recorded at `prompts/wrapups/wrapup-[XX].md` (rule above); (2)
   `tools/reindex_graphify_jcodemunch.sh` reindexes jCodeMunch and Graphify: the default `--diff`
@@ -141,11 +143,20 @@ committed with the stream); the master collection `Prompts_Claude_Code_v5.md` (d
   a single commit — or several if the stream's work is heterogeneous and part of the deliverables
   risks errors; (4) push — from `main`: `git push origin main`; from a worktree branch `stream-XX`:
   `git fetch origin`, rebase onto `origin/main`, `make check` again if the base moved, then
-  `git push origin stream-XX:main` (never push the branch `stream-XX` itself). Push only while the repository address is
-  not shared publicly and not linked to a publication (anonymous-submission companion: commits
-  stay anonymized, no new author or institution identifiers), and only after checking that the
-  pushed range contains no path under `data/raw/eurofidai/` or `data/derived/d4_eurofidai/` and
-  no file over 50 MB.
+  `git push origin stream-XX:main` (never push the branch `stream-XX` itself). Pushes stay
+  anonymized (no new author or institution identifiers) and require a pushed range free of any path
+  under `data/raw/eurofidai/` or `data/derived/d4_eurofidai/`; no separate publication
+  authorization is needed. After the push, synchronize the main worktree — `git fetch origin` then
+  `git merge --ff-only origin/main` — and verify that `HEAD`, `main` and `origin/main` agree; when
+  that worktree is unavailable or in an incompatible state, record
+  `LOCAL_MAIN_SYNCHRONIZATION = PENDING` and leave it to its owner.
+- Commits on `main` are guarded: `tools/pre-commit` refuses a commit when
+  `refs/remotes/origin/main` is missing, invalid, or is not an ancestor of `HEAD`, so an ordinary
+  commit cannot land on a `main` that is behind or diverged from the remote. The guard reads the
+  local remote-tracking ref only — no fetch, no network access, no Git mutation — hence the limit:
+  it is only as fresh as the last `git fetch origin`. Stream branches and a detached `HEAD` are
+  unaffected. `pull.ff=only` is configured locally, so a divergent `git pull` fails instead of
+  merging implicitly.
 - Article B reference code: ~/The-Whitening-Advantage-Experiments (local checkout, read-only, used as-is at commit a05f0d9c654b6692e626080c298acebc0f0a0b5c (recorded in
   data/derived/MANIFEST.json and checked by tests/test_data_d1_d2.py); never clone the remote
   github.com/TheWhiteningAdvantage-KDD2027/The-Whitening-Advantage-Experiments).
@@ -186,7 +197,8 @@ committed with the stream); the master collection `Prompts_Claude_Code_v5.md` (d
   fails `test_gitignore_blocks_eurofidai`.
 - End of stream on `stream-XX`: commit, `make check`, then advance `main` by fast-forward —
   `git fetch origin`, rebase `stream-XX` onto `origin/main`, `git push origin stream-XX:main` —
-  after the pushed-range check (no `data/raw/eurofidai/` or `data/derived/d4_eurofidai/` path, no
-  file over 50 MB).
+  after the pushed-range check (no `data/raw/eurofidai/` or `data/derived/d4_eurofidai/` path),
+  then `git fetch origin && git merge --ff-only origin/main` in the main worktree when its state
+  and availability allow it.
 - Never run `git stash`, `git checkout` or `git reset` in a worktree owned by another instance;
   never stage foreign files; re-run `git status` before every staging.
