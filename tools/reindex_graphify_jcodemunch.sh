@@ -81,8 +81,8 @@ if [ -f "$ROOT/graphify-out/graph.json" ]; then
 fi
 
 if [ "$semantic" = 1 ]; then
-    echo "[reindex] graphify extract . (LLM pass, billable)"
-    graphify extract .
+    echo "[reindex] graphify-extract-safe . (LLM pass, billable)"
+    "$HOME/.local/bin/graphify-extract-safe" .
 else
     echo "[reindex] graphify update ."
     graphify update .
