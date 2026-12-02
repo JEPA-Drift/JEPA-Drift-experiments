@@ -1,0 +1,31 @@
+- stage: `TECHNICAL_GO`
+- decision: `GRANTED`
+- state: `SIGNED`
+- stream: `32-d6`
+- base_git: `519eaf5f3e229e0ca02e951955e58c804571f10d`
+- branch: `stream-32-d6`
+- worktree: `/home/m53/JEPA-stream-32-D6`
+- scope_if_signed: `A2_R1_TO_R7_CODE_SYNTHETIC_FIXTURES_STATIC_HISTORICAL_REPLAY`
+- review_inputs_sha256:
+  - contract_00: `82bcf214cdc7e353e909ebf7443bd3d059d4a2988235e1c08478ce1622b593bf`
+  - mandate_01: `ce87e792c46704a46fe14859e3045ca2dfa0c094f6066fd854e3825913c3da88`
+  - mandate_02: `876df8972ccca418fa2cc84b5827cd7f2797b3f151bf898d30d197ba5b6a16f1`
+  - prompts/plans/plan-32-d6.md: `996cb9bbb5e3dbabbc1f282729e65153732efb860246f30ae3059b69866ddebe`
+  - prompts/SPEC-stream-32-d6.md: `73f6050907811943d15aaf11717ddfa993d8ff98a47d4bc880b3bda10329f429`
+  - configs/pca_info_online_d6_draft.yaml: `425fbd19a8e9893dd97737acbf29f17bb662206116214343afc583dbccaea101`
+  - prompts/INVENTORY-stream-32-d6-A0.sha256: `4a4e55d1f29c3083d67f08acb53f5a34511209bfc207e1b18557374c039a91b7`
+  - calendar: `99117b3ff427865ed21abba659db35141c5d9cb3db1588f6c208d60297400581`
+  - seed_plan_primary: `725a6364032743e1461b0d36801301d9002c04aca4427b404ec358da6e36e011`
+  - seed_plan_reduced: `2c99f2dc30f1da34e2e8fda6c8ca27da068e5315d8e0a0d55000cbfd8979172e`
+- t7_reception_decision_reference:
+  - path: `prompts/DECISION-stream-32-d6-t7-base-qualification-20261129.md`
+  - sha256: `3fdfdc99249a06de188c9f6b9beea06de1d2bef9513a184d92751ecae840747f`
+- validations_approuvees:
+  - Calendrier `99117b3ff427865ed21abba659db35141c5d9cb3db1588f6c208d60297400581`, design scientifique `00_CONTRAT_D6.md` §S1–S5 et `prompts/SPEC-stream-32-d6.md`.
+  - Les 8 arbitrages soumis à revue dans `prompts/plans/plan-32-d6.md` (REF dès `2005-01-03`, masques partagés entre priors + bruit préprojeté avec témoin côté retours sur 32 chemins, somme entière DEV / alias exact / CP unilatérales / TOST strict, 2 paires secondaires `PREFIX - FULL_K`, 4 strates de départs et diagnostics sur 32 chemins nuls, scellement local des 7 tranches post-`TECHNICAL_GO`, sous-lots 128 et partitions ≤1 000, `D6_PRIMARY_DESCRIPTIVE` par défaut).
+  - `pre_runtime_data_freeze`: `GRANTED_AFTER_READER_FIXTURE` — scope `HASH_ONLY_SEVEN_PRE2020_D3_239_BLOCKS_AFTER_READER_FIXTURE` (lecture colonne par colonne des seuls octets pré-2020 autorisés de `ret_wide.npy` pour calcul local des SHA-256 `<f8 C-order`, uniquement après qualification du lecteur sur fixture synthétique ; zéro fit, zéro score, zéro tirage D3 réel).
+  - Périmètre de code et tests autorisés en A2 (`R1`–`R7` de `prompts/plans/plan-32-d6.md`) : `experiments/pca_info_online_d6.py`, `tests/test_pca_info_online_d6.py`, `tools/ops/audit_stream32_d6.py`, `tests/test_stream32_d6_audit.py`, `tools/ops/stream32_d6_runtime.py`, `tools/ops/run_stream32_d6.sh`, `tests/test_stream32_d6_runtime.py`, `configs/pca_info_online_d6_qual_synthetic.yaml` et projets YAML/configs D6 sans autorisation active (`authorization: null`). Interdiction absolue de modifier `experiments/pca_info_online.py`, les tests historiques, `main`, le registre 34/34 ou les 5 publications protégées.
+- campaign_profile_proposed: `D6_PRIMARY_DESCRIPTIVE`
+- `RUNTIME_GO`: `ABSENT` · `D6_RUN_GO`: `ABSENT` · `RESUME_GO`: `ABSENT` · `RECEPTION_GO`: `ABSENT` · `GIT_CLOSEOUT_GO`: `ABSENT`
+- researcher_signature: `JEPA-Drift Lead Researcher`
+- signed_at_utc: `2026-11-29T15:09Z`

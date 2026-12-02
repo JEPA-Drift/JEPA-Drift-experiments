@@ -1,0 +1,50 @@
+### A. RECEPTION_GO
+- stage: `RECEPTION_GO`
+- decision: `GRANTED`
+- state: `SIGNED`
+- stream: `32-d6`
+- base_git: `519eaf5f3e229e0ca02e951955e58c804571f10d`
+- profile: `D6_REDUCED_DESCRIPTIVE`
+- design_id: `04e606a47c780a00bf4c6beaade2a1d94bb9d0486c95f251f8dee7e1cff8c86e`
+- realization_id: `e6bdd29b5e7c63dfcff6f36f756b3087e779dec11457153766dad44e3b3fd419`
+- terminal_status: `D6_READY_FOR_SCIENTIFIC_RECEPTION`
+- scientific_reading: `NULL_FAILED_NO_GAIN_CLAIM`
+- pre_alt_seal_sha256: `aca3d234029a139af35db64fd0320a6a9b107ba88a144f3961cebaf19380e542`
+- alt_audit_sha256: `d76ee05201f943e0c8b3eab3c7ee514cbd41abbeba8c8020f61cdcf0edb39a11`
+- manifest_sha256: `84525d9435f5b4ca6b437d6179937af78022cd3d873455b5b3e2497aa90cd221`
+- final_sha256: `eb9ba36bb3fa05c312e5d892de1527393e7eab049e84c5aebe6a3a4451416dd2`
+- final_runtime_receipt_sha256: `5aeb8b9afbd8c8497e418361a7a188bba7407388d39f2712107e33808d9df799`
+- journal_sha256: `370c98e5d67c46de3a13d856aa5728c2f46f66dbe2893b8546f81ea7b77ed459`
+- journal_entries: `153`
+- report_path: `prompts/AUDIT-stream-32-d6-20261202.md`
+- report_sha256: `37ec4f5d2678d570596ab8625fd9bf55a102c35d58503bffbc0d0383ba17b656`
+- weekly_brief_path: `POINT-HEBDO-D6-20261202.md`
+- weekly_brief_sha256: `04df7b3190ba294df16876d52b7c32ce9554daf0ef38d4b565b3c9af754c14d8`
+- reserves_et_negatifs_acceptes: `6/6 NULL_FAILED sur HOLD (9,150 % / 31,300 % / 89,900 %) et ALT_NULL (38,050 % / 52,550 % / 70,425 %), échec TOST sur toutes les paires, multiplicateur DEV=1 (alias S2_DEV == S2_COMMON, interaction F2 nulle par identité), géométrie HEAD non alignée (min f_E=0,2165 < 0,8), biais de survivants D3, portée FIT_CONDITIONAL_PANEL_CONDITIONAL et CALENDAR_TRANSPORT_DESCRIPTIVE, statut PENDING_POST_FAST_FORWARD de T7 maintenu sous Option A`
+- researcher_signature: `JEPA-Drift Lead Researcher`
+- signed_at_utc: `2026-12-02T15:29Z`
+
+### B. GIT_CLOSEOUT_GO
+- stage: `GIT_CLOSEOUT_GO`
+- decision: `GRANTED`
+- state: `SIGNED`
+- stream: `32-d6`
+- base_git: `519eaf5f3e229e0ca02e951955e58c804571f10d`
+- worktree: `/home/m53/JEPA-stream-32-D6`
+- branch: `stream-32-d6`
+- frozen_publication:
+  - path: `results/pca_info_online/d6-D6_REDUCED_DESCRIPTIVE-04e606a47c780a00/`
+  - design_id: `04e606a47c780a00bf4c6beaade2a1d94bb9d0486c95f251f8dee7e1cff8c86e`
+  - realization_id: `e6bdd29b5e7c63dfcff6f36f756b3087e779dec11457153766dad44e3b3fd419`
+  - manifest_sha256: `84525d9435f5b4ca6b437d6179937af78022cd3d873455b5b3e2497aa90cd221`
+  - pre_alt_seal_sha256: `aca3d234029a139af35db64fd0320a6a9b107ba88a144f3961cebaf19380e542`
+  - alt_audit_sha256: `d76ee05201f943e0c8b3eab3c7ee514cbd41abbeba8c8020f61cdcf0edb39a11`
+- perimetre_cloture: `prompts/wrapups/wrapup-32-d6.md, docs/DEVIATIONS.md, docs/MAPPING.md, docs/sections/pca_info_online_d6.md, POINT-HEBDO-D6-20261202.md, prompts/AUDIT-stream-32-d6-20261202.md, prompts/GO-stream-32-d6-*.md, prompts/AMENDMENT-stream-32-d6-*.md, prompts/DECISION-stream-32-d6-*.md, prompts/RECEIPT-stream-32-d6-*.md, prompts/DRAFT-*.md, prompts/INVENTORY-stream-32-d6-A0.sha256, prompts/plans/plan-32-d6.md, prompts/SPEC-stream-32-d6.md, configs/pca_info_online_d6*.yaml, experiments/pca_info_online_d6.py, tests/test_pca_info_online_d6.py, tools/ops/audit_stream32_d6.py, tests/test_stream32_d6_audit.py, tools/ops/stream32_d6_runtime.py, tools/ops/run_stream32_d6.sh, tests/test_stream32_d6_runtime.py, results/pca_info_online/d6-D6_REDUCED_DESCRIPTIVE-04e606a47c780a00/`
+- controles_et_integration:
+  - `make prompts-check` (attendu 34/34 ; aucun changement dans `prompts/streams/` ni `EXPECTED_IDS`)
+  - `tools/reindex_graphify_jcodemunch.sh` (avant `make check` / commit selon `CLAUDE.md`)
+  - `make check` complet dans `/home/m53/JEPA-stream-32-D6` (et si des tests externes type `D4` manquent, autorisation explicite de la validation en deux temps avec liste exacte des exclusions/skips documentée)
+  - `push_policy`: vérifie d'abord que `origin/main` pointe toujours sur `519eaf5f3e229e0ca02e951955e58c804571f10d` ; après commit anonymisé (`JEPA-Drift Authors <jepa.drift@gmail.com>`, Conventional Commits sans trailers ni watermark) et contrôle complet de la plage (`git diff --check`, zéro EUROFIDAI, zéro `logs/`, zéro staging NPZ, zéro fichier >=50 Mio, zéro chemin machine privé inutilement publié, 5 publications historiques intactes, pas de réintroduction des 117 archives supprimées), pousse en fast-forward `git push origin stream-32-d6:main`. Si `main` local reste bloqué par ses édits étrangers, ne l'altère pas, conserve l'état `PENDING_POST_FAST_FORWARD` (pour le contrôle post-intégration sur `main`) et documente l'obligation pendante sans déclarer `main` local validé. Si `origin/main` a divergé de `519eaf5f...` ou si un test échoue, **ARRÊT** avant push.
+- interdictions: zéro nouveau calcul scientifique, zéro modification de `experiments/pca_info_online.py` / des tests historiques / des 5 publications protégées, aucune ouverture D2 / D4 / second fit / recalibration / raw asymétrique / JEPA.
+- researcher_signature: `JEPA-Drift Lead Researcher`
+- signed_at_utc: `2026-12-02T15:29Z`

@@ -1,0 +1,11 @@
+## 2. AMENDEMENT ÉCRIT DE DÉLÉGATION MÉCANIQUE POUR `[ALT]` ET `[FINAL]` (jusqu'au rapport 3C)
+
+Afin d'éviter des interruptions manuelles à chaque palier, j'amende par écrit la clause de reprise par tranche de `prompts/DRAFT-D6_RUN_GO-stream-32-d6-reduced-20261202.md` et de `prompts/00_CONTRAT_D6.md` §S6 **exclusivement pour l'enchaînement mécanique de cette campagne `D6_REDUCED_DESCRIPTIVE` (`04e606a4...`)** (archive cette section verbatim sous `prompts/AMENDMENT-stream-32-d6-mechanical-resume-20261202.md`).
+
+Si cette délégation est admissible sans violation des contrôles d'intégrité, tu es autorisé à générer, archiver (`prompts/GO-stream-32-d6-resume-reduced-*.md` + `runtime-go-*.json` avec jetons UUIDv4 frais) et exécuter successivement les paliers **`[ALT]`** puis **`[FINAL]`** jusqu'à la livraison du rapport `3C`, **sous réserve stricte que TOUTES les conditions suivantes soient vérifiées automatiquement avant chaque enchaînement** :
+1. L'invocation précédente a terminé proprement (`rc=0`, `status=MEASURED`, `lost=[]`, zéro événement mémoire OOM, `remaining_us >= 2722000000`, aucune déviation de `design_id` ni de `seed_plan_sha256` ni du code gelé).
+2. Avant tout lancement de `[ALT]`, l'auditeur indépendant `--pre-alt` a produit un sceau atomique avec verdict strict `PASS` (les éventuels statuts `NULL_INCONCLUSIVE` ou `NULL_FAILED` sur `HOLD`/`ALT_NULL` restent visibles et ne bloquent pas la collecte descriptive `ALT` tant que l'intégrité `--pre-alt` est `PASS`, conformément au Mandat 03 §3B).
+3. Avant `[FINAL]`, le candidat et les partitions `ALT` sont complets et intègres ; après `[FINAL]`, l'auditeur `--alt` est exécuté et produit son verdict.
+4. **ARRÊT IMMÉDIAT OBLIGATOIRE** en cas d'échec (`rc != 0`), de compteur manquant, d'audit `FAIL`, de marge CPU insuffisante, ou dès l'achèvement de la phase `3C` (`prompts/AUDIT-stream-32-d6-*.md` et `POINT-HEBDO-D6-*.md`). **`RECEPTION_GO` et `GIT_CLOSEOUT_GO` restent STRICTEMENT ABSENTS** (aucun commit, aucun push, aucune ouverture d'autre campagne).
+
+*(Si une règle stricte de `stream32_d6_runtime.py` ou du Mandat 03 t'empêche d'accepter un `RESUME_GO` délégué sans nouveau tour humain, exécute d'abord `[HOLD, ALT_NULL]` ci-dessus et arrête-toi ensuite avec le projet de `RESUME_GO` pour `[ALT]`.)*

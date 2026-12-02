@@ -1,0 +1,123 @@
+schema_version: pca_info_online/d6/1
+status: A1_DRAFT
+authorization: null
+design_id: null
+base_git: 519eaf5f3e229e0ca02e951955e58c804571f10d
+scope:
+  dataset: d3_239
+  N: 239
+  fit_count: 1
+  application: RESIDUAL
+  eligible_pc: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  excluded_pc: [1]
+  confirmatory: false
+  scientific_status: D6_EMPIRICAL_SYMMETRIZED_DESCRIPTIVE
+  conditioning: FIT_CONDITIONAL_PANEL_CONDITIONAL
+  calendar_reading: CALENDAR_TRANSPORT_DESCRIPTIVE
+source:
+  directory: data/derived/d3_239
+  manifest: data/derived/MANIFEST.json
+  calendar_file: dates.npy
+  assets_file: assets.json
+  splits_file: splits.yaml
+  returns_file: ret_wide.npy
+  first_disallowed_date: "2020-01-01"
+  first_disallowed_row: 5031
+  calendar_sha256: 99117b3ff427865ed21abba659db35141c5d9cb3db1588f6c208d60297400581
+  assets_order_sha256: 13bc71b904f763e9397bab660d9890777bd78eadb23ce6e0dcdce1b18d0ca123
+  splits_sha256: 3f3a65babba2f2cdf11172ab1d9b0665f8559bab05dbb652ae7dd364240d4bd8
+  embargo_sessions: 65
+  blocks:
+    REF: {segment: pretrain, rows: [1256, 1756], dates: ["2005-01-03", "2006-12-26"], n: 500, n_starts: null, dates_sha256: c3beec24d86fc2492db23339af78814ea9ee0a7450a1199dca88260cb2c6d980}
+    FIT: {segment: pretrain, rows: [1821, 2571], dates: ["2007-04-03", "2010-03-24"], n: 750, n_starts: null, dates_sha256: 0ec2ee0a6918e32c5915edc5ea37a24b1e333fe5047ea45eea42a27283271601}
+    DEV_NULL: {segment: pretrain, rows: [2636, 2936], dates: ["2010-06-28", "2011-09-01"], n: 300, n_starts: 51, dates_sha256: 687d7d385c8756d4550d29c8edcdf4266a84fe0b38e2f447a9625238263c2ac9}
+    DEV_ALT: {segment: pretrain, rows: [3001, 3301], dates: ["2011-12-06", "2013-02-15"], n: 300, n_starts: 51, dates_sha256: 19c886aa0b344816b1c4b5c9183bf88b9777c209b0acaf290bd1e87929304a99}
+    CAL: {segment: pretrain, rows: [3366, 3766], dates: ["2013-05-22", "2014-12-19"], n: 400, n_starts: 151, dates_sha256: 931a49d8be53b77045093d28d8774c53c79ef5d3ddd0714ef5477fd7bf99e630}
+    HOLD: {segment: calib, rows: [4090, 4490], dates: ["2016-04-07", "2017-11-03"], n: 400, n_starts: 151, dates_sha256: 830137316aa928f8e1e34bbe33a2e75d881edcdcb825755129be8c94e79e1392}
+    ALT_BUNDLE: {segment: calib, rows: [4555, 4955], dates: ["2018-02-09", "2019-09-12"], n: 400, n_starts: 151, dates_sha256: 68f8f4e02a61d7cfd330eaab03c4d7b56904fd8efd26e5d5dca06e300bd98a16}
+monitor:
+  H: 250
+  K: 20
+  alpha: 0.05
+  W: 128
+  gamma_M: 504
+  center: 0.0
+  reference_covariance: LEDOIT_WOLF_CENTERED
+  fit_covariance: LEDOIT_WOLF_CENTERED
+  relative_eigengap_min: 1.0e-10
+  float_rtol: 1.0e-10
+  float_atol: 1.0e-12
+  projection_witness_first_paths_per_role_and_family: 32
+  policies: [ONLINE_INFO_MIX_W128, ONLINE_PREFIX_MIX_W128, FULL_K]
+  alarm_day_missing: -1
+  alarm_rule: GE_NEXTAFTER
+  priors: [COMMON, DEV]
+  common_prior_rule: "2*ln(H/alpha)/(H*K)"
+  dev_multipliers: [1, 4, 16, 64]
+  dev_tie_rule: EXACT_RMST_NUMERATOR_THEN_SMALLEST_MULTIPLIER
+drift:
+  tau_star_day: 1
+  reference_mahalanobis_half: 0.25
+  families:
+    F0_ISOTROPIC_RESIDUAL: null
+    F1_TAIL_RESIDUAL: [18, 19, 20, 21]
+    F2_STRUCTURED_RESIDUAL: [3, 9, 17, 21]
+    F_HEAD_RESIDUAL: [2, 3, 4, 5]
+  head_geometry_min: 0.8
+  head_max_prefix_rmst_fraction: 0.8
+  head_ni_multiplier: 1.10
+  head_tail: "0.05/3"
+profiles:
+  proposed: D6_PRIMARY_DESCRIPTIVE
+  D6_PRIMARY_DESCRIPTIVE:
+    seed_variant: 1
+    seed_plan_sha256: 725a6364032743e1461b0d36801301d9002c04aca4427b404ec358da6e36e011
+    sizes: {DEV_NULL: 1000, DEV_ALT_PER_FAMILY: 200, CAL: 10000, HOLD: 10000, ALT_NULL: 10000, ALT_PER_FAMILY: 2000}
+  D6_REDUCED_DESCRIPTIVE:
+    seed_variant: 2
+    seed_plan_sha256: 2c99f2dc30f1da34e2e8fda6c8ca27da068e5315d8e0a0d55000cbfd8979172e
+    sizes: {DEV_NULL: 1000, DEV_ALT_PER_FAMILY: 200, CAL: 4000, HOLD: 4000, ALT_NULL: 4000, ALT_PER_FAMILY: 1000}
+seed:
+  sequence: SeedSequence
+  generator: PCG64
+  stream: 32
+  root: 323601
+  domain: 0x44360001
+  roles: {DEV_NULL: 1, DEV_ALT: 2, CAL: 3, HOLD: 4, ALT_BUNDLE: 5, BOOTSTRAP: 6}
+  subdomains: {START: 1, SIGN: 2, DIRECTION: 3, RESAMPLE: 4}
+  zero_family: 0
+  families: {F0_ISOTROPIC_RESIDUAL: 1, F1_TAIL_RESIDUAL: 2, F2_STRUCTURED_RESIDUAL: 3, F_HEAD_RESIDUAL: 4}
+inference:
+  null_limit: 0.06
+  cp_tail: 0.05
+  tango_tails: [0.025, 0.05, "0.05/3"]
+  tost_margin: 0.01
+  bootstrap_replicates: 10000
+  bootstrap_interval: PERCENTILE_LINEAR_0_025_0_975
+  secondary_prefix_full_comparison: true
+diagnostics:
+  acf_lags: [1, 5, 20]
+  signed_acf_first_paths_per_null_role: 32
+  source_start_bins: 4
+  absolute_score_quantiles: [0.95, 0.99, 0.999, 1.0]
+runtime:
+  jobs: 1
+  cpu_seconds_total: 21600
+  systemd_wall_seconds: 2700
+  application_wall_seconds: 2000
+  stop_grace_seconds: 20
+  invocation_cpu_reserve_seconds: 2722
+  qualification_margin_factor: 1.30
+  memory_max_bytes: 8589934592
+  qualification_memory_headroom_min_fraction: 0.20
+  staging_free_min_bytes: 2147483648
+  max_file_bytes_exclusive: 52428800
+  partition_rows_max: 1000
+  scan_batch_rows_max: 128
+  environment:
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_CBWR: COMPATIBLE
+    PYTHONHASHSEED: "42"
+    MPLBACKEND: Agg

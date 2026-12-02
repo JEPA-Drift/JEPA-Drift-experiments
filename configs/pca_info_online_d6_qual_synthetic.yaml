@@ -1,0 +1,122 @@
+schema_version: pca_info_online/d6/1
+status: A2_SYNTHETIC_QUALIFICATION_DRAFT
+authorization: null
+design_id: null
+base_git: 519eaf5f3e229e0ca02e951955e58c804571f10d
+scope:
+  dataset: d3_239
+  N: 239
+  fit_count: 1
+  application: RESIDUAL
+  eligible_pc: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+  excluded_pc: [1]
+  confirmatory: false
+  scientific_status: SYNTHETIC_QUALIFICATION_NOT_EVIDENCE
+  conditioning: FIT_CONDITIONAL_PANEL_CONDITIONAL
+  calendar_reading: CALENDAR_TRANSPORT_DESCRIPTIVE
+qualification:
+  panel: SYNTHETIC_FIXTURE
+  purpose: RUNTIME_GO_QUALIFICATION_ONLY
+  fixture:
+    recipe: pca_info_online/d6/synthetic-fixture/1
+    rows: 5100
+    calendar_anchors:
+      - [0, "2000-01-04"]
+      - [1255, "2004-12-31"]
+      - [4024, "2015-12-31"]
+      - [4025, "2016-01-04"]
+      - [5030, "2019-12-31"]
+      - [5031, "2020-01-02"]
+      - [5099, "2020-04-30"]
+    assets_prefix: SYN
+    returns: GAUSSIAN_DIAGONAL_GEOMETRIC_VOL
+    vol_first: 0.02
+    vol_last: 0.005
+    entropy: [32, 323699, 0x46360001]
+monitor:
+  H: 250
+  K: 20
+  alpha: 0.05
+  W: 128
+  gamma_M: 504
+  center: 0.0
+  reference_covariance: LEDOIT_WOLF_CENTERED
+  fit_covariance: LEDOIT_WOLF_CENTERED
+  relative_eigengap_min: 1.0e-10
+  float_rtol: 1.0e-10
+  float_atol: 1.0e-12
+  projection_witness_first_paths_per_role_and_family: 32
+  policies: [ONLINE_INFO_MIX_W128, ONLINE_PREFIX_MIX_W128, FULL_K]
+  alarm_day_missing: -1
+  alarm_rule: GE_NEXTAFTER
+  priors: [COMMON, DEV]
+  common_prior_rule: "2*ln(H/alpha)/(H*K)"
+  dev_multipliers: [1, 4, 16, 64]
+  dev_tie_rule: EXACT_RMST_NUMERATOR_THEN_SMALLEST_MULTIPLIER
+drift:
+  tau_star_day: 1
+  reference_mahalanobis_half: 0.25
+  families:
+    F0_ISOTROPIC_RESIDUAL: null
+    F1_TAIL_RESIDUAL: [18, 19, 20, 21]
+    F2_STRUCTURED_RESIDUAL: [3, 9, 17, 21]
+    F_HEAD_RESIDUAL: [2, 3, 4, 5]
+  head_geometry_min: 0.8
+  head_max_prefix_rmst_fraction: 0.8
+  head_ni_multiplier: 1.10
+  head_tail: "0.05/3"
+profiles:
+  qual-smoke:
+    seed_variant: 1
+    seed_plan_sha256: null
+    last_phase: FINAL
+    sizes: {DEV_NULL: 200, DEV_ALT_PER_FAMILY: 40, CAL: 200, HOLD: 200, ALT_NULL: 200, ALT_PER_FAMILY: 40}
+  qual-cal10k:
+    seed_variant: 2
+    seed_plan_sha256: null
+    last_phase: CAL
+    sizes: {DEV_NULL: 200, DEV_ALT_PER_FAMILY: 40, CAL: 10000, HOLD: 200, ALT_NULL: 200, ALT_PER_FAMILY: 40}
+seed:
+  sequence: SeedSequence
+  generator: PCG64
+  stream: 32
+  root: 323699
+  domain: 0x51360001
+  roles: {DEV_NULL: 1, DEV_ALT: 2, CAL: 3, HOLD: 4, ALT_BUNDLE: 5, BOOTSTRAP: 6}
+  subdomains: {START: 1, SIGN: 2, DIRECTION: 3, RESAMPLE: 4}
+  zero_family: 0
+  families: {F0_ISOTROPIC_RESIDUAL: 1, F1_TAIL_RESIDUAL: 2, F2_STRUCTURED_RESIDUAL: 3, F_HEAD_RESIDUAL: 4}
+inference:
+  null_limit: 0.06
+  cp_tail: 0.05
+  tango_tails: [0.025, 0.05, "0.05/3"]
+  tost_margin: 0.01
+  bootstrap_replicates: 200
+  bootstrap_interval: PERCENTILE_LINEAR_0_025_0_975
+  secondary_prefix_full_comparison: true
+diagnostics:
+  acf_lags: [1, 5, 20]
+  signed_acf_first_paths_per_null_role: 32
+  source_start_bins: 4
+  absolute_score_quantiles: [0.95, 0.99, 0.999, 1.0]
+runtime:
+  jobs: 1
+  cpu_seconds_total: 21600
+  systemd_wall_seconds: 2700
+  application_wall_seconds: 2000
+  stop_grace_seconds: 20
+  invocation_cpu_reserve_seconds: 2722
+  qualification_margin_factor: 1.30
+  memory_max_bytes: 8589934592
+  qualification_memory_headroom_min_fraction: 0.20
+  staging_free_min_bytes: 2147483648
+  max_file_bytes_exclusive: 52428800
+  partition_rows_max: 1000
+  scan_batch_rows_max: 128
+  environment:
+    OMP_NUM_THREADS: "1"
+    MKL_NUM_THREADS: "1"
+    OPENBLAS_NUM_THREADS: "1"
+    MKL_CBWR: COMPATIBLE
+    PYTHONHASHSEED: "42"
+    MPLBACKEND: Agg
