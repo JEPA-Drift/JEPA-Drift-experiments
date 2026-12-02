@@ -5,36 +5,61 @@ set -euo pipefail
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
+ZERO=0000000000000000000000000000000000000000
+BLOCKED_PATHS=("data/raw/eurofidai" "data/derived/d4_eurofidai")
+
+tmp=$(mktemp) || { echo "pre-push: cannot create a temporary file." >&2; exit 1; }
+trap 'rm -f "$tmp"' EXIT
+
+# Commits the target remote does not have yet. When the range cannot be computed, fall back to
+# the whole local history of the pushed tip: an unread range is never an empty range.
+commits_to_check() {
+    local local_sha=$1 remote_sha=$2 remote_name=$3
+    if [ "$remote_sha" != "$ZERO" ]; then
+        git rev-list "$remote_sha..$local_sha" 2>/dev/null && return 0
+    else
+        git rev-list "$local_sha" --not --remotes="$remote_name" 2>/dev/null && return 0
+    fi
+    git rev-list "$local_sha" 2>/dev/null
+}
+
+# NUL-delimited paths touched by one commit, root and merge commits included. When the diff cannot
+# be read, fall back to the whole tree of the commit rather than to an empty list.
+paths_of_commit() {
+    git diff-tree --no-commit-id --name-only -r -m --root -z "$1" 2>/dev/null ||
+        git ls-tree -r --name-only -z "$1" 2>/dev/null
+}
+
+remote_name=${1:-}
+
 # Read stdin: lines of "local_ref local_sha remote_ref remote_sha"
 while read -r local_ref local_sha remote_ref remote_sha; do
-    # Determine the range of commits being pushed
-    if [ "$local_sha" = "0000000000000000000000000000000000000000" ]; then
-        # Branch deletion, nothing to check
+    if [ "$local_sha" = "$ZERO" ]; then
         continue
     fi
-    if [ "$remote_sha" = "0000000000000000000000000000000000000000" ]; then
-        # New branch: check all commits on the local branch not on any remote
-        range=$(git rev-list "$local_sha" --not --remotes 2>/dev/null || git rev-list "$local_sha")
-    else
-        range=$(git rev-list "${remote_sha}..${local_sha}" 2>/dev/null || true)
-        if [ -z "$range" ]; then
-            continue
-        fi
+    if ! range=$(commits_to_check "$local_sha" "$remote_sha" "$remote_name"); then
+        echo "pre-push: cannot enumerate the commits of '$local_ref'; push aborted." >&2
+        exit 1
+    fi
+    if [ -z "$range" ]; then
+        continue
     fi
 
-    # Check each commit in the range for blocked paths
     for commit in $range; do
-        while IFS= read -r file; do
-            [ -z "$file" ] && continue
-            case "$file" in
-                data/raw/eurofidai/*|data/derived/d4_eurofidai/*)
+        if ! paths_of_commit "$commit" >"$tmp"; then
+            echo "pre-push: cannot read the paths of commit $commit; push aborted." >&2
+            exit 1
+        fi
+        while IFS= read -r -d '' file; do
+            for blocked in "${BLOCKED_PATHS[@]}"; do
+                if [[ "$file" == "$blocked"/* ]]; then
                     echo "BLOCKED: push contains '$file' under a protected EUROFIDAI path." >&2
                     echo "EUROFIDAI data must never be committed, logged or pushed." >&2
                     echo "Remove the file from the push range and try again." >&2
                     exit 1
-                    ;;
-            esac
-        done < <(git diff-tree --no-commit-id --name-only -r "$commit" 2>/dev/null || true)
+                fi
+            done
+        done <"$tmp"
     done
 done
 

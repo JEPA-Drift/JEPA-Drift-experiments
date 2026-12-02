@@ -153,7 +153,7 @@ done
 
 ### 4. Clôture et Intégration (`CLAUDE.md`)
 
-Avant toute intégration sur `main` depuis un worktree `stream-[XX]`, vérifie l'état distant : un commit ordinaire sur `main` n'est accepté que si `refs/remotes/origin/main` existe, est valide et est un ancêtre de `HEAD` (garde de `tools/pre-commit`, sans accès réseau ni mutation Git). Lance donc `git fetch origin` avant tout commit ordinaire sur `main` ; une branche `stream-[XX]` ou un `HEAD` détaché ne sont pas concernés.
+Avant toute intégration sur `main` depuis un worktree `stream-[XX]`, vérifie l'état distant : un commit ordinaire sur `main` n'est accepté que si `refs/remotes/origin/main` existe, est valide et est un ancêtre de `HEAD` (garde de `tools/pre-commit`, sans accès réseau ni mutation Git ; son diagnostic renvoie à l'inspection de l'état Git avant de choisir entre fast-forward et rebase). Synchronise `origin/main` en début de session, après chaque intégration de stream et dès qu'un doute existe sur sa fraîcheur ; aucun `git fetch` n'est exigé avant chaque commit. Une branche `stream-[XX]` ou un `HEAD` détaché ne sont pas concernés.
 
 1. Confirme l'extinction du processus : `kill -0 "$(cat .claude.pid)" 2>/dev/null` doit échouer.
 2. Vérifie l'absence de verrous Git résiduels :

@@ -95,13 +95,18 @@ directory, so every worktree shares the same scripts.
   invalid, or is not an ancestor of `HEAD`. It reads the local remote-tracking ref only — no fetch,
   no network access, no Git mutation — so it is only as fresh as the last `git fetch origin`.
   `stream-*` branches and a detached `HEAD` are unaffected.
-- Blocks any file under `data/raw/eurofidai/` or `data/derived/d4_eurofidai/`.
+- Blocks any file under `data/raw/eurofidai/` or `data/derived/d4_eurofidai/`. Paths are read
+  NUL-delimited, so a name carrying accents, quotes or backslashes cannot escape the check.
 - Runs no test suite: `make check` stays a manual qualification gate.
 
 ### pre-push (`tools/pre-push`)
 
 - Blocks any push whose commit range contains a file under `data/raw/eurofidai/` or
-  `data/derived/d4_eurofidai/`.
+  `data/derived/d4_eurofidai/`. Paths are read NUL-delimited; root commits and merge commits are
+  covered, and the range is the set of commits the target remote lacks.
+- A range that cannot be computed falls back to the whole local history of the pushed tip, and a
+  diff that cannot be read falls back to the full tree of the commit; an unverified range is never
+  treated as an empty one, and an unreadable commit aborts the push.
 
 Neither hook enforces a file-size limit; GitHub's own limits apply as-is.
 

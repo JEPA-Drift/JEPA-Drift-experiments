@@ -15,7 +15,7 @@ if [ "$branch" = "main" ]; then
         exit 1
     fi
     if ! git merge-base --is-ancestor refs/remotes/origin/main HEAD; then
-        echo "pre-commit: main is behind or diverged from origin/main; run 'git fetch origin' then rebase main onto origin/main." >&2
+        echo "pre-commit: main is behind or diverged from origin/main; inspect the state first (git status -sb, git log --oneline HEAD..origin/main), then fast-forward or rebase main onto origin/main." >&2
         exit 1
     fi
 fi
@@ -23,13 +23,16 @@ fi
 # --- Block eurofidai paths ---
 BLOCKED_PATHS=("data/raw/eurofidai" "data/derived/d4_eurofidai")
 
-staged_files=$(git diff --cached --name-only --diff-filter=ACMR)
-if [ -z "$staged_files" ]; then
-    exit 0
+tmp=$(mktemp) || { echo "pre-commit: cannot create a temporary file." >&2; exit 1; }
+trap 'rm -f "$tmp"' EXIT
+
+if ! git diff --cached --name-only --diff-filter=ACMR -z >"$tmp"; then
+    echo "pre-commit: cannot list the staged paths; commit aborted." >&2
+    exit 1
 fi
 
 violations=0
-while IFS= read -r file; do
+while IFS= read -r -d '' file; do
     [ -z "$file" ] && continue
     # Check blocked paths
     for blocked in "${BLOCKED_PATHS[@]}"; do
@@ -39,7 +42,7 @@ while IFS= read -r file; do
             violations=$((violations + 1))
         fi
     done
-done <<< "$staged_files"
+done <"$tmp"
 
 if [ "$violations" -gt 0 ]; then
     echo "" >&2
