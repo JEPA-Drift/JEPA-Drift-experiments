@@ -12,7 +12,9 @@ import pytest
 
 
 MODULE_NAME = "logs/stream-32-t7-p1-p4/t7-p1-p4-supervisor.py"
-SOURCE = Path(__file__).resolve().parents[1] / MODULE_NAME
+REPOSITORY = Path(__file__).resolve().parents[1]
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "stream32_t7_p1_p4"
+SOURCE = FIXTURES / "t7-p1-p4-supervisor.py"
 BINDING = hashlib.sha256(b"stream-32-t7-p1-p4 qualification binding").hexdigest()
 OTHER_BINDING = hashlib.sha256(b"foreign binding").hexdigest()
 TOKEN = "0123456789abcdef0123456789abcdef"
@@ -50,10 +52,11 @@ def _approval(receipt):
 
 
 def _load_supervisor():
-    assert SOURCE.is_file(), f"A2 runtime supervisor entry point is absent: {MODULE_NAME}"
+    assert SOURCE.is_file(), f"stream-32 supervisor fixture is absent: {SOURCE.name}"
     spec = importlib.util.spec_from_file_location("t7_p1_p4_supervisor_fixture", SOURCE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    module.ROOT = REPOSITORY
     return module
 
 
