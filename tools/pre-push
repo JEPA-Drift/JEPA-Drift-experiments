@@ -11,14 +11,13 @@ BLOCKED_PATHS=("data/raw/eurofidai" "data/derived/d4_eurofidai")
 tmp=$(mktemp) || { echo "pre-push: cannot create a temporary file." >&2; exit 1; }
 trap 'rm -f "$tmp"' EXIT
 
-# Commits the target remote does not have yet. When the range cannot be computed, fall back to
-# the whole local history of the pushed tip: an unread range is never an empty range.
+# Commits to inspect: what an existing remote ref lacks; for a new remote ref, or when the range
+# cannot be computed, the whole local history reachable from the pushed tip. Local tracking refs are
+# never used as an exclusion: they can be stale, for instance after a remote URL change.
 commits_to_check() {
-    local local_sha=$1 remote_sha=$2 remote_name=$3
+    local local_sha=$1 remote_sha=$2
     if [ "$remote_sha" != "$ZERO" ]; then
         git rev-list "$remote_sha..$local_sha" 2>/dev/null && return 0
-    else
-        git rev-list "$local_sha" --not --remotes="$remote_name" 2>/dev/null && return 0
     fi
     git rev-list "$local_sha" 2>/dev/null
 }
@@ -30,14 +29,12 @@ paths_of_commit() {
         git ls-tree -r --name-only -z "$1" 2>/dev/null
 }
 
-remote_name=${1:-}
-
 # Read stdin: lines of "local_ref local_sha remote_ref remote_sha"
 while read -r local_ref local_sha remote_ref remote_sha; do
     if [ "$local_sha" = "$ZERO" ]; then
         continue
     fi
-    if ! range=$(commits_to_check "$local_sha" "$remote_sha" "$remote_name"); then
+    if ! range=$(commits_to_check "$local_sha" "$remote_sha"); then
         echo "pre-push: cannot enumerate the commits of '$local_ref'; push aborted." >&2
         exit 1
     fi

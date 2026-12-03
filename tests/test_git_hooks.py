@@ -272,6 +272,22 @@ def test_prepush_checks_local_history_when_the_remote_tip_is_unknown(tmp_path):
     assert PROTECTED_DIAGNOSTIC in result.stdout + result.stderr
 
 
+def test_prepush_ignores_stale_tracking_refs_after_a_remote_url_change(tmp_path):
+    _, _, work = _sandbox(tmp_path)
+    elsewhere = tmp_path / "elsewhere.git"
+    _git(tmp_path, "init", "-q", "--bare", "--initial-branch=main", str(elsewhere))
+    _write(work, "data/raw/eurofidai/secret.bin")
+    _stage_all(work)
+    assert _commit(work, no_verify=True).returncode == 0
+    assert _git(work, "push", "-q", "--no-verify", "origin", "main", check=False).returncode == 0
+    _git(work, "fetch", "-q", "origin")
+    _git(work, "remote", "set-url", "origin", str(elsewhere))
+    result = _push(work, "main")
+    assert result.returncode != 0
+    assert PROTECTED_DIAGNOSTIC in result.stdout + result.stderr
+    assert _git(elsewhere, "rev-parse", "--verify", "-q", "refs/heads/main", check=False).returncode != 0
+
+
 def test_prepush_aborts_when_commit_paths_cannot_be_read(tmp_path):
     _, _, work = _sandbox(tmp_path)
     _write(work, "ordinary.txt")

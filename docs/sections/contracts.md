@@ -103,7 +103,9 @@ directory, so every worktree shares the same scripts.
 
 - Blocks any push whose commit range contains a file under `data/raw/eurofidai/` or
   `data/derived/d4_eurofidai/`. Paths are read NUL-delimited; root commits and merge commits are
-  covered, and the range is the set of commits the target remote lacks.
+  covered. The range is what the target remote ref lacks, or the whole local history reachable from
+  the pushed tip when that ref does not exist yet: local tracking refs are never used as an
+  exclusion, since a stale tracking ref (remote URL change) would hide publishable commits.
 - A range that cannot be computed falls back to the whole local history of the pushed tip, and a
   diff that cannot be read falls back to the full tree of the commit; an unverified range is never
   treated as an empty one, and an unreadable commit aborts the push.
