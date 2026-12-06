@@ -1,0 +1,13 @@
+execution_mode: SYNTHETIC_QUALIFICATION
+authorization_sha256: 0b763029b848221bd4a43ff8be9f4309c6565ba63122a0744adfd1c2efa124b2
+fixture_authentication_sha256: a35e3059090918a2c7648fdc4da2a9ea1bb9c939ddaa127223a0bc3f4e7cead5
+fixture_manifest_sha256: 3ad5804297388555331b1080c8841c65ecb3bbf4c6953d0e98f0211b4081c0c4
+backend_id: 0b751243441afe8a1704f23aff49441c38b05f2e2d71d60169f64d7c0a44f169
+geometry: {n: 239, k: 20, h: 250, w: 128, gamma_m: 504, row_cut: 5031, date_cut: "2020-01-01"}
+physical_spans: [[1821, 2571], [3275, 4025], [4090, 5031]]
+catalogue_backend: SEALED_FIT2_SYNTHETIC_WITNESSES
+bridge_status: AVAILABLE_FIXTURE
+t10_unavailable_allowed: true
+delivery_without_t15: false
+q7: "OFF"
+r3: "OFF"

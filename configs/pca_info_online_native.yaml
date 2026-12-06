@@ -1,0 +1,200 @@
+schema: stream-32-native-production-config-v1
+authorization: null
+execution_mode: NATIVE_REAL_OBSERVATIONAL
+native_pre2020_go: NOT_GRANTED
+contracts:
+  base_git: "059a571d416f4f5f2780767e8f7b4da5ca30dc16"
+  launch_sha256: "5d3fc2a67752e7c0707b3971349e26e38fd247739df4504264e443c526e38b51"
+  spec_sha256: "7e96313f459a7dc33ccd48f851692535503f13211cedf93a61a93cdd0e734599"
+  plan_sha256: "535464f892f77a71cf17c491f123cdb618096503447f3bcc78cb754f6ef85434"
+  accepted_bounded_design_id: "199d2bef78ee8f67925edc862c9ab0dc3dbd0e1bbba66c6e12447c5b6e99a844"
+  accepted_bounded_seal_sha256: "dceda3ece581ca5cf88c2f1238e93981fc1e3ab4e0e5b7208c454de777c7f684"
+geometry:
+  n: 239
+  k: 20
+  pc_inclusive: [2, 21]
+  h: 250
+  w: 128
+  gamma_m: 504
+  alpha_ref: 0.05
+  s2: 0.0034068772765664954
+  physical_spans: [[1821, 2571], [3275, 4025], [4090, 5031]]
+  source_row_exclusive: 5031
+  source_date_exclusive: "2020-01-01"
+  reference_span: [4090, 5031]
+  embargo_2018: [4528, 4593]
+  eval_b: [4593, 5031]
+source:
+  snapshot: D3_239_CANONICAL
+  panel: data/derived/d3_239/ret_wide.npy
+  dates: data/derived/d3_239/dates.npy
+  assets: data/derived/d3_239/assets.json
+  splits: data/derived/d3_239/splits.yaml
+  attestation: logs/stream-32-native/a2/b11-qualification.cAcrc8AQ/source-attestation/span-attestation.json
+  attestation_sha256: "0240b367d7c39a15e24c14fd951c2ec28f6d265ad40b1a60cb39c6122e16d8c0"
+  span_attestation_seal_sha256: "8f3baba59dccabae92789eadb1365528dc576cdffd81dec662e5733a1e7ad871"
+  protocol: 32-native-hash-only-v1
+  authorization_scope: HASH_ONLY_PRE2020_PREVIOUSLY_SEALED
+  npy_shape: [6738, 239]
+  npy_dtype: "<f8"
+  npy_order: F
+  npy_header_bytes: 128
+  header_sha256: "b912ded578d5347fe8c7eeb345be7f100ac4bc36d8b9eebf01e4fcefbce3e83d"
+  calendar_prefix_sha256: "183975a0c2e99bc8c9286f7a33c5574fe39393156f3ca14ab66c7b8552e7c653"
+  assets_order_sha256: "15fd5f1210876ee1952b10b15bf7eae965bea48da2a03811765207969b9bfee5"
+  splits_sha256: "3f3a65babba2f2cdf11172ab1d9b0665f8559bab05dbb652ae7dd364240d4bd8"
+  value_bytes: 4667192
+  pread_calls: 717
+  role_sha256:
+    FIT_OLD: "4d5577ccd742f1318675281b6b9d2648689b42fe31bcb6e223d13e02f80b07bf"
+    FIT_NATIVE: "8f3c924d4d74cbe7716fdd127043f2be8651446e660bf146ace4dba2f35a630d"
+    HISTORICAL_CAL: "e63010ca226622e1da14596b512467f79455e06fcd140cfa1251be338cadee53"
+    HISTORICAL_HOLD: "1628d470861227c092159ba761def21ca75a63998c441ffc5d87d34b15fd1d3e"
+    HISTORICAL_ALT_BUNDLE: "488344bdc796b338fb8bca27c2d71afaa77c8e316cf60bf8cc44e3baad20a925"
+    A_LONG: "663da80c1923e7822934bdcfe1cdef6eeaef84e1f91afabe77b6e7add67156c6"
+    CAL_NATIVE: "6cebe845cd59051e2285bb911a8167893cb6b17e7ce17ce43abadefcf30e0d6a"
+    EMBARGO_2018: "1002d2735f048faa87796b118ab3ecbd1f6806af1b6ac5d6d37ab969e71c7d8a"
+    EVAL_PRE2020: "7e886141d548e87b10c671ef2b358905f06250064b976417952fd771498b89d3"
+    REFERENCE_SPAN: "cc02b914abd9637e390ee0a62f73f31b5f0805af6bf5f19a7774ac5212abffbb"
+calendar:
+  interval_convention: ZERO_BASED_HALF_OPEN
+  roles:
+    FIT_OLD: {span: [1821, 2571], first: "2007-04-03", last: "2010-03-24"}
+    FIT_NATIVE: {span: [3275, 4025], first: "2013-01-10", last: "2015-12-31"}
+    HISTORICAL_CAL: {span: [3366, 3766], first: "2013-05-22", last: "2014-12-19", windows_h250: 151}
+    EMBARGO_2016: {span: [4025, 4090], days: 65}
+    HISTORICAL_HOLD: {span: [4090, 4490], first: "2016-04-07", last: "2017-11-03", windows_h250: 151}
+    HISTORICAL_ALT_BUNDLE: {span: [4555, 4955], first: "2018-02-09", last: "2019-09-12", windows_h250: 151}
+    A_LONG: {span: [4090, 5031], first: "2016-04-07", last: "2019-12-31", windows_h250: 692}
+    CAL_NATIVE: {span: [4090, 4528], first: "2016-04-07", last: "2017-12-29", windows_h250: 189}
+    EMBARGO_2018: {span: [4528, 4593], first: "2018-01-02", last: "2018-04-05", days: 65}
+    EVAL_PRE2020: {span: [4593, 5031], first: "2018-04-06", last: "2019-12-31", windows_h250: 189}
+    REFERENCE_SPAN: {span: [4090, 5031], first: "2016-04-07", last: "2019-12-31"}
+  epoch_boundaries:
+    A_LONG: [4090, 4340, 4590, 4840, 5031]
+    EVAL_PRE2020: [4593, 4843, 5031]
+  remainder_days: {A_LONG: 191, EVAL_PRE2020: 188}
+  distinct_h250_windows_with_calibration: {A: 843, B: 378, total: 1221}
+  reused_a_windows: 302
+fits:
+  A:
+    kind: A_OLD_ZERO_CENTER
+    role: FIT_OLD
+    covariance: LEDOIT_WOLF_CENTERED_FIT
+    projection: X_AT_W
+    monitoring_center: ZERO
+  B:
+    kind: B_NATIVE_FIT_MEAN
+    role: FIT_NATIVE
+    covariance: LEDOIT_WOLF_CENTERED_FIT
+    projection: X_MINUS_FROZEN_FIT_MEAN_AT_W
+    monitoring_center: FROZEN_FIT_MEAN
+  orientation: D6_HISTORICAL
+  covariance_requirement: SPD
+  first_eigenvalues_checked: 22
+  min_relative_eigen_gap: 1.0e-10
+  identity_rule: SHA256_SOURCE_ROLE_FIT_CENTER_WEIGHTS
+calibration:
+  A: {role: HISTORICAL_CAL, reading: BRIDGE_NATIVE_THRESH, n: 151, r: 6}
+  B: {role: CAL_NATIVE, reading: NATIVE_FROZEN_REFERENCE, n: 189, r: 8}
+  rank_rule: "r=(n+1)//20-1;b=sort(maxima)[n-r-1];h=nextafter(b,+inf)"
+  exceedance_rule: GREATER_THAN_OR_EQUAL
+  identity_rule: SHA256_FIT_ROLE_COLD_MAXIMA_RANK_RECORDS
+policies: [ONLINE_INFO_MIX_W128, ONLINE_PREFIX_MIX_W128, FULL_K]
+readings: [BRIDGE_D6_THRESH, BRIDGE_NATIVE_THRESH, NATIVE_FROZEN_REFERENCE]
+bridge:
+  expected_status: BRIDGE_EXPECTED_ATTESTABLE
+  decision_before: REFERENCE_BUILD
+  insufficient_evidence_status: BRIDGE_UNAVAILABLE
+  integrity_failure: C9_STOP
+  unavailable_action: CONTINUE_PRIMARY_B
+  thresholds_hex:
+    ONLINE_INFO_MIX_W128: "0x1.47f6522ab5145p-5"
+    ONLINE_PREFIX_MIX_W128: "0x1.d9e08197e9212p-6"
+    FULL_K: "0x1.14402d44a62dfp-5"
+replay:
+  reset: COLD_PER_WINDOW_AND_EPOCH
+  mask_information: STRICTLY_PREVIOUS_DAYS
+  selector_first_axis: PC2
+  tie_rule: STABLE_AXIS_ORDER_SMALLEST_DIMENSION
+  first_hit_rule: GREATER_THAN_OR_EQUAL
+  first_hit_absent: -1
+  alarms_per_epoch: 1
+  shadow_after_alarm: true
+  remainder_padding: false
+  remainder_prior: H250
+  bridge_score_identity: SHARED_BETWEEN_BOTH_THRESHOLD_READINGS
+reference_requirement: REQUIRED_FOR_BENCHMARK
+primary: [QP_B_T15, NATIVE_FROZEN_REFERENCE]
+backend_id: "0b751243441afe8a1704f23aff49441c38b05f2e2d71d60169f64d7c0a44f169"
+qp:
+  backend: QP_SYSBREAK_COMPAT_BLOCKWISE_MC_CRITICALS
+  package_version: "1.1.0.9003"
+  combined_seal_sha256: "e73db23b7fdb92c974b70f7f802074d0d53dedbe6d928a37b0534ced2cc3a805"
+  critical_table_sha256: "d195f8e01a45bf5fa3fc9e7d9ff4298d85c9a6639dd802c35af261f036b989f3"
+  critical_literal_sha256: "8c60077a7714ffe65e640508c39091dfaecb7a7eb89e33fc0123af76e89cc814"
+  critical_domain_status: ATTESTED_MC_CRITICALS
+  critical_domain: DISCRETE_T941_GAUSSIAN_CONSERVATIVE
+  critical_column_1_based: 2
+  inactive_columns_1_based: [1, 3, 4]
+  t: 941
+  q: 20
+  m: 5
+  formula: "cbind(z01,z02,z03,z04,z05,z06,z07,z08,z09,z10,z11,z12,z13,z14,z15,z16,z17,z18,z19,z20) ~ 1"
+  coef_breaks: all
+  brv: false
+  robust: hac
+  prewhit: false
+  hetq: false
+  restart: none
+  test_level: 0.05
+  ci_level: 0.95
+  verbose: false
+  hac: ANDREWS_QUADRATIC_SPECTRAL_VERSION_PINNED
+  t15: {trim: 0.15, h: 141}
+  t10: {trim: 0.10, h: 94}
+  t10_unavailable_allowed: true
+  guard: R2.1
+  onset_index_rule: "4090+backend_end_old_regime_index"
+  dating_input: B_FULL_20_AXIS_REFERENCE_PROJECTION_ONLY
+l1:
+  source: logs/stream-32-native/a0/spy-turns.csv
+  sha256: "81be7bfb71535e6fd95b92fe50baa484748a16e7279898c6568f3c4774ea0f1d"
+  protocol: SEALED_HISTORICAL_DATE_ONLY_LOOKAHEAD_TO_2025
+  onsets: [4710, 4775]
+date_sensitivity: [LOCAL_PLUS_MINUS_20, MODEL_INTERVAL_IF_QUALIFIED]
+association:
+  horizon: 60
+  last_day_rule: MIN_ONSET_PLUS_59_NEXT_ONSET_MINUS_1_EPOCH_END_REPLAY_END
+  pairing: ONE_TO_ONE_FIRST_OPERATIONAL_ALARM
+  common_h60_cohort: INTERSECTION_OVER_ALL_ONE_EVENT_SCENARIOS
+  pretrigger_loss_h60: 60
+  quiet_buffer_before: 20
+  quiet_buffer_after: 20
+  missing_or_descriptive_model_interval: NA
+delivery_without_t15: false
+mode: DESCRIPTIVE_ONLY
+native_assumptions_status: NOT_ESTABLISHED
+r3: "OFF"
+q7: "OFF"
+gates:
+  order: [SOURCE_VERIFY, FIT, CAL, REFERENCE_BUILD, REFERENCE_SEAL, PRE_EVAL, BRIDGE_REPLAY, PRIMARY_REPLAY, L0_SEAL, ASSOCIATIONS, FINAL_AUDIT, ATOMIC_PUBLICATION]
+  pre_eval_writer: INDEPENDENT_AUDITOR
+  pre_eval_storage: OUTSIDE_PRODUCER_WRITABLE_MOUNTS
+  pre_eval_pin: TRUSTED_CONTROLLER
+  score_lineage: PRE_EVAL_DIGEST_AND_SEALED_FIT_CALIBRATION_SOURCE
+  l0_before_associations: true
+  publication: ATOMIC_NEW_PRIVATE_DIRECTORY_NO_REPLACE
+  resume_checkpoints: [REFERENCE_SEAL, FINAL_AUDIT]
+outputs:
+  schema_provider: experiments/native_reference_qp.py
+  schema_sets: [_NATIVE_CSV_SCHEMAS, _REFERENCE_CSV_SCHEMAS]
+  schema_contract: R7_Q8
+  export_writer: save_fair_csv
+  csv_sha256_required: true
+  detailed_visibility: LOCAL_PRIVATE_ONLY
+  scores_distribution_rights: NOT_ESTABLISHED
+  public_raw_data: false
+  public_fit_state: false
+  fpr_claim: DESCRIPTIVE_NO_FPR_CLAIM
+  post2020_status: POST2020_BLOCKED

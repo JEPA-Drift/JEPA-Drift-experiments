@@ -1,0 +1,20 @@
+{
+  "backend_id": "0b751243441afe8a1704f23aff49441c38b05f2e2d71d60169f64d7c0a44f169",
+  "base_git": "059a571d416f4f5f2780767e8f7b4da5ca30dc16",
+  "branch": "stream-32-native",
+  "config_sha256": "3c5455d15fa2d193441db1762ca1d9b8c0ee69843c22dd9fcbd3eabadb7b3501",
+  "decision": "GRANTED",
+  "design_id": "1774bb08cb0a7b927b9238a4816c95f93d966ff4d42e6c84988030b11f970579",
+  "design_tag": "1774bb08cb0a",
+  "max_realizations": 1,
+  "production_argv_sha256": "77f0ee8545843b232cfbb88a0e9ec4180c58687ba746061f1c65eb328a8424d4",
+  "production_contract_sha256": "bdf0a5d7c50c38034af83d392138ca87773c65cb4182b47594088d07596caa8d",
+  "production_intent_sha256": "71e2574230b063239faa8f1709daff4e418c14c46b753750795e74ebae7b9d2b",
+  "qualification_seal_sha256": "df46ac06a1691434ebad43381b556cf71067803f502fa0609f63c03a25eebc8a",
+  "researcher_signature": "JEPA-Drift Lead Researcher",
+  "signed_at_utc": "2026-12-05T21:28Z",
+  "stage": "NATIVE_PRE2020_GO",
+  "state": "SIGNED",
+  "stream": "32-native",
+  "worktree": "/home/m53/JEPA-stream-32-native"
+}

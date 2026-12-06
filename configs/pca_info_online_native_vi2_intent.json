@@ -1,0 +1,9 @@
+{
+  "execution_mode": "SYNTHETIC_QUALIFICATION",
+  "config": "configs/pca_info_online_native_vi2_fixture.yaml",
+  "fixture": "logs/stream-32-native/vi2-fixture-20261205",
+  "publication": "output/qualification",
+  "staging": "staging",
+  "resume_boundaries": ["REFERENCE_SEAL", "FINAL_AUDIT"],
+  "maximum_resumes": 2
+}
