@@ -275,7 +275,10 @@ main() {
     case "$command" in
         qualify-production)
             [[ $# == 4 && $1 == --config && $3 == --intent ]] || { refuse_arguments; return 2; }
-            verify_tree || return 78
+            if ! verify_tree; then
+                printf '%s\n' 'VI2_AUTHORITY_REFUSED: signed qualification checkout required' >&2
+                return 78
+            fi
             if [[ ${VI2_PHASE-} == continuous || ${VI2_PHASE-} == resume ]]; then
                 exec /usr/bin/bwrap --die-with-parent --ro-bind / / \
                     --ro-bind "$root/tools/ops/run_stream32_native_vi2_qualified.sh" "$root/tools/ops/run_stream32_native.sh" \

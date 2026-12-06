@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import shutil
 import subprocess
 from types import SimpleNamespace
 
@@ -18,6 +19,20 @@ def test_vi2_native_configuration_refused_before_admission():
     result = subprocess.run(command, capture_output=True, text=True, timeout=5, check=False)
     assert result.returncode == 78
     assert "VI2_AUTHORITY_REFUSED" in result.stderr
+
+
+def test_vi2_fixture_refused_outside_signed_checkout(tmp_path):
+    launcher = tmp_path / "tools/ops/run_stream32_native.sh"
+    launcher.parent.mkdir(parents=True)
+    shutil.copyfile(ROOT / "tools/ops/run_stream32_native.sh", launcher)
+    result = subprocess.run([
+        "/usr/bin/bash", str(launcher), "qualify-production",
+        "--config", "configs/pca_info_online_native_vi2_fixture.yaml",
+        "--intent", "configs/pca_info_online_native_vi2_intent.json",
+    ], capture_output=True, text=True, timeout=5, check=False)
+    assert result.returncode == 78
+    assert "VI2_AUTHORITY_REFUSED: signed qualification checkout required" in result.stderr
+    assert set(tmp_path.iterdir()) == {tmp_path / "tools"}
 
 
 def test_vi2_checkpoint_and_auditor_pin(tmp_path):
