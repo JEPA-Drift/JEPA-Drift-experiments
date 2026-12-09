@@ -281,3 +281,13 @@ The production controller seals the source, fits, references and online replay b
 | Associations and quiet windows | `reference_detection_lags.csv`, `reference_contrasts.csv` and `reference_unmatched_alarms.csv` trace the L1 first hit and pretrigger. `reference_alarm_fractions.csv` gives the quiet counts by catalogue, role, reading, policy and variant. |
 | Publication and qualification | The signed audit records 16 terminal PASS entries, 41 files and the 26 files bound by FINAL. It also distinguishes B-12's 26 + 201 synthetic checks from the historical tests deferred to `main`. |
 | Two-stage closeout qualification | The signed amendment extends the bounded run to 26 + 225 cases, including all 201 B-12 group 2 node IDs and 24 native cases. The closeout wrap-up records the test log and extended node ID manifest hashes. Full validation on `main` remains `PENDING_POST_FAST_FORWARD`. [Wrap-up](../prompts/wrapups/wrapup-32-native.md) |
+
+## Gaussian JEPA pilot (J04)
+
+The J04 reception records the synthetic design, independent phase checks and scientific disposition. The export manifest SHA-256 is `8f2e76ce10039134f94644992005f46414223bdc98931a5d14f6655e2e817cb6`. The local J03 job receipt SHA-256 is `548765653bf0771ede5960de39d6b9c6a23fed6b4bbc334795229b4d1855569e`. [Producer](../experiments/jepa_gaussian.py) · [J04 reception](audits/jepa_gaussian_j04_reception.md) · [Export manifest](../results/jepa_gaussian/9638ae41181533d9232788a3e6239096b1a42ca8ab98c6ea97a8e3ab7254b8ba/EXPORT/manifest.json)
+
+| Quantity | Source |
+| --- | --- |
+| TRAIN and READOUT | `training_metrics.csv` and `representation_diagnostics.csv` in the sealed export contain the epoch selection, controls, rank and scale diagnostics. |
+| CAL and HOLD | `calibration.csv`, `null_checks.csv` and `null_pairs.csv` trace the frozen thresholds, false-alarm fractions, intervals and paired discordances. |
+| ALT | `alt_metrics.csv`, `alt_contrasts.csv` and `detection_curves.csv` trace detections, censoring, RMST and paired contrasts by family. With HOLD at `NULL_INCONCLUSIVE`, the ALT reading is descriptive and conditional on the single fit. |

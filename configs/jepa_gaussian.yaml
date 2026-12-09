@@ -1,0 +1,44 @@
+schema: jepa_gaussian/config/1
+roles: [REP_TRAIN, REP_VALID, READOUT_FIT, DEV_NULL, DEV_ALT, CAL, HOLD_NULL, ALT]
+families: [F0_ISOTROPIC_RESIDUAL, F1_TAIL_RESIDUAL, F2_STRUCTURED_RESIDUAL, F_HEAD_RESIDUAL]
+cells: [JEPA_ODD8_FULL, JEPA_ODD8_INFO, PCA_COMMON8_FULL, PCA_COMMON8_INFO, RANDOM_RES8_FULL, PCA_HIST20_INFO, PCA_HIST20_FULL]
+d: 8
+seeds: {root: 2026120902, fit_ids: [0], network_seed: 1}
+detector: {window: 128, s2: 0.0034068772765664954, gamma: 504, alpha: 0.05, lambda_f: 0.001}
+alt_on_null_failed: false
+pilot_budget:
+  cpu_jobs: 1
+  cpu_seconds: 26206
+  disk_bytes: 13057619
+  gpus: 0
+  ram_bytes: 2829485904
+  wall_seconds: 26318
+  profile_sha256: 0c9340d692223dafbb09d86ac87885278d4527975bf6022771a78ee53f6efaae
+recipe:
+  model: {d_model: 64, heads: 4, layers: 3, ffn: 256, d: 8, pred_hidden: 128}
+  neutralization: {factors: 1, weights: identity, lambda_f: 0.001}
+  mask: {kind: random, ratio: [0.3, 0.5], min_present: 4}
+  loss: {lambda_var: 1.0, lambda_cov: 0.04, lambda_market: 0.0, var_eps: 0.0001}
+  ema: {m0: 0.996, m1: 0.9995}
+  train: {lr: 0.001, weight_decay: 0.01, batch_days: 64, max_epochs: 200, patience: 10}
+modes:
+  pilot:
+    n: 239
+    horizon: 250
+    tau: 1
+    max_epochs: 200
+    batch_days: 64
+    patience: 10
+    masked: [72, 119]
+    days: {REP_TRAIN: 1000, REP_VALID: 500, READOUT_FIT: 1000}
+    paths: {DEV_NULL: 200, DEV_ALT: 20, CAL: 199, HOLD_NULL: 399, ALT: 50}
+  qualification:
+    n: 32
+    horizon: 32
+    tau: 1
+    max_epochs: 2
+    batch_days: 64
+    patience: 10
+    masked: [10, 16]
+    days: {REP_TRAIN: 128, REP_VALID: 64, READOUT_FIT: 128}
+    paths: {DEV_NULL: 4, DEV_ALT: 2, CAL: 8, HOLD_NULL: 8, ALT: 4}

@@ -1540,3 +1540,7 @@ T15 et T10 sont disponibles avec zéro rupture. La réception accepte le résult
 ## C-native-vi2-two-stage-closeout — qualification en deux temps (2026-12-06)
 
 L'avenant signé accepte la qualification bornée avant intégration et diffère la recette complète sur `main` avec `PENDING_POST_FAST_FORWARD`. Le temps 1 a passé 26 + 225 cas, dont les 201 cas B-12 du groupe 2 et 24 cas natifs supplémentaires. Les deux groupes enregistrent zéro échec, erreur, skip et désélection. `make prompts-check` donne 34/34. Le contrôle de diffusion reste une condition de clôture distincte. [Avenant signé](../prompts/ADDENDUM-stream-32-native-closeout-twostage-20261206.md)
+
+## C-jepa-gaussian-phase-audits — contrôles indépendants avant CAL et ALT (2026-12-09)
+
+Le lanceur opérationnel local a exécuté les contrôles indépendants avant CAL et ALT à partir des états scellés. La mission Claude en lecture seule a servi à la revue finale. Les sources scientifiques, graines, cohortes, seuils et règles de sélection d'époque sont restés ceux du GO. HOLD a donné `NULL_INCONCLUSIVE` et la lecture ALT est descriptive pour l'ajustement unique. [Réception J04](audits/jepa_gaussian_j04_reception.md)

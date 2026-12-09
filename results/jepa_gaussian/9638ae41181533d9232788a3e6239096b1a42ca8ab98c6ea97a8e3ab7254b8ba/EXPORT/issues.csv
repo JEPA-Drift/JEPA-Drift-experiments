@@ -1,0 +1,3 @@
+issue_id,phase,kind,status,reason
+HOLD:NULL_INCONCLUSIVE,HOLD,restricted,NULL_INCONCLUSIVE,NaN
+ALT:DESCRIPTIVE_ONLY,ALT,restricted,DESCRIPTIVE_ONLY,NaN

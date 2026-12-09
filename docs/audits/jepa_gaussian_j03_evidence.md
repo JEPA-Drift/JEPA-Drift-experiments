@@ -1,0 +1,133 @@
+# J03 evidence snapshot for W_C
+
+The local witness verified the SHA-256 chain and payloads, original custody files, job receipt and budget. It independently recalculated the CAL rank, GE thresholds, HOLD counts and CP bounds, paired discordances, and ALT hits, censoring, RMST, 7,000 daily curve values and paired nominal normal intervals. W_C receives this source-view extract from sealed synthetic output. Full sealed files remain outside that read-only view. No credentials, real data, signed proof text, raw observations or weights are reproduced here.
+
+- Design `9638ae41181533d9232788a3e6239096b1a42ca8ab98c6ea97a8e3ab7254b8ba`, GO SHA-256 `fb607548160f6e9b188c5fad479ca0490f90ac52b18b58e0b6549ce90336fa1b`.
+- Job receipt SHA-256 `548765653bf0771ede5960de39d6b9c6a23fed6b4bbc334795229b4d1855569e`.
+- Budget ledger SHA-256 `c7f29a78e50e25d4000d6dea759d46d86ff35f7afd01b3d77f989f621524de17`.
+- `CLOSED` | 1 session | 5519.315137 CPU s | 5547.594630 wall s | 1518727168 bytes RAM | 4845568 bytes scientific stage disk.
+- Synthetic cohorts `200 DEV_NULL + 80 DEV_ALT + 199 CAL + 399 HOLD + 200 ALT`. Verified 1,078 disjoint trajectory hashes using ordered role/family/path memberships. Distinct ALT shift hashes by family `{'F0_ISOTROPIC_RESIDUAL': 50, 'F1_TAIL_RESIDUAL': 16, 'F2_STRUCTURED_RESIDUAL': 15, 'F_HEAD_RESIDUAL': 15}`. Repeated shifts in the sparse signed families are expected.
+- PRE_CAL `PASS` SHA-256 `643751da23e4d0df017efcce089bf011143c5500a6eba3fedb0397a32714578d`. PRE_ALT `PASS / NULL_INCONCLUSIVE / DESCRIPTIVE_ONLY` SHA-256 `3e22dccd64780260221a96fb5c42a9c56bd6b34aff9f4caee5195c5cc124150d`.
+- No process restart. The consolidated synthetic suite, including scalar witness tests, was `340 passed` before J03; the witness recomputed current pilot reductions from sealed paths.
+
+## Phase seals
+
+- `TRAIN` `a143ba55a2d768621726bc9bb896e0bb3a0e6ed12b19d75579a6c1553ad9d611`
+- `READOUT` `9669c49505fef97868bbadcc67e9c316673b488726a5aa3685093c43eac2559a`
+- `DEV` `1a4d09ff700101efe14ce4ce3918fe4d6b7547d4ca67d4ec7f3cf41c34beda1f`
+- `CAL` `ff862204b1c4ea71a3d9ac3100d5deed08eb88da06ecf5306287865c9ecbefa2`
+- `HOLD` `e8f210674415ee9313787d0cdec8f068fa243b9617f8fe3f557482c674b9c31b`
+- `ALT` `46ccc949c406ece1c98c801b4e31341a55a702326b1b64970d484e7b1c462911`
+- `EXPORT` `8f2e76ce10039134f94644992005f46414223bdc98931a5d14f6655e2e817cb6`
+
+## Training and readout
+
+```json
+{"arm": "no_coupling", "checkpoint": "d7036b54afe54d9ef19f5bfb540d0166c0f5bb5fb8c98939e52afd9ce49efc7d", "controls": {"identity_coverage": {"min_train_tokens": 418, "train_assets": 239, "valid_assets": 239}, "latent": {"constant": 4.769195732940049e-05, "constant_zero": false, "gain": -0.5094884026899034, "identity": 3.892653815743504e-05, "identity_gain": 0.18379239735169906, "model": 7.199045649031177e-05, "ref_tokens": 110000, "val_tokens": 55500}, "observation_ridge": {"center_mse": 1.003347569905997, "lambda": 0.001000174229296476, "mse": 0.8914908592981631, "r2": 0.11148351175885518, "unit": "standardized_observation"}}, "epochs": 31, "first_epoch": {"cov": 4.5653000300305385e-09, "epoch": 1, "jepa": 0.9670492857694626, "total": 1.9565888866782188, "val_jepa": 0.8758184313774109, "var": 0.9895395934581757}, "selected_epoch": {"cov": 5.3139823541926284e-12, "epoch": 21, "jepa": 7.34204813852557e-05, "total": 0.9899621121585369, "val_jepa": 7.199045649031177e-05, "var": 0.9898886904120445}}
+{"arm": "primary", "checkpoint": "5237806462681d66304c8e57ae18fae1d169f6b856e899a92530ac378f658a43", "controls": {"identity_coverage": {"min_train_tokens": 295, "train_assets": 239, "valid_assets": 239}, "latent": {"constant": 5.1282132249903155e-05, "constant_zero": false, "gain": -2.971707753551217, "identity": 3.858831271053011e-05, "identity_gain": 0.24752909020074954, "model": 0.00020367764227557927, "ref_tokens": 80000, "val_tokens": 50500}, "observation_ridge": {"center_mse": 0.9929645051623874, "lambda": 0.001000252576605214, "mse": 0.24314042884790216, "r2": 0.7551368376373742, "unit": "standardized_observation"}}, "epochs": 21, "first_epoch": {"cov": 2.0469428605510833e-09, "epoch": 1, "jepa": 0.9762771800160408, "total": 1.9658808037638664, "val_jepa": 0.9212751984596252, "var": 0.989603616297245}, "selected_epoch": {"cov": 1.7831293514693615e-12, "epoch": 11, "jepa": 0.00024342251617781585, "total": 0.9902005381882191, "val_jepa": 0.00020367764227557927, "var": 0.9899571128189564}}
+{"readout": "JEPA_ODD8", "rank": 8, "rankme": 1.6849368252376884, "sd_range": [0.00011751363633482397, 0.0014515336367577297], "offdiag_energy": 0.8040320262561366}
+{"readout": "PCA_COMMON8", "rank": 8, "rankme": 7.906641300329684, "sd_range": [2.7200968784359913, 3.9727727476320753], "offdiag_energy": 0.016861147606272706}
+{"readout": "PCA_HIST20", "rank": 20, "rankme": 19.88899118210487, "sd_range": [0.9449286237911283, 1.0789011290142354], "offdiag_energy": 0.03933830018249401}
+{"readout": "RANDOM_RES8", "rank": 8, "rankme": 7.65565781713464, "sd_range": [0.7368812828023914, 1.0580802134726617], "offdiag_energy": 0.22299106671645721}
+{"readout": "even", "rank": 8, "rankme": 1.2618240769102735, "sd_range": [0.00012337119676463084, 0.0034957803654288595], "offdiag_energy": 0.8084128524219989}
+{"readout": "joint", "rank": 14, "rankme": 1.0113779089296613, "sd_range": [0.00011751363633482397, 7.350538221680141], "offdiag_energy": 2.3462125556673737e-09}
+{"readout": "market", "rank": 1, "rankme": 1.0, "sd_range": [7.350538221680145, 7.350538221680145], "offdiag_energy": 0.0}
+{"coupling_readable": false, "readout_sha256": "b097ce2d64e82330baa416b9939dde92e0fd37115365d6849e8746d56034a2b2"}
+```
+
+## CAL rank and HOLD
+
+| Cell | Sorted CAL indices 187–191 (display) | GE threshold |
+| --- | --- | --- |
+| JEPA_ODD8_FULL | [10.227600880656, 10.456490935761, 10.598596715999, 11.177831740888, 11.740328970698] | 10.59859671599866 |
+| JEPA_ODD8_INFO | [5.851017741183, 5.892611480096, 6.084095652369, 6.744409655714, 7.153837387059] | 6.084095652369398 |
+| PCA_COMMON8_FULL | [2.710401195012, 2.715250324124, 2.752418904058, 2.898650261021, 2.904516758189] | 2.752418904058473 |
+| PCA_COMMON8_INFO | [1.609335996063, 1.72390511867, 1.752183248634, 1.758893616059, 1.791948059343] | 1.7521832486343858 |
+| RANDOM_RES8_FULL | [4.078951232955, 4.30163260087, 4.320383469461, 4.487320827728, 4.508455528343] | 4.32038346946057 |
+| PCA_HIST20_INFO | [2.31240966802, 2.312875265822, 2.402991375186, 2.434705192242, 2.538914545649] | 2.4029913751858283 |
+| PCA_HIST20_FULL | [4.207767626397, 4.254138594569, 4.506145957525, 4.540848650006, 4.641338926986] | 4.506145957524558 |
+
+## HOLD 399 paths
+
+| Cell | Alarms | FPR | CP low | CP high | Gate |
+| --- | --- | --- | --- | --- | --- |
+| JEPA_ODD8_FULL | 24 | 0.060150 | 0.041819 | 0.083552 | NULL_INCONCLUSIVE |
+| JEPA_ODD8_INFO | 24 | 0.060150 | 0.041819 | 0.083552 | NULL_INCONCLUSIVE |
+| PCA_COMMON8_FULL | 25 | 0.062657 | 0.043934 | 0.086414 | NULL_INCONCLUSIVE |
+| PCA_COMMON8_INFO | 19 | 0.047619 | 0.031404 | 0.069092 | NULL_INCONCLUSIVE |
+| RANDOM_RES8_FULL | 19 | 0.047619 | 0.031404 | 0.069092 | NULL_INCONCLUSIVE |
+| PCA_HIST20_INFO | 14 | 0.035088 | 0.021335 | 0.054310 | NULL_VALIDATED |
+| PCA_HIST20_FULL | 9 | 0.022556 | 0.011817 | 0.039031 | NULL_VALIDATED |
+
+## ALT 50 per family
+
+| Family | Cell | Hits | Censored | RMST |
+| --- | --- | --- | --- | --- |
+| F0_ISOTROPIC_RESIDUAL | JEPA_ODD8_FULL | 9 | 41 | 238.52 |
+| F0_ISOTROPIC_RESIDUAL | JEPA_ODD8_INFO | 8 | 42 | 240.66 |
+| F0_ISOTROPIC_RESIDUAL | PCA_COMMON8_FULL | 49 | 1 | 119.34 |
+| F0_ISOTROPIC_RESIDUAL | PCA_COMMON8_INFO | 46 | 4 | 132.46 |
+| F0_ISOTROPIC_RESIDUAL | RANDOM_RES8_FULL | 36 | 14 | 169.26 |
+| F0_ISOTROPIC_RESIDUAL | PCA_HIST20_INFO | 50 | 0 | 86.58 |
+| F0_ISOTROPIC_RESIDUAL | PCA_HIST20_FULL | 50 | 0 | 81.68 |
+| F1_TAIL_RESIDUAL | JEPA_ODD8_FULL | 4 | 46 | 244.72 |
+| F1_TAIL_RESIDUAL | JEPA_ODD8_INFO | 4 | 46 | 242.44 |
+| F1_TAIL_RESIDUAL | PCA_COMMON8_FULL | 3 | 47 | 243.02 |
+| F1_TAIL_RESIDUAL | PCA_COMMON8_INFO | 5 | 45 | 243.66 |
+| F1_TAIL_RESIDUAL | RANDOM_RES8_FULL | 15 | 35 | 235.48 |
+| F1_TAIL_RESIDUAL | PCA_HIST20_INFO | 50 | 0 | 83.52 |
+| F1_TAIL_RESIDUAL | PCA_HIST20_FULL | 50 | 0 | 94.64 |
+| F2_STRUCTURED_RESIDUAL | JEPA_ODD8_FULL | 3 | 47 | 248.30 |
+| F2_STRUCTURED_RESIDUAL | JEPA_ODD8_INFO | 2 | 48 | 249.18 |
+| F2_STRUCTURED_RESIDUAL | PCA_COMMON8_FULL | 50 | 0 | 101.52 |
+| F2_STRUCTURED_RESIDUAL | PCA_COMMON8_INFO | 50 | 0 | 108.54 |
+| F2_STRUCTURED_RESIDUAL | RANDOM_RES8_FULL | 37 | 13 | 197.16 |
+| F2_STRUCTURED_RESIDUAL | PCA_HIST20_INFO | 50 | 0 | 94.44 |
+| F2_STRUCTURED_RESIDUAL | PCA_HIST20_FULL | 50 | 0 | 94.68 |
+| F_HEAD_RESIDUAL | JEPA_ODD8_FULL | 9 | 41 | 234.80 |
+| F_HEAD_RESIDUAL | JEPA_ODD8_INFO | 8 | 42 | 236.06 |
+| F_HEAD_RESIDUAL | PCA_COMMON8_FULL | 50 | 0 | 66.02 |
+| F_HEAD_RESIDUAL | PCA_COMMON8_INFO | 50 | 0 | 66.20 |
+| F_HEAD_RESIDUAL | RANDOM_RES8_FULL | 43 | 7 | 159.66 |
+| F_HEAD_RESIDUAL | PCA_HIST20_INFO | 50 | 0 | 74.78 |
+| F_HEAD_RESIDUAL | PCA_HIST20_FULL | 50 | 0 | 83.02 |
+
+## ALT paired left minus right
+
+| Family | Pair | Mean | CI low | CI high | b10 | b01 |
+| --- | --- | --- | --- | --- | --- | --- |
+| F0_ISOTROPIC_RESIDUAL | JEPA_INFO_FULL | 2.14 | -2.15 | 6.43 | 0 | 1 |
+| F0_ISOTROPIC_RESIDUAL | JEPA_PCA_FULL | 119.18 | 103.85 | 134.51 | 0 | 40 |
+| F0_ISOTROPIC_RESIDUAL | JEPA_PCA_INFO | 108.20 | 91.06 | 125.34 | 0 | 38 |
+| F0_ISOTROPIC_RESIDUAL | JEPA_RANDOM_FULL | 69.26 | 48.64 | 89.88 | 4 | 31 |
+| F0_ISOTROPIC_RESIDUAL | PCA_COMMON8_INFO_FULL | 13.12 | 5.71 | 20.53 | 0 | 3 |
+| F0_ISOTROPIC_RESIDUAL | PCA_HIST20_INFO_FULL | 4.90 | 1.17 | 8.63 | 0 | 0 |
+| F1_TAIL_RESIDUAL | JEPA_INFO_FULL | -2.28 | -10.39 | 5.83 | 2 | 2 |
+| F1_TAIL_RESIDUAL | JEPA_PCA_FULL | 1.70 | -8.05 | 11.45 | 4 | 3 |
+| F1_TAIL_RESIDUAL | JEPA_PCA_INFO | -1.22 | -11.85 | 9.41 | 3 | 4 |
+| F1_TAIL_RESIDUAL | JEPA_RANDOM_FULL | 9.24 | -1.44 | 19.92 | 4 | 15 |
+| F1_TAIL_RESIDUAL | PCA_COMMON8_INFO_FULL | 0.64 | -5.46 | 6.74 | 3 | 1 |
+| F1_TAIL_RESIDUAL | PCA_HIST20_INFO_FULL | -11.12 | -14.20 | -8.04 | 0 | 0 |
+| F2_STRUCTURED_RESIDUAL | JEPA_INFO_FULL | 0.88 | -0.69 | 2.45 | 0 | 1 |
+| F2_STRUCTURED_RESIDUAL | JEPA_PCA_FULL | 146.78 | 138.65 | 154.91 | 0 | 47 |
+| F2_STRUCTURED_RESIDUAL | JEPA_PCA_INFO | 140.64 | 131.40 | 149.88 | 0 | 48 |
+| F2_STRUCTURED_RESIDUAL | JEPA_RANDOM_FULL | 51.14 | 37.67 | 64.61 | 0 | 34 |
+| F2_STRUCTURED_RESIDUAL | PCA_COMMON8_INFO_FULL | 7.02 | 2.52 | 11.52 | 0 | 0 |
+| F2_STRUCTURED_RESIDUAL | PCA_HIST20_INFO_FULL | -0.24 | -3.05 | 2.57 | 0 | 0 |
+| F_HEAD_RESIDUAL | JEPA_INFO_FULL | 1.26 | -2.51 | 5.03 | 2 | 3 |
+| F_HEAD_RESIDUAL | JEPA_PCA_FULL | 168.78 | 157.82 | 179.74 | 0 | 41 |
+| F_HEAD_RESIDUAL | JEPA_PCA_INFO | 169.86 | 158.84 | 180.88 | 0 | 42 |
+| F_HEAD_RESIDUAL | JEPA_RANDOM_FULL | 75.14 | 55.64 | 94.64 | 0 | 34 |
+| F_HEAD_RESIDUAL | PCA_COMMON8_INFO_FULL | 0.18 | -1.24 | 1.60 | 0 | 0 |
+| F_HEAD_RESIDUAL | PCA_HIST20_INFO_FULL | -8.24 | -11.11 | -5.37 | 0 | 0 |
+
+## Audit excerpt: original ALT first alarms
+
+Ordering is sealed path_id 0–49. `-1` is right-censoring. Day 250 is a hit.
+
+```text
+F0_ISOTROPIC_RESIDUAL JEPA_ODD8_FULL: -1,-1,-1,-1,-1,196,157,-1,-1,141,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,134,-1,-1,215,182,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,191,-1,-1,-1,-1,248,-1,212,-1
+F0_ISOTROPIC_RESIDUAL JEPA_ODD8_INFO: -1,-1,-1,-1,-1,193,-1,-1,-1,141,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,154,-1,-1,228,158,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,230,-1,-1,-1,-1,242,-1,187,-1
+F0_ISOTROPIC_RESIDUAL PCA_COMMON8_FULL: 64,211,207,76,173,71,121,110,88,165,90,-1,156,129,59,95,153,168,77,108,101,108,156,211,102,169,100,188,100,95,95,99,158,106,127,82,69,159,76,59,141,59,66,197,60,92,64,154,111,92
+F0_ISOTROPIC_RESIDUAL PCA_COMMON8_INFO: 70,211,-1,101,-1,76,119,111,92,165,119,-1,138,180,59,96,166,178,77,147,148,138,158,249,61,187,138,195,149,93,95,94,-1,115,134,105,71,164,95,59,70,58,65,236,72,139,75,136,127,92
+```
