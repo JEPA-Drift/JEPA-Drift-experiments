@@ -1,0 +1,80 @@
+status: PROPOSED
+base: 754a14c37831f7ef380fe45fd7506236e5fb60ab
+allow_real_input: false
+latest_date: '2019-12-31'
+index_intervals: half_open
+first_excluded_row: 5031
+monitor:
+  mask_window: 128
+  horizon: 250
+  gamma: 504
+  prior: 0.0034068772765664954
+  cal_alpha: 0.05
+  alarm_rule: first_per_epoch_and_shadow
+  history_reset: every_cal_origin_and_eval_epoch
+reference:
+  ps: PS2003_MONTHLY_INTERP_V1
+  ps_rights: UNAVAILABLE
+  market_primary: PS_SPY_MONTHLY
+  market_secondary: PS_EW
+  ps_month_radius: 8
+  ps_edge_months: 6
+  ps_min_cycle_months: 16
+  ps_min_phase_months: 4
+  ps_rise_ratio: 1.2
+  ps_fall_ratio: 0.8
+  residual_axes: [2, 21]
+  eigengap_axes: 22
+  eigengap_floor: 1.0e-10
+  mosum_bandwidths: [21, 42, 63]
+  variance_floor: 0.1
+  surrogates: 399
+  block: 10
+  strict_sorted_index: 389
+  exclusion_radius: 20
+  native_seed: 2026120902
+qualification:
+  seed: 2026120901
+  null_paths_per_model: {941: 320, 2495: 320}
+  alt_paths_per_model: 12
+  null_models: 6
+  alt_models: 8
+  exact_ci_coverage: 0.95
+  exact_ci_method: clopper_pearson
+  false_event_limit: 0.10
+  on_fail: CLOSED
+  on_inconclusive: CLOSED
+bridge_vi2:
+  fit: [3275, 4025]
+  catalogue: [4090, 5031]
+  cal: [4090, 4528]
+  eval: [4593, 5031]
+  epoch_edges: [4593, 4843, 5031]
+  source_values: [[3275, 4025], [4090, 5031]]
+  cal_origins: 189
+  cal_sorted_index: 180
+expanded_pre2020:
+  source_rows: [1256, 5031]
+  ref: [1256, 2006]
+  catalogue: [2536, 5031]
+  first_eval: 2536
+  fit_length: 750
+  cal_length: 400
+  embargo: 65
+  eval_length: 250
+  final_eval_length: 245
+  folds: 10
+  cal_origins: 151
+  cal_sorted_index: 144
+admission:
+  horizon: 60
+  min_events: 6
+  ps_min_per_direction: 2
+  crossing_epoch: flag_included_if_full_and_isolated
+  associable_alarms: first_per_epoch_only
+  association_order: onset_ascending
+  max_matches_before_exposure_filter: {bridge_vi2: 2, expanded_pre2020: 10}
+  auto_eval_if_any_admitted: false
+  allow_small_reference_replay: false
+  allow_no_event_replay: false
+  auto_resume_within_envelope: false

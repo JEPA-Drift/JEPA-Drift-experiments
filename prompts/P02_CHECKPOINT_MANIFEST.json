@@ -1,0 +1,53 @@
+{
+  "schema": "pca_native_ps_p02_checkpoint/v1",
+  "authority": {
+    "type": "GO_PREPARE_AMENDMENT_8",
+    "request_id": "0114c25a-20b6-4077-9f01-319aad14249f",
+    "request_sha256": "10e7cda4e0c0a0bc0a7831f9f7955d95eaa12b0c1eba1f9696d3a5dd8b5fb075",
+    "c01_receipt_sha256": "2ea50153790966c426848771d936f07b4118f8c65f6499d6d2b86214df22ea71"
+  },
+  "base_commit": "754a14c37831f7ef380fe45fd7506236e5fb60ab",
+  "archive_root": "logs/pca_native_ps/p02-checkpoint-20261209",
+  "archive_sha256sums": {
+    "path": "SHA256SUMS",
+    "sha256": "3ee92eb7e4edad1b81452a9e9c31aa177201d665121cd5e704395e4590f1fc63",
+    "entries": 143
+  },
+  "qualification": {
+    "design_id": "b088221cb8db3ae8b10f5e59f716f0715ccccc034638b1f6ef94d70086f08243",
+    "environment_id": "ec18d8f916a088576a1717bc841920085427b419223911cb2534912d387397d9",
+    "design_path": "evidence/qualification/amended/design.json",
+    "design_sha256": "cb1a97e6d3961301b6d42f80fa00710554f95d5114e33056ef037d8e577d18c9",
+    "code_and_contract_manifest_sha256": "b9f9da1b23594dcaed8b2843ffe160fb68a151be36848a6d7c8e899ca290b659",
+    "code_and_contracts": 47,
+    "result_path": "evidence/qualification/amended/qualification.json",
+    "result_sha256": "7ba6a0ae0358478a84c24b765690b236eb2a2643bf542b1d423ae108875e3590",
+    "csv_path": "evidence/qualification/amended/reference_qualification.csv",
+    "csv_sha256": "677e9e02244da0e67863cb9ad1d190fe51dd4caed50f1fa1f4bd9066c1a7eaa4",
+    "receipt_sha256": "c47e15906dbc54c164745ffbef6d05f652a6b4667f483ade1fdbc1563681cbfc",
+    "cohorts": 28,
+    "null_paths": 3840,
+    "alternative_paths": 192,
+    "true_changes": 240,
+    "recovered_changes": 46
+  },
+  "profile": {
+    "design_id": "dea26284f80afd9255493118f19344d917de1ad9828275d94080283ec590055b",
+    "design_path": "evidence/qualification/design.json",
+    "design_sha256": "557a112f5399ef9ddc1af6da1063684ff5bcb06a0a741f6d6a5c619f826a9610",
+    "result_sha256": "729cf475796d419ca6dc9998f72514095960d063f394f5eb75b28a262db04894",
+    "wc_receipt_sha256": "f8095841d576c829e1f6e0881ed8863bc551c501b41680b0c708a0aadb857bd5",
+    "source_root": "profile-code",
+    "differing_sources": [
+      "experiments/pca_native_ps.py",
+      "tests/test_pca_native_ps.py",
+      "tools/ops/pca_native_ps_campaign.py",
+      "tools/ops/run_pca_native_ps_p02.sh"
+    ]
+  },
+  "archive_only_originals": {
+    "tree/prompts/GO-stream-pca-native-ps-20261208-amendement-budget-signed.md": "7fa2b5d7cff93d7346b6d83fe8e736856c6de5c9dff8498b3b9b17e6f2d77571",
+    "tree/prompts/RECEIPT-P02-pca-native-ps.md": "4ebb46a199ed308f0938e2758a5592046ed7bf8cea976d2ccfec0f17e415a578",
+    "tree/tools/ops/run_pca_native_ps_p02.sh": "a483b5d2394f7ed1916e93177f6754793ae96e0a55970596547d2ccbb6736dcf"
+  }
+}
