@@ -1,0 +1,9 @@
+{"cumulative_usec": 38032, "exit_code": 0, "phase": "schema", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:41:16.080849+00:00", "usec": 38032}
+{"cumulative_usec": 77325, "exit_code": 0, "phase": "contract-probe", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:41:31.643285+00:00", "usec": 39293}
+{"cumulative_usec": 112282, "exit_code": 0, "phase": "seal-and-policy", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:41:47.901569+00:00", "usec": 34957}
+{"cumulative_usec": 156639, "exit_code": 1, "phase": "independent-reception", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:47:55.205171+00:00", "usec": 44357}
+{"cumulative_usec": 202318, "exit_code": 1, "phase": "independent-reception-rerun", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:48:03.779497+00:00", "usec": 45679}
+{"cumulative_usec": 263681, "exit_code": 0, "phase": "independent-reception-final", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:48:18.853186+00:00", "usec": 61363}
+{"cumulative_usec": 294324, "exit_code": 0, "phase": "artifact-audit", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:48:40.199884+00:00", "usec": 30643}
+{"cumulative_usec": 416393, "exit_code": 0, "phase": "publication-check", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:49:04.446934+00:00", "usec": 122069}
+{"cumulative_usec": 416594, "exit_code": 0, "phase": "packet-finalization", "request_id": "REC-R04-C-20261213T2338Z", "ts": "2026-12-13T23:49:34.064140+00:00", "usec": 201}

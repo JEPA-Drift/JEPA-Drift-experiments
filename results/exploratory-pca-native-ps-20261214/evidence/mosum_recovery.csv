@@ -1,0 +1,17 @@
+length,code,model,n_paths,truth_events,recovered,recovery_rate,median_abs_error,p90_abs_error,false_events,source_csv_line,source_cohort,source_key
+941,6,dense_permanent,12,12,7,0.5833333333333334,0,1.8000000000000007,0,8,cohort-941-06.json,value.rows
+941,7,pc17_positive,12,12,6,0.5,0.0,2.0,0,9,cohort-941-07.json,value.rows
+941,8,pc21_negative,12,12,9,0.75,0,3.0,0,10,cohort-941-08.json,value.rows
+941,9,dense_weak,12,12,0,0.0,,,0,11,cohort-941-09.json,value.rows
+941,10,pc21_transient,12,24,0,0.0,,,0,12,cohort-941-10.json,value.rows
+941,11,left_boundary,12,12,1,0.08333333333333333,0,0.0,0,13,cohort-941-11.json,value.rows
+941,12,right_boundary,12,12,2,0.16666666666666666,0.0,0.0,0,14,cohort-941-12.json,value.rows
+941,13,opposing_pc17,12,24,0,0.0,,,0,15,cohort-941-13.json,value.rows
+2495,6,dense_permanent,12,12,4,0.3333333333333333,0.0,1.4000000000000004,0,22,cohort-2495-06.json,value.rows
+2495,7,pc17_positive,12,12,5,0.4166666666666667,0,1.0,0,23,cohort-2495-07.json,value.rows
+2495,8,pc21_negative,12,12,3,0.25,3,3.0,0,24,cohort-2495-08.json,value.rows
+2495,9,dense_weak,12,12,0,0.0,,,0,25,cohort-2495-09.json,value.rows
+2495,10,pc21_transient,12,24,2,0.08333333333333333,0.0,0.0,0,26,cohort-2495-10.json,value.rows
+2495,11,left_boundary,12,12,3,0.25,0,0.0,0,27,cohort-2495-11.json,value.rows
+2495,12,right_boundary,12,12,1,0.08333333333333333,0,0.0,0,28,cohort-2495-12.json,value.rows
+2495,13,opposing_pc17,12,24,3,0.125,1,6.6000000000000005,0,29,cohort-2495-13.json,value.rows

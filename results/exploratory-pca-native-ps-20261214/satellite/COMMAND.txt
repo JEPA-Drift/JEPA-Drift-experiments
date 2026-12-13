@@ -1,0 +1,2 @@
+cd bundle:satellite
+/usr/bin/systemd-run --user --scope --quiet --unit=jepa-r03-20261213t2326z.scope --property=CPUAccounting=yes --property=MemoryMax=4294967296 --property=MemorySwapMax=0 /usr/bin/env -u PYTHONPATH -u PYTHONHOME MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42 PYTHONDONTWRITEBYTECODE=1 worktree-p:.venv/bin/python -s -B bundle:satellite/native_ps_ew_replay.py

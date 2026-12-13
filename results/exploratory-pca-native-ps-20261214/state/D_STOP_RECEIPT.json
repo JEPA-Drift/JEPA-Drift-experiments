@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "status": "QUIESCENT",
+  "written_utc": "2026-12-13T23:13:13Z",
+  "director": {
+    "role": "D outgoing",
+    "harness": "Mistral Vibe CLI",
+    "binary": "home:.local/bin/vibe",
+    "version": "3.2.3",
+    "model_alias": "deepseek-v4.1-flash",
+    "model_served": "deepseek-v4-1-flash-1017",
+    "workdir": "home:",
+    "session_id": "492b400b-a9bc-6e22-881e-14c41bdddf73",
+    "billing_route": "Mistral subscription via Vibe CLI, no purchase, no billed API switch",
+    "fresh_command": "vibe --workdir home: --model deepseek-v4.1-flash"
+  },
+  "authority": {
+    "id": "R00",
+    "path": "bundle:authority/R00_USER.txt",
+    "sha256": "66e32d573725cef5fc939f93733a9db0569ed5859242abd5ef9d171d1f37c12e",
+    "source_mtime_utc": "2026-12-13T22:57:22Z",
+    "signature": "NONE_DECLARED"
+  },
+  "counters": {
+    "submissions_administrative": 26,
+    "submissions_reconciliation": {
+      "review_rows_in_ledger": 16,
+      "carried_by_signed_grants": 10
+    },
+    "launcher_function_value": 25,
+    "launcher_carried_constant": 9,
+    "discrepancy": 1,
+    "ceiling_before": 30,
+    "ceiling_after": 38,
+    "ceiling_reset": false,
+    "recovery_mission_allowance": 8,
+    "reserved_slots": [
+      "C.PATCH",
+      "D.TESTS",
+      "D.PATCH",
+      "WC.1"
+    ],
+    "reserved_slots_count": 4,
+    "fd9_charged_usec": 1530307590,
+    "fd9_available_usec": 1469692410,
+    "fd9_ceiling_usec": 1800000000,
+    "fd9_restitution_usec": 1200000000,
+    "outside_subscription_usd": 0
+  },
+  "jobs": {
+    "pending": 0,
+    "active_units": 0,
+    "last_job": {
+      "uuid": "41a50d2d-2bac-468f-8537-8b5d43ed1083",
+      "label": "C.TESTS.r3",
+      "state": "COMPLETE",
+      "verdict": "PATCH",
+      "applied": false,
+      "diff_sha256": "d12c6e4109c2580db11f404f189c35cd3f00fa9856010f9ee4f147b435d2a0ca"
+    },
+    "counts": {
+      "local": 8,
+      "review": 16,
+      "ledger_rows": 24
+    }
+  },
+  "lock": {
+    "path": "repo:logs/.jepa_execution.lock",
+    "holder": null,
+    "deleted_or_recreated": false
+  },
+  "paths": {
+    "ledger": "repo:logs/coordination/pca-native-ps-v3-20261209/technical-p20-p21/run-direct-p/ledger.json",
+    "authorizations": "repo:logs/coordination/pca-native-ps-v3-20261209/authorizations",
+    "tools_and_requests": "repo:logs/coordination/pca-native-ps-v3-20261209/technical-p20-p21",
+    "threads": {
+      "C": "home:.codex/sessions/2026/12/12/rollout-2026-12-12T04-09-27-01a26871-0711-7d03-8fdb-94ddb7777718.jsonl",
+      "P": "home:.codex/sessions/2026/12/12/rollout-2026-12-12T16-11-37-01a26b06-2f2d-78c0-b4f2-a82c014101a4.jsonl"
+    },
+    "jr04_receipt": "home:JEPA-jepa-gaussian-repair-20261209/logs/jepa-gaussian-repair/RECEIPT-JR04.md"
+  },
+  "dispatch_channel": {
+    "send": "codex queue --thread <UUID> --message '<text>' --resume",
+    "read": "JSONL rollout parsing by cumulative byte offsets",
+    "vibe_to_vibe": "not available"
+  },
+  "actions_taken_since_r00": [
+    "cancelled recurring loops 5129d408 and 4ee651bd",
+    "inspected lock, systemd units and ledger",
+    "wrote state/D_HANDOFF.md, state/D_STOP_RECEIPT.json and authority archives"
+  ],
+  "actions_not_taken": [
+    "no repair",
+    "no review submission",
+    "no design change",
+    "no message to C or P",
+    "no lock deletion, recreation or forcing",
+    "no fixture",
+    "no billed API call"
+  ],
+  "handoff": {
+    "path": "bundle:state/D_HANDOFF.md",
+    "sha256": "2b50042c92dd43a3fa2ec3e3af367e8eeb1a3eac3b52eddbf982e13a95c6ab18"
+  },
+  "blocking": "BLOCKED_CONTRACT_INCOMPATIBILITY, P21 to P22"
+}

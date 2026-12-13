@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "recovery_id": "RECOVERY-20261214",
+  "purpose": "Point hebdomadaire du lundi 14 decembre 2026",
+  "opened_utc": "2026-12-13T23:15:36Z",
+  "status": "CLOSED_DOCUMENTARY",
+  "director": {
+    "role": "D_R",
+    "harness": "Mistral Vibe CLI",
+    "version": "3.2.3",
+    "workdir": "home:JEPA-Drift-experiments",
+    "instance": "new session, no resume",
+    "billing_route": "Mistral subscription via Vibe CLI; 0 USD outside subscription"
+  },
+  "authority": {
+    "R00": {
+      "path": "authority/R00_USER.txt",
+      "sha256": "66e32d573725cef5fc939f93733a9db0569ed5859242abd5ef9d171d1f37c12e",
+      "signature": "NONE_DECLARED"
+    },
+    "R01": {
+      "path": "prompts/01_DR_MANDAT_ET_ORCHESTRATION.md",
+      "sha256": "13929e72f0547c0a9a40640298f91ebca305da8a0b34609bf8ef083a7d180ef0"
+    },
+    "package": {
+      "manifest": "PACKAGE_SHA256SUMS.txt",
+      "check": "sha256sum -c OK on 13 files"
+    },
+    "R02_prompt_sha256": "ca7b223dfa080b41ebcb672a83791e54ffbe2c756d91a73dc7814323eb1e6665",
+    "R03_prompt_sha256": "b1f83dafb824234d1fd33938e9e59de5370306801e1e0ed91a37ada8ebf680a3",
+    "R04_prompt_sha256": "18029f42d171a7e4c0d19a2452419e47c3a09a475565e71cb4f3eea36050883c"
+  },
+  "quiescence": {
+    "checked_utc": "2026-12-13T23:15:36Z",
+    "C": {
+      "uuid": "01a26871-0711-7d03-8fdb-94ddb7777718",
+      "cwd": "home:JEPA-Drift-experiments",
+      "state": "IDLE_AT_REST",
+      "last_task_complete_utc": "2026-12-13T22:22:54Z",
+      "last_agent_message": "Gel acte. C.RED reste suspendu et le diff inapplique.",
+      "live_process": "codex resume 01a26871 (TUI, pid 186072)"
+    },
+    "P": {
+      "uuid": "01a26b06-2f2d-78c0-b4f2-a82c014101a4",
+      "cwd": "home:JEPA-pca-native-ps-20261208",
+      "state": "INACTIVE",
+      "live_process": null,
+      "branch": "stream-pca-native-ps-20261208",
+      "head": "89cb4eaffe6efcc7381502aaa272f505fc23afb5"
+    },
+    "main": {
+      "head": "49ef98eff7201d418b484ef4ba1d16073174495a",
+      "branch": "main",
+      "worktree_clean": true
+    },
+    "lock": {
+      "path": "repo:logs/.jepa_execution.lock",
+      "holder": null,
+      "method": "fuser -v, read-only",
+      "deleted_recreated_or_forced": false
+    },
+    "pending_jobs": 0,
+    "auto_wake_loops_observed": {
+      "count": 4,
+      "targets": [
+        "01a26860-43e4-7f51-a380-2717128f3e7a",
+        "01a26862-5380-77b1-bcf4-1e4e099f4f5d"
+      ],
+      "owner": "JEPA-stream-32 worktrees (other streams)",
+      "dispatch_to_C_or_P": false,
+      "action": "not touched; outside this mandate"
+    }
+  },
+  "counters": {
+    "administrative_before": 26,
+    "launcher_function_value": 25,
+    "discrepancy": 1,
+    "discrepancy_status": "UNRESOLVED, carried forward, no reset",
+    "ceiling_before": 30,
+    "ceiling_after": 38,
+    "ceiling_reset": false,
+    "recovery_allowance": 8,
+    "recovery_already_sent": 2,
+    "recovery_remaining": 6,
+    "reserved_official_slots": [
+      "C.PATCH",
+      "D.TESTS",
+      "D.PATCH",
+      "WC.1"
+    ],
+    "formula": "remaining_recovery = min(8 - recovery_already_sent, 38 - total_sent - 4) = min(6, 8) = 6",
+    "outside_subscription_usd": 0
+  },
+  "budgets": {
+    "fd9_available_declared_usec": 1469692410,
+    "fd9_available_attested": false,
+    "B_usec": 600000000,
+    "rule": "B = min(600000000, balance effectively available); drawn from existing balance, no added CPU",
+    "envelopes_usec": {
+      "R02_preparation": 60000000,
+      "R03_satellite": 480000000,
+      "R04_controls_closure": 60000000
+    },
+    "ledger": "state/CPU_LEDGER.jsonl"
+  },
+  "missions_plan": [
+    {
+      "seq": 1,
+      "id": "R00",
+      "role": "D sortante",
+      "status": "RECEIVED_QUIESCENT",
+      "receipt": "state/D_STOP_RECEIPT.json"
+    },
+    {
+      "seq": 2,
+      "id": "R01",
+      "role": "D_R",
+      "status": "IN_PROGRESS",
+      "prompt": "prompts/01_DR_MANDAT_ET_ORCHESTRATION.md"
+    },
+    {
+      "seq": 3,
+      "id": "R02",
+      "role": "C",
+      "status": "PLANNED",
+      "prompt": "prompts/02_C_PREUVES_ET_PREPARATION.md"
+    },
+    {
+      "seq": 4,
+      "id": "R03",
+      "role": "P",
+      "status": "PLANNED",
+      "prompt": "prompts/03_P_EXPERIENCE_SATELLITE.md",
+      "gate": "EVIDENCE_READY|EVIDENCE_PARTIAL from C"
+    },
+    {
+      "seq": 5,
+      "id": "R04",
+      "role": "C",
+      "status": "PLANNED",
+      "prompt": "prompts/04_C_RECEPTION_ET_REUNION.md",
+      "gate": "terminal receipt from P"
+    },
+    {
+      "seq": 6,
+      "id": "R05",
+      "role": "D_R",
+      "status": "APPLIED_BY_DIRECTOR",
+      "prompt": "prompts/05_DR_CLOTURE_DOCUMENTAIRE.md",
+      "costs_mission": false
+    }
+  ],
+  "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY (P21 to P22), not repaired, not certified here",
+  "constraints": [
+    "no Claude Code instance",
+    "no official pipeline modification",
+    "no git write in main or P worktree",
+    "no new fixture",
+    "no new bootstrap",
+    "no native MOSUM run",
+    "no SPY source",
+    "no EUROFIDAI",
+    "no data >= 2020-01-01",
+    "exploratory_id distinct from official design_id",
+    "lock never deleted, recreated or forced",
+    "one single transmission per mission"
+  ],
+  "closed_utc": "2026-12-13T23:50:14Z",
+  "final": {
+    "title": "Point hebdomadaire du 14 decembre 2026",
+    "mission_results": {
+      "R00": {
+        "status": "QUIESCENT",
+        "path": "state/D_STOP_RECEIPT.json"
+      },
+      "R02": {
+        "status": "EVIDENCE_READY",
+        "source_level": "VERIFIED_COHORTS",
+        "path": "state/C_EVIDENCE_RECEIPT.json",
+        "cpu_measured_usec": 1354443
+      },
+      "R03": {
+        "status": "COMPLETE",
+        "scientific_status": "EXPLORATORY_PENDING_VALIDATION",
+        "reference_status": "REFERENCE_SMALL",
+        "exploratory_id": "710ae28ff98d83c881d52b7b0e30041a6126c3faf870d2e724cec079563a30e7",
+        "realization_id": "12d5738a1880e673560c196e3bcf423dd9bd7d0000adf0d18cc0ba20864dab1f",
+        "path": "satellite/RUN_RECEIPT.json",
+        "cpu_measured_usec": 55206835
+      },
+      "R04": {
+        "status": "RECEIVED_WITH_LIMITS",
+        "path": "review/RECEPTION.md",
+        "cpu_measured_usec": 416594
+      },
+      "R05": {
+        "status": "APPLIED_BY_DIRECTOR",
+        "costs_mission": false,
+        "paths": [
+          "state/HANDOVER_FINAL.md",
+          "state/RECOVERY_STATE.json",
+          "state/ARTIFACT_SHA256SUMS.txt"
+        ]
+      }
+    },
+    "counters_final": {
+      "administrative_pre_recovery": 26,
+      "legacy_launcher_value": 25,
+      "legacy_discrepancy": 1,
+      "legacy_discrepancy_status": "UNRESOLVED, carried forward, no reset",
+      "recovery_missions_sent": 6,
+      "recovery_missions_list": [
+        "R00",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cumulative_administrative": 32,
+      "ceiling": 38,
+      "recovery_remaining": 2,
+      "reserved_official_slots": [
+        "C.PATCH",
+        "D.TESTS",
+        "D.PATCH",
+        "WC.1"
+      ],
+      "reserved_official_remaining": 4,
+      "retries": 0,
+      "child_missions": 0,
+      "hidden_reviews": 0,
+      "outside_subscription_usd": 0
+    },
+    "cpu_final": {
+      "B_usec": 600000000,
+      "measured_debits_usec": {
+        "R02": 1354443,
+        "R03": 55206835,
+        "R04": 416594,
+        "total": 56977872
+      },
+      "unmeasured_open_reservation_usec": 5000000,
+      "declared_balance_before_usec": 1469692410,
+      "corrected_balance_after_measured_debits_usec": 1412714538,
+      "corrected_balance_after_setup_reserve_usec": 1407714538,
+      "official_fd9_ledger_updated": false,
+      "recovery_prohibition_until_reconciliation": true,
+      "extra_credit_added": 0
+    },
+    "instances": {
+      "C": "IDLE_HANDOVER_READY",
+      "P": "IDLE_HANDOVER_READY",
+      "D": "DIRECTOR_RETIRED",
+      "D_R": "IDLE_HANDOVER_READY"
+    },
+    "git": {
+      "main_head": "49ef98eff7201d418b484ef4ba1d16073174495a",
+      "main_worktree_clean": true,
+      "p_head": "89cb4eaffe6efcc7381502aaa272f505fc23afb5",
+      "p_branch": "stream-pca-native-ps-20261208",
+      "p_untracked_entries": 13,
+      "p_untracked_unchanged": true,
+      "commits_pushes_merges_worktrees": 0
+    },
+    "lock": {
+      "path": "repo:logs/.jepa_execution.lock",
+      "holder_at_close": null,
+      "deleted_recreated_or_forced": false
+    },
+    "evidence_separation": {
+      "official_side": [
+        "state/D_HANDOFF.md",
+        "state/D_STOP_RECEIPT.json",
+        "evidence/*"
+      ],
+      "exploratory_side": [
+        "satellite/*",
+        "review/*"
+      ],
+      "reason": "The native replay is an unqualified external adapter with its own exploratory_id; the official design_id and the A/B receipts are unchanged.",
+      "official_gates_crossed": 0
+    },
+    "controls_executed": [
+      "package sha256sum -c (13 files)",
+      "R00 authority digest recheck",
+      "quiescence: lock fuser, codex threads, queue drain, no active units",
+      "delivery proof by queue drain, rollout byte growth and task_started events",
+      "recomputed null verdicts (10 PASS, 2 INCONCLUSIVE) and codes 6-8 sums (22/36, 12/36) from evidence CSVs",
+      "reception of protected digests, fold seals, exploratory_id and CPU reconciliation by C"
+    ],
+    "controls_not_executed": [
+      "WC.1",
+      "end-to-end qualification of the external adapter",
+      "native false-alarm rate estimate",
+      "Lorden ADD",
+      "bootstrap or randomization inference",
+      "independent date-to-index mapping for the satellite (calendar not reopened)"
+    ],
+    "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY (P21 to P22), unchanged"
+  },
+  "artifact_inventory": {
+    "path": "state/ARTIFACT_SHA256SUMS.txt",
+    "self_hash_rule": "the inventory excludes itself; its own SHA-256 is reported in the final return and is not stored in a hashed artifact",
+    "excluded_paths": [
+      "state/ARTIFACT_SHA256SUMS.txt"
+    ]
+  },
+  "publication": {
+    "authorized_by": "researcher, in-session answer",
+    "authorization_utc": "2026-12-13T23:59:05Z",
+    "target_repository": "git@github-jepa-drift:JEPA-Drift/JEPA-Drift-experiments.git",
+    "target_branch": "recovery-20261214",
+    "target_path": "results/exploratory-pca-native-ps-20261214/",
+    "form": "normalized export: absolute home paths replaced by tokens, per-file SHA-256 of source and export",
+    "base_commit": "49ef98eff7201d418b484ef4ba1d16073174495a",
+    "status": "AUTHORIZED",
+    "push_to_main": false,
+    "note": "commit sha and remote ref recorded in the local registers after the push"
+  }
+}

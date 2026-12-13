@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "bundle:satellite/native_ps_ew_replay.py", line 549, in supervise
+    group = scope()
+            ^^^^^^^
+  File "bundle:satellite/native_ps_ew_replay.py", line 210, in scope
+    quota, period = (group / "cpu.max").read_text().split()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "home:miniforge3/envs/Trading/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "home:miniforge3/envs/Trading/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sys/fs/cgroup/user.slice/user-1004.slice/user@1004.service/app.slice/jepa-r03-20261213t2326z.scope/cpu.max'

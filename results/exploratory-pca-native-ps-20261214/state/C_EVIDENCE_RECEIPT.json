@@ -1,0 +1,104 @@
+{
+  "artifacts": {
+    "evidence/RESULTS_EXISTING.md": {
+      "path": "bundle:evidence/RESULTS_EXISTING.md",
+      "sha256": "f9fb6e4de98e23324726bc429ac861d983392d42d906426ab97dadcbe6027da4"
+    },
+    "evidence/SOURCES.json": {
+      "path": "bundle:evidence/SOURCES.json",
+      "sha256": "4cd35515b12383e6109245987373c4e7d9c5ce95e961adc6f8875b09e7b77d5c"
+    },
+    "evidence/mosum_null.csv": {
+      "path": "bundle:evidence/mosum_null.csv",
+      "sha256": "80ca70ec05837443eb5b14b58414a8fe2cc738a7e09d3b371fc194f0e8573000"
+    },
+    "evidence/mosum_recovery.csv": {
+      "path": "bundle:evidence/mosum_recovery.csv",
+      "sha256": "f0d5c1da788f640aac2f6bdd5d04e5871e4b8d63551221a1f3c13f8fcc6f1c08"
+    },
+    "evidence/strong_shift_summary.csv": {
+      "path": "bundle:evidence/strong_shift_summary.csv",
+      "sha256": "e280645d2b31d9def60505fd6087ec1b171743bb3790bb6dae782fc0b3978506"
+    },
+    "state/C_HANDOFF.md": {
+      "path": "bundle:state/C_HANDOFF.md",
+      "sha256": "0c841f6ac02cea3c93fc11d2e55f26acff98f2ac0780377fe7ebf00397fd21f4"
+    }
+  },
+  "authority": {
+    "R00_sha256": "66e32d573725cef5fc939f93733a9db0569ed5859242abd5ef9d171d1f37c12e",
+    "R01_sha256": "13929e72f0547c0a9a40640298f91ebca305da8a0b34609bf8ef083a7d180ef0",
+    "R02_payload_sha256": "ca7b223dfa080b41ebcb672a83791e54ffbe2c756d91a73dc7814323eb1e6665"
+  },
+  "cpu": {
+    "allocation_usec": 60000000,
+    "canonical_lock": "repo:logs/.jepa_execution.lock",
+    "cpu_ledger": "bundle:state/CPU_LEDGER.jsonl",
+    "existing_recovery_envelope_usec": 600000000,
+    "measured_usec": 1354443,
+    "method": "Sum of getrusage self and waited-child deltas in serial protected steps under canonical FD9",
+    "official_fd9_remaining_at_snapshot_usec": 1469692410,
+    "unused_in_r02_allocation_usec": 58645557
+  },
+  "current_direct_jobs": {
+    "active_units": [],
+    "pending": []
+  },
+  "forwarded_to_P": false,
+  "native_data_read": false,
+  "native_replay_run": false,
+  "new_fixtures": 0,
+  "official_p21_to_p22_status": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+  "outside_subscription_usd": 0,
+  "request_id": "REC-R02-C-20261213T2316Z",
+  "satellite_blocking": {
+    "R03_unverified_gates": [
+      "Attest native D3-239 read authority and precise header, calendar and spans",
+      "Recheck FD9, reserved CPU and worker admission",
+      "Seal the exploratory protocol before native EVAL reads"
+    ],
+    "confirmed_additional_blockers": []
+  },
+  "schema_version": 1,
+  "scientific_evidence": {
+    "alternative_cells": 16,
+    "archived_paths": 4032,
+    "cohorts": 28,
+    "historical_p02_verdicts": {
+      "2495": "INCONCLUSIVE",
+      "941": "INCONCLUSIVE"
+    },
+    "null_cells": 12,
+    "prefixed_codes": [
+      6,
+      7,
+      8
+    ],
+    "recovered_over_truth": {
+      "2495": [
+        12,
+        36
+      ],
+      "941": [
+        22,
+        36
+      ]
+    }
+  },
+  "source_level": "VERIFIED_COHORTS",
+  "status": "EVIDENCE_READY",
+  "submissions": {
+    "additional_submissions_launched_by_C": 0,
+    "ceiling": 38,
+    "effective_total": 29,
+    "legacy_count_discrepancy": "1 carried forward; no counter reset",
+    "legacy_launcher_pre_recovery": 25,
+    "official_pre_recovery": 26,
+    "recovery_effective_including_this_dispatch": 3,
+    "recovery_remaining": 5,
+    "reserved_official_remaining": 4
+  },
+  "thread_c": "01a26871-0711-7d03-8fdb-94ddb7777718",
+  "thread_p": "01a26b06-2f2d-78c0-b4f2-a82c014101a4",
+  "written_utc": "2026-12-13T23:23:56.740873+00:00"
+}

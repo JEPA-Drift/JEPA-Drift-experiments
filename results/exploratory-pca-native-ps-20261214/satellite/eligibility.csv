@@ -1,0 +1,5 @@
+index,month,month_first,month_last,onset,direction,as_of,exclusion,epoch_start,epoch_stop,eligible,crossing_epoch
+1969,2007-10,2007-10-01,2007-10-31,2007-11-01,bear,2019-12-31,OUTSIDE_EXPOSURE,NA,NA,False,False
+2302,2009-02,2009-02-02,2009-02-27,2009-03-02,bull,2019-12-31,OUTSIDE_EXPOSURE,NA,NA,False,False
+2849,2011-04,2011-04-01,2011-04-29,2011-05-02,bear,2019-12-31,NA,2786,3036,True,False
+2956,2011-09,2011-09-01,2011-09-30,2011-10-03,bull,2019-12-31,NA,2786,3036,True,False
