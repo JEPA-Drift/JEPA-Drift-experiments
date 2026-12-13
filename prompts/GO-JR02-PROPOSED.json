@@ -1,0 +1,111 @@
+{
+  "schema": "jepa_gaussian_repair/go/1",
+  "decision": "PROPOSED_NOT_GRANTED",
+  "kind": "JR02_TECHNICAL_GO",
+  "authority": "RESEARCHER_SIGNATURE_REQUIRED",
+  "base_commit": "49ef98eff7201d418b484ef4ba1d16073174495a",
+  "previous_receipt_path": "logs/jepa-gaussian-repair/RECEIPT-JR01.md",
+  "previous_receipt_sha256": "d388541991b64180a98c5c4a88699e3b6eba8777b13b527b3dc707f9c690c966",
+  "plan_sha256": "5314a8635caebc72681073537dd9232a3665394d58bf0b6cf7ada35c3a8e8f53",
+  "spec_sha256": "6837e863899c45fb4f82c1c3d5d63e986bc953b4b17cae552da34973f70867b4",
+  "descriptor_path": "prompts/DESCRIPTOR-JR02-TECHNICAL.json",
+  "descriptor_sha256": "0454887c02d3190d2aa3f275b9b400c5da6e642e9b700a97a8a5d0b04dd0f4be",
+  "design_id": "0454887c02d3190d2aa3f275b9b400c5da6e642e9b700a97a8a5d0b04dd0f4be",
+  "identity_class": "TECHNICAL_QUAL_ONLY",
+  "source_manifest_sha256": "879f57041667ac9d8f8c7d187165c460af05825feb133fcacc0b09f941d463f2",
+  "seed_plan_sha256": "4cf9e7ade16c3a58c53432066a78334ab71e380426a3322c1ff8b72af35ad4df",
+  "environment_id": "f5943305e5d2e1fd56c273c10011ed194dfe403614e6f84f32311aa0848b6f7b",
+  "profile_sha256": "JR02_BOUNDED_QUALIFICATION_EXEMPTION",
+  "scope": {
+    "allowed_phases": [
+      "TDD_RED_GREEN",
+      "QUAL",
+      "CPU_MICROPROFILE",
+      "W_B",
+      "W_C",
+      "TECHNICAL_AUDIT",
+      "EXPORT_TECHNICAL_RECEIPTS"
+    ],
+    "allowed_roles": [
+      "QUAL_TRAIN",
+      "QUAL_VALID",
+      "QUAL_CHECK",
+      "QUAL_SCAN_NULL",
+      "QUAL_SCAN_SHIFT",
+      "QUAL_PROFILE"
+    ],
+    "source_write_paths": "Only source_manifest.write_paths_by_lot of the verified descriptor",
+    "outputs": "Only descriptor qualification output root, per-lot evidence and technical receipts",
+    "forbidden": [
+      "scientific namespaces",
+      "J03 or Stream 32 replay",
+      "real data",
+      "shared-environment changes",
+      "GPU",
+      "commit",
+      "push",
+      "publication"
+    ]
+  },
+  "budget": {
+    "cpu_jobs": 8,
+    "cpu_seconds_total": 28800,
+    "wall_seconds_total": 14400,
+    "wall_seconds_per_unit": 3600,
+    "ram_bytes": 34359738368,
+    "disk_bytes_total": 4294967296,
+    "gpus": 0,
+    "gpu_seconds_total": 0,
+    "gpu_memory_bytes": 0
+  },
+  "review_budget": {
+    "per_unit_wall_seconds": 1800,
+    "per_unit_usd": 5,
+    "max_units": 5,
+    "max_total_usd": 25,
+    "parallel_units": 1,
+    "retry": false,
+    "model": "claude-opus-5-5",
+    "fd9": "UNUSED",
+    "launcher_sha256": "f152f542aed2f5015f4c51ff2fc278d14c6e5f99f6dc8afc9bf87594523a3165",
+    "gateway_sha256": "a7b063a8ca86cc9feb3e22a0bac8f79673acb37590d7df3e83a8d8da4e8265a1"
+  },
+  "host_and_device": {
+    "route": "C00_JR_LOCAL_CPU",
+    "interpreter": ".venv/bin/python",
+    "device": "cpu",
+    "workers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "threads_per_worker": 1,
+    "local_worker_fd9": "REQUIRED",
+    "review_worker_fd9": "UNUSED",
+    "remote_route": "NOT_AUTHORIZED"
+  },
+  "resume": {
+    "enabled": true,
+    "permitted_boundaries": [
+      "sealed successful tranche checkpoint",
+      "sealed QUAL unit/block"
+    ],
+    "guards": [
+      "same signed GO, device, bytes, seed keys and command",
+      "drained previous cgroup",
+      "positive remaining registered budget",
+      "keep all previous spend and receipt"
+    ],
+    "automatic_restart": false
+  },
+  "mechanical_transitions": [
+    "AUTHORIZED->W_B->REVIEWED->RED->GREEN->SEALED",
+    "SEALED_ALL_LOTS->QUAL->PROFILE->W_C_AUDIT",
+    "PASS_TECHNICAL->READY_FOR_JR03_GO"
+  ],
+  "null_failed_alt_allowed": false,
+  "null_inconclusive_alt_allowed": false,
+  "non_equivalent_fpr_alt_allowed": false,
+  "publication": "NONE"
+}
