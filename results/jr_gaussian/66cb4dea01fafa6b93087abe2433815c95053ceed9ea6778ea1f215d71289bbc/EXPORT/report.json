@@ -1,0 +1,1 @@
+{"fits":20,"omitted_sections":{},"omitted_tables":{"probe_metrics.csv":"NO_ELIGIBLE_CHECKPOINT","readout_comparisons.csv":"NO_ELIGIBLE_CHECKPOINT","shift_sensitivity.csv":"NO_ELIGIBLE_CHECKPOINT"},"skipped_phases":["ABLACTIONS","FREEZE_RECIPE","REPLICATION","DEV_READOUT","FROZEN_JR_EVAL"],"status":"NO_ELIGIBLE_CHECKPOINT","terminal_phase":"SCREEN"}
