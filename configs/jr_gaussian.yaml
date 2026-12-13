@@ -1,0 +1,39 @@
+schema: jepa_gaussian_repair/config/1
+scope: QUAL_ONLY
+seeds:
+  tag: jepa-gaussian-repair/1
+  namespace_word: 0x4A523031
+  root: 2026121001
+  fit: 900
+  networks: [901, 902]
+fixture:
+  n: 32
+  train_days: 128
+  valid_days: 64
+  check_days: 64
+  scan_horizon: 32
+  null_paths: 24
+  shift_paths_per_family: 4
+  roles: [QUAL_TRAIN, QUAL_VALID, QUAL_CHECK, QUAL_SCAN_NULL, QUAL_SCAN_SHIFT, QUAL_PROFILE]
+micro_profile:
+  n: 239
+  max_train_days: 128
+  max_train_steps: 2
+  max_extract_days: 64
+  max_paths: 8
+  path_horizon: 250
+  batch_days: [64, 128, 256]
+mask:
+  bounds: [0.30, 0.50]
+  bank_size: 8
+  bank_share: 0.40
+  lambda_f: 0.001
+witness:
+  dimension: 8
+  oracle_ranks: [2, 4, 8, 16]
+  ridge_grid: [0.0001, 0.001, 0.01]
+  ridge_tie: 1.0e-12
+  probe_ridge: 0.001
+  probe_min_targets: 32
+  sd_floor: 1.0e-6
+  sd_median_share: 0.05
