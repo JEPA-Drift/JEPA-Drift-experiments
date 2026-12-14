@@ -1,0 +1,5 @@
+phase,code,detail
+qualification,V4_ADMISSION_DEFERRED,Release and permission v5 were required before numerical work
+review,INITIAL_REVIEW_PARTIAL,Separate static audit and supervised independent checker
+export,REPORTING_REVISION,Panel ranges and equal-panel aggregation over frozen results
+review,AB_SKIP_LABEL,The generic skip message mentions suspension although phase C had not started under active v5

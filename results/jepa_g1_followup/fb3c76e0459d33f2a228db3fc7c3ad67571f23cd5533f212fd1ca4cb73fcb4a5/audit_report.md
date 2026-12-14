@@ -1,0 +1,7 @@
+# Technical review
+
+`EXPLORATORY_NOT_CONFIRMATORY` · Final independent reading `PARTIALLY_REVIEWED`.
+
+The initial static reviewer was separate from the producer and wrote the independent checker. A+B was exported and sealed before phase C. JX executed the checker in the same physical lock and cgroup envelope as the producer. It reported no failures and one expected skip when C was absent. The final execution reported no failures and no skips. It checked the fixed-mask transforms and risk decomposition on synthetic inputs, A/B output cardinalities and bindings, isolation, the six phase C identities, and the 18 TEST_C endpoints with the equal-family aggregation. [Checker output](checker.log).
+
+The qualification verified separate-descriptor lock exclusion and cgroup drainage under C permission v5. The four targeted tests passed. The 17 cgroup receipts charge 438.820882 s CPU, including 7.619168 s for A, 6.532183 s for B, 404.565395 s for C and 20.104136 s in support. Peak memory was 525,180,928 bytes. The parent manifest verified before and after the numeric work. The report-only revision computed the prescribed panel summaries from the frozen TEST_C CSV after the structural checker. The final reading did not independently recompute the fits or these summaries. [Final review scope](../../../docs/exploratory/jepa-g1-followup-20261214/AUDIT_POST.md) · [Receipts](execution_receipts.jsonl) · [Reporting lineage](report_revision.json) · [Autonomous A+B manifest](ab/MANIFEST.sha256).

@@ -1,0 +1,87 @@
+{
+  "source_session_uuid": "01a26860-43e4-7f51-a380-2717128f3e7a",
+  "timestamp": "2026-12-14T02:20:25Z",
+  "source_commit": "44df70dbc4cccdc50e667a5ed57aff961a3fcf23",
+  "parent_spent_cpu_s": 868.089851,
+  "additional_cap_cpu_s": 2100,
+  "aggregate_cap_cpu_s": 7200,
+  "lock_realpath": "/home/m53/JEPA-Drift-experiments/logs/.jepa_execution.lock",
+  "interpreter_realpath": "/home/m53/miniforge3/envs/Trading/bin/python3.12",
+  "supervisor_entrypoint": "/home/m53/JEPA-jepa-explore/tools/ops/run_jepa_g1_followup.sh",
+  "allow_numeric_start": false,
+  "pca_priority_reserved": true,
+  "max_workers": 2,
+  "threads_per_worker": 1,
+  "memory_bytes": 8589934592,
+  "wall_cap_per_invocation_s": 600,
+  "permission_version": 4,
+  "status": "WAITING_PCA_RELEASE",
+  "permission_scope": "JEPA_G1_FOLLOWUP_V1",
+  "resource_mandate": {
+    "path": "/home/m53/jepa_explore_20261214/complement_20261214/02_C_RESSOURCES.md",
+    "sha256": "bdae9b7423a04af4b9462eb3fb66cc18dcb946ecd397cbdfed3811fcb39beaa9"
+  },
+  "worktree": {
+    "path": "/home/m53/JEPA-jepa-explore",
+    "branch": "explore/jepa-g1-20261214",
+    "checked_head": "44df70dbc4cccdc50e667a5ed57aff961a3fcf23",
+    "expected_head": "44df70dbc4cccdc50e667a5ed57aff961a3fcf23",
+    "ahead": 0,
+    "behind": 0,
+    "tracked_status": "clean",
+    "observed_untracked": [
+      "results/jepa_g1_explore/03f205e21e20ed288923343f3877f81c358dee4a039c5bc6559797c1485130db/test-tmp/",
+      "results/jepa_g1_explore/078f94209d7631185ec81e02d9894cff747103302f5cfe557c1078fe61e06663/inputs/",
+      "results/jepa_g1_explore/3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b/jepa-g1-exploration.tar.gz"
+    ]
+  },
+  "cpu_accounting": {
+    "parent_design_id": "3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b",
+    "sealed_parent_ledger": "/home/m53/JEPA-jepa-explore/results/jepa_g1_explore/3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b/execution_receipts.jsonl",
+    "parent_ledger_sha256": "093f1ec043dc430459fbded69273d597e298b73709019d1a4a6304a6c144f47e",
+    "physical_receipts_verified": 31,
+    "parent_spent_cpu_us": 868089851,
+    "extra_receipted_cpu_s": 0,
+    "remaining_cpu_s_before_followup": 6331.910149,
+    "remaining_cpu_s_if_followup_uses_its_full_cap": 4231.910149,
+    "caps_cpu_s": {
+      "A": 300,
+      "B": 600,
+      "C": 900,
+      "qualification_review_export": 300
+    },
+    "rule": "Charge each unique measured cgroup receipt once across the parent and followup. Charge numerical auditor work to the same followup cap. The complement remains inside the aggregate cap."
+  },
+  "lock_identity": {
+    "device": 2305,
+    "inode": 8211343,
+    "probe": "FREE",
+    "observed_at": "2026-12-14T02:20:25Z"
+  },
+  "pca_priority": {
+    "latest_authorized_reservation": "PCA-Native D_R",
+    "worktree": "/home/m53/JEPA-pca-native-ps-20261208",
+    "session_uuid": "5646ebf9-d9e7-8982-ea28-1cf911089c66",
+    "source": "Researcher information relayed by D in the coordination thread, recorded by C at 01:20:43 UTC.",
+    "standing_reservation_record": "/home/m53/jepa_explore_20261214/handover/SCHEDULER.json",
+    "standing_reservation_record_sha256": "c510ac27d077d5c945053d5d74e3eaae51c027ae1788685440f3a28273a37fd7",
+    "matched_active_units": 0,
+    "release_confirmed": false
+  },
+  "interpreter_entrypoint": "/home/m53/JEPA-jepa-explore/.venv/bin/python",
+  "interpreter_venv_realpath": "/home/m53/JEPA-Drift-experiments/.venv",
+  "interpreter_version": "3.12.9",
+  "interpreter_notes": "Invoke the worktree .venv/bin/python, never the resolved underlying executable alone. Keep PYTHONPATH and PYTHONHOME unset and apply the deterministic thread settings from the contract.",
+  "supervisor": {
+    "systemd_entrypoint": "/usr/bin/systemd-run",
+    "entrypoint_status": "PENDING_JX_IMPLEMENTATION_AND_QUALIFICATION",
+    "parent_reference": "/home/m53/JEPA-jepa-explore/tools/ops/run_jepa_g1_explore.sh",
+    "parent_reference_sha256": "6c95256a3ef7e4f6302c2d75a666131e00675364df15b4e30b5bede76ff7afa0",
+    "parent_scope": "The existing supervisor is pinned to source 52fee4cb, parent SCHEDULER.json, parent design paths and parent phases. It supplies verified primitives for the followup but cannot be used as its entrypoint.",
+    "design_requirement": "The dedicated followup wrapper launches the numerical unit through user systemd, takes the physical exclusive flock once in the parent and rereads C_PERMISSION.json and both STOP markers under lock. It retains FD9 through all child lifetimes, drains and records the cgroup CPU and memory before release. Children never reacquire another lock. Apply the phase and aggregate limits across the producer and auditor."
+  },
+  "blockers": [
+    "PCA_D_R_RESERVATION_NOT_RELEASED",
+    "FOLLOWUP_SUPERVISOR_NOT_YET_QUALIFIED"
+  ]
+}

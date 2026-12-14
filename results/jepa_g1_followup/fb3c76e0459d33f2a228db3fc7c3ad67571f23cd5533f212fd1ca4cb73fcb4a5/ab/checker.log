@@ -1,0 +1,22 @@
+PASS neutral_masked_inputs_never_enter_factor 
+PASS neutral_pure_factor_attenuation_lf_over_den 
+PASS risk_direct_expansion_eq_irr_restr_gap gap=5.7101e+01
+PASS risk_shared_pythagoras_per_mask 
+PASS cross_producer_transforms 
+PASS cross_producer_population_risks 
+PASS seed_registry_12_distinct_addresses_words 
+PASS A_63_motifs_first_failure n=63
+PASS A_angles_cos2_from_degrees 
+PASS A_leverage_sum8_bands_f0_sum20_over20 
+PASS A_risk_mean_of_8_gap_ge0_id_bias_included 
+PASS A_whitening_one_operator_nine_views 
+PASS A_whitening_retention_invariant after_refusals=16
+PASS B_48_fits_4_couples_2_readers_bank_rank8 
+PASS B_one_probe_per_panel rank_sensitive=0
+PASS B_60_cells_learned_only_diagonal 
+PASS B_witnesses_identical_per_target 
+PASS B_isolation_TEST_R_vs_PROBE_FIT 
+PASS B_score_recomputed_anchor_identity 
+PASS B_144_contrasts_fixed_target_or_couple ordered pairs: antisymmetric duplicates, not independent observations
+SKIP C_tables absent: phase C not run (permission C suspended)
+AUDITOR_CHECKER NO_FAIL fails=0 skips=1 (scoped, not certification)

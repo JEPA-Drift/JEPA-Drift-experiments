@@ -1,0 +1,10 @@
+{
+  "scope": "Reporting only: per-panel means, seed ranges, and equal-panel aggregation over the frozen TEST_C CSV",
+  "execution_design": "fb3c76e0459d33f2a228db3fc7c3ad67571f23cd5533f212fd1ca4cb73fcb4a5",
+  "reporting_descriptor": "d9658368be018d5e4751136f767035575b3514fafbc260e2c0b40efbbb68f932",
+  "execution_producer_sha256": "90ec1b25b3ae58cd463bd50bce4c89c724825f3f283e1ad9ca305ae799ebc0c7",
+  "reporting_producer_sha256": "cfb73a6cb8d97c920908a63f5bd42fee0b9f0430208d512965690e40f79b3f2c",
+  "summary_csv_sha256": "025241ff089f7fc6ca34797a56c22d949ff617b17a1bbbde1566bceae72b84d8",
+  "test_c_rerun": false,
+  "new_fits": 0
+}

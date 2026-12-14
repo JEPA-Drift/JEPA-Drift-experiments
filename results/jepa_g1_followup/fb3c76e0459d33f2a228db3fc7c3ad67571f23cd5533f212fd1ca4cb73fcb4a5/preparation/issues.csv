@@ -1,0 +1,5 @@
+phase,code,detail
+qualification,PCA_PRIORITY_RESERVED,C permission v4 does not allow numerical starts
+A,NOT_STARTED,Awaiting numerical permission
+B,NOT_STARTED,Awaiting numerical permission
+C,NOT_RUN_BUDGET,Resources unavailable and autonomous A+B not completed
