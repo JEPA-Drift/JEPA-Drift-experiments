@@ -1,0 +1,23 @@
+{
+  "base": "3e9c751e4d7f056dde34676f146c0b10358e47c5",
+  "parent": "3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b",
+  "followup": "fb3c76e0459d33f2a228db3fc7c3ad67571f23cd5533f212fd1ca4cb73fcb4a5",
+  "phase_cpu_s": {"T1": 150, "T2": 2000, "support": 250},
+  "additional_cap_cpu_s": 2400,
+  "aggregate_cap_cpu_s": 7200,
+  "parent_min_consumed_cpu_s": 1306.910733,
+  "status": "EXPLORATORY_NOT_CONFIRMATORY",
+  "T1-R": {"root": 2026121407, "fit": 4000, "test": 4000, "banks": 4},
+  "T1-N": {"root": 2026121409, "fit": 4000, "test": 4000, "banks": 4},
+  "T2-R": {"root": 2026121408, "cal": 1000, "hold": 1000, "alt": 256},
+  "T2-N": {"root": 2026121410, "cal": 4000, "hold": 8000, "alt": 512},
+  "horizon": 250,
+  "alpha": 0.05,
+  "dimension": 8,
+  "block": 32,
+  "raw_kl": 0.25,
+  "reproduction_atol": 0.000002,
+  "rank_rcond": 1e-12,
+  "rank_sensitivity": [1e-10, 1e-14],
+  "resource_projection_margin": 1.30
+}
