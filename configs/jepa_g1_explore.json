@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "base_commit": "52fee4cb8eba946ad08ce6df1312ae04e23980ab",
+  "protocol_sha256": "d95eb50a869e021717a2357f7f6b03be4c471b5c504d42d73bf923bc0b9fa271",
+  "status": "EXPLORATORY_NOT_CONFIRMATORY",
+  "namespace": "JEPA_G1_EXPLORE_V1",
+  "seed_root": 2026121401,
+  "input_dim": 239,
+  "latent_dim": 8,
+  "epochs": 200,
+  "snapshots": [0, 50, 100, 200],
+  "days": {"TRAIN": 1000, "VALID": 500, "TEST": 2000},
+  "variants": {"XG1_C004": 0.04, "XG1_C040": 0.40},
+  "pairs": [[0, 101], [1, 101], [0, 102], [1, 102], [0, 103], [1, 103]],
+  "profile": {"network_seed": 900, "epochs": 5},
+  "information": {
+    "raw_kl": 0.25,
+    "isotropic_directions": 256,
+    "svd_relative_tolerances": [1e-12, 1e-10, 1e-14],
+    "raw_kl_atol": 1e-10,
+    "retention_atol": 1e-8,
+    "extract_atol": 1e-6,
+    "extract_rtol": 1e-5
+  },
+  "limits": {
+    "cpu_seconds": 7200,
+    "fit_cpu_seconds": 300,
+    "wall_seconds": 600,
+    "workers": 2,
+    "memory_bytes": 8589934592,
+    "output_bytes": 2147483648
+  }
+}
