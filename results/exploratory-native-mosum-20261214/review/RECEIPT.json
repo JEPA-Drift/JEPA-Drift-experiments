@@ -1,0 +1,256 @@
+{
+  "accounting": {
+    "balance_after_full_reservation_usec": 1157101118,
+    "ceiling": 41,
+    "consumed": 37,
+    "fourth_dispatch": false,
+    "official_ledger_written": false,
+    "p_measured_usec": 2740450,
+    "p_pre_read_usec_included": 93423,
+    "p_production_usec_included": 2647027,
+    "reserved_official": [
+      "C.PATCH",
+      "D.TESTS",
+      "D.PATCH",
+      "WC.1"
+    ]
+  },
+  "artifacts": {
+    "meeting/CATALOGUE_COUNTS.csv": "2ff92b3b97017bcb1671d933fb97b9d8d6dbe58a064b29e03ca8a2900ce77429",
+    "meeting/COMPARISON_PUBLIC.csv": "644d1444d483d9d5d688827e31ff53b654cd5cb7dae36aab7072e787e8176508",
+    "meeting/METRICS_PROVENANCE.csv": "5b72ac5ab519b49d2505c1d98d64fa6e2db3796a056268f8ab6c8a65c82ea6b6",
+    "meeting/POINT_HEBDO.md": "2daa1a7513c1035772098a0e0700a6b27668b8a7fbca991985c9724e7db7ef8d",
+    "review/CHECKS.csv": "57ef3b0eb6cfc68130eb410bcb0590cff417a70e6c498967327e9a9d9ab04450",
+    "review/RECEPTION.md": "ff5b3c36ba45f18bb5a34922d1ab1f503277e8212cbaa31f6cda87de285d04ff"
+  },
+  "authority_sha256": "016ade1b39539ff6f7550fb7d2d5db0a1dbccbab809ccd9be066ae38aa9fa19b",
+  "catalogue_status": "REFERENCE_ZERO",
+  "checks_unverified": [
+    "PROJECTION_AND_SCORE_GENERATION",
+    "SURROGATE_GENERATION",
+    "EXACT_DATE_TO_ORDINAL",
+    "EXHAUSTIVE_READ_TRACE",
+    "PARENT_HISTORICAL_EXECUTION"
+  ],
+  "completed_utc": "2026-12-14T05:48:23.924836+00:00",
+  "cpu": {
+    "ceiling_usec": 40000000,
+    "credit_added_usec": 0,
+    "dr_measured_usec": null,
+    "dr_reserved_usec": 20000000,
+    "historical_unmeasured_provision_usec": 5000000,
+    "meter": "getrusage(self + waited descendants) under the canonical FD9 during each bounded phase; cutoff after export payload compression and verification, before terminal receipt/index writes",
+    "p_unmeasured_provision_usec": 5000000,
+    "phases": [
+      {
+        "cumulative_usec": 102165,
+        "exit_code": 0,
+        "phase": "schema",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:37:43.088766+00:00",
+        "usec": 102165
+      },
+      {
+        "cumulative_usec": 143146,
+        "exit_code": 0,
+        "phase": "contract",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:38:00.354969+00:00",
+        "usec": 40981
+      },
+      {
+        "cumulative_usec": 156023,
+        "exit_code": 1,
+        "phase": "interfaces",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:25.951568+00:00",
+        "usec": 12877
+      },
+      {
+        "cumulative_usec": 168651,
+        "exit_code": 0,
+        "phase": "interfaces",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:29.755675+00:00",
+        "usec": 12628
+      },
+      {
+        "cumulative_usec": 187721,
+        "exit_code": 0,
+        "phase": "keys",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:34.823398+00:00",
+        "usec": 19070
+      },
+      {
+        "cumulative_usec": 212575,
+        "exit_code": 0,
+        "phase": "keys2",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:41.237554+00:00",
+        "usec": 24854
+      },
+      {
+        "cumulative_usec": 244609,
+        "exit_code": 0,
+        "phase": "keys3",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:47.567765+00:00",
+        "usec": 32034
+      },
+      {
+        "cumulative_usec": 263734,
+        "exit_code": 0,
+        "phase": "formula",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:52.178654+00:00",
+        "usec": 19125
+      },
+      {
+        "cumulative_usec": 290391,
+        "exit_code": 0,
+        "phase": "keys4",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:39:58.766731+00:00",
+        "usec": 26657
+      },
+      {
+        "cumulative_usec": 307640,
+        "exit_code": 0,
+        "phase": "keys5",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:40:04.001190+00:00",
+        "usec": 17249
+      },
+      {
+        "cumulative_usec": 321405,
+        "exit_code": 0,
+        "phase": "keys6",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:40:10.761191+00:00",
+        "usec": 13765
+      },
+      {
+        "cumulative_usec": 454689,
+        "exit_code": 1,
+        "phase": "independent_reductions",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:17.073428+00:00",
+        "usec": 133284
+      },
+      {
+        "cumulative_usec": 471109,
+        "exit_code": 0,
+        "phase": "protected_inventory_counts",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:20.602769+00:00",
+        "usec": 16420
+      },
+      {
+        "cumulative_usec": 620671,
+        "exit_code": 1,
+        "phase": "independent_reductions",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:28.548255+00:00",
+        "usec": 149562
+      },
+      {
+        "cumulative_usec": 629750,
+        "exit_code": 0,
+        "phase": "parent_reads_schema",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:31.414118+00:00",
+        "usec": 9079
+      },
+      {
+        "cumulative_usec": 788748,
+        "exit_code": 1,
+        "phase": "independent_reductions",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:36.822173+00:00",
+        "usec": 158998
+      },
+      {
+        "cumulative_usec": 800734,
+        "exit_code": 0,
+        "phase": "csv_precision",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:42.503773+00:00",
+        "usec": 11986
+      },
+      {
+        "cumulative_usec": 970811,
+        "exit_code": 0,
+        "phase": "independent_reductions",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:47.092598+00:00",
+        "usec": 170077
+      },
+      {
+        "cumulative_usec": 990961,
+        "exit_code": 0,
+        "phase": "closure_inputs",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:44:56.534184+00:00",
+        "usec": 20150
+      },
+      {
+        "cumulative_usec": 1008425,
+        "exit_code": 0,
+        "phase": "annex_scope",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:45:10.727936+00:00",
+        "usec": 17464
+      },
+      {
+        "cumulative_usec": 1148208,
+        "exit_code": 0,
+        "phase": "render_meeting_and_review",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:46:37.381158+00:00",
+        "usec": 139783
+      },
+      {
+        "cumulative_usec": 1170904,
+        "exit_code": 0,
+        "phase": "export_preflight",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:46:53.844291+00:00",
+        "usec": 22696
+      },
+      {
+        "cumulative_usec": 1291862,
+        "exit_code": 0,
+        "phase": "finalize_and_verify_export_payload",
+        "request_id": "NATIVE-MOSUM-20261214-M02-C",
+        "ts": "2026-12-14T05:48:23.924836+00:00",
+        "usec": 120958
+      }
+    ],
+    "terminal_seal_metadata_post_cutoff": "no measured amount claimed; kept within allocation",
+    "tree_measured_usec": 1291862,
+    "unused_reservation_usec": 38708138
+  },
+  "jobs": {
+    "active_jepa_units_at_close": [],
+    "fd9_released_at_exit": true,
+    "new_jobs": 0,
+    "official_pending": []
+  },
+  "m01_receipt_sha256": "ccbf5acd5f3ee47b3aec6eeef4cb00ea7d91ff0f313272dcefc7f66f912adc49",
+  "native_mosum_design_id": "b70f30aa0ef97f09f97e4cf2feb88397fe52e5a13c78887bef75c366ecae9085",
+  "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+  "outside_subscription_usd": 0,
+  "production_status": "COMPLETE",
+  "realization_id": "6f64cba2676ca068b19a5d13316195c8f4ff9a2293a0a97e208cd6020e7231e6",
+  "request_id": "NATIVE-MOSUM-20261214-M02-C",
+  "route": "DR",
+  "scientific_status": "EXPLORATORY_NATIVE_MOSUM_UNQUALIFIED_REFERENCE",
+  "status": "RECEIVED_WITH_LIMITS",
+  "verification_counts": {
+    "FAIL": 0,
+    "NOT_APPLICABLE": 3,
+    "PASS": 17,
+    "UNVERIFIED": 5
+  }
+}

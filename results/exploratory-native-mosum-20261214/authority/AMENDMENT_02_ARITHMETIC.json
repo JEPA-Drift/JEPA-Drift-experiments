@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "C1_ceiling": 41,
+    "N1_consumed": 37,
+    "R_reserved": 4,
+    "campaign_01_total_usec": 11062568,
+    "consumed_plus_reserved": 41,
+    "cpu_balance_usec": 1326038550,
+    "free_slots": 0
+  },
+  "clock_correction": "horodatage redige a 06:05Z puis 06:08Z alors que l'horloge systeme indiquait 05:57:56Z et 05:58:38Z; corrige sur les mtimes reels avant tout dispatch; aucune autre modification",
+  "closed_if_successful": [
+    "U1 projection et scores depuis les rendements",
+    "U2 generation des maxima surrogates",
+    "U4 pour la nouvelle execution, sous trace systeme"
+  ],
+  "cpu_request": {
+    "balance_after_full_reservation_usec": 1186038550,
+    "balance_before_usec": 1326038550,
+    "basis": "prelev\u00e9 sur le solde existant, non ajout\u00e9",
+    "envelope_usec": 140000000,
+    "official_fd9_ledger_updated": false,
+    "split_usec": {
+      "C": 30000000,
+      "DR": 20000000,
+      "P": 90000000
+    }
+  },
+  "option_A_two_missions": {
+    "C2": 43,
+    "free_slots_after": 2,
+    "m_prime": 2,
+    "missions": [
+      "M03-P",
+      "M04-C"
+    ],
+    "reserved_untouched": 4
+  },
+  "option_B_one_mission": {
+    "C2": 42,
+    "free_slots_after": 1,
+    "m_prime": 1,
+    "missions": [
+      "M03-P"
+    ],
+    "note": "DR verifie les sorties texte de M03, sans reception independante",
+    "reserved_untouched": 4
+  },
+  "request_id": "AMENDMENT-NATIVE-MOSUM-20261214-02",
+  "reserved_official_slots": [
+    "C.PATCH",
+    "D.TESTS",
+    "D.PATCH",
+    "WC.1"
+  ],
+  "ts": "2026-12-14T05:57:56Z",
+  "unresolved_by_this_amendment": [
+    "U5 execution historique du parent",
+    "U4 pour l'execution du 2026-12-14 (non retracable a posteriori)"
+  ]
+}

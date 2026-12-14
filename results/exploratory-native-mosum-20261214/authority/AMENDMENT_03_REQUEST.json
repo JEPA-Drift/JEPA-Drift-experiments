@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "C2_ceiling": 43,
+    "N2_consumed": 39,
+    "R_reserved": 4,
+    "consumed_plus_reserved": 43,
+    "free_slots": 0
+  },
+  "cause": "quota epuise (confirme par le chercheur), reinitialisation annoncee 5 minutes apres 06:12Z ; ni saturation de contexte (148095/475000 tokens) ni defaut du mandat",
+  "cpu": {
+    "balance_after_full_reservation_usec": 1146038550,
+    "balance_before_usec": 1186038550,
+    "envelope_usec": 40000000,
+    "official_ledger_updated": false,
+    "split_usec": {
+      "C": 25000000,
+      "DR": 15000000
+    }
+  },
+  "no_new_read": true,
+  "no_scientific_change": true,
+  "note": "aucun nouvel acces aux donnees, aucun nouveau calcul scientifique : reception documentaire seule",
+  "request": {
+    "C3": 44,
+    "free_slots_after": 0,
+    "m_double_prime": 1,
+    "missions": [
+      "M04-C-BIS"
+    ],
+    "reserved_untouched": 4
+  },
+  "request_id": "AMENDMENT-NATIVE-MOSUM-20261214-03",
+  "ts": "2026-12-14T06:13:00Z"
+}

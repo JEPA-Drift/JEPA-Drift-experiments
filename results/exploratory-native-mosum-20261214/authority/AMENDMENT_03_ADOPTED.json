@@ -1,0 +1,43 @@
+{
+  "adopted_by": "researcher",
+  "adopted_utc": "2026-12-14T06:10:00Z",
+  "adoption_channel": "Vibe CLI session 5646ebf9-d9e7-8982-ea28-1cf911089c66, structured choice 2026-12-14T06:10Z",
+  "cause": "quota epuise lors de M04, sans livrable ; appel compte, non rembourse",
+  "counting": {
+    "C2_previous_ceiling": 43,
+    "C3": 44,
+    "N2_basis": 39,
+    "consumed_plus_reserved_after": 44,
+    "m_double_prime": 1,
+    "reserved_official": 4,
+    "slack_after": 0
+  },
+  "cpu": {
+    "balance_after_full_reservation_usec": 1146038550,
+    "balance_before_usec": 1186038550,
+    "envelope_usec": 40000000,
+    "official_ledger_updated": false,
+    "split_usec": {
+      "C": 25000000,
+      "DR": 15000000
+    }
+  },
+  "cryptographic_signature": false,
+  "missions": [
+    "NATIVE-MOSUM-20261214-M04-C-BIS"
+  ],
+  "option": "unique",
+  "prior_amendments_preserved": [
+    1,
+    2
+  ],
+  "prompt_sha256": "63631e0ec70fd5fc2e162532eb9be2837cd275fcfd0e91713b3341fc877ef286",
+  "request_id": "AMENDMENT-NATIVE-MOSUM-20261214-03",
+  "scientific_scope": {
+    "nature": "reception documentaire des sorties existantes",
+    "no_new_computation": true,
+    "no_new_read": true,
+    "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+    "scientific_status": "EXPLORATORY_NATIVE_MOSUM_UNQUALIFIED_REFERENCE"
+  }
+}

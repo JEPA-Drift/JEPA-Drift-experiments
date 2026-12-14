@@ -1,0 +1,50 @@
+{
+  "adopted_by": "researcher",
+  "adopted_utc": "2026-12-14T05:58:38Z",
+  "adoption_channel": "Vibe CLI session 5646ebf9-d9e7-8982-ea28-1cf911089c66, structured choice recorded 2026-12-14T05:58:38Z",
+  "clock_correction": "horodatage redige a 06:05Z puis 06:08Z alors que l'horloge systeme indiquait 05:57:56Z et 05:58:38Z; corrige sur les mtimes reels avant tout dispatch; aucune autre modification",
+  "counting": {
+    "C1_previous_ceiling": 41,
+    "C2": 43,
+    "N1_basis": 37,
+    "consumed_plus_reserved_after": 39,
+    "formula": "C2 = max(C1, N1 + R + m')",
+    "m_prime": 2,
+    "reserved_official": 4,
+    "slack_after_campaign": 4
+  },
+  "cpu": {
+    "balance_after_full_reservation_usec": 1186038550,
+    "balance_before_usec": 1326038550,
+    "basis": "existing balance, not added",
+    "envelope_usec": 140000000,
+    "official_ledger_updated": false,
+    "split_usec": {
+      "C": 30000000,
+      "DR": 20000000,
+      "P": 90000000
+    }
+  },
+  "cryptographic_signature": false,
+  "missions": [
+    "NATIVE-MOSUM-20261214-M03-P",
+    "NATIVE-MOSUM-20261214-M04-C"
+  ],
+  "no_retroactive_regularisation": true,
+  "option": "A",
+  "prior_amendment_preserved": true,
+  "prompts": {
+    "M03": "140a70b154a41549270b03662fc54483fc6f804e83ce394fa367ff6e5bce3185",
+    "M04": "6da4e18f75875a9ffa115e7b67656921d5201e7a54f3030460aeee0b7c4a1e28"
+  },
+  "request_id": "AMENDMENT-NATIVE-MOSUM-20261214-02",
+  "scientific_scope": {
+    "bounded_reread": "ret_wide.npy [1256,5031) and dates.npy [0,5031) once",
+    "new_catalogue": false,
+    "new_injection": false,
+    "new_threshold": false,
+    "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+    "purpose": "bitwise reproduction of already sealed artefacts",
+    "scientific_status": "EXPLORATORY_NATIVE_MOSUM_UNQUALIFIED_REFERENCE"
+  }
+}

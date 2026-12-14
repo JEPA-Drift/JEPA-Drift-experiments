@@ -1,0 +1,20 @@
+Je signe et autorise le mandat **NATIVE-MOSUM-20261214**, route DR, defini par les fichiers :
+
+- `~/JEPA-mosum-mandat-20261214/01_GO_CHERCHEUR.md`
+- `~/JEPA-mosum-mandat-20261214/02_PROTOCOLE_COMMUN.md`
+
+L'objectif prioritaire est d'appliquer le MOSUM multivarie v2 deja implemente aux donnees financieres reelles non modifiees, puis de comparer les ruptures candidates aux alarmes PCA deja sauvegardees.
+
+Je leve uniquement, pour cette campagne exploratoire distincte, l'interdiction de lecture native MOSUM malgre le verdict synthetique INCONCLUSIVE. Cette autorisation ne modifie pas la qualification historique et ne valide pas le pipeline officiel.
+
+J'autorise M00-DR, M01-P puis M02-C, au plus trois soumissions nouvelles comptees, selon la regle d'amendement du GO et sans consommer les places officielles reservees.
+
+Plafond cumule : 180 000 000 microsecondes de CPU existant.
+
+Verifie le manifeste du paquet, lis et applique integralement :
+
+`~/JEPA-mosum-mandat-20261214/prompts/M00_DR_DIRECTION.md`
+
+Ne relance aucun ancien mandat. Execute sans boucle de confirmation si tous les controles de preflight sont satisfaits ; sinon fournis un blocage terminal explicite.
+
+Je veux le dossier reunion, y compris si le catalogue est vide ou le resultat negatif.

@@ -1,0 +1,6 @@
+check_id,status,evidence,reason
+DIGESTS,PASS,reproduction/SHA256SUMS.txt; REPRODUCTION.json; Z_REF.sha256; production/LOCAL,"Huit paires identiques; seuils hachés sur les mots float64 little-endian, autres ancres recalculées ou rattachées à M01."
+TRACE_COUNTS,PASS,reproduction/TRACE_AUDIT.json; TRACE_OPEN.txt,"grep donne 239, 1, 1, 1. Les 242 offsets, tailles demandées/retournées et deux ouvertures uniques concordent."
+TRACE_PATHS,PASS,reproduction/TRACE_OPEN.txt; PROTOCOL_REPRO.json,"Aucun chemin de données licenciées. Deux entrées natives, trois comparateurs scellés, un descripteur et trois écritures temporaires."
+INVARIANCE,PASS,reproduction/SEALED_INVARIANCE.json; production/SHA256SUMS.txt,"Empreintes avant/après et inventaires actuellement relus concordants dans production, review et meeting."
+PORTEE,PASS,reproduction/RUN_RECEIPT.json; SHA256SUMS.txt; reproduce.py; trace des ouvertures,Inventaire et écritures de métadonnées uniquement. Catalogue et bornes comparés en mémoire; aucun résultat alternatif.

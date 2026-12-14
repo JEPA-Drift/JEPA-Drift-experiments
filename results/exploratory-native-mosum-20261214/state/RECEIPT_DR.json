@@ -1,0 +1,167 @@
+{
+  "artifacts": {
+    "meeting/CATALOGUE_COUNTS.csv": {
+      "bytes": 2169,
+      "sha256": "2ff92b3b97017bcb1671d933fb97b9d8d6dbe58a064b29e03ca8a2900ce77429"
+    },
+    "meeting/COMPARISON_PUBLIC.csv": {
+      "bytes": 1112,
+      "sha256": "644d1444d483d9d5d688827e31ff53b654cd5cb7dae36aab7072e787e8176508"
+    },
+    "meeting/MEETING_EXPORT.zip": {
+      "bytes": 9329,
+      "sha256": "4efb20b1e62b289e17743ee5abc75dd9ec03962edd38b49499d73dbbf0831d83"
+    },
+    "meeting/METRICS_PROVENANCE.csv": {
+      "bytes": 52779,
+      "sha256": "5b72ac5ab519b49d2505c1d98d64fa6e2db3796a056268f8ab6c8a65c82ea6b6"
+    },
+    "meeting/POINT_HEBDO.md": {
+      "bytes": 3119,
+      "sha256": "2daa1a7513c1035772098a0e0700a6b27668b8a7fbca991985c9724e7db7ef8d"
+    },
+    "production/CATALOGUE_COUNTS.csv": {
+      "bytes": 2169,
+      "sha256": "2ff92b3b97017bcb1671d933fb97b9d8d6dbe58a064b29e03ca8a2900ce77429"
+    },
+    "production/COMPARISON.csv": {
+      "bytes": 1112,
+      "sha256": "644d1444d483d9d5d688827e31ff53b654cd5cb7dae36aab7072e787e8176508"
+    },
+    "production/RESULTS.md": {
+      "bytes": 1633,
+      "sha256": "b134be2bbd3a4b823447f45aa00f93aeeff4c674c30620ea439cdb8352e109ad"
+    },
+    "production/RUN_RECEIPT.json": {
+      "bytes": 4792,
+      "sha256": "ccbf5acd5f3ee47b3aec6eeef4cb00ea7d91ff0f313272dcefc7f66f912adc49"
+    },
+    "production/SHA256SUMS.txt": {
+      "bytes": 2157,
+      "sha256": "4d33464b7d19756bb86599458279245110efea007e0b7ffc39e9204eb32d87e0"
+    },
+    "review/CHECKS.csv": {
+      "bytes": 12450,
+      "sha256": "57ef3b0eb6cfc68130eb410bcb0590cff417a70e6c498967327e9a9d9ab04450"
+    },
+    "review/CPU_M02.jsonl": {
+      "bytes": 3983,
+      "sha256": "f00c1c442296129d3b8ea6b4c021b61fa917c43ac574bd7209b2f8b09f2e5766"
+    },
+    "review/RECEIPT.json": {
+      "bytes": 8273,
+      "sha256": "fef418204019842f208f762bc1aee86732401e242d0a2b14b50790158d86c35c"
+    },
+    "review/RECEPTION.md": {
+      "bytes": 2216,
+      "sha256": "ff5b3c36ba45f18bb5a34922d1ab1f503277e8212cbaa31f6cda87de285d04ff"
+    },
+    "state/HANDOVER_FINAL.md": {
+      "bytes": 1988,
+      "sha256": "fc500448ff08188052df3d8727b8bcb48355af9b29c1e7e2a5c0a89df32528f1"
+    }
+  },
+  "campaign": "NATIVE-MOSUM-20261214",
+  "completed_utc": "2026-12-14T05:50:00Z",
+  "counting": {
+    "C0": 38,
+    "C1": 41,
+    "N0": 34,
+    "R": 4,
+    "campaign_submissions": [
+      "M00-DR",
+      "M01-P",
+      "M02-C"
+    ],
+    "consumed_after_campaign": 37,
+    "consumed_plus_reserved": 41,
+    "failed_calls": 0,
+    "m": 3,
+    "reserved_official_slots": [
+      "C.PATCH",
+      "D.TESTS",
+      "D.PATCH",
+      "WC.1"
+    ],
+    "reserved_untouched": true,
+    "retries": 0
+  },
+  "cpu": {
+    "balance_after_usec": 1326038550,
+    "balance_before_usec": 1337101118,
+    "c_measured_usec": 1291862,
+    "campaign_total_usec": 11062568,
+    "dr_allocation_usec": 20000000,
+    "dr_closure_measured_usec": 30256,
+    "dr_total_usec": 2030256,
+    "dr_unmetered_preflight_provision_usec": 2000000,
+    "envelope_usec": 180000000,
+    "historical_provision_already_applied_usec": 5000000,
+    "note": "provision DR explicite pour la phase de preflight/dispatch non compteurisee; aucune double deduction",
+    "official_ledger_updated": false,
+    "p_measured_usec": 2740450,
+    "p_unmetered_provision_usec": 5000000
+  },
+  "deliverable": {
+    "meeting_export": "meeting/MEETING_EXPORT.zip",
+    "receipts": [
+      "state/RECEIPT_DR.json",
+      "production/RUN_RECEIPT.json",
+      "review/RECEIPT.json"
+    ],
+    "root": "home:JEPA-mosum-natif-20261214"
+  },
+  "go_effective_sha256": "016ade1b39539ff6f7550fb7d2d5db0a1dbccbab809ccd9be066ae38aa9fa19b",
+  "lock": {
+    "fd": 9,
+    "fuser_rc": 1,
+    "held_between_missions": false,
+    "jepa_units_active": 0,
+    "path": "repo:logs/.jepa_execution.lock",
+    "state_at_close": "free"
+  },
+  "official_state": {
+    "allow_real_input": false,
+    "git_push": false,
+    "main_untouched": true,
+    "official_recovery_prohibition_lifted": false,
+    "p21_p22": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+    "yaml_modified": false
+  },
+  "preflight_sha256": "0e8aeca36b1a276622b7af7d79fb59506bfe64b09c14ef83943d6a680df85631",
+  "publication": "aucune; pas de push, pas d'ecriture Git, dossier non publie",
+  "request_id": "NATIVE-MOSUM-20261214-M00-DR",
+  "result": {
+    "boundaries_tested": 14472,
+    "capacity": 0,
+    "catalogue": "REFERENCE_ZERO",
+    "coverage_lag_loss": "NA",
+    "distinct_crossing_dates": 0,
+    "eligible": 0,
+    "reading": "aucune rupture candidate avec ce reglage; la comparaison de delais et de pertes est impossible, non nulle",
+    "retained": 0,
+    "spy": "UNAVAILABLE",
+    "strict_crossings": 0,
+    "unassociated_alarms_per_cell": {
+      "FIXED": 2,
+      "FULL20": 1,
+      "INFO": 2,
+      "PREFIX": 2
+    },
+    "usable_comparisons": 7
+  },
+  "route": "DR",
+  "scientific_status": "EXPLORATORY_NATIVE_MOSUM_UNQUALIFIED_REFERENCE",
+  "statuses": {
+    "M00_DR": "COMPLETE",
+    "M01_P": "COMPLETE",
+    "M02_C": "RECEIVED_WITH_LIMITS"
+  },
+  "unverified": [
+    "projection et scores recalcules depuis les rendements",
+    "generation de chaque maximum surrogate depuis z_ref",
+    "correspondance calendrier vers ordinal exact",
+    "absence de toute lecture non tracee",
+    "execution historique du parent"
+  ]
+}

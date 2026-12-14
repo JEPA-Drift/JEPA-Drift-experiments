@@ -1,0 +1,8 @@
+{"inode":8211343,"scope":"jepa-native-mosum-m01.scope","stage":"FD9_ACQUIRED","utc":"2026-12-14T05:36:24.727189+00:00"}
+{"design_id":"b70f30aa0ef97f09f97e4cf2feb88397fe52e5a13c78887bef75c366ecae9085","seal_sha256":"7d63a39473e634a07f60c9b18dcf3750ed678bea9b15477a24d55beea8027e6a","stage":"PROTOCOL_SEALED","utc":"2026-12-14T05:36:25.635030+00:00"}
+{"span":[1256,5031],"stage":"NATIVE_READ_STARTED","utc":"2026-12-14T05:36:25.635319+00:00"}
+{"rows":2495,"seed":{"entropy":2026120902,"spawn_key":[1,2495,0]},"stage":"DATER_CALLED","utc":"2026-12-14T05:36:25.663954+00:00"}
+{"crossing_dates":0,"events":0,"sha256":"dfc40d604301de8bd73558b2bcf8dbe696dfef13fa824b09e8c36f8c4e53a1b9","stage":"CATALOGUE_SEALED","utc":"2026-12-14T05:36:27.259577+00:00"}
+{"stage":"PARENT_ALARMS_OPEN_STARTED","utc":"2026-12-14T05:36:27.259880+00:00"}
+{"M_cap":0,"admission":"REFERENCE_ZERO","available_cells":7,"stage":"COMPARISON_COMPLETE","utc":"2026-12-14T05:36:27.305954+00:00"}
+{"cpu_scope_usec":2644207,"stage":"TERMINAL_RESULTS_RENDERED","status":"COMPLETE","utc":"2026-12-14T05:36:27.322463+00:00"}

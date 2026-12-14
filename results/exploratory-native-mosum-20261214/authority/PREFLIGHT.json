@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-12-14T05:27:30Z",
+  "operational": {
+    "c_session_process": "present pid 186072 pane 1:0.0 (idle delivery channel)",
+    "campaign_root_created": true,
+    "cgroup_v2_cpu_stat_readable": true,
+    "disk_free_human": "319G",
+    "jepa_units_active": 0,
+    "lock_free_fuser_rc": 1,
+    "lock_path": "repo:logs/.jepa_execution.lock",
+    "p_session_process": "absent (to be attached by --resume at dispatch)",
+    "prior_campaign_receipt_present": false,
+    "python_p_worktree_running": 0,
+    "wake_watchers_target_other_sessions": true
+  },
+  "p02_snapshot": {
+    "matches_pin": true,
+    "path": "home:JEPA_Gemini_reprise_20261209/JEPA-pca-native-ps-20261208-P02-mosum.repomix.md",
+    "sha256": "cc56c5dea3cbda0b26f52366712ad43c610a1773b896d753317e936e3b81eb36"
+  },
+  "package": {
+    "files_ok": 8,
+    "files_total": 8,
+    "path": "home:JEPA-mosum-mandat-20261214",
+    "prompts": {
+      "M00_DR_DIRECTION.md": "e63465153eae18b70ae71953ab5d142d1de815549fb03f8db1e6dd804250857a",
+      "M01_P_PRODUCTION.md": "ce23519740d4ed96695767bffe547e57d1e8c717eff497a1dbfc19b2edf04e15",
+      "M02_C_RECEPTION.md": "852c3de66a67992a835a404a68f6b759c4884ce56c0a8fd40ae2826cf9d1164b"
+    },
+    "sha256sums_sha256": "4770eb8f53793dada324ac37139e1051156751130890150d62cf332abdc82b15",
+    "verification": "sha256sum -c SHA256SUMS.txt -> 8/8 OK"
+  },
+  "parent_evidence": {
+    "archive_path": "home:JEPA_AUDIT_67d04d62.zip",
+    "archive_sha256": "ed1120d13fdda80c848ab5662089aff51d7dfc0dee52c0a49e854f918a2e3fc9",
+    "archive_sha_matches_pin": true,
+    "git_commit": "67d04d62c9c3cdd38289a465e7ad7c6d975725cd",
+    "git_commit_present": true,
+    "parent_files_in_commit": 63,
+    "required_pieces_present": true
+  },
+  "request_id": "NATIVE-MOSUM-20261214-M00-DR",
+  "source_pins_all_match_reference_pins": true,
+  "source_pins_verified": {
+    "configs/pca_native_ps_v2.yaml": "884518063410c4835f07e4f41367405e11294d5193f8e66c5c2cbab319464f9a",
+    "experiments/pca_info_online_native.py": "540279804090b95a1051b2ba93bd1087f2fb81df29124d652e46eaf9fc57d9ab",
+    "experiments/pca_native_ps.py": "9f15fae97af660315584fb0724f5d334e3d9e89d17458838d83c5526e38bee7f",
+    "experiments/pca_native_ps_reference.py": "f88a9b44114e09d985074470ae0bce9b79ad1ccb0cf7874171a1653cab7cfbd6",
+    "experiments/pca_native_ps_source.py": "6fc28b16e74adf93540e9bdc8d938901eee91f96d50bef488dbca3523f6f79eb",
+    "prompts/DATING_SPEC_MOSUM.md": "d6ace9d3027fef93679fa2ad74a6fe93a404aa4b1b2a6c93fcb51945c49c7d56"
+  },
+  "submission_counter": {
+    "c_rollout_last_write_utc": "2026-12-14T02:17:40Z",
+    "ceiling_before": 38,
+    "cumulative_counted_before_this_campaign": 34,
+    "no_submission_after_r09": true,
+    "official_reserved": 4,
+    "p_rollout_last_write_utc": "2026-12-14T01:57:49Z",
+    "queue_queued_items": 0,
+    "registry_lines": 10
+  }
+}

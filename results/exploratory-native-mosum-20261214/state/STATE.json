@@ -1,0 +1,146 @@
+{
+  "amendment_02": {
+    "C2": 43,
+    "balance_after_full_reservation_usec": 1186038550,
+    "envelope_usec": 140000000,
+    "m_prime": 2,
+    "option": "A"
+  },
+  "amendment_03": {
+    "C3": 44,
+    "adopted_utc": "2026-12-14T06:10:00Z",
+    "envelope_usec": 40000000,
+    "m_double_prime": 1
+  },
+  "campaign": "NATIVE-MOSUM-20261214",
+  "cpu": {
+    "amendment_total_usec": 14062616,
+    "balance_after_usec": 1311975934,
+    "official_ledger_updated": false
+  },
+  "dispatch": {
+    "M01_P": {
+      "queued_message_id": "01a27305-58ef-7380-b442-7ecceb6cc783",
+      "receipt_sha256": "ccbf5acd5f3ee47b3aec6eeef4cb00ea7d91ff0f313272dcefc7f66f912adc49",
+      "sent_utc": "2026-12-14T05:27:39Z",
+      "status": "TERMINAL_COMPLETE"
+    },
+    "M02_C": {
+      "completed_utc": "2026-12-14T05:48:23.924836+00:00",
+      "queued_message_id": "01a2730e-0075-79d2-a7a1-5452b92b03be",
+      "receipt_sha256": "fef418204019842f208f762bc1aee86732401e242d0a2b14b50790158d86c35c",
+      "sent_utc": "2026-12-14T05:37:07Z",
+      "status": "RECEIVED_WITH_LIMITS"
+    },
+    "M03_P": {
+      "queued_message_id": "01a27321-be3d-7ea3-a335-d21739efd78f",
+      "sent_utc": "2026-12-14T05:58:40Z",
+      "status": "TERMINAL_PARTIAL"
+    },
+    "M04_C": {
+      "queued_message_id": "01a27329-9da7-7e02-97b5-600260571713",
+      "sent_utc": "2026-12-14T06:07:16Z",
+      "status": "DELIVERED_RUNNING"
+    },
+    "M04_C_BIS": {
+      "queued_message_id": "01a27330-13f8-7823-b373-3e028e3ed139",
+      "sent_utc": "2026-12-14T06:14:20Z",
+      "status": "DELIVERED_RUNNING"
+    }
+  },
+  "five_unverified_final": {
+    "U1": "CLOSED",
+    "U2": "CLOSED",
+    "U3": "VACUOUS",
+    "U4": "CLOSED_FOR_M03_RUN",
+    "U5": "NOT_CLOSABLE"
+  },
+  "go_effective_sha256": "016ade1b39539ff6f7550fb7d2d5db0a1dbccbab809ccd9be066ae38aa9fa19b",
+  "lock": "free",
+  "m00_status": "COMPLETE",
+  "m04_failure": {
+    "cause": "quota epuise (confirme par le chercheur), reinitialisation annoncee 5 minutes apres 06:12Z ; ni saturation de contexte (148095/475000 tokens) ni defaut du mandat",
+    "cpu_phases": 4,
+    "deliverables": "aucun",
+    "hypothesis_withdrawn": "arret cote modele",
+    "recorded_utc": "2026-12-14T06:13:00Z"
+  },
+  "m04_prompt_revision": {
+    "publication": "aucune",
+    "reason": "critere de trace corrige (sous-chaine eurofidai trompeuse; 240 appels = 239x30200 + 1x128)",
+    "sha256": "18272ec662f1f9917cd34699f9be1923fb55df4a4d7675eec02b367da503397d",
+    "utc": "2026-12-14T06:06:00Z"
+  },
+  "official_state": "unchanged",
+  "phase": "AMENDMENTS_02_03_CLOSED",
+  "preflight_sha256": "0e8aeca36b1a276622b7af7d79fb59506bfe64b09c14ef83943d6a680df85631",
+  "production": {
+    "admission_status": "REFERENCE_ZERO",
+    "boundaries_tested": 14472,
+    "capacity": 0,
+    "catalogue_retained": 0,
+    "cpu_provision_unmetered_usec": 5000000,
+    "cpu_tree_measured_usec": 2740450,
+    "crossings": 0,
+    "spy": "UNAVAILABLE",
+    "usable_comparisons": 7
+  },
+  "production_status": "COMPLETE",
+  "publication": "none",
+  "reproduction": {
+    "artifacts_bitwise_equal": 8,
+    "forbidden_paths": 0,
+    "max_abs_difference": 0.0,
+    "sealed_invariance": "unchanged",
+    "status": "PARTIAL",
+    "trace_invalid_cause": "critere M03 errone",
+    "trace_status_P": "TRACE_INVALID"
+  },
+  "reproduction_final": {
+    "artifacts_bitwise_equal": 8,
+    "checks_passed": "5/5",
+    "forbidden_paths": 0,
+    "max_abs_difference": 0.0,
+    "status": "REPRODUCTION_CONFIRMED",
+    "trace_status": "PASS_after_corrected_criterion"
+  },
+  "request_id": "NATIVE-MOSUM-20261214-M00-DR",
+  "review_status": "RECEIVED_WITH_LIMITS",
+  "route": "DR",
+  "state_utc": "2026-12-14T06:22:00Z",
+  "status": "EXPLORATORY_NATIVE_MOSUM_UNQUALIFIED_REFERENCE",
+  "submissions": {
+    "C0": 38,
+    "C1": 41,
+    "C2": 43,
+    "C3": 44,
+    "N0": 34,
+    "N1": 37,
+    "N2": 39,
+    "R": 4,
+    "consumed": 40,
+    "m": 3,
+    "m_double_prime": 1,
+    "m_prime": 2,
+    "remaining": 0
+  },
+  "unverified_audit": {
+    "audit_path": "state/DR_AUDIT_UNVERIFIED.md",
+    "audit_utc": "2026-12-14T05:58:00Z",
+    "new_finding": "atomes de maxima surrogates",
+    "submissions_used": 0,
+    "verdicts": {
+      "R1_ZERO_ROBUSTNESS": "PASS",
+      "U1_PROJECTION_SCORES": "STRUCTURALLY_OPEN_DR",
+      "U2B_ATOM_LIMIT": "NEW_FINDING",
+      "U2_SURROGATE_MAXIMA": "PARTIALLY_CLOSED",
+      "U3_CALENDAR_ORDINAL": "VACUOUS_FOR_STATISTICS",
+      "U4_READ_EXHAUSTIVENESS": "PARTIALLY_CLOSED_STRONG",
+      "U5_PARENT_EXECUTION": "NOT_CLOSABLE"
+    },
+    "zero_robustness": {
+      "observed_percentile_D": 0.218,
+      "observed_percentile_S": 0.4812
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "run:production/native_mosum.py", line 870, in main
+    run(st, group)
+  File "run:production/native_mosum.py", line 794, in run
+    go_sha = administration(pins, ref, st)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "run:production/native_mosum.py", line 272, in administration
+    require(len(reserve_rows) == 1 and reserve_rows[0]["entry"] == "RESERVE"
+  File "run:production/native_mosum.py", line 71, in require
+    raise GateError(detail)
+GateError: Exclusive CPU reservation cannot be attested
