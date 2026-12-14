@@ -1,0 +1,24 @@
+{
+  "receipt_count": 23,
+  "suite_cpu_us": 269427769,
+  "phase_cpu_us": {
+    "T1": 17143815,
+    "T2": 208247734,
+    "support": 44036220
+  },
+  "max_memory_bytes": 665518080,
+  "all_drained": true,
+  "failed_invocations": [
+    {
+      "action": "profile",
+      "reason": "CHILD_FAILED",
+      "receipt_path": "logs/jepa_g1_transfer_detect/jx-eqqHTwjK/receipt.json",
+      "exit_code": 1,
+      "cpu_usage_us": 4107091
+    }
+  ],
+  "parent_cpu_us": 1306910733,
+  "cumulative_cpu_us": 1576338502,
+  "remaining_aggregate_cpu_us": 5623661498,
+  "remaining_suite_cpu_us": 2130572231
+}

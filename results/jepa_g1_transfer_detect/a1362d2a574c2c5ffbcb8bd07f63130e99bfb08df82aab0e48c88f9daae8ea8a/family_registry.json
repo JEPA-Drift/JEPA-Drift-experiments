@@ -1,0 +1,44 @@
+{
+  "family_source_sha256": "434180c7f964f6bd00df38ce062b1069c6bbcb79fc77c95473ac557aed6dbbfc",
+  "support_source_sha256": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+  "order": [
+    {
+      "id": 1,
+      "name": "F0_ISOTROPIC_RESIDUAL",
+      "one_based_pc_range": [
+        2,
+        21
+      ]
+    },
+    {
+      "id": 2,
+      "name": "F1_TAIL_RESIDUAL",
+      "one_based_pc": [
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": 3,
+      "name": "F2_STRUCTURED_RESIDUAL",
+      "one_based_pc": [
+        3,
+        9,
+        17,
+        21
+      ]
+    },
+    {
+      "id": 4,
+      "name": "F_HEAD_RESIDUAL",
+      "one_based_pc": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

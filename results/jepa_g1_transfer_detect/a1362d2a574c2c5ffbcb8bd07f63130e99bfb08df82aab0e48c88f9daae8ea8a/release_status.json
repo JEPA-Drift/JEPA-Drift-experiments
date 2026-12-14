@@ -1,0 +1,53 @@
+{
+  "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+  "review_status": "PARTIALLY_REVIEWED",
+  "review_note": "Audited persisted evidence and independent scalar scan fixtures; see AUDIT_POST.md",
+  "phases": [
+    {
+      "by_fit": 144,
+      "by_mask": 2880,
+      "local_comparisons": [
+        {
+          "max_error": 2.007552390992373E-8,
+          "rows": 2880,
+          "state": "REPRODUCED",
+          "table": "by_mask"
+        },
+        {
+          "max_error": 1.6279837589117108E-8,
+          "rows": 144,
+          "state": "REPRODUCED",
+          "table": "by_fit"
+        }
+      ],
+      "phase": "T1-R",
+      "state": "COMPLETE"
+    },
+    {
+      "by_fit": 144,
+      "by_mask": 2880,
+      "local_comparisons": [],
+      "phase": "T1-N",
+      "state": "COMPLETE"
+    },
+    {
+      "alt_rows": 14336,
+      "cal_rows": 14000,
+      "first_hit_mismatches": 0,
+      "hold_rows": 14000,
+      "null_comparability": "NULL_COMPARABILITY_NOT_ESTABLISHED",
+      "phase": "T2-R",
+      "state": "COMPLETE_REPRODUCED"
+    },
+    {
+      "alt_rows": 28672,
+      "cal_rows": 56000,
+      "first_hit_mismatches": 0,
+      "hold_rows": 112000,
+      "null_comparability": "NULL_COMPARABILITY_NOT_ESTABLISHED",
+      "phase": "T2-N",
+      "state": "COMPLETE"
+    }
+  ],
+  "state": "CLOSED"
+}

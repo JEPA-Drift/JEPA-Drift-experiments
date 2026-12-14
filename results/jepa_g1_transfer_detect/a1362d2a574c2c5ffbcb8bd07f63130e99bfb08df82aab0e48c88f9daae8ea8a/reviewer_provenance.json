@@ -1,0 +1,13 @@
+{
+  "author": "Claude Code claude-opus-5-5",
+  "role": "W_A",
+  "session_uuid": "b2b270c7-7f39-48ca-93f8-06da56c6e203",
+  "code_sha256": "3b7a475166b86dfa3b0f73b33cdd12134b98161435dd630d1dc78bb8185398c6",
+  "transcript_sha256": "33fbfcf23ce27c4a061aff6a4a1db580c55b95bde64f06b1a7faab6280a877b5",
+  "author_executed": false,
+  "executant": "JX session 01a271ee-da5f-7970-ba39-08aa02bd6c46",
+  "invocation": "bash tools/ops/run_jepa_g1_transfer_detect.sh audit DESIGN",
+  "initial_invocation_exit": 124,
+  "post_transcript_sha256": "014ddaf9394085ef31513bd54e2311b407716d557b74ba2be6de2e5168e3c734",
+  "post_status": "PARTIALLY_REVIEWED"
+}

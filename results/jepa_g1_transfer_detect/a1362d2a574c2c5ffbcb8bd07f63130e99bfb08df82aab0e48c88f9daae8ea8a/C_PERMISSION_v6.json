@@ -1,0 +1,133 @@
+{
+  "source_session_uuid": "01a26860-43e4-7f51-a380-2717128f3e7a",
+  "timestamp": "2026-12-14T04:11:51Z",
+  "source_commit": "3e9c751e4d7f056dde34676f146c0b10358e47c5",
+  "parent_spent_cpu_s": 1306.910733,
+  "additional_cap_cpu_s": 2400,
+  "aggregate_cap_cpu_s": 7200,
+  "phase_caps_cpu_s": {
+    "T1": 150,
+    "T2": 2000,
+    "support": 250
+  },
+  "lock_realpath": "/home/m53/JEPA-Drift-experiments/logs/.jepa_execution.lock",
+  "interpreter_realpath": "/home/m53/miniforge3/envs/Trading/bin/python3.12",
+  "supervisor_entrypoint": "/home/m53/JEPA-jepa-explore/tools/ops/run_jepa_g1_transfer_detect.sh",
+  "allow_numeric_start": true,
+  "pca_priority_reserved": false,
+  "max_workers": 1,
+  "threads_per_worker": 1,
+  "memory_bytes": 8589934592,
+  "wall_cap_per_invocation_s": 600,
+  "permission_version": 6,
+  "status": "RESOURCE_AVAILABLE",
+  "permission_scope": "JEPA_G1_SUITE_T1_T2",
+  "resource_mandate": {
+    "path": "/home/m53/jepa_explore_20261214/jepa_g1_suite_20261214/02_C_RESSOURCES.md",
+    "sha256": "790366ebb7ae99ceb7da3330993f25a3db5825a9bb7959046f2c26fe0fd928a5"
+  },
+  "specification": {
+    "path": "/home/m53/jepa_explore_20261214/jepa_g1_suite_20261214/05_SPEC.md",
+    "sha256": "7a9e8b9465289f7df7d075f9957798c694a05df5f2e13e3124c9b4e1a18025ed"
+  },
+  "worktree": {
+    "path": "/home/m53/JEPA-jepa-explore",
+    "branch": "explore/jepa-g1-20261214",
+    "checked_head": "3e9c751e4d7f056dde34676f146c0b10358e47c5",
+    "expected_head": "3e9c751e4d7f056dde34676f146c0b10358e47c5",
+    "ahead": 0,
+    "behind": 0,
+    "tracked_status": "clean",
+    "observed_untracked": [
+      "results/jepa_g1_explore/03f205e21e20ed288923343f3877f81c358dee4a039c5bc6559797c1485130db/test-tmp/",
+      "results/jepa_g1_explore/078f94209d7631185ec81e02d9894cff747103302f5cfe557c1078fe61e06663/inputs/",
+      "results/jepa_g1_explore/3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b/jepa-g1-exploration.tar.gz"
+    ]
+  },
+  "jx_session_uuid": "01a271ee-da5f-7970-ba39-08aa02bd6c46",
+  "input_verification": {
+    "method": "SHA-256 of every manifest entry at the live worktree, including the ignored state and log files. All entries were readable and matched. The exclusion archive was verified in place.",
+    "parent": {
+      "design_id": "3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b",
+      "manifest": "/home/m53/JEPA-jepa-explore/results/jepa_g1_explore/3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b/MANIFEST.sha256",
+      "sha256": "fd589fb1bd47a01a9cccca9172cca8262e5219b95a7e3a665d13ba2a88332ee3",
+      "matching_entries": 2693,
+      "matching_ignored_log_entries": 159
+    },
+    "followup": {
+      "design_id": "fb3c76e0459d33f2a228db3fc7c3ad67571f23cd5533f212fd1ca4cb73fcb4a5",
+      "manifest": "/home/m53/JEPA-jepa-explore/results/jepa_g1_followup/fb3c76e0459d33f2a228db3fc7c3ad67571f23cd5533f212fd1ca4cb73fcb4a5/MANIFEST.sha256",
+      "sha256": "ac17bff9db0a861407585d60fdb9f66ff491c596a5511519b26d4f24173499d6",
+      "matching_entries": 1492,
+      "matching_ignored_log_entries": 71
+    },
+    "archive": {
+      "path": "/home/m53/jepa_explore_20261214/jepa-g1-excluded-20261214-v2.zip",
+      "sha256": "14623ad854ba1082507f985246d402a554f3a9dc9d5bf40bdb71e58e8652fe33",
+      "restoration_needed": false
+    }
+  },
+  "cpu_accounting": {
+    "parent_initial": {
+      "receipt_count": 31,
+      "spent_cpu_us": 868089851,
+      "sealed_ledger": "/home/m53/JEPA-jepa-explore/results/jepa_g1_explore/3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b/execution_receipts.jsonl",
+      "sha256": "093f1ec043dc430459fbded69273d597e298b73709019d1a4a6304a6c144f47e"
+    },
+    "parent_followup": {
+      "receipt_count": 17,
+      "spent_cpu_us": 438820882,
+      "sealed_ledger": "/home/m53/JEPA-jepa-explore/results/jepa_g1_followup/fb3c76e0459d33f2a228db3fc7c3ad67571f23cd5533f212fd1ca4cb73fcb4a5/execution_receipts.jsonl",
+      "sha256": "2fddc9554d7fb3ae07a21eb2db51ac2602868e8f8c6bdfc9bdfa66d305ef740e"
+    },
+    "unique_cgroup_receipts_verified": 48,
+    "additional_host_receipted_cpu_s": 0,
+    "remaining_cpu_s_before_suite": 5893.089267,
+    "remaining_cpu_s_if_suite_uses_full_cap": 3493.089267,
+    "rule": "Charge each unique drained server cgroup receipt once. The suite cap sits inside the 7,200 s aggregate cap, with support, checker, audit and export included. The ChatGPT sandbox diagnostics are outside the server ledger."
+  },
+  "lock_identity": {
+    "device": 2305,
+    "inode": 8211343,
+    "probe": "FREE",
+    "observed_at": "2026-12-14T04:11:51Z"
+  },
+  "pca_priority": {
+    "currently_reserved": false,
+    "evidence": "Fresh nonblocking flock probe and local PCA service, timer and ledger checks found no new reservation. The researcher lifted the last D_R reservation at 02:41:14 UTC.",
+    "previous_release_record": "/home/m53/jepa_explore_20261214/complement_20261214/handover/C_PERMISSION.json",
+    "previous_release_record_sha256": "248977ca6dc6d3fd7afd8fe003ef306dd28d2f1422f085d28ba53ff93c9fbb28",
+    "latest_direct_ledger_job": {
+      "job": "41a50d2d-2bac-468f-8537-8b5d43ed1083",
+      "label": "C.TESTS.r3",
+      "state": "COMPLETE"
+    },
+    "rule": "PCA retains absolute priority for new reservations. Recheck the latest suite permission and both STOP markers while holding the physical lock at each tranche boundary."
+  },
+  "interpreter_entrypoint": "/home/m53/JEPA-jepa-explore/.venv/bin/python",
+  "interpreter_venv_realpath": "/home/m53/JEPA-Drift-experiments/.venv",
+  "interpreter_version": "3.12.9",
+  "interpreter_notes": "Invoke the worktree .venv/bin/python entrypoint. The realpath records the venv's target binary and is not an environment entrypoint.",
+  "supervisor": {
+    "systemd_entrypoint": "/usr/bin/systemd-run",
+    "cgroup": "v2",
+    "entrypoint_status": "PENDING_JX_IMPLEMENTATION_AND_QUALIFICATION",
+    "qualified_reference": "/home/m53/JEPA-jepa-explore/tools/ops/run_jepa_g1_followup.sh",
+    "qualified_reference_sha256": "f0b86c3b9d0292bb3eee2474c26465436508a18b2488619bc8d34e2002a76487",
+    "reference_invocation": "run_jepa_g1_followup.sh ACTION DESIGN [ARGS] delegates admission and supervise to experiments.jepa_g1_followup using the prior complement permission.",
+    "reference_systemd_limits": {
+      "Type": "exec",
+      "KillMode": "control-group",
+      "CPUAccounting": "yes",
+      "MemoryAccounting": "yes",
+      "CPUQuota": "100%",
+      "MemoryMax": "8589934592",
+      "RuntimeMaxSec": "585s",
+      "TimeoutStopSec": "15s"
+    },
+    "requirement": "JX qualifies the suite-specific entrypoint. It must take the physical exclusive flock once in the parent and keep it through drainage, recheck the fresh suite permission and STOP under lock, constrain the numerical worker to one thread, and record one cgroup CPU/memory/drain receipt per tranche. The producer and checker use the same ledger and ceilings."
+  },
+  "blockers": [
+    "SUITE_SUPERVISOR_NOT_YET_QUALIFIED"
+  ]
+}

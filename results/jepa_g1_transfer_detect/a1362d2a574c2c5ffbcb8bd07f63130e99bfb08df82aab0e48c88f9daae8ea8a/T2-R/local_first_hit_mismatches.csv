@@ -1,0 +1,2 @@
+phase,result,mismatch_count,source_type,scientific_status,review_status
+all,EXACT_FIRST_HITS,0,SERVER_REPRODUCTION,EXPLORATORY_NOT_CONFIRMATORY,NOT_INDEPENDENTLY_REVIEWED

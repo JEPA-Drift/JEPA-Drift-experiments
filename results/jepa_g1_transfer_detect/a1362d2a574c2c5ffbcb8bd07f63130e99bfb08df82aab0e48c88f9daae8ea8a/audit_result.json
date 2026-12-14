@@ -1,0 +1,866 @@
+{
+ "checks": [
+  {
+   "check": "s2_formula",
+   "detail": 0.008517193191416238,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "two_kernels_all_starts_H1",
+   "detail": 0.0,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "two_kernels_all_starts_H13",
+   "detail": 1.1102230246251565e-16,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "two_kernels_all_starts_H250",
+   "detail": 3.552713678800501e-15,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "rank_threshold_n1000",
+   "detail": null,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "rank_threshold_n4000",
+   "detail": null,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "hit_at_day_H_and_strict_nextafter_no_hit",
+   "detail": null,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "cp_closed_forms",
+   "detail": null,
+   "phase": "SELF_TEST",
+   "status": "PASS"
+  },
+  {
+   "check": "design_id_is_sha256_of_protocol",
+   "detail": null,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "seed_registry_equals_protocol",
+   "detail": null,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_alpha",
+   "detail": 0.05,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_horizon",
+   "detail": 250,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_dimension",
+   "detail": 8,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_block",
+   "detail": 32,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_raw_kl",
+   "detail": 0.25,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_reproduction_atol",
+   "detail": 2e-06,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_additional_cap_cpu_s",
+   "detail": 2400,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_aggregate_cap_cpu_s",
+   "detail": 7200,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_phase_cpu_s",
+   "detail": {
+    "T1": 150,
+    "T2": 2000,
+    "support": 250
+   },
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "config_status",
+   "detail": "EXPLORATORY_NOT_CONFIRMATORY",
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "T1-R_root_and_sizes",
+   "detail": {
+    "banks": 4,
+    "fit": 4000,
+    "root": 2026121407,
+    "test": 4000
+   },
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "T2-R_root_and_sizes",
+   "detail": {
+    "alt": 256,
+    "cal": 1000,
+    "hold": 1000,
+    "root": 2026121408
+   },
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "T1-N_root_and_sizes",
+   "detail": {
+    "banks": 4,
+    "fit": 4000,
+    "root": 2026121409,
+    "test": 4000
+   },
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "T2-N_root_and_sizes",
+   "detail": {
+    "alt": 512,
+    "cal": 4000,
+    "hold": 8000,
+    "root": 2026121410
+   },
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "nominal_balance_5893.089267",
+   "detail": null,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "seed_plan_equals_spec_rebuild",
+   "detail": 1118,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "no_seedsequence_equivalent_collision",
+   "detail": null,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "new_roots_disjoint_from_local",
+   "detail": null,
+   "phase": "INTEGRITY",
+   "status": "PASS"
+  },
+  {
+   "check": "source_parent_pack_hashes",
+   "detail": "7/2/6 hashes listed, files outside argv[1] not opened",
+   "phase": "INTEGRITY",
+   "status": "NOT_EVALUATED"
+  },
+  {
+   "check": "status_complete",
+   "detail": "COMPLETE",
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "fits_frozen_before_test_open",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_mask_bytes_sha",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_40_unique_masks",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_novel_banks_circular_law_95",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_original_bank_same_law",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_fit_test_cohorts_distinct",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_mask_bytes_sha",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_40_unique_masks",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_novel_banks_circular_law_95",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_original_bank_same_law",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_fit_test_cohorts_distinct",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "twelve_fits",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "paired_init_and_distinct_checkpoints",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "reader_sha_matches_persisted_slopes",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "hamming_interpolation_rebuilt",
+   "detail": 1.3322676295501878e-15,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "plugin_equals_ols_on_known_masks",
+   "detail": 1.9806378759312793e-12,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "novel_mask_ols_error_reported_lt_1e-7",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "by_mask_2880_and_score_identity",
+   "detail": [
+    2880,
+    0.0
+   ],
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "baseline_shared_across_readers",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "readers_and_equal_mask_weights",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "by_fit_144_rebuilt",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "by_panel_over_3_seeds_rebuilt",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "summary_mean_of_2_panels_rebuilt",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "local_reproduction_2e-6",
+   "detail": [
+    "2.0075523909923731e-08",
+    "1.6279837589117108e-08"
+   ],
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "csv_status_exploratory",
+   "detail": null,
+   "phase": "T1-R",
+   "status": "PASS"
+  },
+  {
+   "check": "status_complete",
+   "detail": "COMPLETE",
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "fits_frozen_before_test_open",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_mask_bytes_sha",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_40_unique_masks",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_novel_banks_circular_law_95",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_original_bank_same_law",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_fit_test_cohorts_distinct",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_mask_bytes_sha",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_40_unique_masks",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_novel_banks_circular_law_95",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_original_bank_same_law",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_fit_test_cohorts_distinct",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "twelve_fits",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "paired_init_and_distinct_checkpoints",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "reader_sha_matches_persisted_slopes",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "hamming_interpolation_rebuilt",
+   "detail": 8.881784197001252e-16,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "plugin_equals_ols_on_known_masks",
+   "detail": 1.0622613899613498e-12,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "novel_mask_ols_error_reported_lt_1e-7",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "by_mask_2880_and_score_identity",
+   "detail": [
+    2880,
+    0.0
+   ],
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "baseline_shared_across_readers",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "readers_and_equal_mask_weights",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "by_fit_144_rebuilt",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "by_panel_over_3_seeds_rebuilt",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "summary_mean_of_2_panels_rebuilt",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "csv_status_exploratory",
+   "detail": null,
+   "phase": "T1-N",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_original_bank_unchanged",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_novel_masks_not_in_T1R",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "p0_cohorts_disjoint",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_original_bank_unchanged",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_novel_masks_not_in_T1R",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "p1_cohorts_disjoint",
+   "detail": null,
+   "phase": "T1-CROSS",
+   "status": "PASS"
+  },
+  {
+   "check": "14_thresholds_rebuilt_from_cal_maxima",
+   "detail": [],
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "cal_seal_binding",
+   "detail": null,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "same_sealed_monitors",
+   "detail": null,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "cal_replay_vs_local_v2_2e-6",
+   "detail": 2.438937940496544e-12,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_opened_on_frozen_cal",
+   "detail": null,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "alt_opened_on_frozen_cal",
+   "detail": null,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_rows_common_paths_hit_domain",
+   "detail": 14000,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_fpr_cp95_null_diagnostic_rebuilt",
+   "detail": [],
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "paired_null_discordances_b10_b01",
+   "detail": [],
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "alt_rows_families_IZ_le_IX",
+   "detail": 14336,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "rmst_H_and_detection_rebuilt",
+   "detail": [],
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "primary_contrasts_present_6_fits",
+   "detail": 12,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "first_hits_reproduce_local_v2",
+   "detail": 0,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "no_significance_columns",
+   "detail": null,
+   "phase": "T2-R",
+   "status": "PASS"
+  },
+  {
+   "check": "14_thresholds_rebuilt_from_cal_maxima",
+   "detail": [],
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "cal_seal_binding",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "same_sealed_monitors",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_opened_on_frozen_cal",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "alt_opened_on_frozen_cal",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_rows_common_paths_hit_domain",
+   "detail": 112000,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "hold_fpr_cp95_null_diagnostic_rebuilt",
+   "detail": [],
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "paired_null_discordances_b10_b01",
+   "detail": [],
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "alt_rows_families_IZ_le_IX",
+   "detail": 28672,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "rmst_H_and_detection_rebuilt",
+   "detail": [],
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "primary_contrasts_present_6_fits",
+   "detail": 12,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "comparability_requires_six_equivalences",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "tango_tost_interval",
+   "detail": "Tango interval not recomputed (see limits)",
+   "phase": "T2-N",
+   "status": "NOT_EVALUATED"
+  },
+  {
+   "check": "no_significance_columns",
+   "detail": null,
+   "phase": "T2-N",
+   "status": "PASS"
+  },
+  {
+   "check": "R_N_raw_paths_disjoint",
+   "detail": null,
+   "phase": "T2-CROSS",
+   "status": "PASS"
+  }
+ ],
+ "design": "/home/m53/JEPA-jepa-explore/results/jepa_g1_transfer_detect/a1362d2a574c2c5ffbcb8bd07f63130e99bfb08df82aab0e48c88f9daae8ea8a",
+ "executor": {
+  "cgroup": "0::/user.slice/user-1004.slice/user@1004.service/app.slice/jepa-jx-suite-jx-IrRUsPEd.service",
+  "env": {
+   "JX_SUITE_JOB": "/home/m53/JEPA-jepa-explore/logs/jepa_g1_transfer_detect/jx-IrRUsPEd",
+   "JX_SUITE_NUMERIC": "cbea5e6d4da438c43bd7943809c3488fe3e2f0ba39736a480fe637f36d3edd3c",
+   "JX_UNIT_WALL": "600",
+   "MKL_NUM_THREADS": "1",
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "USER": "m53"
+  },
+  "fd9": "/home/m53/JEPA-Drift-experiments/logs/.jepa_execution.lock",
+  "pid": 1444210,
+  "python": "3.12.9 | packaged by conda-forge | (main, Feb 14 2025, 08:00:06) [GCC 13.3.0]",
+  "uid": 1004
+ },
+ "findings": [],
+ "limits": [
+  "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+  "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+  "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+  "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+  "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+ ],
+ "overall": {
+  "limits": [
+   "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+   "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+   "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+   "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+   "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+  ],
+  "not_evaluated_phases": [],
+  "note": "never a scientific PASS; technical audit only",
+  "reviewer": "W_A",
+  "status": "NO_FAIL_ON_EVALUATED_CHECKS"
+ },
+ "phases": {
+  "INTEGRITY": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "SELF_TEST": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "T1-CROSS": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "T1-N": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "T1-R": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "T2-N": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  },
+  "T2-R": {
+   "fails": 0,
+   "limits": [
+    "raw paths, FIT/TEST rows, monitors and scan scores not regenerated (population/checkpoints not opened)",
+    "no RNG regeneration: seed plan checked as addresses; masks checked by law and bytes",
+    "only sys.argv[1] read: pack local references, receipts, cgroup, C permission, sources not opened",
+    "Tango interval and novel-mask OLS error read from artefacts, not recomputed",
+    "same-seed reproduction is a technical check; results stay EXPLORATORY_NOT_CONFIRMATORY"
+   ],
+   "result": "NO_FAIL_ON_EVALUATED_CHECKS",
+   "reviewer": "W_A",
+   "state": "EVALUATED"
+  }
+ },
+ "review_status": "W_A_CHECKER_EVIDENCE_LEVEL_NOT_FULL_INDEPENDENT_REVIEW",
+ "reviewer": {
+  "author": "Claude Code claude-opus-5-5 for W_A",
+  "author_executed": false,
+  "role": "W_A",
+  "version": "wa-g1-checker/2"
+ },
+ "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY"
+}

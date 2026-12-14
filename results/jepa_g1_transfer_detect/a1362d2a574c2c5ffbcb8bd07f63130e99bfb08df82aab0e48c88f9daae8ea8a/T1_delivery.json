@@ -1,0 +1,1 @@
+{"phases":[{"by_fit":144,"by_mask":2880,"local_comparisons":[{"max_error":2.007552390992373e-08,"rows":2880,"state":"REPRODUCED","table":"by_mask"},{"max_error":1.6279837589117108e-08,"rows":144,"state":"REPRODUCED","table":"by_fit"}],"phase":"T1-R","state":"COMPLETE"},{"by_fit":144,"by_mask":2880,"local_comparisons":[],"phase":"T1-N","state":"COMPLETE"}]}
