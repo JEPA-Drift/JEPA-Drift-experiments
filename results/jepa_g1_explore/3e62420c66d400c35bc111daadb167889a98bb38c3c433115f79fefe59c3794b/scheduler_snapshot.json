@@ -1,0 +1,11 @@
+{
+  "issued_at": "2026-12-14T01:20:43Z",
+  "source_session_uuid": "01a26860-43e4-7f51-a380-2717128f3e7a",
+  "permission_version": 3,
+  "allow_numeric_start": false,
+  "pca_priority_reserved": true,
+  "max_workers": 2,
+  "cpu_budget_s": 7200,
+  "memory_max_gib": 8,
+  "lock_realpath": "/home/m53/JEPA-Drift-experiments/logs/.jepa_execution.lock"
+}

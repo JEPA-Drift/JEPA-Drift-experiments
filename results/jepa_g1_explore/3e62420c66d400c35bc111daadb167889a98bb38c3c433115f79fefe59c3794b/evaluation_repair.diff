@@ -1,0 +1,20 @@
+diff --git a/home/m53/JEPA-jepa-explore/results/jepa_g1_explore/078f94209d7631185ec81e02d9894cff747103302f5cfe557c1078fe61e06663/previous-evaluator.py b/experiments/jepa_g1_explore.py
+index 01fcb95..fe673af 100644
+--- a/home/m53/JEPA-jepa-explore/results/jepa_g1_explore/078f94209d7631185ec81e02d9894cff747103302f5cfe557c1078fe61e06663/previous-evaluator.py
++++ b/experiments/jepa_g1_explore.py
+@@ -481,7 +481,6 @@ def evaluate(design, config, pair):
+     train = panel(config, "E1", data, "TRAIN")
+     opts = options(config, "E1", data, seed)
+     net, prep, anchors, t, train_mask = context(train, opts)
+-    slots = balanced_slots(len(test), rng(config, "E1", data, "test_slots"))
+     frame, families = family_inputs(config)
+     settings = config["information"]
+     fit_metrics, views, info = [], [], []
+@@ -490,6 +489,7 @@ def evaluate(design, config, pair):
+               "phase": "TEST_OPENED"}
+     write_json(result, record)
+     test = panel(config, "E1", data, "TEST")
++    slots = balanced_slots(len(test), rng(config, "E1", data, "test_slots"))
+     init_sha, _ = sealed_weight(net, endpoints[0][1], 0)
+     if model._state_sha(net) != endpoints[0][3]["fingerprints"]["init"]:
+         raise ValueError("INIT evidence differs from common network initialization")

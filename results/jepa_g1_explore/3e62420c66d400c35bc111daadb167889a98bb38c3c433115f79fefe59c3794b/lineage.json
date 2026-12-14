@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "qualification_design_id": "03f205e21e20ed288923343f3877f81c358dee4a039c5bc6559797c1485130db",
+  "fit_and_e0_origin_design_id": "078f94209d7631185ec81e02d9894cff747103302f5cfe557c1078fe61e06663",
+  "failed_invocation": "jx-7P6AwIHZ",
+  "failed_phase": "evaluate pair 1",
+  "test_opened_on_failed_invocation": false,
+  "previous_producer_sha256": "f6409c2be24d1b269a441fa89ea58382fa25a8ed65fefacf354e11a0f955463c",
+  "corrected_producer_sha256": "7004a13409ce3c45eb4a05410084ff42a7d2d9f51441c3bf780e6c6849b362b3",
+  "evaluation_repair_sha256": "8e9f20e5f1a32bff0e54e721a635ecdc225881a55ae9f02463ba27230bcf6747",
+  "adopted_pair": {
+    "data_id": 0,
+    "network_seed": 101,
+    "XG1_C004_checkpoint_sha256": "7ee8da367b923577e53245a368680980974b77c0e4e7f15340ef3a9cd9fe5659",
+    "XG1_C040_checkpoint_sha256": "d891f2e0942359d9fe1de6514cd773644a04e58eb44c7df7a91059653ce88b66"
+  },
+  "adopted_historical_json_sha256": "69bff16bcfb57dea8e3662c4ab3a8b7ee171de35d624f90e8301dfa4fab9ad29",
+  "reason": "Local TEST slot initialization was moved after TEST creation. The first attempt failed before opening TEST or measuring it. Frozen weights, E0 measurements and seed registry were copied byte-for-byte, with no refit."
+}
