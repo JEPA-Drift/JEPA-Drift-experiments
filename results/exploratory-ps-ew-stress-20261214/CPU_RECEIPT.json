@@ -1,0 +1,82 @@
+{
+  "request_id": "REC-R08-P-STRESS-20261214",
+  "status": "BLOCKED",
+  "scientific_scope": "EXPLORATORY_SEMI_NATIVE_MEAN_SHIFT_ONLY",
+  "preflight_date_utc": "2026-12-14",
+  "blockers": [
+    "CANONICAL_FD9_OCCUPIED_DURING_PREFLIGHT",
+    "NO_SUPPORTED_EXTERNAL_RECOVERY_CHARGE_POSTING_FOUND"
+  ],
+  "lock": {
+    "path": "repo:logs/.jepa_execution.lock",
+    "device": 2305,
+    "inode": 8211343,
+    "kernel_record_at_observation": "FLOCK WRITE 1261740 09:01:8211343",
+    "other_unit_observed_running": "jepa-jx-aRVULWqv.service",
+    "other_unit_main_pid": 1261724,
+    "observation_limit": "The kernel lock record and the unit status are snapshots. The lock-record PID exited before its cgroup could be read.",
+    "r08_preflight_descriptor_closed": true,
+    "r08_experiment_lock_taken": false
+  },
+  "cpu": {
+    "unit": "usec",
+    "ceiling": 1800000000,
+    "signed_restitution": 1200000000,
+    "gross_official_charges": 1530307590,
+    "official_balance_before_and_after_r08": 1469692410,
+    "official_fd9_ledger_updated": false,
+    "recovery_prohibition_until_reconciliation": true,
+    "already_recorded_in_sealed_recovery_ledger": {
+      "R02": 1354443,
+      "R03": 55206835,
+      "R04": 416594,
+      "unique_total": 56977872
+    },
+    "separate_unmeasured_setup_provision": 5000000,
+    "documentary_balance_after_measured_charges": 1412714538,
+    "documentary_balance_after_setup_provision": 1407714538,
+    "official_reconciled_balance": null,
+    "reconciliation_entry_written": false,
+    "recovery_charges_added_by_r08": 0,
+    "R07_declared_allocation": 0,
+    "R07_measured_cpu": null,
+    "R08_requested_reservation": 240000000,
+    "R08_requested_finalization_slice": 20000000,
+    "R09_requested_reservation": 60000000,
+    "R08_reservation_booked": 0,
+    "R09_reservation_booked": 0,
+    "R08_scientific_compute_started": false,
+    "R08_documentary_preflight_metered_cpu": null,
+    "new_credit": 0
+  },
+  "administrative": {
+    "pre_recovery_admin_count": 26,
+    "pre_recovery_legacy_launcher_count": 25,
+    "recorded_recovery_missions": ["R00", "R01", "R02", "R03", "R04", "R07"],
+    "administrative_count_before": 32,
+    "R08_dispatch_count": 1,
+    "administrative_count_including_R08": 33,
+    "ceiling": 38,
+    "recovery_slots_remaining_for_R09": 1,
+    "official_slots_reserved": ["C.PATCH", "D.TESTS", "D.PATCH", "WC.1"],
+    "official_submission_ledger_modified": false,
+    "R09_dispatched": false,
+    "child_missions": 0,
+    "retries": 0,
+    "outside_subscription_usd": 0
+  },
+  "execution": {
+    "terminal_direct_p_jobs_whose_receipts_and_drainage_were_checked": 24,
+    "r08_experiment_processes_started": 0,
+    "r08_active_processes_at_return": 0,
+    "worker_exit_code": null,
+    "native_panel_reads": 0,
+    "native_calendar_reads": 0,
+    "completed_folds": 0,
+    "trajectories": 0,
+    "cell_trajectory_rows": 0,
+    "stress_design_id": null
+  },
+  "evidence": "SOURCE_PINS.json",
+  "audit_detail": "The first documentary wrapper closed its lock descriptor but did not emit its final summary because it used the old counters key. The counters were verified against final.counters_final, and the lock status was read from the kernel lock table. No workload was retried."
+}

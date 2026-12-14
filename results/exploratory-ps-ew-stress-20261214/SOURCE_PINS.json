@@ -1,0 +1,62 @@
+{
+  "request_id": "REC-R08-P-STRESS-20261214",
+  "scope": "Documentary preflight only. No scientific modules were imported and no native data were opened.",
+  "parent": {
+    "commit": "67d04d62c9c3cdd38289a465e7ad7c6d975725cd",
+    "result_directory": "results/exploratory-pca-native-ps-20261214/",
+    "git_tree": "d569d91167dcc3c85bee029ee1559d44fcd284b3",
+    "exploratory_id": "710ae28ff98d83c881d52b7b0e30041a6126c3faf870d2e724cec079563a30e7",
+    "realization_id": "12d5738a1880e673560c196e3bcf423dd9bd7d0000adf0d18cc0ba20864dab1f"
+  },
+  "audit_package": {
+    "root": "home:JEPA-audit-resultats-20261214",
+    "manifest_check": "pass",
+    "manifest_sha256": "5e9b0d6316f870109a88ea92d6fc62b42cf15493a3b5419f2fb8a0b5681d9de9",
+    "archive_path": "inputs/JEPA_AUDIT_67d04d62.zip",
+    "archive_sha256": "ed1120d13fdda80c848ab5662089aff51d7dfc0dee52c0a49e854f918a2e3fc9",
+    "summary_sha256": "2027661c87c0d4a87a5cda4c93831b400699a550320f712afb38debc3120422c"
+  },
+  "sealed_recovery": {
+    "root": "home:JEPA-recovery-20261214",
+    "manifest_check": "pass",
+    "sha256": {
+      "state/ARTIFACT_SHA256SUMS.txt": "57984ee71391123315f5ed3f8cbe675c4625b7ba30104164c4ea833730974816",
+      "state/C_EVIDENCE_RECEIPT.json": "0d63bec537420eac9cbf2ec65afae6f6cb351a897341e772e7fd38345294e339",
+      "satellite/RUN_RECEIPT.json": "f0ead53b8c602a1b55b8b5d83b17bb9f6ce6635bd3405072e7a7ab89fc1bd9f6",
+      "satellite/SOURCES.json": "8de44e0154d5f7d86bf0b52f85fb91d56aaa0d5b04e0e66406983ebe35153897",
+      "satellite/setup-attempt-01/RUN_RECEIPT.json": "23d834485a4504c9755403e38607e19a310212f05ab2d564b97fbd78c55f87f5",
+      "review/CPU_R04.jsonl": "0487f332601e12c27bab51636f21aaeaa82d5f44df5a76595524123aaa01115f",
+      "review/RECEPTION.md": "cf31662b0c0e43e00e700f840c9b55b16977864d5836a9b7a9ecdffc93596f99",
+      "state/CPU_LEDGER.jsonl": "a054e099fc42623c325b223cdf365432581ba51dad10dcf3550efd68ba07134b",
+      "state/SUBMISSIONS.jsonl": "3ee125d0e8f965b406bd637a20b6ecf1c27ee18f186700e8576dfb560ad9477c",
+      "state/D_HANDOFF.md": "2b50042c92dd43a3fa2ec3e3af367e8eeb1a3eac3b52eddbf982e13a95c6ab18",
+      "state/HANDOVER_FINAL.md": "300ae426a4deb3ccd60ad197dfebde5603f1665b23231cc227e2529077489171",
+      "state/RECOVERY_STATE.json": "e11873cadd5af7f95ff75d92fd5defe6485b21795fb05156cc09e06ce75866a1"
+    }
+  },
+  "official_accounting": {
+    "root": "repo:logs/coordination/pca-native-ps-v3-20261209/technical-p20-p21",
+    "sha256": {
+      "run-direct-p/ledger.json": "48f0f5a647acee0121f5f2bcba1919bf7d417d05d0d2cd804bdddf56ff741588",
+      "P20_direct_launcher.py": "b69b9d4602f34c6c0908cb661e1fa1024d668e37e4646e69a0c28586f4ae0890",
+      "P20_direct_b_red_fd9.py": "33518ee7b90af86586e10082a9e9d055e3295ba4e186d3d29176c21e0fe1b798",
+      "P20_direct_c_tests_429_retry.py": "f55308f683126b7d5882fd89daf4f66ad9eb856772cfabaa1253a19d17e114f1"
+    },
+    "source_references": {
+      "balance": "P20_direct_b_red_fd9.py:48-69",
+      "job_bound_registry_and_receipts": "P20_direct_launcher.py:126-140",
+      "booking": "P20_direct_launcher.py:385-415",
+      "job_bound_reconciliation": "P20_direct_launcher.py:688-716"
+    }
+  },
+  "p_worktree": {
+    "path": "home:JEPA-pca-native-ps-20261208",
+    "head": "89cb4eaffe6efcc7381502aaa272f505fc23afb5",
+    "sha256_matching_historical_source_pins_on_disk": {
+      "configs/pca_native_ps_v2.yaml": "884518063410c4835f07e4f41367405e11294d5193f8e66c5c2cbab319464f9a",
+      "experiments/pca_native_ps.py": "9f15fae97af660315584fb0724f5d334e3d9e89d17458838d83c5526e38bee7f",
+      "experiments/pca_native_ps_source.py": "6fc28b16e74adf93540e9bdc8d938901eee91f96d50bef488dbca3523f6f79eb",
+      "experiments/pca_native_ps_reference.py": "f88a9b44114e09d985074470ae0bce9b79ad1ccb0cf7874171a1653cab7cfbd6"
+    }
+  }
+}

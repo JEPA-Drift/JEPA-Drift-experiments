@@ -1,0 +1,989 @@
+{
+ "schema_version": 1,
+ "recovery_id": "RECOVERY-20261214",
+ "campaign": "R08-R09 semi-native stress",
+ "generated_utc": "2026-12-14T02:34:54Z",
+ "source_root": "~/JEPA-stress-20261214",
+ "published_under": "results/exploratory-ps-ew-stress-20261214/",
+ "base_commit": "67d04d62c9c3cdd38289a465e7ad7c6d725cd",
+ "parent_path": "results/exploratory-pca-native-ps-20261214/",
+ "normalization": {
+  "rule": "absolute home paths replaced by tokens, binaries copied byte for byte",
+  "mapping": [
+   "$HOME/JEPA-Drift-experiments/ -> repo:",
+   "$HOME/JEPA-pca-native-ps-20261208/ -> worktree-p:",
+   "$HOME/JEPA-recovery-20261214/ -> bundle:",
+   "$HOME/JEPA-stress-20261214/ -> stress:",
+   "$HOME/JEPA-audit-resultats-20261214/ -> audit:",
+   "$HOME/ -> home:",
+   "$HOME -> home:"
+  ]
+ },
+ "counts": {
+  "files": 93,
+  "transformed": 12,
+  "binary": 10,
+  "byte_identical": 81
+ },
+ "excluded": {
+  "path": "rl2/LOCAL/",
+  "files": 11,
+  "bytes": 499712,
+  "reason": "The R08 prompt declares these FIT bases private reception material, not for publication.",
+  "available_on_request": true
+ },
+ "identity": {
+  "terminal_status": "R08 COMPLETE, R09 RECEIVED_WITH_LIMITS",
+  "scientific_status": "EXPLORATORY_SEMI_NATIVE_MEAN_SHIFT_ONLY",
+  "cpu_usec": {
+   "R08": 68171284,
+   "R09": 2442136,
+   "pair": 70613420,
+   "pair_envelope": 300000000
+  },
+  "official_pipeline": "BLOCKED_CONTRACT_INCOMPATIBILITY"
+ },
+ "generated": [
+  {
+   "exported": "README.md",
+   "sha256_exported": "3b0fe23654d73029920725f9863e07a666658dbc73050fb4332aa9b932c2f906"
+  },
+  {
+   "exported": "EXPORT_MANIFEST.json",
+   "sha256_exported": null,
+   "note": "a manifest does not hash itself"
+  }
+ ],
+ "files": [
+  {
+   "source": "CPU_RECEIPT.json",
+   "exported": "CPU_RECEIPT.json",
+   "bytes_source": 3268,
+   "bytes_exported": 3240,
+   "sha256_source": "9f5d534d2d9d3f14292f608d0e70795b143a3832aa006af722b52185afd5b400",
+   "sha256_exported": "b2fff39713a769c6a41ef518ec232328082af34fd3ea62e5c12e21754bd72642",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "RESULTS.md",
+   "exported": "RESULTS.md",
+   "bytes_source": 1888,
+   "bytes_exported": 1888,
+   "sha256_source": "891ff9a030858c5d9dffa136df16598c54736416c3285f9a8a44c3cec2dbd6bb",
+   "sha256_exported": "891ff9a030858c5d9dffa136df16598c54736416c3285f9a8a44c3cec2dbd6bb",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "SHA256SUMS.txt",
+   "exported": "SHA256SUMS.txt",
+   "bytes_source": 243,
+   "bytes_exported": 243,
+   "sha256_source": "a5646be9954eae6fdef9c0521940947be1e0947e45c168b0dbe88cbec800a318",
+   "sha256_exported": "a5646be9954eae6fdef9c0521940947be1e0947e45c168b0dbe88cbec800a318",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "SOURCE_PINS.json",
+   "exported": "SOURCE_PINS.json",
+   "bytes_source": 3829,
+   "bytes_exported": 3786,
+   "sha256_source": "3e538fb6c2b6d03fb10a2229f4ee8b67abc8b3d05b212be9615403f16cd82398",
+   "sha256_exported": "433e8c276c5c7607ae211e8781919ebb39ad25b5da6379690ba729841a1d9da5",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "meeting/METRICS_PROVENANCE.csv",
+   "exported": "meeting/METRICS_PROVENANCE.csv",
+   "bytes_source": 2210102,
+   "bytes_exported": 2007448,
+   "sha256_source": "d17c72b473962ef57ebc1068d26828415be57471c542ab5ca4fbbd2bc2a50a64",
+   "sha256_exported": "b962563b6310f4e0b0c6ed7aee3b2ae93e6a495b5f51a89efe3312756ab6c4ea",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "meeting/POINT_HEBDO.md",
+   "exported": "meeting/POINT_HEBDO.md",
+   "bytes_source": 5421,
+   "bytes_exported": 5421,
+   "sha256_source": "0d4e3eb081c38b3c09d9f9eb8c93d5c8061a8c269848128af0c66814534746df",
+   "sha256_exported": "0d4e3eb081c38b3c09d9f9eb8c93d5c8061a8c269848128af0c66814534746df",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "review/CAMPAIGN_LEDGER.jsonl",
+   "exported": "review/CAMPAIGN_LEDGER.jsonl",
+   "bytes_source": 902,
+   "bytes_exported": 878,
+   "sha256_source": "4112d191ab84dcf05c531e83ce0d809220201e2fa27cba9d779fa5cc129e60a4",
+   "sha256_exported": "48b558dba322c4773a4049189e5b7bc58303a5e65fb24b2de8ffda63b37fe19f",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "review/CHECKS.csv",
+   "exported": "review/CHECKS.csv",
+   "bytes_source": 33375,
+   "bytes_exported": 30429,
+   "sha256_source": "1bb213a3696d8ddd8a5b5ca73c1de3bdabd39978daf5d47bf4ed020b3235c803",
+   "sha256_exported": "0deffe9bdd4b6d25bc5d626ff17d99793e2b7b389e7078b504473fc2258525ff",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "review/CPU_R09.jsonl",
+   "exported": "review/CPU_R09.jsonl",
+   "bytes_source": 2099,
+   "bytes_exported": 2099,
+   "sha256_source": "4f000501305a8052701797b54f574247060c27c9c26638b91bece52990539206",
+   "sha256_exported": "4f000501305a8052701797b54f574247060c27c9c26638b91bece52990539206",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "review/R09_RECEIPT.json",
+   "exported": "review/R09_RECEIPT.json",
+   "bytes_source": 1698,
+   "bytes_exported": 1670,
+   "sha256_source": "456f6032e25a2df47ae9351badd43cd7bc6f162ef5847a12b055cf06ca35cdb1",
+   "sha256_exported": "4e840809c19e7e08bd944766a0e8e5c404f4bb5e50c3162a76b20aa8b9c93a95",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "review/RECEPTION.md",
+   "exported": "review/RECEPTION.md",
+   "bytes_source": 3372,
+   "bytes_exported": 3372,
+   "sha256_source": "9cc932985398ed3899ffba9a4381904da1e5f86487034fc7e54c000df1848665",
+   "sha256_exported": "9cc932985398ed3899ffba9a4381904da1e5f86487034fc7e54c000df1848665",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl1/CPU_RECEIPT.json",
+   "exported": "rl1/CPU_RECEIPT.json",
+   "bytes_source": 861,
+   "bytes_exported": 835,
+   "sha256_source": "e22899d3bfecc2dd11e7f1126d819758a95dd4dc2e8e1ddc22ddfc7890634af1",
+   "sha256_exported": "c81125dbea7c986c9523d066cd0374cfeb3bd2c0e979e874a78552c0f0161b8d",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl1/FAILURE_TRACE.txt",
+   "exported": "rl1/FAILURE_TRACE.txt",
+   "bytes_source": 671,
+   "bytes_exported": 549,
+   "sha256_source": "c0dfd3234e9a8f6d4e5dbc059ddfe9a01e08ae20bd1adbd6aaad1db317416746",
+   "sha256_exported": "9e151e20f4d4b3833bcccb2b46e05d1198586c46a62f0d0990da3a801f25a984",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl1/RESULTS.md",
+   "exported": "rl1/RESULTS.md",
+   "bytes_source": 409,
+   "bytes_exported": 383,
+   "sha256_source": "7169e4b238450982773cecf2a6083fb6051c1224f59bf9d718d6c39031df7e05",
+   "sha256_exported": "246c96575565c338d44b4c99a0bd357ff379769101df1c357411db2489c954dd",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl1/SHA256SUMS.txt",
+   "exported": "rl1/SHA256SUMS.txt",
+   "bytes_source": 320,
+   "bytes_exported": 320,
+   "sha256_source": "02c3309371ebda9aab2bcf29404ee1962c107c5b7387e9294e55aaee257988ac",
+   "sha256_exported": "02c3309371ebda9aab2bcf29404ee1962c107c5b7387e9294e55aaee257988ac",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl1/stress.py",
+   "exported": "rl1/stress.py",
+   "bytes_source": 40525,
+   "bytes_exported": 40525,
+   "sha256_source": "6a3736a55c601dbf8987de4ad739375555e959a96f4c468574aa8aa76811acf5",
+   "sha256_exported": "6a3736a55c601dbf8987de4ad739375555e959a96f4c468574aa8aa76811acf5",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/AUTHORIZATION.json",
+   "exported": "rl2/AUTHORIZATION.json",
+   "bytes_source": 412,
+   "bytes_exported": 412,
+   "sha256_source": "b931bd18277c6b315cbf92d7caf870df38236559f7c827d0b6e832f2b83a3188",
+   "sha256_exported": "b931bd18277c6b315cbf92d7caf870df38236559f7c827d0b6e832f2b83a3188",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/BASELINE_PARITY.csv",
+   "exported": "rl2/BASELINE_PARITY.csv",
+   "bytes_source": 14171,
+   "bytes_exported": 14171,
+   "sha256_source": "562b5968472f46cca45ce31783b9a8122401fcbc0f48a6a0459c6b0c829aec9b",
+   "sha256_exported": "562b5968472f46cca45ce31783b9a8122401fcbc0f48a6a0459c6b0c829aec9b",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/CALENDAR_CHECKS.csv",
+   "exported": "rl2/CALENDAR_CHECKS.csv",
+   "bytes_source": 776,
+   "bytes_exported": 776,
+   "sha256_source": "3c72a652f06bca46995d2eb7f575d3fcc8faeef3a7520843d8ca08a7bc2d2cdb",
+   "sha256_exported": "3c72a652f06bca46995d2eb7f575d3fcc8faeef3a7520843d8ca08a7bc2d2cdb",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/COMMAND.txt",
+   "exported": "rl2/COMMAND.txt",
+   "bytes_source": 443,
+   "bytes_exported": 392,
+   "sha256_source": "ff4b2bd1ce9301e70c19547b82dac433339bd133aead234f9289a09cafd9a3ab",
+   "sha256_exported": "5f2a8f704502f9b1391b8fdaff3dd1622d7727205786c8931a88767042fcb8a7",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl2/CPU_PROFILE.json",
+   "exported": "rl2/CPU_PROFILE.json",
+   "bytes_source": 1698,
+   "bytes_exported": 1698,
+   "sha256_source": "56a738d6e578e6f3dc3993f6f0a9dbb4faafd249edd0a6894e972834f94b5359",
+   "sha256_exported": "56a738d6e578e6f3dc3993f6f0a9dbb4faafd249edd0a6894e972834f94b5359",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/CPU_RECEIPT.json",
+   "exported": "rl2/CPU_RECEIPT.json",
+   "bytes_source": 1119,
+   "bytes_exported": 1119,
+   "sha256_source": "6b4dc842dbe1c766c3a14defd566706cced347a3d844c2df0c556389bb9159db",
+   "sha256_exported": "6b4dc842dbe1c766c3a14defd566706cced347a3d844c2df0c556389bb9159db",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/FIRST_ALARMS.csv",
+   "exported": "rl2/FIRST_ALARMS.csv",
+   "bytes_source": 98904,
+   "bytes_exported": 98904,
+   "sha256_source": "a5d72e28f3fd4fd17fd1adf4ada7a7a885823f6ec20737fb554b1c3ac14d61a5",
+   "sha256_exported": "a5d72e28f3fd4fd17fd1adf4ada7a7a885823f6ec20737fb554b1c3ac14d61a5",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/PAIRED_CONTRASTS.csv",
+   "exported": "rl2/PAIRED_CONTRASTS.csv",
+   "bytes_source": 783108,
+   "bytes_exported": 783108,
+   "sha256_source": "e9952466d30b5bcd35730afd5c5c2ee098eda14bd509c9f175591aba0f6f167f",
+   "sha256_exported": "e9952466d30b5bcd35730afd5c5c2ee098eda14bd509c9f175591aba0f6f167f",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/PROTOCOL.json",
+   "exported": "rl2/PROTOCOL.json",
+   "bytes_source": 4619,
+   "bytes_exported": 4538,
+   "sha256_source": "7331224d0e9a2e43f3762a013074278e0259e1b022d5b0d0247685fb53c7791d",
+   "sha256_exported": "8b69f2a3159270af6900084adc97af1ebb966b2194fbb546a7316bd8975a8cab",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl2/RANK_AUDIT.csv",
+   "exported": "rl2/RANK_AUDIT.csv",
+   "bytes_source": 5980,
+   "bytes_exported": 5980,
+   "sha256_source": "cdcf0d8839eb68ec8cfb5bbe860a5884d2e22135f7a5fb5f113ca5de35397a95",
+   "sha256_exported": "cdcf0d8839eb68ec8cfb5bbe860a5884d2e22135f7a5fb5f113ca5de35397a95",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/RESULTS.md",
+   "exported": "rl2/RESULTS.md",
+   "bytes_source": 1917,
+   "bytes_exported": 1917,
+   "sha256_source": "c530e4e28af6c92122b515d02f9bc8dfff51eac7ecdf0d3ff88272e9908fd383",
+   "sha256_exported": "c530e4e28af6c92122b515d02f9bc8dfff51eac7ecdf0d3ff88272e9908fd383",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/SCENARIO_RESULTS.csv",
+   "exported": "rl2/SCENARIO_RESULTS.csv",
+   "bytes_source": 335060,
+   "bytes_exported": 335060,
+   "sha256_source": "52084b36d080421b1d7a50eb45df7c65be41589c48601e0c692cd1b670e2e414",
+   "sha256_exported": "52084b36d080421b1d7a50eb45df7c65be41589c48601e0c692cd1b670e2e414",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/SCENARIO_SUMMARY.csv",
+   "exported": "rl2/SCENARIO_SUMMARY.csv",
+   "bytes_source": 14320,
+   "bytes_exported": 14320,
+   "sha256_source": "04d41aabe0a059452bdc9cecce58156cf5331bbb2a1ff369b25b2e630eb82a59",
+   "sha256_exported": "04d41aabe0a059452bdc9cecce58156cf5331bbb2a1ff369b25b2e630eb82a59",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/SHA256SUMS.txt",
+   "exported": "rl2/SHA256SUMS.txt",
+   "bytes_source": 6763,
+   "bytes_exported": 6763,
+   "sha256_source": "62d5f6da033a5908ce92292ff526bc46ebc7f9a0f45ec69f835708b5ae0f78b9",
+   "sha256_exported": "62d5f6da033a5908ce92292ff526bc46ebc7f9a0f45ec69f835708b5ae0f78b9",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/SOURCE_PINS.json",
+   "exported": "rl2/SOURCE_PINS.json",
+   "bytes_source": 54740,
+   "bytes_exported": 48096,
+   "sha256_source": "26416f4133665b6f74aaa527ef4d77cdcbecfd5c4d4f818f21843d0fd3274057",
+   "sha256_exported": "304c4f66026fdca9a1226681edd4b0d0b8a05264af21597141087e2475ce9939",
+   "transformed": true,
+   "binary": false
+  },
+  {
+   "source": "rl2/SOURCE_READS.json",
+   "exported": "rl2/SOURCE_READS.json",
+   "bytes_source": 4575,
+   "bytes_exported": 4575,
+   "sha256_source": "bde81caa1d2e2c45012972acc2e9d4bf22ad39f0e6b168589977f14c25571ad4",
+   "sha256_exported": "bde81caa1d2e2c45012972acc2e9d4bf22ad39f0e6b168589977f14c25571ad4",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-00/CAL_MAXIMA.json",
+   "exported": "rl2/fold-00/CAL_MAXIMA.json",
+   "bytes_source": 23771,
+   "bytes_exported": 23771,
+   "sha256_source": "21a527e62231dd9395ff78b22bf374c398ec51b0ed3247d430e3cfa65f16c500",
+   "sha256_exported": "21a527e62231dd9395ff78b22bf374c398ec51b0ed3247d430e3cfa65f16c500",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-00/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-00/FIRST_ALARMS.csv",
+   "bytes_source": 9306,
+   "bytes_exported": 9306,
+   "sha256_source": "bbf702c0c7d73bd2f8f99cf89418565be31745b5c1c75bc2fc351cd2db8c0bae",
+   "sha256_exported": "bbf702c0c7d73bd2f8f99cf89418565be31745b5c1c75bc2fc351cd2db8c0bae",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-00/INDEX.json",
+   "exported": "rl2/fold-00/INDEX.json",
+   "bytes_source": 3203,
+   "bytes_exported": 3203,
+   "sha256_source": "b72760781e926b37ea178b7a482b9d848666cb40e5f596935d6371e92d90cd77",
+   "sha256_exported": "b72760781e926b37ea178b7a482b9d848666cb40e5f596935d6371e92d90cd77",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-00/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-00/SCENARIO_RESULTS.csv",
+   "bytes_source": 33153,
+   "bytes_exported": 33153,
+   "sha256_source": "a81d86ebfa1f5c5a1726279534cf4ffd93f6225c9931725341f1902b24e95df0",
+   "sha256_exported": "a81d86ebfa1f5c5a1726279534cf4ffd93f6225c9931725341f1902b24e95df0",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-00/SCORES.npy",
+   "exported": "rl2/fold-00/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "288da95103edfa734fa364d876211e17dd6e6f289437ac0a936ba5adc6c2a344",
+   "sha256_exported": "288da95103edfa734fa364d876211e17dd6e6f289437ac0a936ba5adc6c2a344",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-00/SHA256SUMS.txt",
+   "exported": "rl2/fold-00/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "b7f2c07ee7eec90d594e48e016e59141fb3eeace5fd1db2af8532581e58475d8",
+   "sha256_exported": "b7f2c07ee7eec90d594e48e016e59141fb3eeace5fd1db2af8532581e58475d8",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-01/CAL_MAXIMA.json",
+   "exported": "rl2/fold-01/CAL_MAXIMA.json",
+   "bytes_source": 24967,
+   "bytes_exported": 24967,
+   "sha256_source": "9d2657bbd412fe7b137f3f5aa0be4788fd3905dba8926260f5baa28091feeb3b",
+   "sha256_exported": "9d2657bbd412fe7b137f3f5aa0be4788fd3905dba8926260f5baa28091feeb3b",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-01/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-01/FIRST_ALARMS.csv",
+   "bytes_source": 10026,
+   "bytes_exported": 10026,
+   "sha256_source": "bec993c1ffdddbaa111124e831f6bb135271da44e0d5dc508e2837415e66f131",
+   "sha256_exported": "bec993c1ffdddbaa111124e831f6bb135271da44e0d5dc508e2837415e66f131",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-01/INDEX.json",
+   "exported": "rl2/fold-01/INDEX.json",
+   "bytes_source": 3179,
+   "bytes_exported": 3179,
+   "sha256_source": "22ce194fc911a67e9f8cdb31af25adad57b898af767793e661d1e0dda23cac80",
+   "sha256_exported": "22ce194fc911a67e9f8cdb31af25adad57b898af767793e661d1e0dda23cac80",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-01/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-01/SCENARIO_RESULTS.csv",
+   "bytes_source": 33145,
+   "bytes_exported": 33145,
+   "sha256_source": "bc59be0e2ee542e6b60ffb7cf41e370c4e6d116fc95f607a347e9e4f8d15d0c4",
+   "sha256_exported": "bc59be0e2ee542e6b60ffb7cf41e370c4e6d116fc95f607a347e9e4f8d15d0c4",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-01/SCORES.npy",
+   "exported": "rl2/fold-01/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "c9196c2fc042d084bfbfb43580332d0f0d55ea475442ba458a7c880dcae5342c",
+   "sha256_exported": "c9196c2fc042d084bfbfb43580332d0f0d55ea475442ba458a7c880dcae5342c",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-01/SHA256SUMS.txt",
+   "exported": "rl2/fold-01/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "ea6cc15daf651277b65b59c4e5afcdbdd547729579ab5f9f020ea9049f0dc604",
+   "sha256_exported": "ea6cc15daf651277b65b59c4e5afcdbdd547729579ab5f9f020ea9049f0dc604",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-02/CAL_MAXIMA.json",
+   "exported": "rl2/fold-02/CAL_MAXIMA.json",
+   "bytes_source": 26234,
+   "bytes_exported": 26234,
+   "sha256_source": "69989d9394094d0f4e230725af05ff9d087106417765ae6ba830498a3080c286",
+   "sha256_exported": "69989d9394094d0f4e230725af05ff9d087106417765ae6ba830498a3080c286",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-02/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-02/FIRST_ALARMS.csv",
+   "bytes_source": 10026,
+   "bytes_exported": 10026,
+   "sha256_source": "2f3aa194806a9bff6bfe10da17d902d9392c4d716656200bc0732e13462f6d8a",
+   "sha256_exported": "2f3aa194806a9bff6bfe10da17d902d9392c4d716656200bc0732e13462f6d8a",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-02/INDEX.json",
+   "exported": "rl2/fold-02/INDEX.json",
+   "bytes_source": 3197,
+   "bytes_exported": 3197,
+   "sha256_source": "08a060d24b5ffde840938b205bf13c1083baf68445eae0efe98971cb0d083bad",
+   "sha256_exported": "08a060d24b5ffde840938b205bf13c1083baf68445eae0efe98971cb0d083bad",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-02/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-02/SCENARIO_RESULTS.csv",
+   "bytes_source": 33668,
+   "bytes_exported": 33668,
+   "sha256_source": "a0edd6d13e75a7260097f2f5782741781cc25c1484f443dfadf1a697adc61ccf",
+   "sha256_exported": "a0edd6d13e75a7260097f2f5782741781cc25c1484f443dfadf1a697adc61ccf",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-02/SCORES.npy",
+   "exported": "rl2/fold-02/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "31f3e80cb15393bc2a168ee42448b2796e96360856da113c9285aca6a14b4482",
+   "sha256_exported": "31f3e80cb15393bc2a168ee42448b2796e96360856da113c9285aca6a14b4482",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-02/SHA256SUMS.txt",
+   "exported": "rl2/fold-02/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "d096d65f73316f28b767dd80114bea9a6ae3325cb83e6c616a7c96c529c4c8fb",
+   "sha256_exported": "d096d65f73316f28b767dd80114bea9a6ae3325cb83e6c616a7c96c529c4c8fb",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-03/CAL_MAXIMA.json",
+   "exported": "rl2/fold-03/CAL_MAXIMA.json",
+   "bytes_source": 25751,
+   "bytes_exported": 25751,
+   "sha256_source": "b428d524c77128287d20755fe64e31a85997c24842ef12d7f9ccb1e09cc42d0e",
+   "sha256_exported": "b428d524c77128287d20755fe64e31a85997c24842ef12d7f9ccb1e09cc42d0e",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-03/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-03/FIRST_ALARMS.csv",
+   "bytes_source": 10026,
+   "bytes_exported": 10026,
+   "sha256_source": "87a46a8d340843bb9743ac19c881833604e1f99ad977faf165f86c523cb42148",
+   "sha256_exported": "87a46a8d340843bb9743ac19c881833604e1f99ad977faf165f86c523cb42148",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-03/INDEX.json",
+   "exported": "rl2/fold-03/INDEX.json",
+   "bytes_source": 3211,
+   "bytes_exported": 3211,
+   "sha256_source": "6b3b34d24c1b54a7bef69ad793eb19bdb5b83e2ace7d556400d69da383f1e6bf",
+   "sha256_exported": "6b3b34d24c1b54a7bef69ad793eb19bdb5b83e2ace7d556400d69da383f1e6bf",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-03/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-03/SCENARIO_RESULTS.csv",
+   "bytes_source": 33624,
+   "bytes_exported": 33624,
+   "sha256_source": "6b53d7bb97e9777f60a140609d458df316cf0253df900b54d9e9ed45bfda36ee",
+   "sha256_exported": "6b53d7bb97e9777f60a140609d458df316cf0253df900b54d9e9ed45bfda36ee",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-03/SCORES.npy",
+   "exported": "rl2/fold-03/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "ce5bb7c585bcfddeffb4fcdac50a952dffa5ef115894fa6801f459e7f0b4bb6d",
+   "sha256_exported": "ce5bb7c585bcfddeffb4fcdac50a952dffa5ef115894fa6801f459e7f0b4bb6d",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-03/SHA256SUMS.txt",
+   "exported": "rl2/fold-03/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "1e1c2af0356b03067d46f8a450c389f0d2d095c0aeac98350a7684cc65654fec",
+   "sha256_exported": "1e1c2af0356b03067d46f8a450c389f0d2d095c0aeac98350a7684cc65654fec",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-04/CAL_MAXIMA.json",
+   "exported": "rl2/fold-04/CAL_MAXIMA.json",
+   "bytes_source": 25428,
+   "bytes_exported": 25428,
+   "sha256_source": "ef7ff98fbe69ad3a49b53d33e9e1f9caf2abc134cf9a4fef591d582b85aef3f3",
+   "sha256_exported": "ef7ff98fbe69ad3a49b53d33e9e1f9caf2abc134cf9a4fef591d582b85aef3f3",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-04/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-04/FIRST_ALARMS.csv",
+   "bytes_source": 10146,
+   "bytes_exported": 10146,
+   "sha256_source": "960bbb6b58b5149f4e36fd31be37407000d449899c902702ebc9d79a3f23b66f",
+   "sha256_exported": "960bbb6b58b5149f4e36fd31be37407000d449899c902702ebc9d79a3f23b66f",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-04/INDEX.json",
+   "exported": "rl2/fold-04/INDEX.json",
+   "bytes_source": 3199,
+   "bytes_exported": 3199,
+   "sha256_source": "788a59eb36653cdfb0df8afac0a900c86bb6756d4bb6f2ace08667e1b87a30a6",
+   "sha256_exported": "788a59eb36653cdfb0df8afac0a900c86bb6756d4bb6f2ace08667e1b87a30a6",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-04/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-04/SCENARIO_RESULTS.csv",
+   "bytes_source": 33956,
+   "bytes_exported": 33956,
+   "sha256_source": "0da152edf4ea9ddb9881523a0e512280bfe1b4dc522fd8ca459e7d400b25fdf6",
+   "sha256_exported": "0da152edf4ea9ddb9881523a0e512280bfe1b4dc522fd8ca459e7d400b25fdf6",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-04/SCORES.npy",
+   "exported": "rl2/fold-04/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "7aad43af3a6b91f9eea4a59cca9c815ef73bced10a90bffdc62e2baad33cb4d9",
+   "sha256_exported": "7aad43af3a6b91f9eea4a59cca9c815ef73bced10a90bffdc62e2baad33cb4d9",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-04/SHA256SUMS.txt",
+   "exported": "rl2/fold-04/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "ee42c89019e3e26c107abce92d9f82fce63eed20744fa440cc9e80f38cdeef72",
+   "sha256_exported": "ee42c89019e3e26c107abce92d9f82fce63eed20744fa440cc9e80f38cdeef72",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-05/CAL_MAXIMA.json",
+   "exported": "rl2/fold-05/CAL_MAXIMA.json",
+   "bytes_source": 24539,
+   "bytes_exported": 24539,
+   "sha256_source": "18ad749c6631c5d687d1bae7c58983757614357be6aab59faf220aeed7aafc8d",
+   "sha256_exported": "18ad749c6631c5d687d1bae7c58983757614357be6aab59faf220aeed7aafc8d",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-05/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-05/FIRST_ALARMS.csv",
+   "bytes_source": 10156,
+   "bytes_exported": 10156,
+   "sha256_source": "37889b48129d55d0c16179b0c470415e4abe55e3b3071defecfc560bbecee33f",
+   "sha256_exported": "37889b48129d55d0c16179b0c470415e4abe55e3b3071defecfc560bbecee33f",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-05/INDEX.json",
+   "exported": "rl2/fold-05/INDEX.json",
+   "bytes_source": 3199,
+   "bytes_exported": 3199,
+   "sha256_source": "16a693fff0992cec4019a1b4b1f0ed087ac4e7751ccc84162d502ee4fc4cca92",
+   "sha256_exported": "16a693fff0992cec4019a1b4b1f0ed087ac4e7751ccc84162d502ee4fc4cca92",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-05/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-05/SCENARIO_RESULTS.csv",
+   "bytes_source": 33579,
+   "bytes_exported": 33579,
+   "sha256_source": "b56446473b2aeeec175840fbc1bb42b2c7c3570617aa7a2c2d3ea677c4a88041",
+   "sha256_exported": "b56446473b2aeeec175840fbc1bb42b2c7c3570617aa7a2c2d3ea677c4a88041",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-05/SCORES.npy",
+   "exported": "rl2/fold-05/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "c618a335e69e70d281554335edd590888bfaf213bf0756ede234a27776a07070",
+   "sha256_exported": "c618a335e69e70d281554335edd590888bfaf213bf0756ede234a27776a07070",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-05/SHA256SUMS.txt",
+   "exported": "rl2/fold-05/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "fdb6a8bba9f10604cf6f21e0a689b30ae4190cc0ed29dbf21721a31952274620",
+   "sha256_exported": "fdb6a8bba9f10604cf6f21e0a689b30ae4190cc0ed29dbf21721a31952274620",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-06/CAL_MAXIMA.json",
+   "exported": "rl2/fold-06/CAL_MAXIMA.json",
+   "bytes_source": 24370,
+   "bytes_exported": 24370,
+   "sha256_source": "57c65439a4b36d2f90dd886cd736e4de3fb2c29acc483c2aaff28169d51b3122",
+   "sha256_exported": "57c65439a4b36d2f90dd886cd736e4de3fb2c29acc483c2aaff28169d51b3122",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-06/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-06/FIRST_ALARMS.csv",
+   "bytes_source": 10104,
+   "bytes_exported": 10104,
+   "sha256_source": "e6b4ef92e7de8c0370b4f4aaa1800cb3e458098c3197c17b6f2e652bd2279f27",
+   "sha256_exported": "e6b4ef92e7de8c0370b4f4aaa1800cb3e458098c3197c17b6f2e652bd2279f27",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-06/INDEX.json",
+   "exported": "rl2/fold-06/INDEX.json",
+   "bytes_source": 3199,
+   "bytes_exported": 3199,
+   "sha256_source": "af0988eb55fd6981816f144877c0af2327a7346ebb3c730c62719e21951d55ca",
+   "sha256_exported": "af0988eb55fd6981816f144877c0af2327a7346ebb3c730c62719e21951d55ca",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-06/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-06/SCENARIO_RESULTS.csv",
+   "bytes_source": 35391,
+   "bytes_exported": 35391,
+   "sha256_source": "cbfeba2a85565608de671efc7bebaca961003122fef11e72100ff7c1e653b93a",
+   "sha256_exported": "cbfeba2a85565608de671efc7bebaca961003122fef11e72100ff7c1e653b93a",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-06/SCORES.npy",
+   "exported": "rl2/fold-06/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "1fabe349e56527046d7258efd054bab6a104b4e8b88ec879d3efeb93b7a35dab",
+   "sha256_exported": "1fabe349e56527046d7258efd054bab6a104b4e8b88ec879d3efeb93b7a35dab",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-06/SHA256SUMS.txt",
+   "exported": "rl2/fold-06/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "5e1ed9d311a4544ef9e6d27d0d80703772bd5467631f30497b84e72007084866",
+   "sha256_exported": "5e1ed9d311a4544ef9e6d27d0d80703772bd5467631f30497b84e72007084866",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-07/CAL_MAXIMA.json",
+   "exported": "rl2/fold-07/CAL_MAXIMA.json",
+   "bytes_source": 23680,
+   "bytes_exported": 23680,
+   "sha256_source": "a4f8cd8f276dda862d0e4b338ddf3909a5adaf524d9dd86623e0cdb7e41f4267",
+   "sha256_exported": "a4f8cd8f276dda862d0e4b338ddf3909a5adaf524d9dd86623e0cdb7e41f4267",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-07/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-07/FIRST_ALARMS.csv",
+   "bytes_source": 9906,
+   "bytes_exported": 9906,
+   "sha256_source": "96b5a733bdd06872118e8cff1a9996e143e1253681bce32006ad8644e3b65c0d",
+   "sha256_exported": "96b5a733bdd06872118e8cff1a9996e143e1253681bce32006ad8644e3b65c0d",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-07/INDEX.json",
+   "exported": "rl2/fold-07/INDEX.json",
+   "bytes_source": 3175,
+   "bytes_exported": 3175,
+   "sha256_source": "7136e02500fb63bce9a4144b8d803a272f1abe84f7a3047f0ae8a2dbd914d61a",
+   "sha256_exported": "7136e02500fb63bce9a4144b8d803a272f1abe84f7a3047f0ae8a2dbd914d61a",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-07/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-07/SCENARIO_RESULTS.csv",
+   "bytes_source": 33023,
+   "bytes_exported": 33023,
+   "sha256_source": "fc897fb4d8a6fa4e09f57a986077c8638e34868e5e88494439c16049df894884",
+   "sha256_exported": "fc897fb4d8a6fa4e09f57a986077c8638e34868e5e88494439c16049df894884",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-07/SCORES.npy",
+   "exported": "rl2/fold-07/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "b4918cab610318f1108a8823d93a8d0daa5865b9d34d3d3ff2765cc7164c9336",
+   "sha256_exported": "b4918cab610318f1108a8823d93a8d0daa5865b9d34d3d3ff2765cc7164c9336",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-07/SHA256SUMS.txt",
+   "exported": "rl2/fold-07/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "e878c76a898320454acd33661b5a732b961652e4ec0960663bf035c36131f034",
+   "sha256_exported": "e878c76a898320454acd33661b5a732b961652e4ec0960663bf035c36131f034",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-08/CAL_MAXIMA.json",
+   "exported": "rl2/fold-08/CAL_MAXIMA.json",
+   "bytes_source": 24040,
+   "bytes_exported": 24040,
+   "sha256_source": "f63cc199e6369352d1935649349ef11bb33ff5771a8875835d228895d4e8255b",
+   "sha256_exported": "f63cc199e6369352d1935649349ef11bb33ff5771a8875835d228895d4e8255b",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-08/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-08/FIRST_ALARMS.csv",
+   "bytes_source": 10139,
+   "bytes_exported": 10139,
+   "sha256_source": "6817bd60b4fca3171e66440b8a11874191de887f5caa38f7fee32e53d1f5031f",
+   "sha256_exported": "6817bd60b4fca3171e66440b8a11874191de887f5caa38f7fee32e53d1f5031f",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-08/INDEX.json",
+   "exported": "rl2/fold-08/INDEX.json",
+   "bytes_source": 3205,
+   "bytes_exported": 3205,
+   "sha256_source": "ba358aaad2b5fc43ffb6c2b3ee744ab8dfd72d23dac16978e30b5ec040db03a6",
+   "sha256_exported": "ba358aaad2b5fc43ffb6c2b3ee744ab8dfd72d23dac16978e30b5ec040db03a6",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-08/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-08/SCENARIO_RESULTS.csv",
+   "bytes_source": 33956,
+   "bytes_exported": 33956,
+   "sha256_source": "01026faedccae25f4b9680efba40d19558d99b743b5471635f6d896f894c992c",
+   "sha256_exported": "01026faedccae25f4b9680efba40d19558d99b743b5471635f6d896f894c992c",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-08/SCORES.npy",
+   "exported": "rl2/fold-08/SCORES.npy",
+   "bytes_source": 238128,
+   "bytes_exported": 238128,
+   "sha256_source": "4f5a87d33023e70a176a41f49b9a432a331bb1a3abfbf6533b0e0a693e3591d3",
+   "sha256_exported": "4f5a87d33023e70a176a41f49b9a432a331bb1a3abfbf6533b0e0a693e3591d3",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-08/SHA256SUMS.txt",
+   "exported": "rl2/fold-08/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "cdc4547f0f5f3cdbc92aee5320c55cb3f427847784a18114553b8ee9f3b4714c",
+   "sha256_exported": "cdc4547f0f5f3cdbc92aee5320c55cb3f427847784a18114553b8ee9f3b4714c",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-09/CAL_MAXIMA.json",
+   "exported": "rl2/fold-09/CAL_MAXIMA.json",
+   "bytes_source": 24493,
+   "bytes_exported": 24493,
+   "sha256_source": "bcc6683736c6d84adb280487b19a4380e62e77a6ae74ef7213c03b8a95b8e26c",
+   "sha256_exported": "bcc6683736c6d84adb280487b19a4380e62e77a6ae74ef7213c03b8a95b8e26c",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-09/FIRST_ALARMS.csv",
+   "exported": "rl2/fold-09/FIRST_ALARMS.csv",
+   "bytes_source": 9996,
+   "bytes_exported": 9996,
+   "sha256_source": "9b9e8bf17fdbaf8590c2b0042b66918a018d74ac5949f814e8c82435b415841b",
+   "sha256_exported": "9b9e8bf17fdbaf8590c2b0042b66918a018d74ac5949f814e8c82435b415841b",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-09/INDEX.json",
+   "exported": "rl2/fold-09/INDEX.json",
+   "bytes_source": 3201,
+   "bytes_exported": 3201,
+   "sha256_source": "cb48ba9a291dce82998aa63340a552934e1aa21fd85c0c1f1cee1dabfd3993cc",
+   "sha256_exported": "cb48ba9a291dce82998aa63340a552934e1aa21fd85c0c1f1cee1dabfd3993cc",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-09/SCENARIO_RESULTS.csv",
+   "exported": "rl2/fold-09/SCENARIO_RESULTS.csv",
+   "bytes_source": 33491,
+   "bytes_exported": 33491,
+   "sha256_source": "4568188a5ddf56f2b60231ff5869dda430916dacb52d5ac6b6c3e97ffa6c753b",
+   "sha256_exported": "4568188a5ddf56f2b60231ff5869dda430916dacb52d5ac6b6c3e97ffa6c753b",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/fold-09/SCORES.npy",
+   "exported": "rl2/fold-09/SCORES.npy",
+   "bytes_source": 233368,
+   "bytes_exported": 233368,
+   "sha256_source": "15c045d3cc74bc81aaa34f69ea7026f2a8fd2d98de7952027a554675e6328679",
+   "sha256_exported": "15c045d3cc74bc81aaa34f69ea7026f2a8fd2d98de7952027a554675e6328679",
+   "transformed": false,
+   "binary": true
+  },
+  {
+   "source": "rl2/fold-09/SHA256SUMS.txt",
+   "exported": "rl2/fold-09/SHA256SUMS.txt",
+   "bytes_source": 406,
+   "bytes_exported": 406,
+   "sha256_source": "e72dee3d3e211cedf8baeaf306ae9407f13db265c38fb683999193bf5a580b0c",
+   "sha256_exported": "e72dee3d3e211cedf8baeaf306ae9407f13db265c38fb683999193bf5a580b0c",
+   "transformed": false,
+   "binary": false
+  },
+  {
+   "source": "rl2/stress.py",
+   "exported": "rl2/stress.py",
+   "bytes_source": 45547,
+   "bytes_exported": 45547,
+   "sha256_source": "6198d6b7f1c89005baccb112eb5ca1f895140bd0a750748dab4f7f01c609fed9",
+   "sha256_exported": "6198d6b7f1c89005baccb112eb5ca1f895140bd0a750748dab4f7f01c609fed9",
+   "transformed": false,
+   "binary": false
+  }
+ ]
+}

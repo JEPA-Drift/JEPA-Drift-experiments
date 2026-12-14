@@ -1,0 +1,12 @@
+{"cumulative_usec": 113277, "exit_code": 0, "phase": "schema", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:09:19.604546+00:00", "usec": 113277}
+{"cumulative_usec": 202949, "exit_code": 0, "phase": "contract-probe", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:09:31.179081+00:00", "usec": 89672}
+{"cumulative_usec": 232973, "exit_code": 0, "phase": "reduction-definitions", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:09:37.828515+00:00", "usec": 30024}
+{"cumulative_usec": 270368, "exit_code": 0, "phase": "identities-and-formulas", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:10:09.799183+00:00", "usec": 37395}
+{"cumulative_usec": 304667, "exit_code": 0, "phase": "edge-schema", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:12:30.869939+00:00", "usec": 34299}
+{"cumulative_usec": 619977, "exit_code": 1, "phase": "independent-stress-audit", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:15:11.640194+00:00", "usec": 315310}
+{"cumulative_usec": 688936, "exit_code": 1, "phase": "edge-data", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:15:20.929038+00:00", "usec": 68959}
+{"cumulative_usec": 1426030, "exit_code": 0, "phase": "independent-stress-audit-verified", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:15:27.364321+00:00", "usec": 737094}
+{"cumulative_usec": 1559802, "exit_code": 0, "phase": "publication-audit", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:15:54.463689+00:00", "usec": 133772}
+{"cumulative_usec": 1569835, "exit_code": 0, "phase": "implementation-read", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:16:03.288696+00:00", "usec": 10033}
+{"cumulative_usec": 2433345, "exit_code": 0, "phase": "publication-final", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:16:31.885956+00:00", "usec": 863510}
+{"cumulative_usec": 2442136, "exit_code": 0, "phase": "finalization", "request_id": "REC-R09-C-STRESS-20261214", "ts": "2026-12-14T02:17:24.071218+00:00", "usec": 8791}

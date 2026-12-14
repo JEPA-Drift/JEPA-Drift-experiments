@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "stress:rl1/stress.py", line 665, in main
+    run(st)
+  File "stress:rl1/stress.py", line 543, in run
+    pins, parent_protocol, meta, exports, ledger = verify_parent()
+                                                   ^^^^^^^^^^^^^^^
+  File "stress:rl1/stress.py", line 178, in verify_parent
+    require(local.resolve().is_relative_to(REC)
+  File "stress:rl1/stress.py", line 58, in require
+    raise GateError(detail)
+GateError: Parent source/export mapping differs: bundle:state/ARTIFACT_SHA256SUMS.txt

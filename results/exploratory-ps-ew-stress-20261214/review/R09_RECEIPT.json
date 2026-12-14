@@ -1,0 +1,48 @@
+{
+  "artifacts": {
+    "meeting/METRICS_PROVENANCE.csv": "d17c72b473962ef57ebc1068d26828415be57471c542ab5ca4fbbd2bc2a50a64",
+    "meeting/POINT_HEBDO.md": "0d4e3eb081c38b3c09d9f9eb8c93d5c8061a8c269848128af0c66814534746df",
+    "review/CHECKS.csv": "1bb213a3696d8ddd8a5b5ca73c1de3bdabd39978daf5d47bf4ed020b3235c803",
+    "review/RECEPTION.md": "9cc932985398ed3899ffba9a4381904da1e5f86487034fc7e54c000df1848665"
+  },
+  "cpu": {
+    "R08_measured_usec_including_RL1": 68171284,
+    "R09_allocation_usec": 60000000,
+    "R09_measured_usec": 2442136,
+    "all_recovery_measured_usec": 127591292,
+    "documentary_balance_after_debits_and_prior_provision_usec": 1337101118,
+    "official_fd9_ledger_updated": false,
+    "pair_limit_usec": 300000000,
+    "pair_measured_usec": 70613420,
+    "pair_unspent_usec": 229386580,
+    "prior_measured_usec": 56977872,
+    "prior_unmeasured_setup_provision_usec": 5000000
+  },
+  "entry": "R09_TERMINAL",
+  "fd9": {
+    "holder_pids_after_release": [],
+    "path": "repo:logs/.jepa_execution.lock",
+    "released_by_R09": true
+  },
+  "jobs": {
+    "active_R08_units": [],
+    "pending_direct_p": []
+  },
+  "new_jobs": 0,
+  "new_models": 0,
+  "official_P21_P22": "BLOCKED_CONTRACT_INCOMPATIBILITY",
+  "official_slots_reserved": [
+    "C.PATCH",
+    "D.TESTS",
+    "D.PATCH",
+    "WC.1"
+  ],
+  "outside_subscription_usd": 0,
+  "r08_receipt_sha256": "6b4dc842dbe1c766c3a14defd566706cced347a3d844c2df0c556389bb9159db",
+  "recovery_missions": 8,
+  "request_id": "REC-R09-C-STRESS-20261214",
+  "status": "RECEIVED_WITH_LIMITS",
+  "submissions_ceiling": 38,
+  "submissions_cumulative": 34,
+  "written_utc": "2026-12-14T02:17:24.071218+00:00"
+}
