@@ -1,0 +1,16 @@
+{
+  "base": "44df70dbc4cccdc50e667a5ed57aff961a3fcf23",
+  "parent": "3e62420c66d400c35bc111daadb167889a98bb38c3c433115f79fefe59c3794b",
+  "namespace": "JEPA_G1_FOLLOWUP_V1",
+  "seed_root": 2026121402,
+  "rows": 4000,
+  "relative_cutoff": 1e-12,
+  "sensitivity_cutoffs": [1e-10, 1e-14],
+  "middle_variant": "XG1_C012",
+  "middle_coefficient": 0.12,
+  "phase_cpu_s": {"A": 300, "B": 600, "C": 900, "support": 300},
+  "total_cpu_s": 2100,
+  "parent_cap_cpu_s": 7200,
+  "status": "EXPLORATORY_NOT_CONFIRMATORY",
+  "comparison_atol": 0.000002
+}
