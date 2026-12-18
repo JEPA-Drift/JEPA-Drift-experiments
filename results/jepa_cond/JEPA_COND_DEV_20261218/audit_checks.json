@@ -1,0 +1,201 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "base_sha": "09bbcfb0ad24bb2c8adb54767673c3206d63d1da",
+  "checks": {
+    "archive_and_rank_calibration": {
+      "status": "PASS",
+      "archives": 30,
+      "missing": [],
+      "arms": 392
+    },
+    "gaussian_and_financial_event_summaries": {
+      "status": "PASS",
+      "gaussian_records": 104,
+      "financial_records": 5784
+    },
+    "independent_gaussian_aggregate": {
+      "status": "PASS",
+      "rmst": {
+        "L_ADD": 127.729736328125,
+        "PCA_SPREAD20": 119.818115234375,
+        "PCA_TOP": 126.372802734375,
+        "RANDOM_FULL": 145.60064697265625,
+        "RANDOM_WHITE20": 115.36865234375,
+        "RMLP_GATE_SIG": 129.6962890625,
+        "T_MEAN": 155.227294921875
+      },
+      "tail_power": {
+        "L_ADD": 0.1083984375,
+        "PCA_SPREAD20": 0.9052734375,
+        "PCA_TOP": 0.0693359375,
+        "RANDOM_FULL": 0.54296875,
+        "RANDOM_WHITE20": 0.934814453125,
+        "RMLP_GATE_SIG": 0.208984375,
+        "T_MEAN": 0.4638671875
+      }
+    },
+    "paired_published_contrasts": {
+      "status": "PASS",
+      "rows": {
+        "HOLD_FPR": 1628,
+        "RMST": 832,
+        "LOSS_H0": 7056,
+        "RECALL": 7056,
+        "NUISANCE": 1008,
+        "NESTED_LOSS_H0": 288,
+        "NESTED_RECALL": 288
+      },
+      "interval": "Historical paired Wald/zero-discordance interval, conditional on fitted objects and banks"
+    },
+    "checkpoint_identity_and_dimensions": {
+      "status": "PASS",
+      "unique_verified": 58,
+      "missing": [],
+      "archived_fit_status": {
+        "COMPLETE": 106
+      }
+    },
+    "archived_gaussian_scan_sample": {
+      "status": "PASS",
+      "path_checks": {
+        "CAL": 128,
+        "HOLD": 128,
+        "ALT": 128
+      },
+      "gpu": true,
+      "max_cpu_gpu_score_error": 2.6645352591003757e-15
+    },
+    "full_financial_trajectory_scores": {
+      "status": "NOT_REPLAYED",
+      "reason": "Financial scores were not archived. The archived maxima, first hits and all event summaries were checked."
+    },
+    "serialized_path_identifiers": {
+      "status": "NOT_REPLAYED",
+      "reason": "Archives store ordering only. Source key, shape/count, paired summary and sampled Gaussian path-order checks were used."
+    },
+    "prior_checkpoint_and_trace_checksums": {
+      "status": "NOT_REPLAYED",
+      "reason": "No prior per-file checksum manifest found. Current local read-only bytes are hashed here."
+    },
+    "prediction_losses_and_information_proxies": {
+      "status": "NOT_REPLAYED",
+      "reason": "P0 replay covers detection, calibration, pairing and checkpoint identity. Training and proxy fitting were not run."
+    },
+    "critical_replay_consistency": {
+      "status": "PASS"
+    }
+  },
+  "historical_sha256": {
+    "results/jepa_fast/l4/detection.csv": "47ca16b36433a1901f491457ffd7c57bb78721b00458fc133e9652e28a461753",
+    "results/jepa_fast/l4/paired.csv": "ab5c0d6e543a08987741d9dfa6349dea0ff5c215ab8f8df6ffae976352a3fcf3",
+    "results/jepa_fast/l4/fits.csv": "99a38545eaf6683051811514d59519109e98d632db9920f8c08490878bbbc808",
+    "results/jepa_fast/l4/financial/risk.csv": "976ff06373eab65287b80897e342c76d4ea5a2262b41cc0f8e7bb601ae749620",
+    "results/jepa_fast/l4/financial/events_metrics.csv": "7c4e0446dcfeb66bb7b69fd59d06873107a5abcda3c13acaf18461bfee1ea9d2",
+    "results/jepa_fast/l4/financial/paired.csv": "bf3b52586e36d06e2933032edc043b899ced300f120d03401fc89857e0f7c8f8",
+    "results/jepa_fast/l4/financial/fits.csv": "2cb4a17406b141d73cf0bfc0465dbdc5f2a678c3e059bb69940b098306cf11a7",
+    "results/jepa_fast/l4/financial/generator_manifest.json": "50bd0d8841c603b08b61062d8229a5d502f8289211eadc600819e54e57fd04da",
+    "logs/jepa_fast/l4/stages/f-causal/STATUS.json": "17e75057e7372ca858254847ac66c700c409a367daf73145d177be67c3c0c187",
+    "logs/jepa_fast/l4/stages/f-dev/STATUS.json": "7cb276c20fcc411d8ed4062a355f301c7d23d86e73e6b6910dabbaaf2c8fc285",
+    "logs/jepa_fast/l4/stages/f-final/STATUS.json": "40afc88ae5f20999de0938cc109d9e3085c27cc843184fa513efea6088d858f7",
+    "logs/jepa_fast/l4/stages/f-nested/STATUS.json": "a2c4b4c7a5a4b31f55ea7cb7a5f24172e4549c354f14d369ac77dde15259e544",
+    "logs/jepa_fast/l4/stages/f-policy/STATUS.json": "5890a71dab50eba3c8c338b39dffb2a587dffb0307518ebc02a3f06c451ae28a",
+    "logs/jepa_fast/l4/stages/g-dev/STATUS.json": "66360a7c42bcf3a1eb836c8603b8f3bc05a48e749bbf0f61eaa048e5929b37d4",
+    "logs/jepa_fast/l4/stages/g-final/STATUS.json": "399fddf1e4f3c462bf66544ee84b8510b2604af4107d6a04942f357755250623",
+    "logs/jepa_fast/l4/stages/g-promote/STATUS.json": "d375988669ed59aa942bb9fefe6785fe65b343cd587323b6d0e23a0501bc624c",
+    "logs/jepa_fast/l4/stages/g-repair/STATUS.json": "0c570e5738cddbfa89a2aa0279f3611714198c5bf0ca1e86056e2aa19b793d57",
+    "logs/jepa_fast/l4/stages/g-sig/STATUS.json": "fc3f883d047d4f552c2dd2560912002a7069136a1df55ffc4e00bccef54def09",
+    "logs/jepa_fast/l4/stages/g-dev/first_hits_G_panel0.npz": "f1f9fe446503f4da032572a5c567d7c822fb13fd0a9d7b747c978e0b4191202b",
+    "logs/jepa_fast/l4/stages/g-dev/first_hits_G_panel1.npz": "8b621918597af67781346b2fd8e5720222c720e492f8c308e395d66ab75c22f2",
+    "logs/jepa_fast/l4/stages/g-repair/first_hits_G_panel0.npz": "285febab88f6abe91d28b353db0313423937651c5ffeeb136c0a088c37c36c77",
+    "logs/jepa_fast/l4/stages/g-repair/first_hits_G_panel1.npz": "7ed8a6c388d8a4f4a4caead0ff5e7ca7d6be86a0eb6df9ce0a8022af7450110d",
+    "logs/jepa_fast/l4/stages/g-sig/first_hits_G_panel0.npz": "bc2f4045b2f5f863ad48ed1d50d526898cf962de9c822202dbb5461f0f77eec4",
+    "logs/jepa_fast/l4/stages/g-sig/first_hits_G_panel1.npz": "29054ff91fd9703d87ffc6a5e19d046d1fcb1c5d918e15ec54f3a0dfa539e6cc",
+    "logs/jepa_fast/l4/stages/g-promote/first_hits_G_panel0.npz": "d7ed44b6f59b8d4764c8d8f1e4609b727b1f6bc2e907bb2f2202b5aec8465217",
+    "logs/jepa_fast/l4/stages/g-promote/first_hits_G_panel1.npz": "1c0facbe05663f211c4fd4fe714ec376eb9c2bb7a6cf88fadf869879f05fa824",
+    "logs/jepa_fast/l4/stages/g-final/first_hits_G_panel0.npz": "bf25874fa515a1d8b1e32c967bda81bba892fb0c8ae12c9337eab8cdc729a1ad",
+    "logs/jepa_fast/l4/stages/g-final/first_hits_G_panel1.npz": "41550b5253236ba2ce6cc968aebe2ea9aa42daf1b9aa7ed7a455b85885e2fffb",
+    "logs/jepa_fast/l4/stages/f-dev/first_hits_F1_SYNTH_PARAM_panel0.npz": "518f7ee3bd6f10ebc672f485552b3bbd6fc0274b9f12c2863d6d3e012b45c237",
+    "logs/jepa_fast/l4/stages/f-dev/first_hits_F1_SYNTH_PARAM_panel1.npz": "ee9159de15b999f8e11be9af2dc484dd7f17751d78414abba6ae9c2cfb0c7205",
+    "logs/jepa_fast/l4/stages/f-dev/first_hits_F2_SBOOT_SYNTH_panel0.npz": "a3047922eed33af297ddecd078703d068c0630442604dfb377320460dd1c5d27",
+    "logs/jepa_fast/l4/stages/f-dev/first_hits_F2_SBOOT_SYNTH_panel1.npz": "66c871a98696df7bf2c92c3e3ecb30c1361c97c4b5265e017308a2f50f9b6f85",
+    "logs/jepa_fast/l4/stages/f-policy/first_hits_F1_SYNTH_PARAM_panel0.npz": "300287b246cc795b80d5b6679237fa75955ec66874843504f82ed3dd49a3653f",
+    "logs/jepa_fast/l4/stages/f-policy/first_hits_F1_SYNTH_PARAM_panel1.npz": "51e2dcc66a722a12d2bc5e1e480630835a6854ce95d9aefe15fe3be17e0a6469",
+    "logs/jepa_fast/l4/stages/f-policy/first_hits_F2_SBOOT_SYNTH_panel0.npz": "4d23969d5a650466dbcd3b6ae145628cef344a3ba37bb1572c27f32ade029cfd",
+    "logs/jepa_fast/l4/stages/f-policy/first_hits_F2_SBOOT_SYNTH_panel1.npz": "df34bd47bc775b377375af8116de87b1ece15512027ecb3f561990fd87d5607d",
+    "logs/jepa_fast/l4/stages/f-causal/first_hits_F1_SYNTH_PARAM_panel0.npz": "e3f6ef5160f12d81db93495f3b668072fca45385622d2ffc58cb41e113e4c72c",
+    "logs/jepa_fast/l4/stages/f-causal/first_hits_F1_SYNTH_PARAM_panel1.npz": "7ca14bf36ecae1241bb20b20d5885a3f514773fb61dc7a2562b5a2aa9dcfa429",
+    "logs/jepa_fast/l4/stages/f-causal/first_hits_F2_SBOOT_SYNTH_panel0.npz": "b07852daa52cc9287eab311b398e124c80d57d4af4b5f9c5812070c07c9c655b",
+    "logs/jepa_fast/l4/stages/f-causal/first_hits_F2_SBOOT_SYNTH_panel1.npz": "ab324441a0ba6e0596defd384241704d20a9597ed4d1fd734815759a93597725",
+    "logs/jepa_fast/l4/stages/f-nested/first_hits_F1_SYNTH_PARAM_panel0.npz": "6cad47dc4c963b725ef575800730dd290dfcc4c60c251d25abb55c75ab619659",
+    "logs/jepa_fast/l4/stages/f-nested/first_hits_F1_SYNTH_PARAM_panel1.npz": "5672e31186c0b3b4683a5eabc8b28fec5c276def41791757d9b8e635f1689049",
+    "logs/jepa_fast/l4/stages/f-nested/first_hits_F2_SBOOT_SYNTH_panel0.npz": "f39f8e7b7690a778ffb04b9d77e8e22d4e4d2d35c17b349e0ee56ada1046a2ff",
+    "logs/jepa_fast/l4/stages/f-nested/first_hits_F2_SBOOT_SYNTH_panel1.npz": "f2dfa9ac09802f4dd3f46eb6133105f52e00e47ba7dcd9c5d478ebc0741c4883",
+    "logs/jepa_fast/l4/stages/f-final/first_hits_F1_SYNTH_PARAM_panel0.npz": "8948c67d6fca31d3d783cfc1547ef13e63ba511afbee04aaefc4b2dec437e748",
+    "logs/jepa_fast/l4/stages/f-final/first_hits_F1_SYNTH_PARAM_panel1.npz": "973ca33c1fb79d97f638494e98dacfc74c55f72fa7c9adf3a246004f754f5c04",
+    "logs/jepa_fast/l4/stages/f-final/first_hits_F2_SBOOT_SYNTH_panel0.npz": "8fc3cf100ede56fdda9189d14979618b8b51ef59b36da4ca2e017a09fbb2d96b",
+    "logs/jepa_fast/l4/stages/f-final/first_hits_F2_SBOOT_SYNTH_panel1.npz": "147e547ff41c306fe06bf46a62068f28ca996e0a4750bd045fbb109ce3947908",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_L_ADD_s101_u800_b128.pt": "da5d1d7aa01d570862e2287f481a4f1f63400f4a86bb0cd8a6bb589d16ca78e3",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_L_GATE_s101_u800_b128.pt": "60fcc4048676de0d8321bddb623c2e90cf645bdf824a750ab7e6dbabc0633682",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_L_ANALYTIC_s101_u800_b128.pt": "ffe677daba761b09fad0ff8e4a9e44a9b27a8fd6afe63e3ec644ce66cd82b01d",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_RMLP_ADD_s101_u800_b128.pt": "cebef00d5316513486f339b0b0348a6941622f076219dcf6c3812d30b5c681e3",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_RMLP_GATE_s101_u800_b128.pt": "f9f78007ea257f9e140608ce25f6b10b884004299cd5144e64c0988556f79414",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_T_MEAN_s101_u800_b128.pt": "1223e345f3a101370566a322c3e8aa1ece56ca1fef554d41b874899a558ad37b",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_T_QUERY_s101_u800_b128.pt": "ea67f144f41bb3e51e2ad974955d7ef6e75097fc2f93dd005cfbea3433623711",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_L_ADD_s101_u800_b128.pt": "1e1d03585bdc56b85e2f363b5e637f13402a485e1747643cfd347b2e29a47d8a",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_L_GATE_s101_u800_b128.pt": "b6da8310ba1402fee17fb070a4349511d3d7faf04f4593e3346b193f89d01b4c",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_L_ANALYTIC_s101_u800_b128.pt": "0c578e75735f8aff13f0f8db9709738c8d3a47df5a9c1827953a03cbb8b5be1a",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_RMLP_ADD_s101_u800_b128.pt": "f84144c88f0907b84494377ad1ea0c060fc84df17048290770a97470cffab73f",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_RMLP_GATE_s101_u800_b128.pt": "3510941037a85a597b2ae48c1bf8caba3b3bf9f52d8450284bf15183a5ee931b",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_T_MEAN_s101_u800_b128.pt": "c875d2faec95e626b822969224252dde9d97c4523a3003714267d24a2753fd3a",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_T_QUERY_s101_u800_b128.pt": "a397e0ba2740a8cf505726cd8f27f8e76cd82d2818647e7dd953f8961fb4cb59",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_T_QUERY_FP32_s101_u800_b128.pt": "c8b9ec6c957dcae4430a29589063c9da719a4283f3731136cd87787c0fc7f0ab",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_T_QUERY_FP32_s101_u800_b128.pt": "365f743ebc7766d0e6d40a8db8ce8cab09d24488ed4bbef1421b2ed202963a9b",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_RMLP_GATE_SIG_s101_u800_b128.pt": "fc84f013c18d7d07e77bf650bdb6ef22e675a59190567cf43f6c533d4c811e9b",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_RMLP_GATE_SIG_s101_u800_b128.pt": "384af64dd92d8ba048942fe47bf2e4191e61ae2fd107ebe17fafb5dcd9b58c38",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_L_ADD_s102_u3200_b128.pt": "2598ae037e2a04ad2f347fb12ead337b27919c1f36ad635e36c53c8660f74194",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_RMLP_GATE_SIG_s102_u3200_b128.pt": "dafa19631d32870bcefe92970a5b22ca51b2ed16246b850860759d32500920ad",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_T_MEAN_s102_u3200_b128.pt": "85195ca1ff89bf25b041c04c85f0c0990b8257d8ffe43f7318f61b7e3c6d0fbd",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel0_L_GATE_s102_u3200_b128.pt": "a5f671a642115f65bef347a27531e4612b9a05d269f1f301c991a87b7355ec36",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_L_ADD_s102_u3200_b128.pt": "764ed672683385335d22de679a71e9cc2d5e96574699d4813a0f50bb69c20f6b",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_RMLP_GATE_SIG_s102_u3200_b128.pt": "298225e427b60a3d748eb13f5e11c4e2fb6879cbbc003a9e489e03cde12776c2",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_T_MEAN_s102_u3200_b128.pt": "8bc9c9ad250618295649e41ea48a734518c92a22bf4edbb4d8d25b9e584fb891",
+    "logs/jepa_fast/l4/checkpoints/G_native_p239_d8_n1000_panel1_L_GATE_s102_u3200_b128.pt": "24ba2a18fcf8d9b791a1cd58b1e22cb106fc476f9f03bf24c6097bb4cbdde6ba",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_L_ADD_s101_u800_b128.pt": "da0f891738864afa7a67f2c103c2587ea8229beef762808b5fda1a4dca572ea5",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_RMLP_GATE_SIG_s101_u800_b128.pt": "471979dd245901853b4ca53a0380000ab1fe9f2997074528484942552f425ca7",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_T_MEAN_s101_u800_b128.pt": "fe85e01da812c68e27e85c1de1f5dc29ae20e03fabbfa625e724b973a14d2c49",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_L_ADD_s101_u800_b128.pt": "cffe9d4bcd4e41e761b10ee087b1075b8d8856766b7795948f31fdaa03d6d8a7",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_RMLP_GATE_SIG_s101_u800_b128.pt": "75a993d36f9a48222fc91bd7422e0acddc94c90ae5eb348e5982716779734fe1",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_T_MEAN_s101_u800_b128.pt": "041cb5e01c7511c59b1167c49f11bbe9f5a0483a0ee89099e0920d6707298299",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_L_ADD_s101_u800_b128.pt": "061047a420334a1c9c86b10b0adc62806c867949460a09c1049d40dedbc49d09",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_RMLP_GATE_SIG_s101_u800_b128.pt": "1e76b380fa7902d7cec54c88c46b0e392627b217a79a360d94ae3b99e6901b7a",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_T_MEAN_s101_u800_b128.pt": "f9e891255b5f9c71c1889eb54c885073f78d29426f5232b453e268dd19b828a7",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_L_ADD_s101_u800_b128.pt": "b71a6222a42a3fddafb5e22a073b31c5a792f89df862beeb1ab4fc2e208f80bb",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_RMLP_GATE_SIG_s101_u800_b128.pt": "e3b1e940c37c88c5606199f154447244559838af733d661d6e86edb716b5cc5f",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_T_MEAN_s101_u800_b128.pt": "57e6716e340364b359148d4bab8a7c707c70c5efb2d2663037ca8775ab90a10e",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_nested_p97_d8_n4096_panel0_L_ADD_s101_u800_b128.pt": "e5c2c1fb31c263a1542370622d4540196359dfcc67e66c56837752fb578b2e43",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_nested_p97_d8_n4096_panel0_RMLP_GATE_SIG_s101_u800_b128.pt": "d0145162c93e924758b3dccca088151329222ad00babfb2618463afa51c5eb0e",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_nested_p97_d8_n4096_panel1_L_ADD_s101_u800_b128.pt": "e45073c18eb6bca92294fb3901c2b311e9fdb3cfa10f01d1a0363ebabdab3481",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_nested_p97_d8_n4096_panel1_RMLP_GATE_SIG_s101_u800_b128.pt": "1c0924578c1d319f89728491530681fadce46a9e9a468970352545da5ea7f248",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_nested_p97_d8_n4096_panel0_L_ADD_s101_u800_b128.pt": "4dd830cd6ff6f67992e881ae6c6561a9318af0748e1d4fae532516ae7e66a351",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_nested_p97_d8_n4096_panel0_RMLP_GATE_SIG_s101_u800_b128.pt": "c560a69faaadacf57520fece05c393a30e41ed56408551996c16e8f73d9b3776",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_nested_p97_d8_n4096_panel1_L_ADD_s101_u800_b128.pt": "f168823e0e45fefee12b25bdd84cf00c1da7d38e34ad4702d8a34b695f862103",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_nested_p97_d8_n4096_panel1_RMLP_GATE_SIG_s101_u800_b128.pt": "71d64dcb3e8d907d8621d1a0cab3cdcc993d3c6819e92b7cdfcaf7a8fb3a16e7",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_L_ADD_s102_u800_b128.pt": "4b87aab7bb482f359e03a1f88291474c2f2bd807261a3c02594ea55e865429b0",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_RMLP_GATE_SIG_s102_u800_b128.pt": "ff94b5cf5f9789f1d29f62ce7786137d2f6b20f281c853caa853c4ba81c0db3f",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel0_T_MEAN_s102_u800_b128.pt": "515ac809fe4d8f0a827c2dba850368e001a54477188355f0e49c1935213902e5",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_L_ADD_s102_u800_b128.pt": "e19bd682ef70e4235c6ce71de35b76767c9220e8c285d5d3ab2bfb3e37b21837",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_RMLP_GATE_SIG_s102_u800_b128.pt": "152ba4934d906ca3bfec734920ce1823514956a3a3b45639d2c1bad31697b548",
+    "logs/jepa_fast/l4/checkpoints/F1_SYNTH_PARAM_native_p20_d8_n4096_panel1_T_MEAN_s102_u800_b128.pt": "e74fdfba331ae887f4dac6f49e869379ae3790864d8482f279c6fff91f8c26e5",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_L_ADD_s102_u800_b128.pt": "0af46175ad5cea1a37fddcb1d4954af2cd0530ff2ef0ae0428a3466a94339f3c",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_RMLP_GATE_SIG_s102_u800_b128.pt": "a45d35687938a1f1dfa7052d167813522fefc3289062a5751a5ebf90b7e47115",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel0_T_MEAN_s102_u800_b128.pt": "fcf7a5a8f92b24f7a2646b42296238f5b2f56af0b19349d8db05119036798bfc",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_L_ADD_s102_u800_b128.pt": "20132790b06e7fd2fd43baba7e898bba1af0c96e6f2fce6b5018ae7a1c5ca82d",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_RMLP_GATE_SIG_s102_u800_b128.pt": "295a918a5db89f939a75892ce6f268422d4588d08db96a8d4c4daf46b25a4912",
+    "logs/jepa_fast/l4/checkpoints/F2_SBOOT_SYNTH_native_p20_d8_n4096_panel1_T_MEAN_s102_u800_b128.pt": "0e7eceb8ad381364675f11ec6338347a19bcc106aaaa9432a97b8251fa6019a6"
+  },
+  "outputs_sha256": {
+    "p0_event_categories.csv": "00bf6bfb479656a7a8352f13d011b4d8cfcb02bc3f643915049d6ecfb4f82802",
+    "p0_final_random_contrasts.csv": "7eeb9f775bdca90e3a87c21451e27c23379eeda04f276d35f511d0eead561640"
+  }
+}

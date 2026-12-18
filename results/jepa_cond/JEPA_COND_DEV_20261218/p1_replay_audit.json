@@ -1,0 +1,24 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "status": "PASS",
+  "decision": "BENCHMARK_UNINFORMATIVE_FOR_THIS_BUDGET",
+  "generator_panels": 4,
+  "verified_event_rows": 558,
+  "verified_paired_rows": 2062,
+  "paired_contrast_counts": {
+    "HOLD_FPR": 114,
+    "HOLD_INTERVAL": 114,
+    "RECALL": 860,
+    "LOSS": 860,
+    "NUISANCE": 114
+  },
+  "independent_gate_rows": 12,
+  "independent_gate_sha256": "decdfeecb3050abfac75bda5782c0244c673d83606679ba9066cfb712547b437",
+  "figure_sha256": {
+    "P1_power_loss_panel0.pdf": "2131bfd27f839142c707ed22264e0a0e8f1d3697aee6f2c8635fb9480522443f",
+    "P1_power_loss_panel0.png": "cfd5b42bd4f5ca524e2cac7224fa81dbb6cb552895d0b641bc3a93bd8c34a224",
+    "P1_power_loss_panel1.pdf": "e7d377afbd2e0429f0e532709d2947e27145e7e8fc7ca69bc283c3b46f319414",
+    "P1_power_loss_panel1.png": "006977807f392ec27baed9a728b7f374e5aa4f97953678f3af16ccac7c18dd27"
+  }
+}

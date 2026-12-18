@@ -1,0 +1,34 @@
+[
+  {
+    "campaign": "JEPA_COND_DEV_20261218",
+    "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+    "generator": "F1_SYNTH_PARAM",
+    "panel": 0,
+    "path": "logs/jepa_cond/p1_first_hits/F1_SYNTH_PARAM_panel0.npz",
+    "sha256": "8fa410579ae8320f8e86f5c3c5690a08dfd5fcd6b70cc901149847a34155132a"
+  },
+  {
+    "campaign": "JEPA_COND_DEV_20261218",
+    "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+    "generator": "F1_SYNTH_PARAM",
+    "panel": 1,
+    "path": "logs/jepa_cond/p1_first_hits/F1_SYNTH_PARAM_panel1.npz",
+    "sha256": "9c3f496586110ce3c0668b49375119dff134152465f3968d3bfe8f612b99b7ee"
+  },
+  {
+    "campaign": "JEPA_COND_DEV_20261218",
+    "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+    "generator": "F2_SBOOT_SYNTH",
+    "panel": 0,
+    "path": "logs/jepa_cond/p1_first_hits/F2_SBOOT_SYNTH_panel0.npz",
+    "sha256": "caccbbb9617c802ee4461a5fc78401a89d3732d68ed961a2202807c629f7c5e6"
+  },
+  {
+    "campaign": "JEPA_COND_DEV_20261218",
+    "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+    "generator": "F2_SBOOT_SYNTH",
+    "panel": 1,
+    "path": "logs/jepa_cond/p1_first_hits/F2_SBOOT_SYNTH_panel1.npz",
+    "sha256": "d60e7a5b85fcecea834004203abc57130c53828765f79c5396e51e1afffef07e"
+  }
+]

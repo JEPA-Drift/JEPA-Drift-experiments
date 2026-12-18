@@ -1,0 +1,16 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "parent_design_sha256": "396836d7fa06b5c54c4c380991b15e9a6891d313cb497e464dfb680c72e3efa6",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "TRAIN": {"role": "TRAIN", "paths": 16, "trajectory_days": 256},
+  "DEV": {"role": "P2_DEV", "paths": 16, "trajectory_days": 256},
+  "mask_and_schedule_SeedSequence_words": [2026121818, 4, "generator_id", "panel", "role", "optimizer_seed_or_zero"],
+  "random_role": {"original_bank": 1, "ten_coordinate_extension": 2, "held_out_diagnostic_bank": 3, "minibatch_and_mask_slots": 4},
+  "TRAIN_bank": "64 update masks and 16 own-bank hold-out masks. ORIGINAL uses the pinned cardinality law. MASK10 and MASK10_FULLREG use the same unique ten-coordinate supersets of the ORIGINAL bank.",
+  "common_evaluation_bank": "Eight unseen masks per cardinality 6, 7, 8, 9 and 10; identical across both architectures, both seeds and all variants within a generator/panel.",
+  "common_target": "Hidden visible-neutralized return vector projected onto eight fixed TRAIN covariance eigenvectors and divided by their TRAIN standard deviations. All readouts and controls fit on TRAIN; evaluation uses the independent DEV donor role.",
+  "shuffle_control": "Cyclic reassignment of the context among independent DEV trajectories, preserving within-path day index.",
+  "variance_regularization": "The original three view coefficients are 1/3. MASK10_FULLREG retains only the original full-view term and weight.",
+  "sensitivity": "Squared local derivative of the deployed mean along the raw DIFFUSE and TAIL directions in the DEV deployed-latent covariance pseudoinverse metric. This is a linear sensitivity proxy, not a generator KL.",
+  "promotion": "Evaluate the registered two-panel gate separately for each generator/model and each seed. A single global repair is reported only when it passes all primary-seed strata. When both repairs pass globally, prefer the larger minimum common-target relative gain across those strata. Seed 102 is displayed as a separate replication."
+}

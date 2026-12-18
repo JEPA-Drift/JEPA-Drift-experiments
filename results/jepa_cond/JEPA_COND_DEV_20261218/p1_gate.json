@@ -1,0 +1,14 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "design_sha256": "396836d7fa06b5c54c4c380991b15e9a6891d313cb497e464dfb680c72e3efa6",
+  "status": "BENCHMARK_UNINFORMATIVE_FOR_THIS_BUDGET",
+  "informative_cells": [],
+  "final": "FINAL_GO_ABSENT",
+  "outputs": {
+    "p1_curves.csv": "6840dee92f8ea5253e4f9a9cd931176a38388e664f8d0ed129f4f5aeda78a92e",
+    "p1_paired.csv": "2b3b7df51acc490c8c328573e627ddf58b629b48f37fcb4e98fd4067f951aa27",
+    "p1_first_hit_references.json": "a489dceecdb6522c7d15077cb1ddfeac55aaa2ecc4bdd6bbdc1799ae35676348",
+    "p1_fits.json": "02c66d9930a433487b74b8a143d93bcbabbea696b6643d14b94b1645eb8d9988"
+  }
+}

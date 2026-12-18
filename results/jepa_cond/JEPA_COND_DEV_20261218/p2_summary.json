@@ -1,0 +1,14 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "fits": 48,
+  "completed_fits": 48,
+  "promoted": null,
+  "design_sha256": "687331a03ef102bde3a10e9836a3044dc7af4eaea35ce7f1e115815646383a07",
+  "outputs_sha256": {
+    "p2_fits.csv": "08ede8426354560ee24814d356be654a2bde49167323343e20445755f16280d7",
+    "p2_masks.csv": "176d45129dd30cd6b72f87924cdeec7a4a6023677705e81f91812e0921c36a9b",
+    "p2_updates.json": "3332a5f22e9220273375f0415ff9c76d38ed88eb4c75d90c9b8ce138ecd4e660",
+    "p2_gate.csv": "2d7b952aafdf97d0bb7c94a112b34136c6f43e1b4edac20a18436a055981ce4b"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "campaign": "JEPA_COND_DEV_20261218",
+  "scientific_label": "EXPLORATORY_NOT_CONFIRMATORY",
+  "parent_design_sha256": "396836d7fa06b5c54c4c380991b15e9a6891d313cb497e464dfb680c72e3efa6",
+  "dispatch_gate": "Verified P1 artifacts and at least one registered informative cell. Select the smallest attained-risk eligible capped-loss non-neural conditional reference across the selected cells, with equal panel weighting and stable arm-name tie break.",
+  "trajectories": {"TRAIN_paths": 16, "VALID_paths": 16, "TRAIN_VALID_trajectory_days": 256, "P3_CAL_paths": 1024, "P3_HOLD_paths": 2048, "P3_ALT_bases_per_cell": 512, "P3_trajectory_days": 375},
+  "P3_training_SeedSequence_words": [2026121818, 5, "generator_id", "panel", "phase_id", "optimizer_seed"],
+  "phase_ids": {"qml": 1, "pretrain": 2, "TRAIN_anchor": 3},
+  "model_init": "The declared CPU Torch seed is installed inside a restoring RNG fork. Encoder and head initialize before the predictor and teacher.",
+  "comparison": {"primary_seed": 101, "replication_seed": 102, "registered_updates": {"TEMP_QML": {"qml": 1600}, "JEPA_PRETRAIN_QML": {"pretrain": 800, "qml": 800}}, "batch_size": 128, "learning_rate": 0.0003},
+  "encoder": "TRAIN-standardized returns clipped at absolute 10, concatenated with x squared minus one. Four causal kernel-three blocks of width 32 at dilations 1,2,4,8. Mean and last-state pooling project to dimension 16.",
+  "covariance_head": "Bounded diagonal rescaling and rank-five relative correction on the same full SPD baseline. If L is its Cholesky factor and Q are orthonormal TRAIN axes, the inner correction is C + (LQ) diag(expm1(g)) (LQ)^T, with |g|<=.5. Marginal log variance multipliers are also bounded by .5. Zero correction recovers an eligible baseline subject to the common TRAIN-relative floor 1e-8.",
+  "pretraining": "A 32-day context predicts a stopped-gradient even EMA target from the following five observations, solely within normal TRAIN paths. The target anchor is frozen on a separately seeded TRAIN draw of windows. Validation uses independent normal trajectories. QML weights use the same head and optimizer as the control.",
+  "startup": "Use each arm's selected non-neural forecast for the first 32 monitoring days. Reset within trajectory and preserve the common 375-day scan.",
+  "compute": "Profile the two registered schedules without retaining fit states. Report synchronized wall time, examples, encoder sequence steps and projected evaluation cost. A clear difference between projected workloads is returned for a scientific decision before full P3 DEV. No claim follows from equal update counts alone.",
+  "conditional_inference": "DEV screen is descriptive and conditional on frozen fits, CAL thresholds and donor banks. Each primary risk contrast uses paired binary HOLD paths, while ALT losses and recalls keep paired signs within each base. No FINAL authorization."
+}
