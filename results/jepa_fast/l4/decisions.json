@@ -1,0 +1,194 @@
+{
+  "g-screen-selection": {
+    "reference": "RANDOM_WHITE20",
+    "reference_rmst": 115.51025390625,
+    "promotion": [
+      "L_ADD",
+      "RMLP_GATE_SIG",
+      "T_MEAN",
+      "L_GATE"
+    ],
+    "financial": [
+      "L_ADD",
+      "RMLP_GATE_SIG",
+      "T_MEAN"
+    ],
+    "ranks": [
+      {
+        "recipe": "L_GATE",
+        "rmst": 125.1376953125,
+        "power": 0.8486328125,
+        "fpr": 0.0556640625,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "RMLP_GATE_SIG",
+        "rmst": 125.9755859375,
+        "power": 0.875,
+        "fpr": 0.0439453125,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "L_ANALYTIC",
+        "rmst": 126.9228515625,
+        "power": 0.78125,
+        "fpr": 0.0556640625,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "RMLP_ADD",
+        "rmst": 131.2890625,
+        "power": 0.802734375,
+        "fpr": 0.0458984375,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "RMLP_GATE",
+        "rmst": 131.603515625,
+        "power": 0.806640625,
+        "fpr": 0.0458984375,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "L_ADD",
+        "rmst": 127.3779296875,
+        "power": 0.8388671875,
+        "fpr": 0.05078125,
+        "alert_fraction": 0.5
+      },
+      {
+        "recipe": "T_MEAN",
+        "rmst": 166.578125,
+        "power": 0.70703125,
+        "fpr": 0.052734375,
+        "alert_fraction": 0.5
+      },
+      {
+        "recipe": "T_QUERY_FP32",
+        "rmst": 167.794921875,
+        "power": 0.7021484375,
+        "fpr": 0.041015625,
+        "alert_fraction": 0.5
+      }
+    ]
+  },
+  "g-promotion-selection": {
+    "reference": "RANDOM_WHITE20",
+    "reference_rmst": 115.51025390625,
+    "promotion": [
+      "L_ADD",
+      "RMLP_GATE_SIG",
+      "T_MEAN",
+      "L_GATE"
+    ],
+    "financial": [
+      "L_ADD",
+      "RMLP_GATE_SIG",
+      "T_MEAN"
+    ],
+    "ranks": [
+      {
+        "recipe": "L_ADD",
+        "rmst": 126.61328125,
+        "power": 0.7646484375,
+        "fpr": 0.0537109375,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "RMLP_GATE_SIG",
+        "rmst": 130.3662109375,
+        "power": 0.783203125,
+        "fpr": 0.0400390625,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "T_MEAN",
+        "rmst": 151.7333984375,
+        "power": 0.787109375,
+        "fpr": 0.0517578125,
+        "alert_fraction": 0.0
+      },
+      {
+        "recipe": "L_GATE",
+        "rmst": 126.7109375,
+        "power": 0.7607421875,
+        "fpr": 0.0546875,
+        "alert_fraction": 0.5
+      }
+    ]
+  },
+  "f-selection": {
+    "reference": {
+      "F1_SYNTH_PARAM": "PCA_TOP",
+      "F2_SBOOT_SYNTH": "RANDOM_FULL"
+    },
+    "final": [
+      "L_ADD",
+      "RMLP_GATE_SIG",
+      "T_MEAN"
+    ],
+    "representative": "RMLP_GATE_SIG",
+    "scores": [
+      {
+        "generator_id": "F1_SYNTH_PARAM",
+        "recipe": "L_ADD",
+        "reference": "PCA_TOP",
+        "alert_fraction": 0.0,
+        "delta_loss_H0": 0.1420833333333178,
+        "delta_recall": 0.004166666666666666,
+        "delta_strong": -2.623333333333335,
+        "delta_nuisance": 0.009999999999999995
+      },
+      {
+        "generator_id": "F1_SYNTH_PARAM",
+        "recipe": "RMLP_GATE_SIG",
+        "reference": "PCA_TOP",
+        "alert_fraction": 0.0,
+        "delta_loss_H0": 0.19958333333332234,
+        "delta_recall": 0.001666666666666667,
+        "delta_strong": -0.14416666666667766,
+        "delta_nuisance": -0.003333333333333341
+      },
+      {
+        "generator_id": "F1_SYNTH_PARAM",
+        "recipe": "T_MEAN",
+        "reference": "PCA_TOP",
+        "alert_fraction": 0.0,
+        "delta_loss_H0": 0.3575000000000017,
+        "delta_recall": -0.001666666666666667,
+        "delta_strong": -0.2183333333333337,
+        "delta_nuisance": -0.03
+      },
+      {
+        "generator_id": "F2_SBOOT_SYNTH",
+        "recipe": "L_ADD",
+        "reference": "RANDOM_FULL",
+        "alert_fraction": 0.0,
+        "delta_loss_H0": 0.2057291666666572,
+        "delta_recall": -0.004791666666666666,
+        "delta_strong": -0.3612499999999983,
+        "delta_nuisance": 0.01916666666666665
+      },
+      {
+        "generator_id": "F2_SBOOT_SYNTH",
+        "recipe": "RMLP_GATE_SIG",
+        "reference": "RANDOM_FULL",
+        "alert_fraction": 0.0,
+        "delta_loss_H0": 0.25864583333331836,
+        "delta_recall": -0.004791666666666666,
+        "delta_strong": 1.6862500000000011,
+        "delta_nuisance": 0.01916666666666668
+      },
+      {
+        "generator_id": "F2_SBOOT_SYNTH",
+        "recipe": "T_MEAN",
+        "reference": "RANDOM_FULL",
+        "alert_fraction": 0.5,
+        "delta_loss_H0": 0.1673958333333303,
+        "delta_recall": -0.0031249999999999993,
+        "delta_strong": 0.8995833333333252,
+        "delta_nuisance": -0.09083333333333332
+      }
+    ]
+  }
+}

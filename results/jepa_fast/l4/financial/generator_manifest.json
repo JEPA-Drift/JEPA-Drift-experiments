@@ -1,0 +1,1130 @@
+[
+  {
+    "generator_id": "F1_SYNTH_PARAM",
+    "provenance": "ALL_SYNTHETIC_GJR_T_PARAMETERS",
+    "p": 20,
+    "panel": 0,
+    "geometry": "native",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": null,
+    "donor_ar": null,
+    "donor_warmup": null,
+    "donor_mean_block": null,
+    "donor_bank_roles": null,
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F1_SYNTH_PARAM",
+    "provenance": "ALL_SYNTHETIC_GJR_T_PARAMETERS",
+    "p": 20,
+    "panel": 1,
+    "geometry": "native",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": null,
+    "donor_ar": null,
+    "donor_warmup": null,
+    "donor_mean_block": null,
+    "donor_bank_roles": null,
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F2_SBOOT_SYNTH",
+    "provenance": "ALL_SYNTHETIC_GJR_T_AR_DONOR",
+    "p": 20,
+    "panel": 0,
+    "geometry": "native",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": 16384,
+    "donor_ar": 0.15,
+    "donor_warmup": 256,
+    "donor_mean_block": 21,
+    "donor_bank_roles": {
+      "TRAIN": "TRAIN_VALID",
+      "VALID": "TRAIN_VALID",
+      "REF": "REF",
+      "DEV": "DEV",
+      "FINAL": "FINAL",
+      "PROBE": "PROBE",
+      "EXTRA": "EXTRA"
+    },
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F2_SBOOT_SYNTH",
+    "provenance": "ALL_SYNTHETIC_GJR_T_AR_DONOR",
+    "p": 20,
+    "panel": 1,
+    "geometry": "native",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": 16384,
+    "donor_ar": 0.15,
+    "donor_warmup": 256,
+    "donor_mean_block": 21,
+    "donor_bank_roles": {
+      "TRAIN": "TRAIN_VALID",
+      "VALID": "TRAIN_VALID",
+      "REF": "REF",
+      "DEV": "DEV",
+      "FINAL": "FINAL",
+      "PROBE": "PROBE",
+      "EXTRA": "EXTRA"
+    },
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F1_SYNTH_PARAM",
+    "provenance": "ALL_SYNTHETIC_GJR_T_PARAMETERS",
+    "p": 97,
+    "panel": 0,
+    "geometry": "nested",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": null,
+    "donor_ar": null,
+    "donor_warmup": null,
+    "donor_mean_block": null,
+    "donor_bank_roles": null,
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F1_SYNTH_PARAM",
+    "provenance": "ALL_SYNTHETIC_GJR_T_PARAMETERS",
+    "p": 97,
+    "panel": 1,
+    "geometry": "nested",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": null,
+    "donor_ar": null,
+    "donor_warmup": null,
+    "donor_mean_block": null,
+    "donor_bank_roles": null,
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F2_SBOOT_SYNTH",
+    "provenance": "ALL_SYNTHETIC_GJR_T_AR_DONOR",
+    "p": 97,
+    "panel": 0,
+    "geometry": "nested",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": 16384,
+    "donor_ar": 0.15,
+    "donor_warmup": 256,
+    "donor_mean_block": 21,
+    "donor_bank_roles": {
+      "TRAIN": "TRAIN_VALID",
+      "VALID": "TRAIN_VALID",
+      "REF": "REF",
+      "DEV": "DEV",
+      "FINAL": "FINAL",
+      "PROBE": "PROBE",
+      "EXTRA": "EXTRA"
+    },
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  },
+  {
+    "generator_id": "F2_SBOOT_SYNTH",
+    "provenance": "ALL_SYNTHETIC_GJR_T_AR_DONOR",
+    "p": 97,
+    "panel": 1,
+    "geometry": "nested",
+    "p_ref": 20,
+    "ref_n": 16384,
+    "model_seed": 2026121801,
+    "rng_root": 2026121802,
+    "f1_burn": 2000,
+    "factors": [
+      {
+        "omega": 0.6400000000000006,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.24200000000000021,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.2137992566203031,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.18891218793713732,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      },
+      {
+        "omega": 0.16694942690983347,
+        "alpha": 0.05,
+        "gamma": 0.06,
+        "beta": 0.88,
+        "nu": 7.0,
+        "persistence": 0.96,
+        "converged": true
+      }
+    ],
+    "residual": {
+      "alpha": 0.05,
+      "beta": 0.92,
+      "nu": 7.0,
+      "converged": true
+    },
+    "nu_common": 7.0,
+    "factor_innov_corr": [
+      [
+        1.0,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        1.0,
+        0.15,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        1.0,
+        0.15,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        1.0,
+        0.15
+      ],
+      [
+        0.15,
+        0.15,
+        0.15,
+        0.15,
+        1.0
+      ]
+    ],
+    "source_spectrum": [
+      16.0,
+      6.05,
+      5.344981415507573,
+      4.722804698428429,
+      4.173735672745833,
+      3.6891839582758004,
+      3.2615685711139415,
+      2.8841993164460877,
+      2.55117211807105,
+      2.257276647028654,
+      1.9979148041500985,
+      1.7690287811611405,
+      1.5670375748284788,
+      1.388780960890579,
+      1.2314700512251644,
+      1.0926436607026708,
+      0.9701298010695709,
+      0.8620116994196763,
+      0.7665978096003178,
+      0.682395347371186
+    ],
+    "rng_keys": "generator,p_block,panel,role,kind,block,n,t,part",
+    "shared_ref_panel": 4294967295,
+    "donor_n": 16384,
+    "donor_ar": 0.15,
+    "donor_warmup": 256,
+    "donor_mean_block": 21,
+    "donor_bank_roles": {
+      "TRAIN": "TRAIN_VALID",
+      "VALID": "TRAIN_VALID",
+      "REF": "REF",
+      "DEV": "DEV",
+      "FINAL": "FINAL",
+      "PROBE": "PROBE",
+      "EXTRA": "EXTRA"
+    },
+    "row_chunk": [
+      16,
+      256
+    ],
+    "nested_nuisance": "independent paths and donor indices"
+  }
+]

@@ -1,0 +1,942 @@
+{
+  "host": "L4",
+  "branch": "explore/jepa-fast-20261217-l4",
+  "base_commit": "61d66c471c0d20e5d6f9e09186089eb187166249",
+  "campaign": "JEPA_GAUSSIAN_FAST_V3_1",
+  "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+  "state": "COMPLETE",
+  "waves": {
+    "f-dev": {
+      "settings": {
+        "wave": "f-dev",
+        "specs": [
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          }
+        ],
+        "cohort_sizes": [
+          400,
+          800,
+          150
+        ],
+        "evaluation_device": "cuda",
+        "reduced": false,
+        "witness": [
+          "PCA_TOP"
+        ],
+        "finite_g_proxy": false
+      },
+      "state": "COMPLETE",
+      "panels_completed": [
+        [
+          "F1_SYNTH_PARAM",
+          0
+        ],
+        [
+          "F1_SYNTH_PARAM",
+          1
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          0
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          1
+        ]
+      ],
+      "failures": [],
+      "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+      "started_at": "2026-12-18T06:14:49.258214+00:00",
+      "wall_s": 82.07229121774435
+    },
+    "f-policy": {
+      "settings": {
+        "wave": "f-policy",
+        "specs": [
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          }
+        ],
+        "cohort_sizes": [
+          400,
+          800,
+          150
+        ],
+        "evaluation_device": "cuda",
+        "reduced": false,
+        "witness": [
+          "PCA_TOP"
+        ],
+        "finite_g_proxy": false
+      },
+      "state": "COMPLETE",
+      "panels_completed": [
+        [
+          "F1_SYNTH_PARAM",
+          0
+        ],
+        [
+          "F1_SYNTH_PARAM",
+          1
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          0
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          1
+        ]
+      ],
+      "failures": [],
+      "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+      "started_at": "2026-12-18T06:17:44.585619+00:00",
+      "wall_s": 982.147398788482
+    },
+    "f-causal": {
+      "settings": {
+        "wave": "f-causal",
+        "specs": [
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          }
+        ],
+        "cohort_sizes": [
+          400,
+          800,
+          150
+        ],
+        "evaluation_device": "cuda",
+        "reduced": false,
+        "witness": [
+          "PCA_TOP"
+        ],
+        "finite_g_proxy": false
+      },
+      "state": "COMPLETE",
+      "panels_completed": [
+        [
+          "F1_SYNTH_PARAM",
+          0
+        ],
+        [
+          "F1_SYNTH_PARAM",
+          1
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          0
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          1
+        ]
+      ],
+      "failures": [],
+      "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+      "started_at": "2026-12-18T06:34:08.641420+00:00",
+      "wall_s": 57.22420887649059
+    },
+    "f-nested": {
+      "settings": {
+        "wave": "f-nested",
+        "specs": [
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 97,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "nested"
+          }
+        ],
+        "cohort_sizes": [
+          400,
+          800,
+          150
+        ],
+        "evaluation_device": "cuda",
+        "reduced": false,
+        "witness": [
+          "PCA_TOP"
+        ],
+        "finite_g_proxy": false
+      },
+      "state": "COMPLETE",
+      "panels_completed": [
+        [
+          "F1_SYNTH_PARAM",
+          0
+        ],
+        [
+          "F1_SYNTH_PARAM",
+          1
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          0
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          1
+        ]
+      ],
+      "failures": [],
+      "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+      "started_at": "2026-12-18T06:35:07.767868+00:00",
+      "wall_s": 72.4489174336195
+    },
+    "f-final": {
+      "settings": {
+        "wave": "f-final",
+        "specs": [
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F1_SYNTH_PARAM",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 0,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "L_ADD",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "RMLP_GATE_SIG",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 101,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          },
+          {
+            "generator": "F2_SBOOT_SYNTH",
+            "panel": 1,
+            "recipe": "T_MEAN",
+            "p": 20,
+            "n_train": 4096,
+            "seed": 102,
+            "d": 8,
+            "steps": 800,
+            "batch": 128,
+            "geometry": "native"
+          }
+        ],
+        "cohort_sizes": [
+          1600,
+          2400,
+          480
+        ],
+        "evaluation_device": "cuda",
+        "reduced": false,
+        "witness": [
+          "PCA_TOP"
+        ],
+        "finite_g_proxy": false,
+        "extra_supports": true
+      },
+      "state": "COMPLETE",
+      "panels_completed": [
+        [
+          "F1_SYNTH_PARAM",
+          0
+        ],
+        [
+          "F1_SYNTH_PARAM",
+          1
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          0
+        ],
+        [
+          "F2_SBOOT_SYNTH",
+          1
+        ]
+      ],
+      "failures": [],
+      "scientific_status": "EXPLORATORY_NOT_CONFIRMATORY",
+      "started_at": "2026-12-18T06:36:56.417614+00:00",
+      "wall_s": 220.28142591938376
+    }
+  },
+  "started_at": "2026-12-18T05:36:14Z",
+  "nominal_deadline": "2026-12-18T11:36:14Z",
+  "report_path": "REPORT.md",
+  "historic_F1": "F1_HISTORICAL_STATE_NOT_AVAILABLE_OR_NOT_AUTHORIZED",
+  "historic_F2": "F2_SBOOT_REAL_LOCAL_ONLY_NOT_RUN",
+  "wake_smoke": "RECEIVED_RC_0_SETSID"
+}
