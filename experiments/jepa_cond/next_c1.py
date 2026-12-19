@@ -70,9 +70,10 @@ def load_run(run):
                              dimension_per_member=metrics['basis'].map(width),
                              bank_members=metrics['basis'].map(member_counts).fillna(1).astype(int),
                              train_paths=64, train_days=512, updates=0, batch_elapsed_seconds=float(wall['elapsed_seconds']))
+    cohort = 'NIGHT_SIZE' if row['cohort'] == 'OFFICIAL' else row['cohort']
     return tuple(frame.rename(columns={'block': 'source_block', 'reference_block': 'reference_source_block'})
                  .drop(columns=['final_status'], errors='ignore')
-                 .assign(campaign=CAMPAIGN, block='C1', scientific_label='EXPLORATORY_NOT_CONFIRMATORY')
+                 .assign(campaign=CAMPAIGN, block='C1', cohort=cohort, scientific_label='EXPLORATORY_NOT_CONFIRMATORY')
                  for frame in (metrics, paired, geometry))
 
 
