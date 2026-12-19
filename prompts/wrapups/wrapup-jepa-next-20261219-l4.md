@@ -21,10 +21,15 @@ P0 receipt `78629560-cf54-4753-ba30-f638fcb434e8` exited successfully after 175.
 | P1_INNOVATION.csv | `ab4842f4e6d427dfb517649e29295596d6f09d9cbc6291dc9b4eed3a6a57acb6` |
 | P1_INNOVATION_PAIRED.csv | `819e5421e3c4651b61887df34f63323173ab51444899d9d9e6e2aefecd7fd8ec` |
 | P1_INNOVATION_PROXY.csv | `e03fa92e365cc129d6935c6e06b34c5a0889f3e8e05508e35331e2c63cf5d969` |
+| P1_DEV_PROJECTION.csv | `284153fe4ca69db0f18284886db9e3a4a3c85e7834f4e7ebcfc8032112c265f1` |
+| P1_DEV_PROJECTION_PAIRED.csv | `ecc1e30edcf1fdd57e36a23a92a57d05380cf432ce5c48054e08ca11bf69daa7` |
+| P1_DEV_PROJECTION_PROXY.csv | `127df90cf2a02bd4131083ca6a2ee8cf3d7f2236eaf531cbe28412116eda27cc` |
 
 P1 selector receipt `cb9e80bb-e8b3-409d-bf1b-44939dfbe1e7` exited successfully after 102.27 seconds. On the strong TAIL shift the predictable rank-eight selector improves loss by 6.11 days standalone and 2.08 days with identical guards. FULL leads both three-channel banks on all five alternatives. [P1 selector report](../../results/jepa_next_23h/P1_SELECTOR.md)
 
 P1 representation receipt `59859536-fe53-492e-b08e-a1b073f9a33d` exited successfully after 9.96 seconds. ALIGNED leads TEMP on HEAD and random residual shifts. SHUFFLED leads ALIGNED on HEAD. The matched PCA head and tail projections lead ALIGNED on their respective strong supports. [P1 representation report](../../results/jepa_next_23h/P1_INNOVATION.md)
+
+P1 DEV projection receipt `e9a90f00-84c6-43b7-85ec-0b5b687d1988` exited successfully after 9.56 seconds. Equal DEV supervision improves ALIGNED relative to its normal-only HEAD result. The analytic DEV prior leads on both TAIL intensities and diffuse. Raw FULL leads supervised ALIGNED on every tested cell. [P1 DEV report](../../results/jepa_next_23h/P1_DEV_PROJECTION.md)
 
 ## Errors and Dead Ends
 
@@ -32,7 +37,7 @@ The initial source staging listed a nonexistent package initializer. Staging was
 
 ## Current State
 
-The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. The selector and current-innovation pilots have finished.
+The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. P0 and the three P1 pilots have finished.
 
 ## Vigilance Points
 
@@ -40,4 +45,4 @@ Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and 
 
 ## Recommendations
 
-Compare one DEV-supervised projection at fixed forecast, dimension and score against the equal-supervision linear prior. Use the complete channel maximum when testing protection of declared drift targets.
+Use the complete channel maximum when testing protection of declared drift targets. Keep the STATIC covariance and conditional location channels distinct until joint calibration.

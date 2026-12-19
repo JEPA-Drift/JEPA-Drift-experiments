@@ -164,13 +164,14 @@ def run(fixed_run, device, store):
     _proxy(panel, store, cell, features)
 
 
-def _plot(output, figures):
+def _plot(output, figures, *, block=BLOCK, focal=ALIGNED,
+          groups=(('TEMP_PRE', 'SHUFFLED_PRE', 'MOMENT_CROSS_PRE'), (PCA, TAIL, *RANDOM))):
     import matplotlib.pyplot as plt
 
-    table = pd.read_csv(output / f'{BLOCK}_PAIRED.csv', float_precision='round_trip')
-    contrasts = table[(table['alpha'] == night.MAIN_ALPHA) & (table['metric'] == 'LOSS') & (table['arm'] == ALIGNED)]
+    table = pd.read_csv(output / f'{block}_PAIRED.csv', float_precision='round_trip')
+    contrasts = table[(table['alpha'] == night.MAIN_ALPHA) & (table['metric'] == 'LOSS') & (table['arm'] == focal)]
     fig, axes = plt.subplots(1, 2, sharex=True, sharey=True, figsize=(9.4, 4))
-    for refs, axis in zip((('TEMP_PRE', 'SHUFFLED_PRE', 'MOMENT_CROSS_PRE'), (PCA, TAIL, *RANDOM)), axes, strict=True):
+    for refs, axis in zip(groups, axes, strict=True):
         for i, reference in enumerate(refs):
             rows = contrasts[contrasts['reference_arm'] == reference].set_index('scenario').loc[list(SCENARIOS)]
             offset = (i - (len(refs) - 1) / 2) * .17
@@ -185,7 +186,7 @@ def _plot(output, figures):
     fig.tight_layout()
     figures.mkdir(parents=True, exist_ok=True)
     for suffix in ('png', 'pdf'):
-        fig.savefig(figures / f'{BLOCK}_LOSS.{suffix}', dpi=160)
+        fig.savefig(figures / f'{block}_LOSS.{suffix}', dpi=160)
     plt.close(fig)
 
 

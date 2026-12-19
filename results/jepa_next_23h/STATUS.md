@@ -45,3 +45,5 @@ P0 evaluates the common two-emission gate on standard F3 and on weak F3 with its
 With the same rank-eight STATIC PCA coordinates, adaptive selection improves strong TAIL by 6.11 capped days and trades that gain against higher loss on diffuse and random residual shifts. FULL leads both banks with their common guards on all five alternatives. [P1 selection](P1_SELECTOR.md)
 
 In the current-innovation pilot, ALIGNED rank eight leads TEMP on HEAD and random residual shifts. SHUFFLED leads ALIGNED on HEAD, while the support-matched PCA head and tail references lead ALIGNED on their respective strong supports. The public IA branch was absent at this checkpoint. [P1 representation](P1_INNOVATION.md)
+
+DEV supervision improves the ALIGNED projection on HEAD relative to normal-only fitting. The equal-supervision linear prior leads supervised ALIGNED on both TAIL intensities and diffuse. Raw FULL leads on all five alternatives. P2 tests a common alarm budget for mean, scale and correlation targets. [P1 DEV projection](P1_DEV_PROJECTION.md)
