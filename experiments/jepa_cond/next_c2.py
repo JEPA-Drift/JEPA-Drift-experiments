@@ -42,12 +42,12 @@ def run(generator, panel_id, device, store):
     night.evaluate(panel, cell, arms, SCENARIOS, night.resolve_pairs(arms, comparisons), COUNTS, store, sub_batch=16)
 
 
-def publish(run_dir, output, figures):
-    """Publish the C2 risk curves and verify the joint CAL maxima from saved path scores."""
+def publish(run_dir, output, figures, *, label='C2', counts=(120, 248), curve_bases=(INFO, FULL, BANK)):
+    """Publish selector risk curves and verify joint CAL maxima from saved path scores."""
     metrics, paired = [pd.read_csv(run_dir / 'tables' / f'{name}.csv', float_precision='round_trip')
                        for name in ('METRICS', 'PAIRED')]
-    if (len(metrics), len(paired)) != (120, 248) or set(metrics['status']) != {'COMPLETE'}:
-        raise ValueError(f'C2 result cell is incomplete ({len(metrics)}, {len(paired)})')
+    if (len(metrics), len(paired)) != counts or set(metrics['status']) != {'COMPLETE'}:
+        raise ValueError(f'{label} result cell is incomplete ({len(metrics)}, {len(paired)})')
     identity = metrics.iloc[0]
     folder = night.Store(output, run_dir / 'artifacts').cell_dir(identity)
     cal = night._read_stage(folder, 'CAL')
@@ -61,23 +61,24 @@ def publish(run_dir, output, figures):
     hold = metrics.loc[metrics['scenario'].eq('HOLD'), [*keys, *hold_columns]]
     metrics = metrics.drop(columns=hold_columns).merge(hold, on=keys, validate='many_to_one')
     elapsed = dict(x.split('=', 1) for x in (run_dir / 'eval.time').read_text().split())
-    metrics = metrics.assign(input='causally whitened TRAIN PCA innovation', pretext='NONE',
+    pretext = metrics['pretext'].fillna('NONE') if 'pretext' in metrics else 'NONE'
+    metrics = metrics.assign(input='causally whitened TRAIN PCA innovation', pretext=pretext,
                              dimension_min=metrics['basis'].map({FULL: 20}).fillna(1).astype(int),
                              dimension_max=metrics['basis'].map({PC1: 1}).fillna(20).astype(int),
                              bank_members=np.where(metrics['basis'].eq(BANK), 3, 1),
                              batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
     output.mkdir(parents=True, exist_ok=True)
-    for name, table in (('C2', metrics), ('C2_PAIRED', paired)):
+    for name, table in ((label, metrics), (f'{label}_PAIRED', paired)):
         save_fair_csv(table.drop(columns='final_status').assign(campaign='JEPA_NEXT_20261219-130414'),
                       output / f'{name}.csv')
-    recorded = pd.read_csv(output / 'C2.csv', float_precision='round_trip')
+    recorded = pd.read_csv(output / f'{label}.csv', float_precision='round_trip')
     fig, axes = plt.subplots(1, 2, sharey=True, figsize=(9, 3.8))
     for scenario, axis in zip(SCENARIOS[:2], axes, strict=True):
-        selected = recorded[recorded['scenario'].eq(scenario) & recorded['basis'].isin((INFO, FULL, BANK))]
+        selected = recorded[recorded['scenario'].eq(scenario) & recorded['basis'].isin(curve_bases)]
         for (arm, basis), points in selected.groupby(['arm', 'basis'], sort=False):
             points = points.sort_values('alpha')
             axis.plot(100 * points['null_incidence'], 100 * points['recall'], 'o-',
-                      label=f'{"Grouped EWMA" if arm == GROUPED else "STATIC"} · {basis[4:]}')
+                      label=f'{"Grouped EWMA" if arm == GROUPED else arm} · {basis[4:]}')
         axis.set_title(scenario.removesuffix('_125'))
         axis.set_xlabel('Null incidence in the detection window (%)')
         axis.grid(alpha=.22)
@@ -86,7 +87,7 @@ def publish(run_dir, output, figures):
     fig.tight_layout()
     figures.mkdir(parents=True, exist_ok=True)
     for suffix in ('png', 'pdf'):
-        fig.savefig(figures / f'C2_CURVES.{suffix}', dpi=160)
+        fig.savefig(figures / f'{label}_CURVES.{suffix}', dpi=160)
     plt.close(fig)
 
 
