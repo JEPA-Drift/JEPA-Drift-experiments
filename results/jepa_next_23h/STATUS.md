@@ -15,3 +15,5 @@ In the i.i.d. pilot, aligned pretraining produced no reduction in HOLD QML again
 With six frozen F3 states, the spectral head lowered HOLD QML for every state. At nominal 5% the EWMA2 and post-QML TEMP states also had lower capped loss on all three supported contrasts at comparable observed risk. Aligned and shuffled pre-QML states had overlapping paired intervals with zero under the same spectral head. [A3](A3.md)
 
 The VALID-weighted aligned residual lowered HOLD QML relative to fixed grouped EWMA on F1 and F2. At nominal 5%, all six location-loss intervals against the identity correction include zero. [Grouped-EWMA residual](D_RESIDUAL.md)
+
+On fresh NIGHT-size F1 and F2 draws, aligned beats the final equal-clock TEMP snapshot on all six location contrasts at comparable observed risk. Grouped EWMA leads aligned in those same six cells. The equal-clock TEMP endpoint has worse HOLD QML than fixed-update TEMP on both generators. [F1/F2 pretext controls](E3.md)

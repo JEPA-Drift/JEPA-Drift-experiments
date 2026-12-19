@@ -43,10 +43,10 @@ class SpectralTemporal(TemporalCovariance):
         return self.head(state)
 
 
-def train(generator, panel_id, seed, steps, device, store):
+def train(generator, panel_id, seed, steps, device, store, *, namespace=NAMESPACE):
     """Train the five pretexts with matched spectral heads and record pre-QML encoders."""
     night._configure(device)
-    panel = night.Panel.build(generator, panel_id, device, namespace=NAMESPACE, historical=False)
+    panel = night.Panel.build(generator, panel_id, device, namespace=namespace, historical=False)
     for method, arm in METHODS.items():
         started = perf_counter()
         model = SpectralTemporal(panel.data.common.covariance, seed=seed)
@@ -59,7 +59,7 @@ def train(generator, panel_id, seed, steps, device, store):
         elapsed = perf_counter() - started
         for row in rows:
             row.pop('checkpoint')
-            row.update(block='B_FIXED', namespace=NAMESPACE, method=method, head='TRAIN_SPECTRAL_GROUP2',
+            row.update(block='B_FIXED', namespace=namespace, method=method, head='TRAIN_SPECTRAL_GROUP2',
                        end_to_end_fit_seconds=elapsed)
         store.upsert('B_TRAINING.csv', rows, ('namespace', 'generator', 'panel', 'seed', 'method', 'phase', 'updates'))
         print(f'{generator} panel {panel_id} {method} {elapsed:.3f}s', flush=True)
@@ -81,19 +81,19 @@ def _clock_arm(panel, seed, budget, updates, store):
     actual = perf_counter() - started
     for row in rows:
         row.pop('checkpoint')
-        row.update(block='B_CLOCK', namespace=NAMESPACE, method=CLOCK, head='TRAIN_SPECTRAL_GROUP2',
+        row.update(block='B_CLOCK', namespace=panel.data.source.namespace, method=CLOCK, head='TRAIN_SPECTRAL_GROUP2',
                    end_to_end_fit_seconds=actual, clock_allowance_seconds=budget)
     store.upsert('B_CLOCK_TRAINING.csv', rows, ('namespace', 'generator', 'panel', 'seed', 'method', 'phase', 'updates'))
     final = next(row for row in rows if row['fixed'])
     return _b_arm(panel, CLOCK, model, final['qml_step'], final['valid_qml'], actual, clock_allowance_seconds=budget)
 
 
-def fixed_training(fixed_run, generator, panel_id, seed):
+def fixed_training(fixed_run, generator, panel_id, seed, *, namespace=NAMESPACE):
     """Validate the common fixed-update cell before using its checkpoints."""
     plan = pd.read_csv(fixed_run / 'tables' / 'B_TRAINING.csv', float_precision='round_trip')
     fixed = plan[plan['fixed']].set_index('method', verify_integrity=True)
     if (set(fixed.index) != set(METHODS) or set(fixed['generator']) != {generator} or set(fixed['panel']) != {panel_id}
-            or set(fixed['seed']) != {seed} or set(fixed['namespace']) != {NAMESPACE} or fixed['qml_step'].nunique() != 1):
+            or set(fixed['seed']) != {seed} or set(fixed['namespace']) != {namespace} or fixed['qml_step'].nunique() != 1):
         raise ValueError('training receipt does not match the fixed-update evaluation cell')
     return fixed
 
@@ -107,11 +107,11 @@ def load_fixed(panel, fixed_run, method, seed, updates):
     return model
 
 
-def evaluate(generator, panel_id, seed, device, store, fixed_run):
+def evaluate(generator, panel_id, seed, device, store, fixed_run, *, namespace=NAMESPACE, night_size=False):
     """Score the fixed-update controls and an independently fit equal-clock TEMP."""
     night._configure(device)
-    fixed = fixed_training(fixed_run, generator, panel_id, seed)
-    panel = night.Panel.build(generator, panel_id, device, namespace=NAMESPACE, historical=False)
+    fixed = fixed_training(fixed_run, generator, panel_id, seed, namespace=namespace)
+    panel = night.Panel.build(generator, panel_id, device, namespace=namespace, historical=False)
     arms = [night.Arm(night.STATIC, night.NONE, (night.SPREAD8,), night.static_forecast(panel))]
     arms.extend(_warmup(panel, arm) for arm in night.tuned_arms(panel, (GROUPED,)))
     for method in METHODS:
@@ -125,11 +125,12 @@ def evaluate(generator, panel_id, seed, device, store, fixed_run):
     pairs += [('MOMENT_CROSS', night.SPREAD8, 'MOMENT_DIAG', night.SPREAD8)]
     pairs += [(CLOCK, night.SPREAD8, 'TEMP', night.SPREAD8)]
     block = night.Block('B_PRETEXT', (generator,), (panel_id,), (seed,))
-    cell = night._cell(block, 'PILOT_SMALL', panel, seed)
-    night.evaluate(panel, cell, arms, SCENARIOS, night.resolve_pairs(arms, pairs), night.PILOT, store)
+    cohort, counts = ('NIGHT_SIZE', night.OFFICIAL) if night_size else ('PILOT_SMALL', night.PILOT)
+    cell = night._cell(block, cohort, panel, seed)
+    night.evaluate(panel, cell, arms, SCENARIOS, night.resolve_pairs(arms, pairs), counts, store)
 
 
-def publish(fixed_run, evaluated, output, figures):
+def publish(fixed_run, evaluated, output, figures, *, label='B'):
     """Publish the matched pretext results and clock audit from completed runs."""
     fit = pd.read_csv(fixed_run / 'tables' / 'B_TRAINING.csv', float_precision='round_trip')
     results, paired, clock = [pd.read_csv(evaluated / 'tables' / f'{name}.csv', float_precision='round_trip')
@@ -144,12 +145,13 @@ def publish(fixed_run, evaluated, output, figures):
     elapsed = dict(token.split('=', 1) for token in (evaluated / 'eval.time').read_text().split())
     results = results.assign(dimension=8, covariance_dimension=20, batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
     output.mkdir(parents=True, exist_ok=True)
-    for name, table in (('B', results), ('B_PAIRED', paired), ('B_TRAINING', pd.concat([fit, clock], ignore_index=True))):
+    for name, table in ((label, results), (f'{label}_PAIRED', paired),
+                        (f'{label}_TRAINING', pd.concat([fit, clock], ignore_index=True))):
         save_fair_csv(table.drop(columns='final_status', errors='ignore').assign(campaign='JEPA_NEXT_20261219-130414',
                                                                                 scientific_label='EXPLORATORY_NOT_CONFIRMATORY'),
                       output / f'{name}.csv')
 
-    contrasts = pd.read_csv(output / 'B_PAIRED.csv', float_precision='round_trip')
+    contrasts = pd.read_csv(output / f'{label}_PAIRED.csv', float_precision='round_trip')
     contrasts = contrasts[contrasts['arm'].eq('ALIGNED') & contrasts['metric'].eq('LOSS') & contrasts['alpha'].eq(.05)]
     fig, axes = plt.subplots(1, 3, sharey=True, figsize=(10, 4))
     for scenario, axis in zip(SCENARIOS[:3], axes, strict=True):
@@ -165,7 +167,7 @@ def publish(fixed_run, evaluated, output, figures):
     fig.tight_layout()
     figures.mkdir(parents=True, exist_ok=True)
     for suffix in ('png', 'pdf'):
-        fig.savefig(figures / f'B_CONTRASTS.{suffix}', dpi=160)
+        fig.savefig(figures / f'{label}_CONTRASTS.{suffix}', dpi=160)
     plt.close(fig)
 
 
@@ -175,6 +177,8 @@ def main(argv=None):
     parser.add_argument('--generator', choices=('F1', 'F2', 'F3'), default='F3')
     parser.add_argument('--panel', type=int, choices=(0, 1), default=0)
     parser.add_argument('--seed', type=int, default=101)
+    parser.add_argument('--namespace', type=int, default=NAMESPACE)
+    parser.add_argument('--night-size', action='store_true')
     parser.add_argument('--steps', type=int, default=800)
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--root', type=Path)
@@ -186,7 +190,8 @@ def main(argv=None):
     if args.publish_run is not None:
         if args.fixed_run is None:
             parser.error('publication requires --fixed-run and --publish-run')
-        publish(args.fixed_run, args.publish_run, args.output, args.figures)
+        label = f'B_{args.generator}_NIGHT' if args.night_size else 'B'
+        publish(args.fixed_run, args.publish_run, args.output, args.figures, label=label)
         return
     if args.root is None:
         parser.error('training and evaluation require --root')
@@ -195,9 +200,10 @@ def main(argv=None):
     generator = night.GENERATOR_NAMES[args.generator]
     store = night.Store(args.output, args.root)
     if args.fixed_run is None:
-        train(generator, args.panel, args.seed, args.steps, args.device, store)
+        train(generator, args.panel, args.seed, args.steps, args.device, store, namespace=args.namespace)
     else:
-        evaluate(generator, args.panel, args.seed, args.device, store, args.fixed_run)
+        evaluate(generator, args.panel, args.seed, args.device, store, args.fixed_run, namespace=args.namespace,
+                 night_size=args.night_size)
 
 
 if __name__ == '__main__':

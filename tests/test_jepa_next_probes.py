@@ -1,8 +1,12 @@
 import numpy as np
+import pandas as pd
+import pytest
 import torch
 
+from experiments.jepa_cond.next_b import METHODS, fixed_training
 from experiments.jepa_cond.next_probes import _future_mean, _probe, _standardize, encode_contexts
 from experiments.jepa_cond.temporal import CONTEXT, TARGET
+from jepadrift.pipelines import save_fair_csv
 
 
 def test_frozen_probe_targets_use_the_next_window_and_train_statistics():
@@ -28,3 +32,16 @@ def test_frozen_encoder_contexts_stop_before_the_scored_day():
 
     torch.testing.assert_close(encode_contexts(encode, values), values[:, CONTEXT - 1:-1])
     torch.testing.assert_close(encode_contexts(encode, values, tail=TARGET), values[:, CONTEXT - 1:-TARGET])
+
+
+def test_frozen_checkpoints_match_the_source_namespace(tmp_path):
+    tables = tmp_path / 'tables'
+    tables.mkdir()
+    namespace = 2026121929
+    rows = pd.DataFrame(dict(method=list(METHODS), fixed=True, generator='F2', panel=1,
+                             seed=102, namespace=namespace, qml_step=800))
+    save_fair_csv(rows, tables / 'B_TRAINING.csv')
+    with pytest.raises(ValueError, match='does not match'):
+        fixed_training(tmp_path, 'F2', 1, 102)
+    fixed = fixed_training(tmp_path, 'F2', 1, 102, namespace=namespace)
+    assert tuple(fixed.index) == tuple(METHODS)
