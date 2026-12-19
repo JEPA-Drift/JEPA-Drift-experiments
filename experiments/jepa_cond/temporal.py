@@ -99,8 +99,13 @@ class TemporalCovariance(nn.Module):
             raise ValueError('readout requires a matching (batch, p, p) baseline tensor')
         return self._readout(state, baseline)
 
-    def _readout(self, state, baseline):
-        correction = .5 * torch.tanh(self.head(state).double())
+    def bounded_correction(self, state):
+        """Return the bounded marginal and rank-five corrections for an encoded state."""
+        return .5 * torch.tanh(self.head(state).double())
+
+    def _readout(self, state, baseline, correction=None):
+        if correction is None:
+            correction = self.bounded_correction(state)
         marginal, factor = correction.split((len(self.floor), 5), dim=-1)
         covariance = baseline.to(dtype=torch.float64, device=state.device)
         if not torch.isfinite(covariance).all() or not torch.allclose(covariance, covariance.mT, atol=1e-12, rtol=1e-10):

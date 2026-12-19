@@ -257,8 +257,8 @@ def _check_inputs(data, raw_train, raw_valid, arm, steps, batch_size, snapshot_s
         raise ValueError(f'unknown NIGHT arm: {arm}')
     if (arm == MOMENT) != (moment is not None):
         raise ValueError('MOMENT_800_800 requires a pretext builder and no other arm accepts one')
-    if data.reference != 'STATIC':
-        raise ValueError('NIGHT training uses the STATIC reference prefit on full TRAIN')
+    if data.reference not in ('STATIC', p3.GROUPED_BASE):
+        raise ValueError('NIGHT training requires its STATIC or fixed grouped EWMA reference')
     if not (_positive_int(steps) and _positive_int(batch_size) and all(_positive_int(s) for s in snapshot_steps)):
         raise ValueError('steps, batch size and snapshot steps must be positive integers')
     raw_train = np.asarray(raw_train, dtype=np.float64)
@@ -322,14 +322,15 @@ def _optimizer_step(optimizer):
     return int(state['step']) if 'step' in state else 0
 
 
-def _update(model, optimizer, tensors, phase, step, anchor, pretext):
+def _update(model, optimizer, tensors, phase, step, anchor, pretext, qml_objective=None):
     paths, residual, baseline = tensors
     ids = torch.as_tensor(phase.ids[step], device=paths.device)
     times = torch.as_tensor(phase.times[step], device=paths.device)
     past = history(paths, ids, times)
     optimizer.zero_grad(set_to_none=True)
     if phase.objective == 'QML':
-        loss = qml_loss(model(past, baseline[ids, times]), residual[ids, times])
+        base, target = baseline[ids, times], residual[ids, times]
+        loss = qml_loss(model(past, base), target) if qml_objective is None else qml_objective(model, past, base, target)
     else:
         future = training_future(paths, torch.as_tensor(phase.future_ids[step], device=paths.device),
                                  torch.as_tensor(phase.future_times[step], device=paths.device), role='TRAIN')
@@ -357,7 +358,7 @@ def _atomic(path, write):
 
 def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=800, batch_size=BATCH,
               snapshot_steps=(100, 200, 400, 800, 1600), moment=None, model=None, pre_qml_checkpoint=None,
-              wall_deadline=None):
+              wall_deadline=None, qml_objective=None):
     """Fit one NIGHT arm on raw_train and return the model with one diagnostic row per snapshot."""
     if wall_deadline is not None and (arm != TEMP_800 or not math.isfinite(wall_deadline)
                                       or wall_deadline <= time.perf_counter()):
@@ -399,7 +400,7 @@ def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=80
         losses, phase_wall, phase_cpu = [], 0., 0.
         clock.start()
         for step in range(phase.updates):
-            losses.append(_update(model, optimizer, train, phase, step, anchor, pretext))
+            losses.append(_update(model, optimizer, train, phase, step, anchor, pretext, qml_objective))
             count['updates'] += 1
             count['qml' if phase.objective == 'QML' else 'pretext'] += 1
             count['sequence'] = None if count['sequence'] is None or per_update is None else count['sequence'] + per_update

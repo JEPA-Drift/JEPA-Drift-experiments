@@ -90,10 +90,11 @@ def _first_best(table, order):
 
 
 def shrink_covariance(static, candidate, weight):
-    """Return static + weight * (candidate - static) for a weight in [0, 1]."""
+    """Blend a candidate covariance with a shared or matching pathwise anchor."""
     c = np.asarray(static, dtype=np.float64)
     d = np.asarray(candidate, dtype=np.float64)
-    if not 0 <= weight <= 1 or c.ndim != 2 or d.shape[-2:] != c.shape:
+    if (not 0 <= weight <= 1 or c.ndim < 2 or c.shape[-1] != c.shape[-2]
+            or (d.shape[-2:] != c.shape if c.ndim == 2 else d.shape != c.shape)):
         raise ValueError('shrinkage needs a weight in [0, 1] and matching (p, p) covariances')
     if weight == 0:
         return np.broadcast_to(c, d.shape).copy()

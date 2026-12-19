@@ -24,6 +24,7 @@ NEURAL = (TEMP, JEPA)
 SEEDS = (101, 102)
 BATCH = 128
 SCHEDULE = {TEMP: (('qml', 1600),), JEPA: (('pretrain', 800), ('qml', 800))}
+GROUPED_BASE, GROUPED_DECAY, GROUPED_WEIGHT = 'EWMA_GROUPED_FIXED_090_050', .90, .50
 
 
 def select_references(records, informative):
@@ -90,6 +91,10 @@ class TrainingData:
             return ewma_covariance(innovation, self.common.covariance)
         if arm == 'FACTOR_GARCH' and self.factor is not None:
             return self.factor.forecast(innovation)
+        if arm == GROUPED_BASE:
+            from .night_forecasts import GROUPED, ewma_forecast
+
+            return ewma_forecast(innovation, self.common.covariance, GROUPED, GROUPED_DECAY, GROUPED_WEIGHT)
         raise ValueError(f'no valid frozen covariance forecast for {arm}')
 
     def batch_tensors(self, raw):
