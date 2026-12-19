@@ -1,4 +1,4 @@
-# JEPA information and transfer learned continuous-law pilot
+# JEPA information and transfer public financial results
 
 ## Context
 
@@ -65,6 +65,12 @@ The HAI pilot ran for 33.12 seconds. At 60 seconds all 58 events were covered ov
 
 Five focused public financial tests and pyflakes passed. The runner uses new synthetic role seeds, common onset and horizons, past-only scores, and the revised IA strict CAL evaluation. The public FIT input is the tracked D1 panel with date array SHA-256 c4449ec694055d472c09e31ac2cf65c973abe400f5d75c6e7d3f40d85d3804c9 and return array SHA-256 a2a2730a5fff70392d89c444743aac078a448afdaa9691f167721f804e1d7bb1.
 
+The portable financial pilot completed in 261.99 seconds. For strong TAIL shifts at d=2 and horizon 125, adaptive clipped raw tail PCA scored 62.55 and 44.61 capped days on F1-like and F2-style, versus 125.00 and 124.72 for adaptive clipped ALIGNED. HOLD risks were 5.08% for both arms on F1-like and 4.69% raw tail versus 3.52% ALIGNED on F2-style.
+
+- `l5_finance_comparisons.csv` SHA-256 `b0b6dc09db7f9bb3b0dde2528d4d5baaa7bdecb8f06ac574ee2a46d8d7c4beb7`
+- `l5_finance_metrics.csv` SHA-256 `91d83bbc5329c1ddd1a4cfb6795557bde0119029950fd8bf7cca366e7acc2c99`
+- `l5_finance_training.csv` SHA-256 `8be0c2aa348b6968f82cb7185cf0cce616862db1282384ca6f86dbf06e63f568`
+
 The learned L2 patch from the post-reset mission passed 14 targeted tests and pyflakes. The shared spectral head uses TRAIN standardization and converts covariance forecasts to the original score units. The test covers independent evaluation namespaces, prior-only forecasts and the measured wall-budget scratch comparator.
 
 ## Errors and Dead Ends
@@ -81,4 +87,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Run the learned continuous-law pilot on namespace 2026121964. The portable public FIT financial comparison was scheduled on fresh role namespace 2026121975. Use observed risk and the paired loss results for both decisions.
+Resolve the learned continuous-law pilot on namespace 2026121964. Keep the public financial score and representation contrasts separate and retain the negative findings. Scale the signed location-nuisance result once on separate F3 CAL/HOLD/ALT samples.

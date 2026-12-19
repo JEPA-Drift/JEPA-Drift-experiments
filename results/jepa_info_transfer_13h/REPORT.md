@@ -173,6 +173,21 @@ ALIGNED achieved DEV aligned-target MSE of .616 versus 2.146 for SHUFFLED. Its h
 
 The pilot uses the revised IA financial evaluator and diagonal scale transport pinned at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5. The public four-axis D1 FIT geometry uses complete rows from 2008–2012. A GARCH(1,1)-t7 background with coefficients .05 and .93 provides the F1-like source. A stationary whole-vector bootstrap with expected block length 21 over the public FIT panel provides the F2-style source. Both use a new namespace, 2026121975, with independent role draws. The bootstrap inference is conditional on the public FIT history.
 
-The pilot fits d=2 temporal representations from normal TRAIN paths specific to each background. ALIGNED, SHUFFLED and MOMENT use the same training schedule. RAW_HEAD, RAW_TAIL and LAG_PCA share the d=2 mixture score, with a separate native-width FIT PCA reference. Each arm also receives the same past-only scale transport and clipping. The common 375-day clock starts scoring on day 5 and uses onset day 126 and horizons 60, 125 and 250. Separate strict CAL thresholds use 256 paths per background. HOLD uses 256 new paths and the six predeclared location contrasts use 64 signed ALT base pairs. Covariance-only alarms remain separate nuisance outputs. Five targeted tests and pyflakes passed. The pilot estimates are pending.
+The pilot fits d=2 temporal representations from normal TRAIN paths specific to each background. ALIGNED, SHUFFLED and MOMENT use the same training schedule. RAW_HEAD, RAW_TAIL and LAG_PCA share the d=2 mixture score, with a separate native-width FIT PCA reference. Each arm also receives the same past-only scale transport and clipping. The common 375-day clock starts scoring on day 5 and uses onset day 126 and horizons 60, 125 and 250. Separate strict CAL thresholds use 256 paths per background. HOLD uses 256 new paths and the six predeclared location contrasts use 64 signed ALT base pairs. Covariance-only alarms remain separate nuisance outputs. Five targeted tests and pyflakes passed. The CPU pilot ran in 261.99 seconds.
+
+| Public synthetic background | d=2 arm and target | Achieved HOLD risk | Strong-shift loss at 125 days |
+|---|---|---:|---:|
+| F1-like | Adaptive clipped ALIGNED, TAIL | 5.08% | 125.00 |
+| F1-like | Adaptive clipped raw PCA tail, TAIL | 5.08% | 62.55 |
+| F2-style | Adaptive clipped ALIGNED, TAIL | 3.52% | 124.72 |
+| F2-style | Adaptive clipped raw PCA tail, TAIL | 4.69% | 44.61 |
+| F1-like | Adaptive clipped ALIGNED, HEAD | 5.08% | 124.36 |
+| F1-like | Adaptive clipped raw lag PCA, HEAD | 6.25% | 70.40 |
+| F2-style | Adaptive clipped ALIGNED, HEAD | 3.52% | 124.66 |
+| F2-style | Adaptive clipped raw PCA head, HEAD | 5.47% | 55.56 |
+
+Under the fixed FIT scale, ALIGNED beat SHUFFLED by 2.29–3.11 capped days over the three strong F1-like supports, with 4.69% versus 6.64% HOLD risk. The F1-like losses were still near 120 days out of 125, compared with about 81–83 days for native-width PCA FULL at the same observed HOLD risk as ALIGNED. The F2-style ALIGNED losses were 0.68–0.78 days higher than SHUFFLED across those supports. On both backgrounds the adaptive clipped rank-two raw controls retained much stronger location sensitivity. The reported risks are arm-specific estimates at separately fitted cutoffs. The bootstrap backgrounds are conditional on the public FIT panel.
+
+[Financial metrics](l5_finance_metrics.csv) · [Matched rank-two comparisons](l5_finance_comparisons.csv) · [Training diagnostics](l5_finance_training.csv)
 
 [Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)
