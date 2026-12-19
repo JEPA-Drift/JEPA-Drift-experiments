@@ -47,3 +47,5 @@ With the same rank-eight STATIC PCA coordinates, adaptive selection improves str
 In the current-innovation pilot, ALIGNED rank eight leads TEMP on HEAD and random residual shifts. SHUFFLED leads ALIGNED on HEAD, while the support-matched PCA head and tail references lead ALIGNED on their respective strong supports. The public IA branch was absent at this checkpoint. [P1 representation](P1_INNOVATION.md)
 
 DEV supervision improves the ALIGNED projection on HEAD relative to normal-only fitting. The equal-supervision linear prior leads supervised ALIGNED on both TAIL intensities and diffuse. Raw FULL leads on all five alternatives. P2 tests a common alarm budget for mean, scale and correlation targets. [P1 DEV projection](P1_DEV_PROJECTION.md)
+
+The P2 hybrid improves the three translations against the STATIC bank and both scale changes against the all-HMM bank. Its location component remains sensitive to covariance changes when run alone. A second F3 panel is the follow-up. [P2 target channels](P2_TARGET_CHANNELS.md)

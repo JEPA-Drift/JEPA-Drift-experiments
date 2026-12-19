@@ -24,6 +24,8 @@ P0 receipt `78629560-cf54-4753-ba30-f638fcb434e8` exited successfully after 175.
 | P1_DEV_PROJECTION.csv | `284153fe4ca69db0f18284886db9e3a4a3c85e7834f4e7ebcfc8032112c265f1` |
 | P1_DEV_PROJECTION_PAIRED.csv | `ecc1e30edcf1fdd57e36a23a92a57d05380cf432ce5c48054e08ca11bf69daa7` |
 | P1_DEV_PROJECTION_PROXY.csv | `127df90cf2a02bd4131083ca6a2ee8cf3d7f2236eaf531cbe28412116eda27cc` |
+| P2_TARGET_CHANNELS.csv | `9cea42c29df8c77d3eec5282b391319323c11af4901e58478c201d1c42265a23` |
+| P2_TARGET_CHANNELS_PAIRED.csv | `20d811f55df4ce4dd25d94c99b9748da7a97271674e67783ed71a86e99cfc589` |
 
 P1 selector receipt `cb9e80bb-e8b3-409d-bf1b-44939dfbe1e7` exited successfully after 102.27 seconds. On the strong TAIL shift the predictable rank-eight selector improves loss by 6.11 days standalone and 2.08 days with identical guards. FULL leads both three-channel banks on all five alternatives. [P1 selector report](../../results/jepa_next_23h/P1_SELECTOR.md)
 
@@ -31,13 +33,15 @@ P1 representation receipt `59859536-fe53-492e-b08e-a1b073f9a33d` exited successf
 
 P1 DEV projection receipt `e9a90f00-84c6-43b7-85ec-0b5b687d1988` exited successfully after 9.56 seconds. Equal DEV supervision improves ALIGNED relative to its normal-only HEAD result. The analytic DEV prior leads on both TAIL intensities and diffuse. Raw FULL leads supervised ALIGNED on every tested cell. [P1 DEV report](../../results/jepa_next_23h/P1_DEV_PROJECTION.md)
 
+P2 receipt `87af4c35-b235-490d-bf63-7026de2f501b` exited successfully after 26.70 seconds. The hybrid bank improves the three translations against STATIC and the two scale shifts against the all-HMM bank. Its location component alone alarms on 95.31% of correlation reflections. Each CAL bank maximum matches its three normalized components exactly. [P2 report](../../results/jepa_next_23h/P2_TARGET_CHANNELS.md)
+
 ## Errors and Dead Ends
 
 The initial source staging listed a nonexistent package initializer. Staging was corrected before the unit was submitted. P0 completed on its first scientific run.
 
 ## Current State
 
-The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. P0 and the three P1 pilots have finished.
+The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. P0, the three P1 pilots and the first P2 panel have finished.
 
 ## Vigilance Points
 
@@ -45,4 +49,4 @@ Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and 
 
 ## Recommendations
 
-Use the complete channel maximum when testing protection of declared drift targets. Keep the STATIC covariance and conditional location channels distinct until joint calibration.
+Check the same joint calibration and nuisance alarm rates on the second F3 panel at NIGHT size. Keep the STATIC covariance and conditional location channels distinct until the joint maximum.
