@@ -1,9 +1,9 @@
 # JEPA-NEXT L4 status
 
-`CALLBACK_QUALIFICATION` · `EXPLORATORY_NOT_CONFIRMATORY`
+`RUNNING` · `EXPLORATORY_NOT_CONFIRMATORY`
 
 The campaign worktree starts at the NIGHT base in [SESSION.json](SESSION.json). The shared Python 3.12.9 environment imports the NIGHT evaluator and PyTorch detects the NVIDIA L4.
 
-The campaign account enabled its own systemd user manager through `loginctl enable-linger`. The user bus is available. Callback delivery is pending qualification. No scientific results or Claude mission costs have been generated.
+The campaign account enabled its user systemd manager through `loginctl enable-linger`. The completion probe and the first scientific callback arrived on the owner thread. The campaign deadline unit is scheduled for 20 December 2026 at 12:04:14 UTC.
 
-The first completion probe is pending. The initial scientific jobs are the F3 state/head comparison and a jointly calibrated information-bank reference. The deadline is 20 December 2026 at 12:04:14 UTC.
+The C1 F1 pilot is complete. Its results, paired contrasts and operating curves are published. The next C1 reference uses the larger sample on a separate synthetic F2 panel. The A1/A2 F3 state/head proposal has been dispatched. [C1 run record](C1.md)
