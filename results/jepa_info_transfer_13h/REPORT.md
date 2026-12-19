@@ -46,6 +46,22 @@ The pilot scores four active axes per day in each of two frozen TRAIN frames, ra
 
 The shared trailing input summarizes standardized innovations through the previous day in a 16-day window. Ridge, a one-layer MLP and a constant analytic prior use the same DEV squared signed-pair response targets. Independent DEV holds out complete bases for choosing the ridge penalty and MLP configuration. Fixed spread, preceding-window top-k and a predictable random mask are additional controls. Every exact-rank mask feeds the same observed-count scan. The guard bank combines each selection scan with identical raw FULL and PC1 guards through normal VALID scales and whole-bank CAL. The optional privileged oracle is a separate raw-frame diagnostic.
 
-Pilot estimates are pending. The pilot uses 256 CAL and 256 HOLD F3 paths, 64 signed ALT base pairs per support, and 128 normal VALID backgrounds for guard scales. It loads the prior encoder checkpoint read-only.
+The pilot ran in 360.05 seconds using a read-only checkpoint. It used 256 CAL and 256 HOLD F3 paths, 64 ALT bases per support with both signs on each base, and 128 separate normal VALID backgrounds for guard scales. At the nominal 5% CAL setting, observed HOLD risk was 4.30% for raw MLP alone, 3.52% for raw ridge alone, 6.25% for the raw MLP bank, 5.86% for the raw ridge bank, and 4.69% for raw FULL. The latent MLP and ridge banks reached 5.86% and 4.69%, respectively.
+
+| F3 alternative | Raw MLP bank minus raw ridge bank | Raw MLP bank minus raw past-top-k bank | Raw MLP bank minus raw FULL |
+|---|---:|---:|---:|
+| HEAD, .125 | −1.66 [−2.81, −0.51] | +0.07 [−1.05, +1.19] | +4.44 [+2.75, +6.13] |
+| TAIL, .125 | −1.62 [−2.89, −0.35] | +2.40 [+0.79, +4.01] | +9.20 [+5.20, +13.20] |
+| Diffuse, .125 | −1.90 [−3.61, −0.18] | +0.96 [+0.29, +1.63] | +3.32 [+1.10, +5.54] |
+| TAIL, .050 | −0.06 [−0.13, +0.00] | +0.62 [−0.22, +1.45] | +1.38 [−0.17, +2.94] |
+| Random residual, .125 | −1.50 [−2.00, −1.00] | +0.40 [−0.32, +1.11] | +4.66 [+3.10, +6.21] |
+
+Differences are in capped days, averaged over signs within a base, with conditional 95% intervals. The raw top-k bank reached 6.64% observed HOLD risk. The intervals describe variation between paired bases, while the achieved risks differ across arms. The raw MLP alone was 7.92 days slower than past-top-k on strong TAIL (interval +4.58 to +11.26) at observed risks of 4.30% and 4.69%. The latent MLP alone was slower than its fixed DEV prior on strong HEAD, TAIL and diffuse. Its bank gains against ridge on strong HEAD and TAIL still left it 6.13 and 10.85 days behind raw FULL, respectively.
+
+In the full ALT diagnostics across the five alternatives, selection supplied 18 of 583 first alarms in the raw MLP bank and 31 of 577 in the latent MLP bank. Over the detection window the MLP replaced 22.8–26.0% of selected raw coordinates per step and 11.8–12.7% of selected latent coordinates. The privileged raw support masks illustrate remaining information when the support is known in advance. Their results are kept separate from deployable comparisons.
+
+The pilot does not justify scaling the MLP grid on this F3 law. Its guarded gains over ridge did not extend to past-top-k or raw FULL. Check the continuous law and nuisance-selective location next. An independent selector transfer remains contingent on a viable representation/control contrast outside this panel.
+
+[Metrics](l1_metrics.csv) · [Paired contrasts](l1_paired.csv) · [DEV recipes](l1_dev_selection.csv) · [Mask and alarm diagnostics](l1_diagnostics.csv) · [Privileged oracle](l1_oracles.csv)
 
 [Status](STATUS.md) · [Queue](NEXT.csv)

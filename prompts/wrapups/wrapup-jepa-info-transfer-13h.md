@@ -1,4 +1,4 @@
-# JEPA information and transfer L1 selector
+# JEPA information and transfer L1 F3 pilot
 
 ## Context
 
@@ -14,13 +14,21 @@ Both pinned commits resolved. The HAPT archive hash is 4ac4ae064227c07045a995518
 
 Eight focused L1 and predecessor tests and pyflakes passed. They check exact cardinality, predictive prefixes, cross-path isolation, observed counts, paired DEV labels and the read-only checkpoint boundary.
 
+The L1 pilot ran for 360.05 seconds. At the nominal .05 setting, raw MLP bank versus raw ridge bank differences on strong HEAD and TAIL were −1.66 and −1.62 capped days. Raw FULL led the raw MLP bank by 4.44 and 9.20 days on the same supports. Their HOLD risks were 6.25% for raw MLP bank, 5.86% for raw ridge bank and 4.69% for raw FULL.
+
+- `l1_metrics.csv` SHA-256 `8c4de9397cc451eb749405b94571c102edbbee49e653510a372881893643a296`
+- `l1_paired.csv` SHA-256 `2341cc3f16bce47011be5d69bc817a74f41a9603cc5b0ba405e04c9585d52bf1`
+- `l1_dev_selection.csv` SHA-256 `9138d96cc5502f0cf9bd74983a0ec5838759da4e798906530c9a5f24d89c1d44`
+- `l1_diagnostics.csv` SHA-256 `0e807cdaaa071d72dfed6a19c272c627cbd00a8585c4eeba59b97b2b230f19a1`
+- `l1_oracles.csv` SHA-256 `3f54ba0433621de48a194aa16972d7096643dfaa1e7ca758541b562bc35c8bc6`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124.
 
 ## Current State
 
-The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge and HAPT results are published through a91f5f94da8d807e9a37be52d22a98fee150af56. The reviewed L1 runner includes a predictable MLP, equally supervised ridge, DEV average utility prior and common raw guards. The pilot has not reported results.
+The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge and HAPT results are published through a91f5f94da8d807e9a37be52d22a98fee150af56. L1 used code commit 3edecdbf6a236233cfe680174cc7881505c36121. The L1 diagnostic oracle is privileged. Claude is implementing L2.
 
 ## Vigilance Points
 
@@ -28,4 +36,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Reuse the old fixed-training receipt for the L1 pilot and run the F3 comparison while Claude implements one L2 continuous covariance law. Defer additional HAPT training.
+Defer additional HAPT training and larger F3 selector grids. Run the continuous-law comparison and the targeted nuisance-location experiment.
