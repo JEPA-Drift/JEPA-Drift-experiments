@@ -1,0 +1,4 @@
+policy,fit_rows,input_dimension,output_dimension,numerical_rank,min_fraction
+COMPLETE_27,37034,27,9,27,1
+FIT_SUBSET_COMPLETE,37034,9,9,9,1
+FIT_SUBSET_AVAILABLE_80,40851,9,9,9,0.80000000000000004

@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from experiments.pca_info_online import cost_vectors, masked_scan, online_masks
+from experiments.pca_drift_benchmark import min_calibration_n, rank_threshold
 from jepadrift.pipelines import save_fair_csv
 
 
@@ -17,6 +18,7 @@ SUPPORTS = ("HEAD", "TAIL", "DIFFUSE")
 STRENGTHS = (0.002, 0.008, 0.02, 0.05, 0.125)
 SOURCES = ("F1_FGJR_T", "F2_SBOOT", "PUBLIC_D1_CONTIGUOUS")
 ROLES = ("CAL", "HOLD", "ALT")
+PCA_ARMS = ("INFO", "PREFIX", "FULL", "FIXED")
 
 
 def paired_paths(base, basis, variance, onset=ONSET):
@@ -49,22 +51,28 @@ def paired_paths(base, basis, variance, onset=ONSET):
         yield scenario, support, np.nan, (0,), changed[None]
 
 
-def pca_scores(raw, basis, variance):
+def pca_scores(raw, basis, variance, *, arms=PCA_ARMS):
     """Reuse the F score kernels and prior convention on a FIT-centred input batch."""
     y = (raw @ basis) / np.sqrt(variance)
     b, t, p = y.shape
     cost = cost_vectors(504, p)["MIX"]
     s2 = 2 * np.log(LENGTH / ALPHA) / (LENGTH * p)
-    fixed = np.zeros_like(y, dtype=bool)
-    fixed[..., 0] = True
-    masks = {"INFO": online_masks(y, 128, cost, "INFO"), "PREFIX": online_masks(y, 128, cost, "PREFIX"),
-             "FULL": np.ones((b, t, p), dtype=bool), "FIXED": fixed}
-    out = {name: masked_scan(y, mask, s2)[0] for name, mask in masks.items()}
+    if not arms or len(set(arms)) != len(arms) or not set(arms) <= set(PCA_ARMS):
+        raise ValueError(f"arms must be distinct members of {PCA_ARMS}")
+    out = {}
+    for arm in arms:
+        if arm in ("INFO", "PREFIX"):
+            mask = online_masks(y, 128, cost, arm)
+        else:
+            mask = np.ones((b, t, p), dtype=bool)
+            if arm == "FIXED":
+                mask[..., 1:] = False
+        out[arm] = masked_scan(y, mask, s2)[0]
     return out
 
 
-def _first(scores, threshold):
-    hit = scores >= threshold
+def _first(scores, threshold, strict=False):
+    hit = scores > threshold if strict else scores >= threshold
     return np.where(hit.any(axis=-1), hit.argmax(axis=-1) + 1, -1)
 
 
@@ -90,23 +98,39 @@ def _checked_adapter(score, paths):
     return out
 
 
-def evaluate(source, draw, score, basis, variance, n_cal, n_hold, n_alt):
+def evaluate(source, draw, score, basis, variance, n_cal, n_hold, n_alt, *,
+             strict=False, scenarios=paired_paths):
     """Calibrate and score shared paths; a scorer receives only its centred input arrays."""
     cal = _checked_adapter(score, draw("CAL", n_cal))
-    threshold = {arm: float(np.quantile(w.max(axis=1), 1 - ALPHA, method="higher"))
-                 for arm, w in cal.items()}
+    maxima = {arm: w.max(axis=1) for arm, w in cal.items()}
+    if strict:
+        threshold = {arm: rank_threshold(m, ALPHA, "GT")[0] if len(m) >= min_calibration_n(ALPHA) else np.inf
+                     for arm, m in maxima.items()}
+    else:
+        threshold = {arm: float(np.quantile(m, 1 - ALPHA, method="higher")) for arm, m in maxima.items()}
     hold = _checked_score(score, draw("HOLD", n_hold), threshold)
     risk = {}
     rows = []
     for arm, w in hold.items():
-        hits = int((_first(w, threshold[arm]) > 0).sum())
+        first = _first(w, threshold[arm], strict)
+        hits = int((first > 0).sum())
         risk[arm] = dict(source=source, arm=arm, threshold=threshold[arm],
                          n_cal=n_cal, n_hold=n_hold, hold_hits=hits, hold_risk=hits / n_hold)
+        if strict:
+            risk[arm].update(cal_hits=int((maxima[arm] > threshold[arm]).sum()),
+                             cal_ties=int((maxima[arm] == threshold[arm]).sum()),
+                             hold_ties=int((w.max(axis=1) == threshold[arm]).sum()),
+                             hold_pre_onset_hits=int(((first > 0) & (first < ONSET)).sum()),
+                             mean_hold_first_day=first[first > 0].mean() if hits else np.nan,
+                             cal_max_median=float(np.median(maxima[arm])),
+                             hold_max_median=float(np.median(w.max(axis=1))))
         rows.append(dict(**risk[arm], scenario="NULL", support="NA", outcome="RISK"))
+    if n_alt == 0:
+        return pd.DataFrame(rows)
     alt = draw("ALT", n_alt)
-    for scenario, support, strength, signs, paths in paired_paths(alt, basis, variance):
+    for scenario, support, strength, signs, paths in scenarios(alt, basis, variance):
         scores = [_checked_score(score, path, threshold) for path in paths]
-        first = {arm: np.stack([_first(w[arm], h) for w in scores]) for arm, h in threshold.items()}
+        first = {arm: np.stack([_first(w[arm], h, strict) for w in scores]) for arm, h in threshold.items()}
         for horizon in HORIZONS:
             for arm, a in first.items():
                 early = (a > 0) & (a < ONSET)
@@ -138,7 +162,7 @@ def _local_f(source, legacy, fitted):
     return draw
 
 
-def _public_d1(panel_dir):
+def _public_d1_inputs(panel_dir):
     dates = np.load(panel_dir / "dates.npy", mmap_mode="r")
     cut = np.searchsorted(dates, np.datetime64("2020-01-01"))
     dates = dates[:cut]
@@ -151,6 +175,11 @@ def _public_d1(panel_dir):
     fit = fit[np.isfinite(fit).all(axis=1)]
     if len(fit) < 5:
         raise ValueError("public FIT panel has insufficient complete rows")
+    return values, bounds, fit
+
+
+def _public_d1(panel_dir):
+    values, bounds, fit = _public_d1_inputs(panel_dir)
     mu = fit.mean(axis=0)
     variance, basis = np.linalg.eigh(np.cov(fit, rowvar=False))
 

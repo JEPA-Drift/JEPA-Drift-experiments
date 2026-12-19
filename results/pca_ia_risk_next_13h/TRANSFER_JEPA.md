@@ -22,6 +22,16 @@ MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42 \
 
 ## Baseline exposure and D1 risk
 
+The PAMAP2 matched comparison uses `experiments.pca_ia_pamap2_coverage`. Full 200 ms bins end at their latest observed sample. A fixed per-site triad is selected by maximum joint finite availability on FIT, with accelerometer, gyroscope and magnetometer in tie order. The three policies use complete 27-axis bins, complete selected nine-axis bins, or selected nine-axis bins with at least 16 of 20 samples per axis. The available-sample means use only observations inside the bin. PCA is refitted separately on FIT and all three models emit nine axes.
+
+The continuous scorer runs independently within each feature policy. Shared support is the intersection of supported timestamps. Shared-support CAL and event matching use that same intersection. The alarm policy evolves along each complete score stream, then emitted alarms are restricted to shared timestamps for that endpoint. Complete recorded exposure is retained as a denominator and censored annotations are charged the full horizon. This comparison shares score availability, with each feature policy retaining its actual causal history.
+
+```bash
+MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42 \
+.venv/bin/python -m experiments.pca_ia_pamap2_coverage data/raw/pamap2/native.zip /tmp/ia-pamap2-policy
+```
+
 The baseline aggregate runner takes the already acquired PAMAP2 Protocol archive and the repository's public D1 panel.
 
 ```bash
@@ -29,4 +39,18 @@ MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42 \
 .venv/bin/python -m experiments.pca_ia_risk_baseline \
   --pamap2 data/raw/pamap2/native.zip --out /tmp/ia-risk-baseline
+```
+
+## Public financial comparison
+
+Use `experiments.pca_ia_financial_risk.portable_draw` and `financial_scorer` with `experiments.pca_ia_matched_transfer.evaluate`. The inputs are physical coordinates centred at the public D1 FIT mean. The public-parameter F1-like source uses a common-volatility GARCH(1,1)-t7 with coefficients 0.05 and 0.93, initialized with 500 burn-in rows and scaled by the D1 FIT geometry. The F2-style source circularly resamples whole vectors from the public D1 FIT split, with expected block length 21 sessions. The generated trajectories are independent conditional on their source parameters or the shared FIT panel. The historical F1 model and historical F2 library use the IA-only inherited fit and retain their separate provenance.
+
+The location comparison uses four original static PCA arms, EWMA FULL and clipped EWMA FULL. The variance recursion starts from the FIT anchor, has a 63-session half-life, shrinks 20% toward the same path's cross-axis mean, floors variance at 0.01 and winsorizes updates at five predicted standard deviations. Clipped EWMA limits normalized scores to 2.5 in magnitude before the scan. The auxiliary hybrid takes the maximum of EWMA FULL and a fixed-FIT tail moment scan on both squared tail axes and their cross product. CAL applies a separate strict threshold to each actual arm including the hybrid.
+
+The default batch uses 400 CAL, 1,000 HOLD and 128 ALT bases per portable source at 375 sessions. Location signs are paired within base. Pre-onset exits are reported and charged the horizon. A separate tail correlation deformation preserves the theoretical marginal tail variances under independent standardized axes. The contiguous D1 check, including the earliest disjoint HOLD interval, evaluates frozen null risk only. The previous historical inclusive and new strict-rank policies are available in the inherited and new invocations, respectively. See [financial source roles](financial_source_roles.csv), [parametric results](financial_public_f1_like_garch_t.csv), [FIT bootstrap results](financial_public_f2_fit_bootstrap.csv) and [D1 null risk](financial_d1_native_risk.csv).
+
+```bash
+MPLBACKEND=Agg OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42 \
+.venv/bin/python -m experiments.pca_ia_financial_risk /tmp/ia-financial-risk
 ```

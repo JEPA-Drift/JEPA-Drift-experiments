@@ -1,0 +1,5 @@
+source,sessions,onset,dimension,n_cal,n_hold,n_alt,background
+PUBLIC_F1_LIKE_GARCH_T,375,126,4,400,1000,128,parametric
+PUBLIC_F2_FIT_BOOTSTRAP,375,126,4,400,1000,128,public FIT resampled
+PUBLIC_D1_CONTIGUOUS,375,126,4,48,48,0,overlapping contiguous D1
+PUBLIC_D1_DISJOINT_HOLD,375,126,4,48,1,0,earliest eligible disjoint HOLD
