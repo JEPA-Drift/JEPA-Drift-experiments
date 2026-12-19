@@ -115,4 +115,10 @@ With separate any-change endpoints, the HMM/raw and sign/raw hybrids each detect
 
 [Location and nuisance metrics](l3_location.csv) · [Any-change metrics](l3_joint.csv) · [CAL thresholds](l3_calibration.csv) · [Paired loss](l3_paired.csv)
 
+## L4 fixed-frame sensitivity
+
+The diagnostic uses 128 independent F3 REF windows with a frozen 31-day history and perturbs only the final raw innovation. It loads the four previous pre-QML encoders read-only, with their original TRAIN transform. Symmetric differences with step .001 in reference-whitened input units estimate per-window Jacobians in each fixed TRAIN-whitened feature frame. The report retains the singular spectrum and the response to HEAD, TAIL and diffuse shifts at J proxies .05 and .125.
+
+The raw linear arms also use the exact projected KL formula for an equal-covariance Gaussian reference. For other arms the response measure is half the cross-product of two independent signed mean-response draws. It retains negative estimates and reports the spread across independent pairs. The pilot also fits a rank-matched linear ridge reconstruction anchor on TRAIN raw innovation plus ALIGNED features, with raw innovation plus a causal history mean as the equal-width control. There is no refit of the encoders. This diagnostic estimates local sensitivity and response retention. It has no alarm threshold, risk estimate or detection loss. Three targeted tests and pyflakes passed.
+
 [Status](STATUS.md) · [Queue](NEXT.csv)

@@ -1,4 +1,4 @@
-# JEPA information and transfer L3 results
+# JEPA information and transfer L4 diagnostic
 
 ## Context
 
@@ -39,6 +39,8 @@ The L3 pilot ran in 17.89 seconds. On clean CAL the HMM Gaussian and STATIC sign
 - `l3_location.csv` SHA-256 `31d93f752883e5ef8b472981e2bf391f4f8182af0f101c77a59dd5760726b6ab`
 - `l3_paired.csv` SHA-256 `257c4f6013f4510bdf916b34b3ca0dcbd68a8a34265a11e236650e272f93e16d`
 
+Three focused L4 and predecessor tests and pyflakes passed. The checks cover final-row perturbation, projected Gaussian algebra and negative signed-proxy estimates.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
@@ -53,4 +55,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run a fixed-frame REF diagnostic while that implementation is pending. Preserve the nuisance robustness and delay trade-off of signed scores.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run the fixed-frame REF diagnostic before considering another representation or selector sweep. Preserve the nuisance robustness and delay trade-off of signed scores.
