@@ -145,6 +145,22 @@ ALIGNED reduced aligned-target DEV MSE from the shuffled controls' 1.007 and .99
 
 The ten public CC BY 4.0 HAI files were acquired directly at ETRI release pin 2a814cebc9a66b06c9e5cd545e2d72e65d383737. The SHA-256 of their ordered checksum manifest using file basenames is `54b315c1ba2e7924323a795010a51f17f902ed9fb11c71542880c7b7e3af8a49`. All 19 configured channels passed ingestion checks. The fixed run roles are train1–2 FIT, train3 DEV, train4 CAL, train5–6 HOLD and test1–4 EVAL.
 
-The HAI pilot reuses the d=4 representation comparison and the continuous IA score on a shared native support. The score starts after a five-row input history and 59 subsequent burn rows at 1 Hz. It uses 30-second two-window means and a mixture with a 120-row memory. Matching at 30, 60 and 120 seconds uses offline control-system event annotations. The files make a retrospective transfer check. Seventeen focused tests and pyflakes passed. The pilot estimates are pending.
+The HAI pilot reuses the d=4 representation comparison and the continuous IA score on a shared native support. The score starts after a five-row input history and 59 subsequent burn rows at 1 Hz. It uses 30-second two-window means and a mixture with a 120-row memory. Matching at 30, 60 and 120 seconds uses offline control-system event annotations. The files make a retrospective transfer check. Seventeen focused tests and pyflakes passed. The 150-update pilot completed in 33.12 seconds.
+
+All 58 annotated events had complete follow-up at 30, 60 and 120 seconds. Every arm scored 360,948 of 361,200 EVAL seconds across four files. The 719 CAL quiet blocks came from one file. The 4,136 HOLD quiet blocks came from two files.
+
+| 60-second comparison | d | Quiet HOLD blocks above cutoff | Covered events matched | Unmatched per scored hour | Capped delay (s) |
+|---|---:|---:|---:|---:|---:|
+| ALIGNED, two-window mean | 4 | 119/4,136 | 17/58 | 2.543 | 52.97 |
+| SHUFFLED, two-window mean | 4 | 33/4,136 | 10/58 | 0.928 | 57.45 |
+| RAW_HEAD, two-window mean | 4 | 108/4,136 | 20/58 | 2.304 | 50.71 |
+| LAG_PCA, two-window mean | 4 | 112/4,136 | 20/58 | 2.434 | 51.22 |
+| RAW_FULL, two-window mean | 19 | 141/4,136 | 15/58 | 0.828 | 55.22 |
+| ALIGNED, mixture | 4 | 444/4,136 | 4/58 | 0.239 | 59.12 |
+| RAW_TAIL, mixture | 4 | 4/4,136 | 4/58 | 0.000 | 58.34 |
+
+ALIGNED achieved DEV aligned-target MSE of .616 versus 2.146 for SHUFFLED. Its higher two-window recall over SHUFFLED came with higher HOLD occupancy and unmatched alarms. Raw head and lag PCA had lower observed risk, fewer unmatched alarms, and shorter delay than ALIGNED at the matched dimension. The mixture gave the same 60-second event count for every arm despite large differences in quiet occupancy. Occupancy is conditional on the quiet annotations, and the HOLD blocks are dependent within each file.
+
+[HAI event results](l5_hai_events.csv) · [HAI quiet risk](l5_hai_risk.csv) · [HAI training diagnostics](l5_hai_training.csv)
 
 [Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)

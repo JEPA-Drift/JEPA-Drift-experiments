@@ -1,4 +1,4 @@
-# JEPA information and transfer HAI bridge
+# JEPA information and transfer HAI results
 
 ## Context
 
@@ -57,6 +57,12 @@ The PAMAP2 nested archive hash is 6c2282b5b52775cd0588d450d10a315260c94fa3228b9f
 
 HAI 22.04 was fetched at publisher pin 2a814cebc9a66b06c9e5cd545e2d72e65d383737. All ten file checksums verify. The checksum manifest using basenames has SHA-256 54b315c1ba2e7924323a795010a51f17f902ed9fb11c71542880c7b7e3af8a49. Seventeen tests and pyflakes passed for the shared event-transfer runner, including the HAI scoring clock.
 
+The HAI pilot ran for 33.12 seconds. At 60 seconds all 58 events were covered over 360,948 scored seconds. ALIGNED two-window mean matched 17/58 with 119/4,136 HOLD quiet blocks above cutoff and 2.543 unmatched alarms/scored hour. RAW_HEAD matched 20/58 with 108/4,136 and 2.304/hour.
+
+- `l5_hai_events.csv` SHA-256 `1e8d936e0209e2404d16e750c269c97848658ee5e026831e040557e1cd8c6a3e`
+- `l5_hai_risk.csv` SHA-256 `db9d5adf30186cfd00b2c9eec079c467aa6a244e73ba91bc286dab0f5603a13b`
+- `l5_hai_training.csv` SHA-256 `8183e5a3784c72143807eb0a2ddc51907be37ee9d8bcfe89d011ef2599c63fcb`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
@@ -71,4 +77,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot. The one quota-reset callback arrived at 23:20:30 UTC and the mission was scheduled. Run one HAI retrospective pilot and keep the PAMAP2 and HAI timing and coverage denominators separate.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot. The one quota-reset callback arrived at 23:20:30 UTC and the mission was scheduled. Use the portable public FIT parametrization for the F1-like and F2-style common-score comparison with fresh role namespaces.
