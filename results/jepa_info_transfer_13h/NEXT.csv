@@ -1,7 +1,7 @@
 block,state,contrast,next_gate
 L0,COMPLETE_NEGATIVE,HAPT common-score PCA vs aligned vs shuffled vs scratch,Raw controls lead the primary estimate at d=2 and fixed moments lead at d=4
 L1,COMPLETE_F3,Stable-frame MLP vs equal-supervision ridge DEV prior and predictable top-k,Defer larger F3 grids after past-top-k and FULL results
-L2,LEARNED_PILOT_READY,Continuous covariance law vs EWMA HAR and misspecified HMM,Matched learned contrasts and wall-budget TEMP on fresh roles
+L2,COMPLETE_NEGATIVE_GAUSSIAN,Continuous covariance law vs EWMA HAR and misspecified HMM,HMM leads learned arms on QML and location with no advantage over matched TEMP
 L3,FOLLOWUP_READY,Location risk under scale and correlation nuisance,Scale the signed-score trade-off once on independent cohorts
 L4,COMPLETE_DIAGNOSTIC,Fixed-frame sensitivity and rank retention,The equal-width raw-history anchor covers the HEAD gain
 L5,COMPLETE_NEGATIVE_TRANSFER,Public sensors and portable financial learned vs PCA scores,Raw controls lead on new public financial backgrounds

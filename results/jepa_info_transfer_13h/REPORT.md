@@ -70,7 +70,7 @@ The third Claude mission returned API 429 at 22:50:42 UTC and no usable L2 patch
 
 The independent local baseline pilot defines one 20-axis law with two stationary continuous AR(1) drivers at persistence .98 and .72. Bounded group log-volatilities and a lagged rotation act through fixed orthogonal loadings with a covariance ridge of 0.0001. The first pilot uses Gaussian innovations. An elliptical t7 option preserves unit innovation covariance and uses the same Gaussian draw before radial scaling. The pilot separates TRAIN, DEV, REF, CAL, HOLD and ALT. Its location strength is a Gaussian reference proxy in the TRAIN frame.
 
-The pilot compares STATIC, grouped and shrinkage full EWMA, grouped HAR-like 1/5/22-day predictors and a TRAIN-fit two-state HMM with full emissions. All five forecasts use the same target-specific location, scale and correlation scores after a 32-day burn on the 375-day clock. One clean CAL threshold per score separates HOLD risk from the paired location, scale and rotation alternatives. All target changes start on day 126. Paired loss uses 64 bases per target and the strongest dynamic reference by DEV QML. The causal implementation passed six focused tests and pyflakes. Neural forecasts remain pending.
+The pilot compares STATIC, grouped and shrinkage full EWMA, grouped HAR-like 1/5/22-day predictors and a TRAIN-fit two-state HMM with full emissions. All five forecasts use the same target-specific location, scale and correlation scores after a 32-day burn on the 375-day clock. One clean CAL threshold per score separates HOLD risk from the paired location, scale and rotation alternatives. All target changes start on day 126. Paired loss uses 64 bases per target and the strongest dynamic reference by DEV QML. The causal implementation passed six focused tests and pyflakes.
 
 The Gaussian baseline completed in 41.89 seconds. The two-state HMM had the lowest DEV QML (11.780), ahead of grouped HAR (11.834) and grouped EWMA (11.896), and the same ordering on HOLD. The realized REF location proxy was .1224 for the TRAIN target of .125.
 
@@ -95,7 +95,21 @@ The two-state model remains a strong empirical reference under continuous dynami
 
 The post-reset Claude mission delivered the learned extension. The encoder inputs now use unit variance from the same raw TRAIN anchor. Forecasts are transformed back to raw units before the unchanged score and QML comparisons. All learned arms share the same spectral covariance head and initialization. ALIGNED, SHUFFLED and MOMENT_CROSS each use 400 pretext updates followed by 400 QML updates. Scratch TEMP controls use 400 updates, 800 updates, or a wall budget set to the observed end-to-end ALIGNED training time. Realized times and step counts are recorded.
 
-The new namespace 2026121964 refreshes CAL, HOLD and ALT while retaining the pilot law and the original TRAIN, DEV and REF. The same five statistical controls are scored on these new paths. The dynamic reference is selected among them on DEV QML. The learned fit uses its final snapshot. Fourteen focused tests and pyflakes passed. Forecast and detection estimates are pending.
+The new namespace 2026121964 refreshes CAL, HOLD and ALT while retaining the pilot law and the original TRAIN, DEV and REF. The same five statistical controls were scored on these new paths. The dynamic reference was selected among them on DEV QML. The learned fit uses its final snapshot. Fourteen focused tests and pyflakes passed. The pilot ran in 118.13 seconds. ALIGNED took 6.839 seconds end to end. TEMP under its measured wall budget took 6.837 seconds and completed 1,020 QML updates.
+
+| Forecast | HOLD QML | Location loss (days) | Location HOLD risk | Scale loss (days) | Scale HOLD risk |
+|---|---:|---:|---:|---:|---:|
+| HMM full emissions | 11.7272 | 104.87 | 5.08% | 60.55 | 1.95% |
+| TEMP, 400 QML updates | 11.8345 | 115.30 | 3.52% | 76.17 | 1.95% |
+| ALIGNED | 11.8313 | 115.17 | 3.52% | 73.05 | 4.30% |
+| SHUFFLED | 11.8309 | 115.23 | 3.13% | 74.89 | 2.34% |
+| MOMENT_CROSS | 11.8300 | 115.37 | 3.52% | 75.84 | 1.56% |
+| TEMP, equal total updates | 11.8303 | 113.48 | 4.30% | 77.88 | 5.08% |
+| TEMP, measured wall budget | 11.8318 | 113.73 | 3.52% | 73.28 | 3.52% |
+
+ALIGNED was 10.30 days slower than the HMM on location (paired interval 7.52 to 13.09). At identical observed 3.52% HOLD risk, it was 1.44 days slower than wall-budget TEMP (0.63 to 2.25). Its differences versus 400-update TEMP and SHUFFLED on location were small, with intervals spanning zero. For scale, the difference between ALIGNED and wall-budget TEMP was −0.23 days (−4.67 to +4.20). The HMM's scale loss was lower at a lower achieved risk. On correlation rotation, ALIGNED lost 115.02 capped days versus 112.69 for the HMM at 3.52% and 3.91% HOLD risk, respectively. The paired interval for that difference spans zero. The Gaussian pilot gives no reason for a wider learned sweep. Elliptical t7 remains a generator option.
+
+[Learned and statistical forecasts](l2_learned_forecasts.csv) · [Target and off-target metrics](l2_learned_metrics.csv) · [Paired loss](l2_learned_paired.csv) · [Training clocks](l2_learned_training.csv)
 
 ## L3 nuisance-selective location
 

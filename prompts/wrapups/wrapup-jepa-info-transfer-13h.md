@@ -1,4 +1,4 @@
-# JEPA information and transfer L3 independent follow-up
+# JEPA information and transfer learned continuous-law results
 
 ## Context
 
@@ -73,6 +73,13 @@ The portable financial pilot completed in 261.99 seconds. For strong TAIL shifts
 
 The learned L2 patch from the post-reset mission passed 14 targeted tests and pyflakes. The shared spectral head uses TRAIN standardization and converts covariance forecasts to the original score units. The test covers independent evaluation namespaces, prior-only forecasts and the measured wall-budget scratch comparator.
 
+The learned L2 pilot ran in 118.13 seconds. HOLD QML was 11.7272 for HMM full emissions and 11.8313 for ALIGNED. Their location losses were 104.87 and 115.17 capped days at 5.08% and 3.52% HOLD risk. Wall-budget TEMP took 6.837 seconds for 1,020 QML updates versus 6.839 seconds for ALIGNED. It gained 1.44 days on location at the same observed HOLD risk.
+
+- `l2_learned_forecasts.csv` SHA-256 `912305ee92a44762aab828629aadac51a74524664932561c36c24c4c0dcb3f02`
+- `l2_learned_metrics.csv` SHA-256 `e8a7c22bcb779d48c32ca796b1b55b61c15245ef7c1f4801e3a612f03d6aeff7`
+- `l2_learned_paired.csv` SHA-256 `a34ebedef0216bdf7324d9a284a2e879bced8d85dea64bb92038ec646abb1324`
+- `l2_learned_training.csv` SHA-256 `9726e5e3f8799c88fc3bb04ab5e2a45dc71afdf17eaa55353e85ee095e6b6fc3`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
@@ -87,4 +94,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Resolve the learned continuous-law pilot on namespace 2026121964. Keep the public financial score and representation contrasts separate and retain the negative findings. The L3 follow-up uses namespace 2026121976 and 2,048 clean CAL/HOLD paths per role, 1,024 paths per nuisance stratum and role, and 512 paired ALT bases. TRAIN and VALID remain fixed.
+Do not extend the learned F4 grid given the Gaussian pilot. Keep the public financial score and representation contrasts separate and retain the negative findings. The L3 follow-up uses namespace 2026121976 and 2,048 clean CAL/HOLD paths per role, 1,024 paths per nuisance stratum and role, and 512 paired ALT bases. TRAIN and VALID remain fixed.
