@@ -1,4 +1,4 @@
-# JEPA information and transfer public financial bridge
+# JEPA information and transfer learned continuous-law pilot
 
 ## Context
 
@@ -65,6 +65,8 @@ The HAI pilot ran for 33.12 seconds. At 60 seconds all 58 events were covered ov
 
 Five focused public financial tests and pyflakes passed. The runner uses new synthetic role seeds, common onset and horizons, past-only scores, and the revised IA strict CAL evaluation. The public FIT input is the tracked D1 panel with date array SHA-256 c4449ec694055d472c09e31ac2cf65c973abe400f5d75c6e7d3f40d85d3804c9 and return array SHA-256 a2a2730a5fff70392d89c444743aac078a448afdaa9691f167721f804e1d7bb1.
 
+The learned L2 patch from the post-reset mission passed 14 targeted tests and pyflakes. The shared spectral head uses TRAIN standardization and converts covariance forecasts to the original score units. The test covers independent evaluation namespaces, prior-only forecasts and the measured wall-budget scratch comparator.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
@@ -79,4 +81,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot. The one quota-reset callback arrived at 23:20:30 UTC and the mission was scheduled. Use the portable public FIT parametrization for the F1-like and F2-style common-score comparison with fresh role namespaces.
+Run the learned continuous-law pilot on namespace 2026121964. The portable public FIT financial comparison was scheduled on fresh role namespace 2026121975. Use observed risk and the paired loss results for both decisions.

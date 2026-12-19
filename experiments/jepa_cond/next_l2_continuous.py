@@ -1,6 +1,8 @@
 """Explore covariance forecasts under a continuously varying Gaussian or elliptical law."""
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
+from time import perf_counter
 
 import numpy as np
 import pandas as pd
@@ -8,7 +10,9 @@ import torch
 
 from jepadrift.pipelines import save_fair_csv
 
+from . import night_train as training, p3
 from .audit_metrics import event_outcomes, first_hits, paired_contrast, rank_boundary, risk_eligible
+from .forecasts import CommonFit
 from .next_emissions import full_emission_covariances, full_emission_forecast
 from .next_hmm import fit_hmm
 from .next_joint import CORRELATION, LOCATION, SCALE, correlation_cusum
@@ -21,7 +25,7 @@ from .night_source import signed_alternatives
 from .temporal import CONTEXT
 
 
-NAMESPACE, LAW, P = 2026121963, 'F4_CONTINUOUS', 20
+NAMESPACE, LAW, P = 2026121963, training.F4_CONTINUOUS, 20
 ROLES = ('TRAIN', 'DEV', 'REF', 'CAL', 'HOLD', 'ALT')
 PHI = np.array([.98, .72])
 RIDGE, J_PROXY, RANK, ALPHA, BATCH = 1e-4, .125, 8, .05, 16
@@ -29,6 +33,13 @@ LAGS = (1, 5, 22)
 SPECTRUM = np.geomspace(3., .35, P)
 TARGETS = (LOCATION, SCALE, CORRELATION)
 LOADINGS = np.linalg.qr(np.random.default_rng(np.random.SeedSequence([NAMESPACE, 0])).standard_normal((P, P)))[0]
+PILOT_NAMESPACE, PILOT_ROLES = 2026121964, ('CAL', 'HOLD', 'ALT')
+SEED, STEPS, FIT_BATCH, SNAPSHOTS = 101, 400, 128, (100, 200, 400, 800)
+EQUAL = 'TEMP_EQUAL_UPDATES'
+CLOCK = 'TEMP_EQUAL_WALL_BUDGET'
+LEARNED = ('TEMP', 'ALIGNED', 'SHUFFLED', 'MOMENT_CROSS', EQUAL, CLOCK)
+CONTRASTS = {'ALIGNED': ('TEMP', EQUAL, CLOCK, 'SHUFFLED', 'MOMENT_CROSS'), 'SHUFFLED': ('TEMP', EQUAL),
+             'MOMENT_CROSS': ('TEMP', EQUAL)}
 
 
 def _rotate(values, angle):
@@ -46,11 +57,15 @@ def _geometry(rng, n, days):
     return SPECTRUM * np.exp(log_vol), .55 * np.tanh(drivers[:, :-1, 1])
 
 
-def draw(role, n, days, tails='gaussian'):
-    """Draw role-isolated centered paths with stationary factors and fixed raw loadings."""
-    if role not in ROLES or tails not in ('gaussian', 't7') or min(n, days) < 1:
-        raise ValueError(f'invalid continuous draw: {(role, n, days, tails)}')
-    rng = np.random.default_rng(np.random.SeedSequence([NAMESPACE, ROLES.index(role) + 1]))
+def draw(role, n, days, tails='gaussian', namespace=NAMESPACE):
+    """Draw role-isolated centered paths with stationary factors and fixed raw loadings.
+
+    Another namespace redraws only CAL/HOLD/ALT; the law, LOADINGS and TRAIN/DEV/REF stay fixed.
+    """
+    if (role not in ROLES or tails not in ('gaussian', 't7') or min(n, days) < 1
+            or (namespace != NAMESPACE and role not in PILOT_ROLES)):
+        raise ValueError(f'invalid continuous draw: {(role, n, days, tails, namespace)}')
+    rng = np.random.default_rng(np.random.SeedSequence([namespace, ROLES.index(role) + 1]))
     variance, angle = _geometry(rng, n, days)
     paths = _rotate(rng.standard_normal(variance.shape) * np.sqrt(variance), angle) @ LOADINGS.T
     paths += np.sqrt(RIDGE) * rng.standard_normal(paths.shape)
@@ -118,6 +133,77 @@ def fit_controls(train, dev, static):
     return controls, settings
 
 
+@dataclass(frozen=True)
+class FitSource:
+    """Stream identity of the continuous TRAIN fit under its registered night_train generator key."""
+
+    generator: str = LAW
+    panel: int = 0
+    namespace: int = NAMESPACE
+
+
+def runner_data(train, static, device):
+    """Derive unit-variance encoder coordinates from the existing centered TRAIN anchor."""
+    scale = np.sqrt(np.diag(static))
+    anchor = static / np.outer(scale, scale)
+    common = CommonFit(scale=scale, coefficient=np.zeros((P, P)), intercept=np.zeros(P),
+                       covariance=anchor, basis=None, market=None, ridge=None)
+    return p3.TrainingData(FitSource(), common, None, 'STATIC', torch.device(device), train)
+
+
+def learned_forecast(model, static, data):
+    """Forecast from prior observations and convert encoder covariances back to raw units."""
+    device = data.device
+    scale = torch.as_tensor(data.common.scale, dtype=torch.float64, device=device)
+    anchor = torch.as_tensor(data.common.covariance, dtype=scale.dtype, device=device)
+    raw_anchor = torch.as_tensor(static, dtype=scale.dtype, device=device)
+    outer = torch.outer(scale, scale)
+
+    def forecast(values):
+        x = torch.as_tensor(np.asarray(values, dtype=np.float64), device=device) / scale
+        cov = p3.predict_windows(model, x, anchor.expand(*x.shape, P), batch=2048) * outer
+        cov[:, :CONTEXT] = raw_anchor
+        return cov.cpu().numpy()
+
+    return forecast
+
+
+def fit_learned(train, dev, static, artifacts, device, *, seed=SEED, steps=STEPS, batch_size=FIT_BATCH):
+    """Fit every learned arm on centered TRAIN into a new directory; DEV only reports snapshot QML."""
+    from .next_b import SpectralTemporal
+    from .night_targets import moment_builder
+
+    schedule = {'TEMP': (training.TEMP_800, steps), 'ALIGNED': (training.ALIGNED, steps),
+                'SHUFFLED': (training.SHUFFLED, steps), 'MOMENT_CROSS': (training.MOMENT, steps),
+                EQUAL: (training.TEMP_800, 2 * steps), CLOCK: (training.TEMP_800, 8 * steps)}
+    artifacts = Path(artifacts)
+    artifacts.mkdir(parents=True, exist_ok=False)
+    data = runner_data(train, static, device)
+    forecasts, fits, rows = {}, {}, []
+    for name, (arm, updates) in schedule.items():
+        started = perf_counter()
+        model = SpectralTemporal(data.common.covariance, seed=seed)
+        budget = fits['ALIGNED']['end_to_end_fit_seconds'] if name == CLOCK else None
+        moment = moment_builder(data, data.raw, cross_products=True) if arm == training.MOMENT else None
+        model, fitted = training.train_arm(data, data.raw, dev, arm, seed, artifacts / name, steps=updates,
+                                           batch_size=batch_size, snapshot_steps=SNAPSHOTS, moment=moment,
+                                           model=model, wall_deadline=started + budget if budget is not None else None)
+        elapsed = perf_counter() - started
+        final = next(row for row in fitted if row['fixed'])
+        fits[name] = dict(fit_arm=arm, fit_seed=seed, fit_batch=batch_size, fit_input='TRAIN_CENTERED_AND_STANDARDIZED',
+                          head='TRAIN_SPECTRAL_GROUP2', fit_updates=final['updates'], qml_updates=final['qml_step'],
+                          pretext_updates=final['pretext_updates'],
+                          encoder_sequence_steps=final['encoder_sequence_steps'],
+                          fit_wall_seconds=final['train_wall_seconds'], end_to_end_fit_seconds=elapsed,
+                          fit_budget_seconds=budget)
+        forecasts[name] = learned_forecast(model.eval(), static, data)
+        for row in fitted:
+            row.pop('checkpoint')
+            rows.append(dict(row, method=name, end_to_end_fit_seconds=elapsed, fit_budget_seconds=budget,
+                             qml_units='TRAIN_STANDARDIZED'))
+    return forecasts, fits, rows
+
+
 @torch.no_grad()
 def monitor(e, c, directions, device):
     """Score common location, scale and correlation channels after the common burn."""
@@ -147,10 +233,18 @@ def _score(paths, center, forecasts, directions, device):
             {name: float(np.mean(values)) for name, values in quality.items()})
 
 
-def run(output, device, tails, n_null=256, n_alt=64):
-    """Fit controls once, calibrate on CAL and compare on common independent HOLD/ALT paths."""
+def run(output, device, tails, n_null=256, n_alt=64, *, artifacts=None):
+    """Fit controls once, calibrate on CAL and compare on common independent HOLD/ALT paths.
+
+    With artifacts, also fit the learned arms into that new directory and score every arm on CAL/HOLD/ALT from
+    the independent pilot namespace; TRAIN/DEV/REF, the controls and the dynamic reference are unchanged.
+    """
     if min(n_null, n_alt) < BATCH or n_null % BATCH or n_alt % BATCH:
         raise ValueError(f'cohort sizes must be multiples of {BATCH}')
+    learned = artifacts is not None
+    if learned and tails != 'gaussian':
+        raise ValueError('the learned pilot is Gaussian only; tail stress stays separate')
+    namespace, label = (PILOT_NAMESPACE, 'l2_learned') if learned else (NAMESPACE, 'l2_continuous')
     _configure(device)
     train, dev = draw('TRAIN', 64, 512, tails), draw('DEV', 32, 512, tails)
     center = train.mean(axis=(0, 1))
@@ -163,21 +257,27 @@ def run(output, device, tails, n_null=256, n_alt=64):
     ref = draw('REF', 32, T, tails)
     ref_covariance = np.cov(ref.reshape(-1, P), rowvar=False)
     ref_proxy = .5 * float(delta @ np.linalg.solve(ref_covariance, delta))
-    forecasts, settings = fit_controls(train, dev, static)
+    controls, settings = fit_controls(train, dev, static)
+    forecasts, fits, training_rows = dict(controls), {}, []
+    if learned:
+        learned_forecasts, fits, training_rows = fit_learned(train, dev, static, artifacts, device)
+        forecasts.update(learned_forecasts)
     dev_qml = {key: valid_qml(dev, forecast(dev)) for key, forecast in forecasts.items()}
-    reference = min((name for name in forecasts if name != 'STATIC'), key=dev_qml.__getitem__)
-    cal, _ = _score(draw('CAL', n_null, T, tails), center, forecasts, directions, device)
+    reference = min((name for name in controls if name != 'STATIC'), key=dev_qml.__getitem__)
+    cal, _ = _score(draw('CAL', n_null, T, tails, namespace), center, forecasts, directions, device)
     thresholds = {key: rank_boundary(values.max(axis=1), ALPHA)[0] for key, values in cal.items()}
-    hold, hold_qml = _score(draw('HOLD', n_null, T, tails), center, forecasts, directions, device)
+    hold, hold_qml = _score(draw('HOLD', n_null, T, tails, namespace), center, forecasts, directions, device)
     fpr = {key: float((first_hits(hold[key], threshold) > 0).mean()) for key, threshold in thresholds.items()}
-    base = draw('ALT', n_alt, T, tails)
+    base = draw('ALT', n_alt, T, tails, namespace)
     model_rows, metric_rows, pair_rows = [], [], []
     provenance = dict(law=LAW, namespace=NAMESPACE, tails=tails, epoch=T, first_score_day=CONTEXT + 1,
                       onset=ONSET, horizon=H, alpha=ALPHA, cal_paths=n_null, hold_paths=n_null,
                       location_j_proxy=J_PROXY, location_ref_j_proxy=ref_proxy, location_rank=RANK)
+    if learned:
+        provenance.update(mode='LEARNED_PILOT', draw_namespace=namespace, fit_namespace=NAMESPACE, fit_steps=STEPS)
     for name in forecasts:
         model_rows.append(dict(provenance, forecast=name, dev_qml=dev_qml[name], hold_qml=hold_qml[name],
-                               dev_dynamic_reference=name == reference, **settings.get(name, {})))
+                               dev_dynamic_reference=name == reference, **settings.get(name, {}), **fits.get(name, {})))
     for target in TARGETS:
         paths, signs = alternative(base, target, delta)
         scores, qml = _score(paths, center, forecasts, directions, device)
@@ -191,26 +291,35 @@ def run(output, device, tails, n_null=256, n_alt=64):
                         window_alert=float(event['hit'].mean()), prealarm=float(event['prealarm'].mean()),
                         capped_loss=float(event['loss'].mean()) if channel == target else np.nan)
             metric_rows.append(info)
-            ref_key = (reference, channel)
-            if channel == target and key != ref_key:
-                diff = paired_contrast(event['loss'].mean(axis=1), by_key[ref_key]['loss'].mean(axis=1))
-                pair_rows.append(dict(info, reference=reference, reference_fpr=fpr[ref_key],
-                                      risk_comparable=risk_eligible(fpr[key], fpr[ref_key], alpha=ALPHA), **diff))
+            for other in (reference, *CONTRASTS.get(name, ())):
+                ref_key = (other, channel)
+                if channel == target and key != ref_key:
+                    diff = paired_contrast(event['loss'].mean(axis=1), by_key[ref_key]['loss'].mean(axis=1))
+                    pair_rows.append(dict(info, reference=other, reference_fpr=fpr[ref_key],
+                                          risk_comparable=risk_eligible(fpr[key], fpr[ref_key], alpha=ALPHA),
+                                          **diff))
     output.mkdir(parents=True, exist_ok=True)
-    for name, rows in (('forecasts', model_rows), ('metrics', metric_rows), ('paired', pair_rows)):
-        save_fair_csv(pd.DataFrame(rows), output / f'l2_continuous_{name}.csv')
+    tables = [('forecasts', model_rows), ('metrics', metric_rows), ('paired', pair_rows)]
+    if learned:
+        tables.append(('training', training_rows))
+    for name, rows in tables:
+        save_fair_csv(pd.DataFrame(rows), output / f'{label}_{name}.csv')
 
 
 def main(argv=None):
-    """Run the predeclared L2 baseline pilot."""
+    """Run the predeclared L2 baseline pilot, or the learned pilot when --learned-artifacts is given."""
     parser = argparse.ArgumentParser(description=main.__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
     parser.add_argument('--tails', choices=('gaussian', 't7'), default='gaussian')
     parser.add_argument('--null-paths', type=int, default=256)
     parser.add_argument('--alt-bases', type=int, default=64)
+    parser.add_argument('--learned-artifacts', type=Path,
+                        help='new directory for learned fits; scores them on independent CAL/HOLD/ALT draws')
     args = parser.parse_args(argv)
-    run(args.output, args.device, args.tails, args.null_paths, args.alt_bases)
+    if args.learned_artifacts is not None and (args.tails != 'gaussian' or args.learned_artifacts.exists()):
+        parser.error('the learned pilot needs Gaussian tails and a new artifact directory')
+    run(args.output, args.device, args.tails, args.null_paths, args.alt_bases, artifacts=args.learned_artifacts)
 
 
 if __name__ == '__main__':

@@ -91,6 +91,12 @@ The two-state model remains a strong empirical reference under continuous dynami
 
 [Forecast quality](l2_continuous_forecasts.csv) · [Target and off-target metrics](l2_continuous_metrics.csv) · [Paired loss](l2_continuous_paired.csv)
 
+### Learned continuous-law pilot
+
+The post-reset Claude mission delivered the learned extension. The encoder inputs now use unit variance from the same raw TRAIN anchor. Forecasts are transformed back to raw units before the unchanged score and QML comparisons. All learned arms share the same spectral covariance head and initialization. ALIGNED, SHUFFLED and MOMENT_CROSS each use 400 pretext updates followed by 400 QML updates. Scratch TEMP controls use 400 updates, 800 updates, or a wall budget set to the observed end-to-end ALIGNED training time. Realized times and step counts are recorded.
+
+The new namespace 2026121964 refreshes CAL, HOLD and ALT while retaining the pilot law and the original TRAIN, DEV and REF. The same five statistical controls are scored on these new paths. The dynamic reference is selected among them on DEV QML. The learned fit uses its final snapshot. Fourteen focused tests and pyflakes passed. Forecast and detection estimates are pending.
+
 ## L3 nuisance-selective location
 
 The new F3 pilot uses a different panel and seed namespace from the preceding campaign. Clean trajectories, a variance increase, a variance decrease, cross-coordinate reflection and a gradual rotation define independent strata of CAL and HOLD. The location-only arms use both clean-only and composite CAL. The composite threshold is the largest of the five stratum thresholds. The reported worst nuisance risk is the largest achieved risk on independent HOLD strata.
