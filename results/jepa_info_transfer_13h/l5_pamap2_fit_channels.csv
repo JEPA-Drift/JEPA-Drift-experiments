@@ -1,0 +1,10 @@
+site,sensor,channels,fit_finite_samples,fit_samples,selected
+hand,acc,hand_acc_x hand_acc_y hand_acc_z,819234,823417,True
+hand,gyro,hand_gyro_x hand_gyro_y hand_gyro_z,819234,823417,False
+hand,mag,hand_mag_x hand_mag_y hand_mag_z,819234,823417,False
+chest,acc,chest_acc_x chest_acc_y chest_acc_z,822521,823417,True
+chest,gyro,chest_gyro_x chest_gyro_y chest_gyro_z,822521,823417,False
+chest,mag,chest_mag_x chest_mag_y chest_mag_z,822521,823417,False
+ankle,acc,ankle_acc_x ankle_acc_y ankle_acc_z,819645,823417,True
+ankle,gyro,ankle_gyro_x ankle_gyro_y ankle_gyro_z,819645,823417,False
+ankle,mag,ankle_mag_x ankle_mag_y ankle_mag_z,819645,823417,False

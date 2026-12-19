@@ -1,4 +1,4 @@
-# JEPA information and transfer L5 PAMAP2 bridge
+# JEPA information and transfer PAMAP2 results
 
 ## Context
 
@@ -48,9 +48,16 @@ On 128 independent REF windows the 3.90-second L4 diagnostic gave strong rank-ei
 
 Sixteen focused public transfer tests and pyflakes passed. The PAMAP2 bridge supports nine and 27 input axes with the same d=4 output on common scored timestamps. The revised public IA evaluator, its direct dependency and tests are byte-identical to their source at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5.
 
+The PAMAP2 nested archive hash is 6c2282b5b52775cd0588d450d10a315260c94fa3228b9fe453f48c47fda106f4. The 42.45-second pilot scored 3,695.8 native reduced seconds versus 1,641.8 complete-axis or common seconds. The common support covered 7 of 15 annotated onsets at five seconds. ALIGNED matched 0/7 using either score on both input policies.
+
+- `l5_pamap2_events.csv` SHA-256 `9cffdb9a12ea7ce609b35fbcd6e6771fe1dc6fb19e2e59b9b7a1798a933809e6`
+- `l5_pamap2_risk.csv` SHA-256 `beed7a402655ff487aace9051aa5aa3a4ad1510da935faef540f977813169758`
+- `l5_pamap2_training.csv` SHA-256 `73b2967402a60b0fff0b74bf50de79e99f3c90f7dcc18c3ddeb4996217e393f8`
+- `l5_pamap2_fit_channels.csv` SHA-256 `f644c8362459384ada22732ce51f229767e7d97ec2038ea51d30958b63d7ef34`
+
 ## Errors and Dead Ends
 
-The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
+The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
 
 ## Current State
 
@@ -62,4 +69,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Acquire public PAMAP2 Protocol directly and run the short common-support pilot. Use HMM full emissions as the dynamic reference for the learned continuous-law pilot after the reported quota reset.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot after the reported quota reset. Preserve PAMAP2 native availability and common-support results with separate denominators.
