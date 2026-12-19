@@ -38,4 +38,14 @@ ALIGNED lowered the frozen-target DEV MSE to 0.484 and 0.453 at dimensions two a
 
 These are observed differences on one exploratory subject split. Quiet HOLD risk uses annotation-buffered sustained activity blocks, which can share a recording or subject. Scheduled transition hits coexist with high numbers of unmatched alarms, including for the raw controls. The five-second HAPT result does not justify expanding the ALIGNED sweep. The next contrast is L1 with fixed coordinate identities and equal-supervision linear selection.
 
-[Event results](hapt_bridge_events.csv) · [Risk and exposure](hapt_bridge_risk.csv) · [Training diagnostics](hapt_bridge_training.csv) · [Status](STATUS.md) · [Queue](NEXT.csv)
+[Event results](hapt_bridge_events.csv) · [Risk and exposure](hapt_bridge_risk.csv) · [Training diagnostics](hapt_bridge_training.csv)
+
+## L1 predictable fixed-frame selector
+
+The pilot scores four active axes per day in each of two frozen TRAIN frames, raw PC2–PC20 and the 16 PCA-whitened odd-response coordinates of the existing ALIGNED pretext encoder. Both frames and the raw FULL and PC1 guards start on day 32 of a 375-day epoch. Day 126 is the injection onset. The capped loss charges 125 days for a miss or prealarm, and zero lag for an alarm on the onset day.
+
+The shared trailing input summarizes standardized innovations through the previous day in a 16-day window. Ridge, a one-layer MLP and a constant analytic prior use the same DEV squared signed-pair response targets. Independent DEV holds out complete bases for choosing the ridge penalty and MLP configuration. Fixed spread, preceding-window top-k and a predictable random mask are additional controls. Every exact-rank mask feeds the same observed-count scan. The guard bank combines each selection scan with identical raw FULL and PC1 guards through normal VALID scales and whole-bank CAL. The optional privileged oracle is a separate raw-frame diagnostic.
+
+Pilot estimates are pending. The pilot uses 256 CAL and 256 HOLD F3 paths, 64 signed ALT base pairs per support, and 128 normal VALID backgrounds for guard scales. It loads the prior encoder checkpoint read-only.
+
+[Status](STATUS.md) · [Queue](NEXT.csv)

@@ -1,4 +1,4 @@
-# JEPA information and transfer HAPT pilot
+# JEPA information and transfer L1 selector
 
 ## Context
 
@@ -12,13 +12,15 @@ Both pinned commits resolved. The HAPT archive hash is 4ac4ae064227c07045a995518
 - `hapt_bridge_risk.csv` SHA-256 `ca4987328aa539e655af463e2a847cf0123849d493fae0b02846f98ed9078be2`
 - `hapt_bridge_training.csv` SHA-256 `bcf7751af0d335e403048303d9118ebd3f7455da8bd76985a80cdc47b23a7b95`
 
+Eight focused L1 and predecessor tests and pyflakes passed. They check exact cardinality, predictive prefixes, cross-path isolation, observed counts, paired DEV labels and the read-only checkpoint boundary.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124.
 
 ## Current State
 
-The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge is published in 74fc79f9175a56f6278de568102403f7c97720ed. The learned HAPT encoders are input-specific and trained on FIT only. The L1 Claude mission is running on its frozen source snapshot.
+The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge and HAPT results are published through a91f5f94da8d807e9a37be52d22a98fee150af56. The reviewed L1 runner includes a predictable MLP, equally supervised ridge, DEV average utility prior and common raw guards. The pilot has not reported results.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Reuse the old fixed-training receipt for the L1 pilot. Compare the stable-frame MLP with a linear selector trained on the same DEV labels. Dispatch L2 when Claude becomes free. Defer additional HAPT training.
+Reuse the old fixed-training receipt for the L1 pilot and run the F3 comparison while Claude implements one L2 continuous covariance law. Defer additional HAPT training.
