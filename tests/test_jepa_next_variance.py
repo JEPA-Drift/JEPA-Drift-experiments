@@ -1,7 +1,8 @@
 import numpy as np
+import torch
 
 from experiments.jepa_cond import night_run as night
-from experiments.jepa_cond.next_variance import variance_cusum
+from experiments.jepa_cond.next_variance import match_determinant, variance_cusum
 
 
 def test_joint_variance_scores_detect_both_directions_and_keep_the_onset_causal():
@@ -20,3 +21,14 @@ def test_joint_variance_scores_detect_both_directions_and_keep_the_onset_causal(
         np.testing.assert_array_equal(changed[:, :night.ONSET - 1], 1.)
         np.testing.assert_allclose(changed[:, night.ONSET - 1:] ** 2, ratio)
         assert signs == 1
+
+
+def test_determinant_anchor_preserves_shape_and_removes_global_scale_adaptation():
+    anchor = torch.diag(torch.tensor([2., 3.], dtype=torch.float64))
+    shapes = torch.tensor([[[2., .8], [.8, 1.]], [[1., -.3], [-.3, 5.]]], dtype=torch.float64)
+    changed = shapes * torch.tensor([2., .6])[:, None, None]
+    matched = match_determinant(shapes, anchor)
+    torch.testing.assert_close(match_determinant(changed, anchor), matched)
+    torch.testing.assert_close(torch.linalg.det(matched), torch.linalg.det(anchor).expand(2))
+    torch.testing.assert_close(shapes[:, 0, 1] / shapes[:, 0, 0], matched[:, 0, 1] / matched[:, 0, 0])
+    torch.linalg.cholesky(matched)
