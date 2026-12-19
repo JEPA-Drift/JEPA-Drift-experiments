@@ -163,4 +163,10 @@ ALIGNED achieved DEV aligned-target MSE of .616 versus 2.146 for SHUFFLED. Its h
 
 [HAI event results](l5_hai_events.csv) · [HAI quiet risk](l5_hai_risk.csv) · [HAI training diagnostics](l5_hai_training.csv)
 
+### L5 public-parameter financial transfer
+
+The pilot uses the revised IA financial evaluator and diagonal scale transport pinned at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5. The public four-axis D1 FIT geometry uses complete rows from 2008–2012. A GARCH(1,1)-t7 background with coefficients .05 and .93 provides the F1-like source. A stationary whole-vector bootstrap with expected block length 21 over the public FIT panel provides the F2-style source. Both use a new namespace, 2026121975, with independent role draws. The bootstrap inference is conditional on the public FIT history.
+
+The pilot fits d=2 temporal representations from normal TRAIN paths specific to each background. ALIGNED, SHUFFLED and MOMENT use the same training schedule. RAW_HEAD, RAW_TAIL and LAG_PCA share the d=2 mixture score, with a separate native-width FIT PCA reference. Each arm also receives the same past-only scale transport and clipping. The common 375-day clock starts scoring on day 5 and uses onset day 126 and horizons 60, 125 and 250. Separate strict CAL thresholds use 256 paths per background. HOLD uses 256 new paths and the six predeclared location contrasts use 64 signed ALT base pairs. Covariance-only alarms remain separate nuisance outputs. Five targeted tests and pyflakes passed. The pilot estimates are pending.
+
 [Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)

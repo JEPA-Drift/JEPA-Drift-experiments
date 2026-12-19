@@ -15,3 +15,4 @@
 - The PAMAP2 transfer completed using the revised IA common-support evaluator at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5. The reduced input scored 3,695.8 native seconds versus 1,641.8 for complete 27-axis inputs. ALIGNED matched no five-second events on the 1,641.8-second common support. The initial local acquisition command was corrected and the public archive verified before the one scientific run.
 - HAI completed in 33.12 seconds on a common 360,948-second support. Raw head and lag PCA led ALIGNED in the d=4 two-window comparison at 60 seconds with lower HOLD occupancy and unmatched alarm rates.
 - The single quota-reset callback delivered at 23:20:30 UTC, and the read-only L2 learned-forecast mission was scheduled.
+- The portable public-parameter F1-like and F2-style runner uses matched d=2 scores under the revised IA evaluator. Five targeted tests and pyflakes passed.

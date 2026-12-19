@@ -1,4 +1,4 @@
-# JEPA information and transfer HAI results
+# JEPA information and transfer public financial bridge
 
 ## Context
 
@@ -62,6 +62,8 @@ The HAI pilot ran for 33.12 seconds. At 60 seconds all 58 events were covered ov
 - `l5_hai_events.csv` SHA-256 `1e8d936e0209e2404d16e750c269c97848658ee5e026831e040557e1cd8c6a3e`
 - `l5_hai_risk.csv` SHA-256 `db9d5adf30186cfd00b2c9eec079c467aa6a244e73ba91bc286dab0f5603a13b`
 - `l5_hai_training.csv` SHA-256 `8183e5a3784c72143807eb0a2ddc51907be37ee9d8bcfe89d011ef2599c63fcb`
+
+Five focused public financial tests and pyflakes passed. The runner uses new synthetic role seeds, common onset and horizons, past-only scores, and the revised IA strict CAL evaluation. The public FIT input is the tracked D1 panel with date array SHA-256 c4449ec694055d472c09e31ac2cf65c973abe400f5d75c6e7d3f40d85d3804c9 and return array SHA-256 a2a2730a5fff70392d89c444743aac078a448afdaa9691f167721f804e1d7bb1.
 
 ## Errors and Dead Ends
 
