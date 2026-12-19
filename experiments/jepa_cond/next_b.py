@@ -65,9 +65,10 @@ def train(generator, panel_id, seed, steps, device, store, *, namespace=NAMESPAC
         print(f'{generator} panel {panel_id} {method} {elapsed:.3f}s', flush=True)
 
 
-def _b_arm(panel, name, model, updates, valid_qml, seconds, **clock):
-    return night.Arm(name, night.FIXED, (night.SPREAD8,), night.neural_forecast(panel, model, name),
-                     info=dict(input='past standardized observations', head='TRAIN_SPECTRAL_GROUP2', pretext=name,
+def _b_arm(panel, name, model, updates, valid_qml, seconds, *, snapshot=night.FIXED, pretext=None, **clock):
+    return night.Arm(name, snapshot, (night.SPREAD8,), night.neural_forecast(panel, model, (name, snapshot)),
+                     info=dict(input='past standardized observations', head='TRAIN_SPECTRAL_GROUP2',
+                               pretext=name if pretext is None else pretext,
                                base=night.STATIC, state_width=16, fit_updates=int(updates), valid_qml=float(valid_qml),
                                fit_wall_seconds=float(seconds), **clock))
 
@@ -99,9 +100,10 @@ def fixed_training(fixed_run, generator, panel_id, seed, *, namespace=NAMESPACE)
 
 
 def load_fixed(panel, fixed_run, method, seed, updates):
-    """Load a fixed spectral checkpoint with the same TRAIN transform and training source."""
-    directory = fixed_run / 'artifacts' / 'checkpoints' / f'B_{method}'
-    checkpoint = training.checkpoint_path(directory, panel.data, METHODS[method], seed, panel.data.raw, updates)
+    """Load a saved spectral checkpoint with the same TRAIN transform and training source."""
+    folder, schedule = (CLOCK, training.TEMP_800) if method == CLOCK else (f'B_{method}', METHODS[method])
+    directory = fixed_run / 'artifacts' / 'checkpoints' / folder
+    checkpoint = training.checkpoint_path(directory, panel.data, schedule, seed, panel.data.raw, updates)
     model = SpectralTemporal(panel.data.common.covariance, seed=seed).to(panel.data.device)
     model.load_state_dict(torch.load(checkpoint, map_location=panel.data.device, weights_only=True)['state'])
     return model

@@ -1,9 +1,12 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 import torch
 
-from experiments.jepa_cond.next_b import METHODS, fixed_training
+from experiments.jepa_cond import night_run as night
+from experiments.jepa_cond.next_b import METHODS, _b_arm, fixed_training
 from experiments.jepa_cond.next_probes import _future_mean, _probe, _standardize, encode_contexts
 from experiments.jepa_cond.temporal import CONTEXT, TARGET
 from jepadrift.pipelines import save_fair_csv
@@ -45,3 +48,13 @@ def test_frozen_checkpoints_match_the_source_namespace(tmp_path):
         fixed_training(tmp_path, 'F2', 1, 102)
     fixed = fixed_training(tmp_path, 'F2', 1, 102, namespace=namespace)
     assert tuple(fixed.index) == tuple(METHODS)
+
+
+def test_fixed_and_valid_snapshots_keep_separate_forecast_cache_entries(monkeypatch):
+    monkeypatch.setattr(night.p3, 'predict_windows', lambda model, x, baseline, batch: model)
+    panel = SimpleNamespace(static=torch.eye(2))
+    data = SimpleNamespace(raw=np.zeros((1, 33, 2)), x=None, cache={})
+    fixed = _b_arm(panel, 'ALIGNED', 'endpoint', 800, 1., 10.)
+    valid = _b_arm(panel, 'ALIGNED', 'selected', 800, .9, 10., snapshot=night.SELECTED)
+    assert fixed.forecast(data) == 'endpoint'
+    assert valid.forecast(data) == 'selected'

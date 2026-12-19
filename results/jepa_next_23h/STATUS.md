@@ -21,3 +21,5 @@ On fresh NIGHT-size F1 and F2 draws, aligned beats the final equal-clock TEMP sn
 The F3 sensitivity check preserves the spectral head's advantage over the historical head on the same EWMA state after a 30-degree regime-axis rotation. Direct grouped EWMA leads both fitted heads on all three rotated supports, and the TRAIN-fitted HMM leads grouped EWMA. [F3 regime axes](E4.md)
 
 With the same calibrated PCA bank on fresh NIGHT-size F3 draws, the learned HMM leads STATIC, grouped EWMA and all three frozen temporal controls on every location support. Within the HMM, the guarded bank increases capped loss relative to PCA FULL by 10.45–14.50 days. [C3 HMM](C3_HMM.md)
+
+With normal VALID selection inside the same recorded training budgets, aligned has no favorable paired loss interval against TEMP_CLOCK on fresh F1 and F2 draws. On F3 it leads on HEAD, trails on TAIL and has an uncertain diffuse contrast. [Equal-clock checkpoint sensitivity](B_CLOCK_VALID.md)
