@@ -121,4 +121,10 @@ The diagnostic uses 128 independent F3 REF windows with a frozen 31-day history 
 
 The raw linear arms also use the exact projected KL formula for an equal-covariance Gaussian reference. For other arms the response measure is half the cross-product of two independent signed mean-response draws. It retains negative estimates and reports the spread across independent pairs. The pilot also fits a rank-matched linear ridge reconstruction anchor on TRAIN raw innovation plus ALIGNED features, with raw innovation plus a causal history mean as the equal-width control. There is no refit of the encoders. This diagnostic estimates local sensitivity and response retention. It has no alarm threshold, risk estimate or detection loss. Three targeted tests and pyflakes passed.
 
+The diagnostic completed in 3.90 seconds. The median numerical rank of the full ALIGNED Jacobian was 16, with median extreme singular values 2.091 and 0.241. At rank eight its signed response proxy was 0.03932 on strong HEAD and 0.01993 on strong TAIL, compared with SHUFFLED at 0.04496 and 0.02107. ALIGNED's conditional REF intervals were [0.03693, 0.04171] and [0.01925, 0.02061]. The raw rank-eight HEAD and TAIL maps retained 97.51% and 98.49% of the Gaussian reference KL on their respective supports. Their signed response proxies were 0.12140 and 0.12536 under TRAIN whitening. The target J was 0.125 in both cases.
+
+The rank-eight ALIGNED anchor increased the HEAD proxy to 0.12199, close to the equal-width raw-history anchor at 0.12137 and raw HEAD at 0.12140. It reduced the TAIL proxy to 0.00050, close to the history anchor at 0.00044. This TRAIN target restores leading raw directions while leaving the TAIL contrast weak. The full local rank and the response to a specific drift direction describe different properties. The pilot does not support a further anchoring grid on this panel.
+
+[Sensitivity and retention](l4_retention.csv) · [Jacobian spectrum](l4_jacobian_spectrum.csv)
+
 [Status](STATUS.md) · [Queue](NEXT.csv)

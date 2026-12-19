@@ -1,4 +1,4 @@
-# JEPA information and transfer L4 diagnostic
+# JEPA information and transfer L4 retention results
 
 ## Context
 
@@ -41,6 +41,11 @@ The L3 pilot ran in 17.89 seconds. On clean CAL the HMM Gaussian and STATIC sign
 
 Three focused L4 and predecessor tests and pyflakes passed. The checks cover final-row perturbation, projected Gaussian algebra and negative signed-proxy estimates.
 
+On 128 independent REF windows the 3.90-second L4 diagnostic gave strong rank-eight ALIGNED response proxies 0.03932 HEAD and 0.01993 TAIL, versus 0.04496 and 0.02107 for SHUFFLED. The ALIGNED and raw-history anchors both approach the raw HEAD response and remove most of the TAIL response.
+
+- `l4_jacobian_spectrum.csv` SHA-256 `f02a03b8a9355f7ecf13bed4be81d67003498f1b6d6d08467a7a052340e1b131`
+- `l4_retention.csv` SHA-256 `2b1c7b1cf49bbcba7fb44ce09fb451ddac32cc73e3ea490dd5f1078bc22f6741`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
@@ -55,4 +60,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run the fixed-frame REF diagnostic before considering another representation or selector sweep. Preserve the nuisance robustness and delay trade-off of signed scores.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Extend the real-data bridge to PAMAP2 with the revised IA common availability evaluator pinned at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5.
