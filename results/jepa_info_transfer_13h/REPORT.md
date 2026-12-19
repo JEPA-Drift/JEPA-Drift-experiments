@@ -121,6 +121,8 @@ With separate any-change endpoints, the HMM/raw and sign/raw hybrids each detect
 
 [Location and nuisance metrics](l3_location.csv) · [Any-change metrics](l3_joint.csv) · [CAL thresholds](l3_calibration.csv) · [Paired loss](l3_paired.csv)
 
+A single larger F3 follow-up uses evaluation namespace 2026121976 with the same TRAIN and VALID frames and the same location and any-change decision rules. Its independent cohorts include 2,048 clean paths each for CAL and HOLD, 1,024 paths per covariance stratum and role, and 512 signed ALT base pairs. This measures the sampling variability of the observed nuisance-risk and delay trade-off.
+
 ## L4 fixed-frame sensitivity
 
 The diagnostic uses 128 independent F3 REF windows with a frozen 31-day history and perturbs only the final raw innovation. It loads the four previous pre-QML encoders read-only, with their original TRAIN transform. Symmetric differences with step .001 in reference-whitened input units estimate per-window Jacobians in each fixed TRAIN-whitened feature frame. The report retains the singular spectrum and the response to HEAD, TAIL and diffuse shifts at J proxies .05 and .125.

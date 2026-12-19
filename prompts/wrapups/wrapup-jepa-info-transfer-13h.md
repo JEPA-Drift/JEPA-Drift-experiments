@@ -1,4 +1,4 @@
-# JEPA information and transfer public financial results
+# JEPA information and transfer L3 independent follow-up
 
 ## Context
 
@@ -87,4 +87,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Resolve the learned continuous-law pilot on namespace 2026121964. Keep the public financial score and representation contrasts separate and retain the negative findings. Scale the signed location-nuisance result once on separate F3 CAL/HOLD/ALT samples.
+Resolve the learned continuous-law pilot on namespace 2026121964. Keep the public financial score and representation contrasts separate and retain the negative findings. The L3 follow-up uses namespace 2026121976 and 2,048 clean CAL/HOLD paths per role, 1,024 paths per nuisance stratum and role, and 512 paired ALT bases. TRAIN and VALID remain fixed.

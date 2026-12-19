@@ -22,6 +22,7 @@ from .temporal import CONTEXT
 
 
 NAMESPACE, PANEL, BATCH = 2026121967, 2, 16
+FOLLOWUP_NAMESPACE = 2026121976
 ALPHA, INTENSITY, CUSUM_COST = .05, .125, .12
 ROTATE, CLEAN = 'COV_ROTATE', 'CLEAN'
 NUISANCES = (night.VAR_UP, night.VAR_DOWN, night.CORR_REFLECT, ROTATE)
@@ -109,12 +110,13 @@ def _events(statistic, threshold, signs):
     return event_outcomes(day.reshape(-1, signs))
 
 
-def run(output, device, null_paths=256, nuisance_paths=128, alt_bases=64):
+def run(output, device, null_paths=256, nuisance_paths=128, alt_bases=64, *, eval_namespace=NAMESPACE):
     """Evaluate target-specific and hybrid alarms with independent clean and nuisance strata."""
     if min(null_paths, nuisance_paths) < 19 or alt_bases < 2:
         raise ValueError('at least 19 paths per CAL stratum and two ALT bases are required')
     night._configure(device)
     source = NightSource(night.F3, PANEL, NAMESPACE)
+    evaluation = NightSource(night.F3, PANEL, eval_namespace)
     train, dev = source.draw('TRAIN', 64, 512), source.draw('VALID', 128, night.T)
     panel = night.Panel(source, train, dev, device, historical=False)
     common = panel.data.common
@@ -129,8 +131,8 @@ def run(output, device, null_paths=256, nuisance_paths=128, alt_bases=64):
         raise ValueError(f'invalid normal VALID scales: {scale}')
 
     def samples(role):
-        return {case: nuisance(source.draw(role, null_paths if case == CLEAN else nuisance_paths,
-                                          night.T, cell=i), case, raw_axes)
+        return {case: nuisance(evaluation.draw(role, null_paths if case == CLEAN else nuisance_paths,
+                                              night.T, cell=i), case, raw_axes)
                 for i, case in enumerate((CLEAN, *NUISANCES))}
 
     def compute(raw):
@@ -139,13 +141,13 @@ def run(output, device, null_paths=256, nuisance_paths=128, alt_bases=64):
     cal = {case: compute(raw) for case, raw in samples('CAL').items()}
     thresholds, cal_rows = _thresholds(cal)
     hold = {case: compute(raw) for case, raw in samples('HOLD').items()}
-    alt = source.draw('ALT', alt_bases, night.T, cell=0)
+    alt = evaluation.draw('ALT', alt_bases, night.T, cell=0)
     alt_paths = {label: signed_alternatives(nuisance(alt, condition, raw_axes), night.ONSET,
                                           source.delta(INTENSITY, support))
                  for label, support, condition in (('HEAD', 'HEAD', CLEAN), ('TAIL', 'TAIL', CLEAN),
                                                    ('TAIL_ROTATE', 'TAIL', ROTATE))}
     variants = {case: compute(paths.reshape(-1, *paths.shape[2:])) for case, paths in alt_paths.items()}
-    identity = dict(namespace=NAMESPACE, generator=night.F3, panel=PANEL, epoch=night.T,
+    identity = dict(namespace=eval_namespace, fit_namespace=NAMESPACE, generator=night.F3, panel=PANEL, epoch=night.T,
                     start_day=CONTEXT + 1, onset=night.ONSET, horizon=night.H, alpha=ALPHA)
     location_rows, any_rows, paired_rows, losses, clean_risk = [], [], [], {}, {}
     for (arm, mode), threshold in thresholds.items():
@@ -195,8 +197,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=main.__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
+    parser.add_argument('--followup', action='store_true', help='larger independent nuisance and location cohorts')
     args = parser.parse_args(argv)
-    run(args.output, args.device)
+    if args.followup:
+        run(args.output, args.device, 2048, 1024, 512, eval_namespace=FOLLOWUP_NAMESPACE)
+    else:
+        run(args.output, args.device)
 
 
 if __name__ == '__main__':
