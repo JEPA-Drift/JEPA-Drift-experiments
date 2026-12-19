@@ -1,0 +1,7 @@
+block,state,contrast,next_gate
+L0,READY,HAPT common-score PCA vs aligned vs shuffled vs scratch,Public archive and thin causal bridge
+L1,READY,Stable-frame MLP vs equal-supervision linear and predictable top-k,First read-only Claude mission finished
+L2,QUEUED,Continuous covariance law vs EWMA HAR and misspecified HMM,L0 or L1 pilot complete
+L3,QUEUED,Location risk under scale and correlation nuisance,Separate location and all-change endpoints
+L4,CONDITIONAL,Fixed-frame sensitivity and rank retention,Select using independent diagnostics
+L5,CONDITIONAL,PAMAP2 or F1/F2 common score,Shared exposure and evaluator ready
