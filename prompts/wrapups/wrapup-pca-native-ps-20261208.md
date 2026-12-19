@@ -28,3 +28,7 @@ The local checkpoint preserves P02. The historical P02 CPU charge was 4,649.6494
 ## Recommendations
 
 Keep the two historical decisions and the unsigned draft with the checkpoint. Any later investigation of dependence or surrogate contamination requires its own scientific scope. P10 remains closed at P00.
+
+## Publication on 19 December 2026
+
+The 28-row P02 qualification table is published under [PCA Native PS results](../../results/pca-native-ps-20261208/README.md). Its bytes match the CSV hash in the historical checkpoint manifest. The 28 scoped fixture tests passed on the publication worktree. The local V3 specifications and implementation drafts are outside the P02 results publication.
