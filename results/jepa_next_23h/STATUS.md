@@ -33,3 +33,7 @@ In the separate F3 variance task, STATIC leads the learned HMM on both up and do
 With standard F3 training held fixed, the full-emission HMM retains a detection lead over aligned and shuffled forecasts under faster switching. The weaker-contrast law reverses its lead on TAIL and raises its HOLD QML above STATIC. [Frozen F3 transfer](F3_TRANSFER.md)
 
 The fixed C1 PCA bank lowers capped loss on HEAD and TAIL and raises it on diffuse shifts on both fresh complementary panels at NIGHT scale. The same support-specific pattern holds across all four C1 panels. [C1 fresh replication](C1_FRESH.md)
+
+Anchoring the forecast determinant on fresh F3 variance targets improves grouped EWMA on decreases and worsens all three tested forecasts on increases. STATIC retains the lowest loss across both targets. [Variance determinant control](E_VARIANCE_ANCHOR.md)
+
+Deployment VALID selects 0.50 dynamic weight for all four candidates under faster switching and 0.25 under weaker contrast. The full-emission HMM gains against its frozen counterpart on every support. Under weaker contrast it has no supported gain against grouped EWMA. [Normal deployment retuning](F3_RETUNE.md)
