@@ -1,4 +1,4 @@
-# JEPA information and transfer L2 baseline
+# JEPA information and transfer L3 runner
 
 ## Context
 
@@ -30,13 +30,15 @@ The L2 Gaussian statistical baseline ran in 41.89 seconds. HMM full emissions le
 - `l2_continuous_metrics.csv` SHA-256 `db198b3c335c8aede554968596f327592a7809c2bf79fb354409674120bf01c9`
 - `l2_continuous_paired.csv` SHA-256 `de6b9b3dc0c0cae6663a1317c480bcaa179b543355419ec1b620510e70ffbe64`
 
+Seven focused L3 and predecessor tests and pyflakes passed. They cover causal prefixes, signed pairing under nuisance interventions, sign invariance to positive rescaling and the location-only composite CAL rule.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
 
 ## Current State
 
-The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge and HAPT results are published through a91f5f94da8d807e9a37be52d22a98fee150af56. L1 used code commit 3edecdbf6a236233cfe680174cc7881505c36121 and published results in 1ba06141262f779c5954ccc9ad17619cf23ba01f. The local L2 runner has five statistical arms and one declared continuous law.
+The branch is based on a4ba735d5ff1c868dc3f5fe2acf759948be55b4d. IA import 9eaafdd95cc3788d701523cb360339d9a8f39c6f is published in 13296a9bbb0125c8038cbd87bc6ae6f36f02ea91. The L0 bridge and HAPT results are published through a91f5f94da8d807e9a37be52d22a98fee150af56. L1 used code commit 3edecdbf6a236233cfe680174cc7881505c36121 and published results in 1ba06141262f779c5954ccc9ad17619cf23ba01f. The L2 statistical controls and aggregates are published in 894e3631ea101fa47e04b41a09ff80902891c2d6. The L3 runner uses Gaussian, clipped and signed location streams, with separate all-change metrics.
 
 ## Vigilance Points
 

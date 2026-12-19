@@ -91,4 +91,12 @@ The two-state model remains a strong empirical reference under continuous dynami
 
 [Forecast quality](l2_continuous_forecasts.csv) · [Target and off-target metrics](l2_continuous_metrics.csv) · [Paired loss](l2_continuous_paired.csv)
 
+## L3 nuisance-selective location
+
+The new F3 pilot uses a different panel and seed namespace from the preceding campaign. Clean trajectories, a variance increase, a variance decrease, cross-coordinate reflection and a gradual rotation define independent strata of CAL and HOLD. The location-only arms use both clean-only and composite CAL. The composite threshold is the largest of the five stratum thresholds. The reported worst nuisance risk is the largest achieved risk on independent HOLD strata.
+
+The references are Gaussian location scores using STATIC and the full-emission HMM. One bounded score clips HMM-standardized directional innovations; one uses signs in the fixed TRAIN directions. Both scan two directions of the same eight-coordinate bank. The 375-day clock starts scoring after day 32 and measures capped delay over 125 days from injection on day 126. Signed HEAD and TAIL paths use paired ALT bases, including a combined TAIL and rotation case. The HMM and signed location scores also feed distinct all-change banks with common raw scale and correlation anchors. The all-change banks use clean CAL and report covariance alerts as detections.
+
+The pilot uses 256 clean and 128 per nuisance CAL/HOLD paths, 128 normal VALID backgrounds and 64 ALT bases. Seven focused tests and pyflakes passed. The pilot estimates are pending.
+
 [Status](STATUS.md) · [Queue](NEXT.csv)

@@ -10,4 +10,4 @@
 - L0 is published and complete at the pilot scale. Thirteen focused tests and pyflakes passed. The 22.72-second HAPT pilot used 300 updates per trained encoder and dimension. ALIGNED reduced its pretext error, with no case for scaling based on the 5-second event/risk comparison.
 - The L1 F3 pilot completed in 360.05 seconds on fresh CAL, HOLD and ALT cohorts. The MLP bank improved on the ridge bank in selected supports, while raw FULL had lower capped loss on those supports. All policies kept exactly four axes throughout the eligible clock.
 - The L2 Claude mission hit its five-hour limit (API 429). The CLI reports reset at 2026-12-19 23:20 UTC. The 41.89-second Gaussian baseline pilot completed. HMM full emissions led on QML and scale detection. Location comparisons have achieved HOLD risks below the nominal setting.
-- L3 nuisance-selective location is prepared as the next independent experiment.
+- L3 nuisance-selective location is implemented. Seven focused tests and pyflakes passed. The F3 pilot is ready with clean and composite CAL and separate all-change metrics.

@@ -2,6 +2,6 @@ block,state,contrast,next_gate
 L0,COMPLETE_NEGATIVE,HAPT common-score PCA vs aligned vs shuffled vs scratch,Raw controls lead the primary estimate at d=2 and fixed moments lead at d=4
 L1,COMPLETE_F3,Stable-frame MLP vs equal-supervision ridge DEV prior and predictable top-k,Defer larger F3 grids after past-top-k and FULL results
 L2,BASELINES_COMPLETE,Continuous covariance law vs EWMA HAR and misspecified HMM,Matched learned contrast on a fresh cohort after quota reset
-L3,READY_NEXT,Location risk under scale and correlation nuisance,Separate location and all-change endpoints
+L3,READY_PILOT,Location risk under scale and correlation nuisance,Compare clean and composite thresholds and separate all-change endpoints
 L4,CONDITIONAL,Fixed-frame sensitivity and rank retention,Select using independent diagnostics
 L5,CONDITIONAL,PAMAP2 or F1/F2 common score,Shared exposure and evaluator ready
