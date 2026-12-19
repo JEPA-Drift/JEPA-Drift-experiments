@@ -42,4 +42,6 @@ Deployment VALID selects 0.50 dynamic weight for all four candidates under faste
 
 P0 evaluates the common two-emission gate on standard F3 and on weak F3 with its own CAL cohort. The standard ALIGNED-versus-TEMP pre-QML loss intervals include zero, and the full HMM leads ALIGNED on all three standard supports. The IA branch was absent at the P0 checkpoint. [P0 gate pilot](P0_CODEBOOK.md)
 
-With the same rank-eight STATIC PCA coordinates, adaptive selection improves strong TAIL by 6.11 capped days and trades that gain against higher loss on diffuse and random residual shifts. FULL leads both banks with their common guards on all five alternatives. The separate current-innovation representation pilot has been launched. [P1 selection](P1_SELECTOR.md)
+With the same rank-eight STATIC PCA coordinates, adaptive selection improves strong TAIL by 6.11 capped days and trades that gain against higher loss on diffuse and random residual shifts. FULL leads both banks with their common guards on all five alternatives. [P1 selection](P1_SELECTOR.md)
+
+In the current-innovation pilot, ALIGNED rank eight leads TEMP on HEAD and random residual shifts. SHUFFLED leads ALIGNED on HEAD, while the support-matched PCA head and tail references lead ALIGNED on their respective strong supports. The public IA branch was absent at this checkpoint. [P1 representation](P1_INNOVATION.md)

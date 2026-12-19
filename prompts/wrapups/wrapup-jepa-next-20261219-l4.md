@@ -18,8 +18,13 @@ P0 receipt `78629560-cf54-4753-ba30-f638fcb434e8` exited successfully after 175.
 | P1_SELECTOR.csv | `c44f17d679ae811abb2248bcb57af68e4b72f83d693594128da9fe9dc8c68bc5` |
 | P1_SELECTOR_PAIRED.csv | `79401f4ddb486e60579ed9304dd1cef1ba009ccad5e26c95c01daea4987cab58` |
 | P1_SELECTOR_DIAGNOSTICS.csv | `91793df53937904a175e2da689143ac72fb30498598ea641132776fff7505e6a` |
+| P1_INNOVATION.csv | `ab4842f4e6d427dfb517649e29295596d6f09d9cbc6291dc9b4eed3a6a57acb6` |
+| P1_INNOVATION_PAIRED.csv | `819e5421e3c4651b61887df34f63323173ab51444899d9d9e6e2aefecd7fd8ec` |
+| P1_INNOVATION_PROXY.csv | `e03fa92e365cc129d6935c6e06b34c5a0889f3e8e05508e35331e2c63cf5d969` |
 
 P1 selector receipt `cb9e80bb-e8b3-409d-bf1b-44939dfbe1e7` exited successfully after 102.27 seconds. On the strong TAIL shift the predictable rank-eight selector improves loss by 6.11 days standalone and 2.08 days with identical guards. FULL leads both three-channel banks on all five alternatives. [P1 selector report](../../results/jepa_next_23h/P1_SELECTOR.md)
+
+P1 representation receipt `59859536-fe53-492e-b08e-a1b073f9a33d` exited successfully after 9.96 seconds. ALIGNED leads TEMP on HEAD and random residual shifts. SHUFFLED leads ALIGNED on HEAD. The matched PCA head and tail projections lead ALIGNED on their respective strong supports. [P1 representation report](../../results/jepa_next_23h/P1_INNOVATION.md)
 
 ## Errors and Dead Ends
 
@@ -27,12 +32,12 @@ The initial source staging listed a nonexistent package initializer. Staging was
 
 ## Current State
 
-The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. The current-innovation pilot runs from a separate sealed source snapshot.
+The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. The selector and current-innovation pilots have finished.
 
 ## Vigilance Points
 
-Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and TEMP pre-QML. The loss contrast at those operating points is descriptive. No IA adapter branch was visible at the P0 checkpoint.
+Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and TEMP pre-QML. The loss contrast at those operating points is descriptive. P1 REF scores cover common-direction shifts. The randomized-direction contrast is used for detection. No IA adapter branch was visible at the P1 checkpoint.
 
 ## Recommendations
 
-Read the matched current-innovation representation results at fixed forecast, dimension and score. Use the complete channel maximum when testing protection of declared drift targets.
+Compare one DEV-supervised projection at fixed forecast, dimension and score against the equal-supervision linear prior. Use the complete channel maximum when testing protection of declared drift targets.
