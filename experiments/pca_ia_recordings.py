@@ -1,8 +1,10 @@
 from dataclasses import dataclass
+from pathlib import Path
 import re
 from zipfile import ZipFile
 
 import numpy as np
+import pandas as pd
 
 
 HAPT_SPLITS = {
@@ -26,12 +28,24 @@ PAMAP2_CHANNELS = tuple(
     for sensor in ("acc", "gyro", "mag")
     for axis in "xyz"
 )
+HAI_CHANNELS = (
+    "P1_FT01", "P1_FT02", "P1_FT03", "P1_LIT01", "P1_PIT01", "P1_PIT02",
+    "P1_TIT01", "P1_TIT02", "P1_TIT03", "P2_VIBTR01", "P2_VIBTR02", "P2_VIBTR03",
+    "P2_VIBTR04", "P2_VT01", "P3_FIT01", "P3_LIT01", "P3_PIT01", "P4_ST_PT01", "P4_ST_TT01",
+)
+HAI_FILES = {
+    "FIT": ("train1", "train2"),
+    "DEV": ("train3",),
+    "CAL": ("train4",),
+    "HOLD": ("train5", "train6"),
+    "EVAL": ("test1", "test2", "test3", "test4"),
+}
 
 
 @dataclass(frozen=True)
 class Recording:
     unit_id: str
-    subject_id: int
+    subject_id: int | str
     role: str
     rate_hz: int
     channel_names: tuple[str, ...]
@@ -47,8 +61,14 @@ def _role(subject, splits):
     return roles[0]
 
 
+def _check_role(role, splits):
+    if role is not None and role not in splits:
+        raise ValueError(f"unknown split role {role!r}")
+
+
 def iter_hapt(zip_path, role=None):
     """Yield native HAPT pairs with half-open row intervals (activity, start, end)."""
+    _check_role(role, HAPT_SPLITS)
     with ZipFile(zip_path) as archive:
         names = archive.namelist()
         if len(set(names)) != len(names):
@@ -96,6 +116,7 @@ def iter_hapt(zip_path, role=None):
 
 def iter_pamap2(zip_path, role=None):
     """Yield native PAMAP2 Protocol recordings with NaN left explicit."""
+    _check_role(role, PAMAP2_SPLITS)
     axes = [offset + i for offset in (3, 20, 37) for i in (1, 2, 3, 7, 8, 9, 10, 11, 12)]
     with ZipFile(zip_path) as archive:
         members = sorted(name for name in archive.namelist()
@@ -122,3 +143,28 @@ def iter_pamap2(zip_path, role=None):
             annotations = np.column_stack((labels[boundaries[:-1]], boundaries[:-1], boundaries[1:])).astype(int)
             yield Recording(f"protocol-{subject}", subject, split, 100, PAMAP2_CHANNELS,
                             timestamps, values, annotations)
+
+
+def iter_hai(directory, role=None):
+    """Yield offline HAI 22.04 process readouts and separate binary source annotations."""
+    _check_role(role, HAI_FILES)
+    for split, names in HAI_FILES.items():
+        if role is not None and split != role:
+            continue
+        for name in names:
+            frame = pd.read_csv(Path(directory) / f"{name}.csv",
+                                usecols=["timestamp", "Attack", *HAI_CHANNELS],
+                                float_precision="round_trip")
+            if frame.empty:
+                raise ValueError(f"empty HAI recording {name}")
+            clock = pd.to_datetime(frame["timestamp"], format="mixed", errors="raise")
+            seconds = (clock - clock.iloc[0]).dt.total_seconds().to_numpy()
+            values = frame[list(HAI_CHANNELS)].to_numpy(dtype=float)
+            labels = frame["Attack"].to_numpy()
+            if (not np.isfinite(seconds).all() or (np.diff(seconds) <= 0).any()
+                    or not np.isfinite(values).all() or not np.isin(labels, (0, 1)).all()
+                    or (split != "EVAL" and (labels != 0).any())):
+                raise ValueError(f"invalid HAI clock, channels or annotations in {name}")
+            bounds = np.r_[0, np.flatnonzero(np.diff(labels)) + 1, len(labels)]
+            intervals = np.column_stack((labels[bounds[:-1]], bounds[:-1], bounds[1:])).astype(int)
+            yield Recording(name, name, split, 1, HAI_CHANNELS, seconds, values, intervals)
