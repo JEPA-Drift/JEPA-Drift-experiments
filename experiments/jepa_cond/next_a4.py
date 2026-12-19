@@ -18,32 +18,40 @@ MATCHED_TABLES = {'METRICS': ('A4_MATCHED', 90), 'ORACLES': ('A4_MATCHED_DIAGNOS
                   'PAIRED': ('A4_MATCHED_PAIRED', 168), 'HMM_FIT': ('A4_MATCHED_FIT', 3)}
 
 
+def hmm_arm(panel):
+    """Fit the deployable grouped HMM solely from TRAIN innovations."""
+    common = panel.data.common
+    started = perf_counter()
+    fitted = fit_hmm(common.residual(panel.data.raw), common.covariance)
+    seconds = perf_counter() - started
+    valid = common.residual(panel.valid)
+    qml = valid_qml(valid, fitted.forecast(valid))
+    info = dict(fit_namespace=panel.data.source.namespace, input='past innovations', head='GROUPED_GAUSSIAN_HMM',
+                base=night.STATIC, pretext='NONE', state_width=2, valid_qml=qml, fit_wall_seconds=seconds,
+                em_iterations=sum(fitted.iterations_by_init.values()), chosen_init=fitted.init)
+    arm = night.Arm(HMM, night.NONE, (night.SPREAD8,), lambda batch: fitted.forecast(batch.innovation), info=info)
+    return arm, fitted
+
+
 def run(panel_id, device, store, fixed_run=None):
     """Evaluate the TRAIN-fitted F3 HMM under a common monitor and independent evaluation draws."""
     night._configure(device)
     panel = night.Panel.build(night.F3, panel_id, device, namespace=NAMESPACE, historical=False)
     namespace = EVAL_NAMESPACE if fixed_run is None else MATCHED_NAMESPACE
     panel.source = NightSource(night.F3, panel_id, namespace)
-    common = panel.data.common
     block, seed = (BLOCK, night.SEED_FREE) if fixed_run is None else (MATCHED_BLOCK, 101)
     spec = night.Block(block, (night.F3,), (panel_id,), (seed,))
     cell = night._cell(spec, 'PILOT_SMALL' if fixed_run is None else 'NIGHT_SIZE', panel, seed)
-    started = perf_counter()
-    fitted = fit_hmm(common.residual(panel.data.raw), common.covariance)
-    seconds = perf_counter() - started
-    valid = common.residual(panel.valid)
-    qml = valid_qml(valid, fitted.forecast(valid))
+    learned, fitted = hmm_arm(panel)
     fit_details = dict(fit_namespace=NAMESPACE, train_paths=len(panel.data.raw), train_days=panel.data.raw.shape[1],
-                       fit_seconds=seconds, chosen_init=fitted.init, initial_probabilities=fitted.initial.tolist(),
+                       fit_seconds=learned.info['fit_wall_seconds'], chosen_init=fitted.init,
+                       initial_probabilities=fitted.initial.tolist(),
                        transition=fitted.transition.tolist(), group_scales=fitted.scales.tolist())
     rows = [dict(cell, **fit_details, initialization=name, selected=name == fitted.init,
-                 train_nll_per_day=nll, iterations=fitted.iterations_by_init[name], valid_qml=qml if name == fitted.init else None)
+                 train_nll_per_day=nll, iterations=fitted.iterations_by_init[name],
+                 valid_qml=learned.info['valid_qml'] if name == fitted.init else None)
             for name, nll in fitted.nll_by_init.items()]
     store.upsert('HMM_FIT.csv', rows, ('block', 'namespace', 'panel', 'initialization'))
-    info = dict(fit_namespace=NAMESPACE, input='past innovations', head='GROUPED_GAUSSIAN_HMM', base=night.STATIC,
-                pretext='NONE', state_width=2, valid_qml=qml, fit_wall_seconds=seconds,
-                em_iterations=sum(fitted.iterations_by_init.values()), chosen_init=fitted.init)
-    learned = night.Arm(HMM, night.NONE, (night.SPREAD8,), lambda batch: fitted.forecast(batch.innovation), info=info)
     static = night.Arm(night.STATIC, night.NONE, (night.SPREAD8,), night.static_forecast(panel))
     grouped, = night.tuned_arms(panel, (GROUPED,))
     known, _ = night.oracle_arms(panel)

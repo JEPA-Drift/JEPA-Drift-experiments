@@ -19,3 +19,5 @@ The VALID-weighted aligned residual lowered HOLD QML relative to fixed grouped E
 On fresh NIGHT-size F1 and F2 draws, aligned beats the final equal-clock TEMP snapshot on all six location contrasts at comparable observed risk. Grouped EWMA leads aligned in those same six cells. The equal-clock TEMP endpoint has worse HOLD QML than fixed-update TEMP on both generators. [F1/F2 pretext controls](E3.md)
 
 The F3 sensitivity check preserves the spectral head's advantage over the historical head on the same EWMA state after a 30-degree regime-axis rotation. Direct grouped EWMA leads both fitted heads on all three rotated supports, and the TRAIN-fitted HMM leads grouped EWMA. [F3 regime axes](E4.md)
+
+With the same calibrated PCA bank on fresh NIGHT-size F3 draws, the learned HMM leads STATIC, grouped EWMA and all three frozen temporal controls on every location support. Within the HMM, the guarded bank increases capped loss relative to PCA FULL by 10.45–14.50 days. [C3 HMM](C3_HMM.md)
