@@ -1,10 +1,12 @@
 # JEPA-NEXT L4 status
 
-`RUNNING` · `EXPLORATORY_NOT_CONFIRMATORY`
+`PAUSED_BY_USER` since 2026-12-19 17:19:34 UTC · `EXPLORATORY_NOT_CONFIRMATORY`
+
+The campaign stopped scheduling on user instruction. All 25 scientific jobs and five review missions completed, together with the callback probe. No jobs remain pending. The STOP marker is present and the owner-thread deadline timer is stopped. The original deadline remains 2026-12-20 12:04:14 UTC. [Campaign report](REPORT.md)
 
 The campaign worktree starts at the NIGHT base in [SESSION.json](SESSION.json). The shared Python 3.12.9 environment imports the NIGHT evaluator and PyTorch detects the NVIDIA L4.
 
-The campaign account enabled its user systemd manager through `loginctl enable-linger`. The completion probe and the first scientific callback arrived on the owner thread. The campaign deadline unit is scheduled for 20 December 2026 at 12:04:14 UTC.
+The campaign account enabled its user systemd manager through `loginctl enable-linger`. The completion probe and the first scientific callback arrived on the owner thread.
 
 C1 is complete on the F1 pilot and larger F2 synthetic panel. On F3 the spectral head led the historical head at a fixed EWMA state, while direct grouped EWMA led both fitted readouts. A5 found matching normal VALID QML under full and 32-observation known filters. A4's TRAIN-fitted HMM led grouped EWMA on both panels. In B, aligned gained on some shifts against shuffled and traded HEAD against TAIL at equal clock. The B3 group-energy probes converge after QML despite differences before it. With the identical C3 information bank, learned conditioning improved on STATIC and grouped EWMA, while aligned trailed shuffled on three supports. [C1](C1.md) · [A1/A2](A1_A2.md) · [A5](A5.md) · [A4](A4.md) · [C2](C2.md) · [B](B.md) · [B3](B3.md) · [C3](C3.md)
 
@@ -37,3 +39,5 @@ The fixed C1 PCA bank lowers capped loss on HEAD and TAIL and raises it on diffu
 Anchoring the forecast determinant on fresh F3 variance targets improves grouped EWMA on decreases and worsens all three tested forecasts on increases. STATIC retains the lowest loss across both targets. [Variance determinant control](E_VARIANCE_ANCHOR.md)
 
 Deployment VALID selects 0.50 dynamic weight for all four candidates under faster switching and 0.25 under weaker contrast. The full-emission HMM gains against its frozen counterpart on every support. Under weaker contrast it has no supported gain against grouped EWMA. [Normal deployment retuning](F3_RETUNE.md)
+
+The soft two-prototype head proposal was received as a read-only review. Implementation and evaluation remain open. The IA branch was absent at the last natural checkpoint, so real-data transfer remains open.
