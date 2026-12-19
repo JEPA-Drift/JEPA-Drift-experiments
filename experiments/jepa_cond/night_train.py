@@ -355,14 +355,18 @@ def _atomic(path, write):
 
 
 def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=800, batch_size=BATCH,
-              snapshot_steps=(100, 200, 400, 800, 1600), moment=None):
+              snapshot_steps=(100, 200, 400, 800, 1600), moment=None, model=None, pre_qml_checkpoint=None,
+              wall_deadline=None):
     """Fit one NIGHT arm on raw_train and return the model with one diagnostic row per snapshot."""
+    if wall_deadline is not None and (arm != TEMP_800 or not math.isfinite(wall_deadline)
+                                      or wall_deadline <= time.perf_counter()):
+        raise ValueError('a future wall deadline is supported for scratch TEMP only')
     raw_train, raw_valid = _check_inputs(data, raw_train, raw_valid, arm, steps, batch_size, snapshot_steps, moment)
     seed, steps, batch_size = int(seed), int(steps), int(batch_size)
     train, valid = data.batch_tensors(raw_train), data.batch_tensors(raw_valid)
     plan = batch_plan(data.source, seed, arm, trajectory_labels(raw_train), raw_train.shape[1],
                       steps=steps, batch_size=batch_size)
-    model = data.model(seed)
+    model = data.model(seed) if model is None else model.to(data.device)
     initial, initial_head = _clone(model), _clone(model.head)
     anchor = anchor_scale(model, train[0], data.source, seed) if arm in (ALIGNED, SHUFFLED) else None
     pretext = _build_moment(moment, model, data.source, seed, data.device) if arm == MOMENT else None
@@ -379,9 +383,14 @@ def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=80
     clock = _Clock(data.device)
     count = dict(updates=0, qml=0, pretext=0, sequence=0)
     rows, optimizer = [], None
+    snapshot_wall = 0.
     for index, phase in enumerate(plan):
-        if phase.objective == 'QML' and count['qml'] == 0 and not _same(model.head, initial_head):
-            raise ValueError('the QML head must start from the shared initialization')
+        if phase.objective == 'QML' and count['qml'] == 0:
+            if not _same(model.head, initial_head):
+                raise ValueError('the QML head must start from the shared initialization')
+            if pre_qml_checkpoint is not None:
+                encoder = {key: value.detach().cpu() for key, value in model.encoder.state_dict().items()}
+                _atomic(Path(pre_qml_checkpoint), lambda path: torch.save(encoder, path))
         if phase.reset or optimizer is None:
             optimizer = torch.optim.AdamW(_parameters(model, phase.objective, pretext), lr=LR,
                                           weight_decay=WEIGHT_DECAY)
@@ -393,11 +402,13 @@ def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=80
             count['updates'] += 1
             count['qml' if phase.objective == 'QML' else 'pretext'] += 1
             count['sequence'] = None if count['sequence'] is None or per_update is None else count['sequence'] + per_update
-            final = step + 1 == phase.updates
-            if not (count['qml'] in marks if phase.objective == 'QML' else final):
+            time_limit = wall_deadline is not None and time.perf_counter() + snapshot_wall >= wall_deadline
+            final = step + 1 == phase.updates or time_limit
+            if not ((count['qml'] in marks or time_limit) if phase.objective == 'QML' else final):
                 continue
             wall, cpu = clock.stop()
             phase_wall, phase_cpu = phase_wall + wall, phase_cpu + cpu
+            snapshot_start = time.perf_counter() if wall_deadline is not None else None
             train_qml, train_base = window_qml(model, train)
             valid_qml, valid_base = window_qml(model, valid)
             row = dict(fit, phase=phase.name, stream=phase.stream, objective=phase.objective, phase_index=index,
@@ -418,6 +429,11 @@ def train_arm(data, raw_train, raw_valid, arm, seed, checkpoint_dir, *, steps=80
                 _atomic(path, lambda target: torch.save(payload, target))
             rows.append(row)
             losses = []
+            if wall_deadline is not None:
+                now = time.perf_counter()
+                snapshot_wall = max(snapshot_wall, now - snapshot_start)
+                if time_limit or now >= wall_deadline:
+                    break
             if not final:
                 clock.start()
         clock.stop()

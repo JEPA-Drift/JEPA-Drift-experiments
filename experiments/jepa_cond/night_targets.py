@@ -23,14 +23,15 @@ def eligible_windows(n_paths, days):
 
 
 class MomentTarget:
-    """Frozen TRAIN residual, STATIC whitening and standardization of the future log-moment target."""
+    """TRAIN-whitened future log energies with optional off-diagonal cross-products."""
 
-    def __init__(self, common, raw_train, device='cpu'):
+    def __init__(self, common, raw_train, device='cpu', *, cross_products=False):
         raw = np.asarray(raw_train, dtype=np.float64)
         p = len(common.covariance)
         if raw.ndim != 3 or raw.shape[-1] != p or not np.isfinite(raw).all():
             raise ValueError('MOMENT statistics need finite raw TRAIN paths')
         device = torch.device(device)
+        self.off_diagonal = torch.triu_indices(p, p, offset=1, device=device) if cross_products else None
         self.coefficient = _tensor(common.coefficient, device)
         self.intercept = _tensor(common.intercept, device)
         chol = torch.linalg.cholesky(_tensor(common.covariance, device))
@@ -59,20 +60,24 @@ class MomentTarget:
         lags = torch.cat((context[:, -1:].to(self.whitener), x[:, :-1]), dim=1)
         innovation = x - self.intercept - lags @ self.coefficient
         white = innovation @ self.whitener.mT
-        return torch.log(FLOOR + white.square().mean(dim=1))
+        diagonal = torch.log(FLOOR + white.square().mean(dim=1))
+        if self.off_diagonal is None:
+            return diagonal
+        i, j = self.off_diagonal
+        return torch.cat((diagonal, (white.mT @ white)[:, i, j] / TARGET), dim=-1)
 
     def __call__(self, context, future):
         """Return the TRAIN-standardized future log-moment target."""
         return (self.raw(context, future) - self.mean) / self.scale
 
 
-def moment_builder(data, raw_train):
+def moment_builder(data, raw_train, *, cross_products=False):
     """Return a night_train MOMENT builder whose target statistics are fitted once on raw_train."""
     raw = np.asarray(raw_train, dtype=np.float64)
     if (raw.ndim != 3 or len(raw) > len(data.raw) or raw.shape[1] > data.raw.shape[1]
             or not np.array_equal(raw, data.raw[:len(raw), :raw.shape[1]])):
         raise ValueError('MOMENT statistics must use the supplied leading TRAIN prefix')
-    target = MomentTarget(data.common, raw, data.device)
+    target = MomentTarget(data.common, raw, data.device, cross_products=cross_products)
 
     def build(model, rng):
         weight = model.encoder.state.weight
@@ -80,7 +85,11 @@ def moment_builder(data, raw_train):
 
         def loss(context, future):
             prediction = predictor(model.encoder(context))
-            return (prediction - target(context, future).to(prediction.dtype)).square().mean()
+            error = (prediction - target(context, future).to(prediction.dtype)).square()
+            if not cross_products:
+                return error.mean()
+            diagonal, cross = error.split((target.whitener.shape[0], target.off_diagonal.shape[1]), dim=-1)
+            return (diagonal.mean() + cross.mean()) / 2
 
         return MomentPretext(predictor, loss, CONTEXT)
 

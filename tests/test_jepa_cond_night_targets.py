@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 import torch
@@ -7,6 +9,7 @@ from experiments.jepa_cond import night_targets as tg
 from experiments.jepa_cond import night_train as nt
 from experiments.jepa_cond import p3, sources
 from experiments.jepa_cond.forecasts import CommonFit
+from experiments.jepa_cond.next_b import SpectralTemporal
 from experiments.jepa_cond.sources import F1, F2, P, SyntheticSource
 from experiments.jepa_cond.temporal import CONTEXT, STATE, TARGET, history, training_future
 
@@ -55,6 +58,50 @@ def test_future_moment_uses_lagged_var_residuals_whitened_by_static_cholesky():
     np.testing.assert_array_equal(target.raw(earlier, future).numpy(), got)
     standardized = target(past, future).numpy()
     np.testing.assert_allclose(standardized, (got - target.mean.numpy()) / target.scale.numpy(), rtol=1e-12)
+
+
+def test_cross_targets_add_whitened_products_and_preserve_diagonal_targets():
+    data = _data(F2, _raw())
+    diagonal = tg.MomentTarget(data.common, data.raw)
+    cross = tg.MomentTarget(data.common, data.raw, cross_products=True)
+    normalized = torch.as_tensor(data.raw / data.common.scale)
+    paths, times = torch.tensor([0, 2]), torch.tensor([CONTEXT, 38])
+    past, future = history(normalized, paths, times), training_future(normalized, paths, times, role='TRAIN')
+    target = cross.raw(past, future)
+    assert target.shape == (len(paths), P * (P + 1) // 2)
+    torch.testing.assert_close(target[:, :P], diagonal.raw(past, future))
+    torch.testing.assert_close(cross.mean[:P], diagonal.mean)
+    white = _whitened(data.common, data.raw)
+    i, j = np.triu_indices(P, k=1)
+    windows = (white[path, time:time + TARGET] for path, time in zip(paths.tolist(), times.tolist(), strict=True))
+    expected = [(window[:, i] * window[:, j]).mean(axis=0) for window in windows]
+    np.testing.assert_allclose(target[:, P:].numpy(), np.asarray(expected), rtol=1e-10, atol=1e-12)
+
+
+def test_spectral_training_saves_encoder_before_qml_and_honors_clock(tmp_path, monkeypatch):
+    data = _data(F1, _raw(n=4, ar=0., seed=6))
+    valid = _raw(n=2, ar=0., seed=7)
+    model = SpectralTemporal(data.common.covariance, seed=101)
+    initial = {key: value.clone() for key, value in model.encoder.state_dict().items()}
+    checkpoint = tmp_path / 'pre_qml.pt'
+    ticks = 0
+    original_update = nt._update
+
+    def update(*args):
+        nonlocal ticks
+        result = original_update(*args)
+        ticks += 1
+        return result
+
+    monkeypatch.setattr(nt, 'time', SimpleNamespace(perf_counter=lambda: ticks, process_time=lambda: ticks))
+    monkeypatch.setattr(nt, '_update', update)
+    _, rows = nt.train_arm(data, data.raw, valid, nt.TEMP_800, 101, tmp_path, steps=7, batch_size=4,
+                           model=model, pre_qml_checkpoint=checkpoint, wall_deadline=2.)
+    saved = torch.load(checkpoint, weights_only=True)
+    for key, value in saved.items():
+        torch.testing.assert_close(value, initial[key])
+    assert rows[-1]['fixed'] and rows[-1]['valid_selected'] and rows[-1]['qml_step'] == 2
+    assert any(not torch.equal(initial[key], value) for key, value in model.encoder.state_dict().items())
 
 
 def test_standardization_is_fitted_once_on_every_eligible_prefix_window(monkeypatch):
