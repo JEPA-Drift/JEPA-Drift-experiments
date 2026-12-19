@@ -107,7 +107,7 @@ def _readout_arms(panel, store, cell, steps):
                     valid_qml=qml, fit_wall_seconds=rows[-1]['elapsed_seconds'])
         store.upsert('TRAINING.csv', [dict(cell, arm=name, selected=row['updates'] == best, **row) for row in rows],
                      ('namespace', 'generator', 'panel', 'seed', 'arm', 'updates'))
-        checkpoint = store.checkpoints(BLOCK) / f"panel{cell['panel']}_seed{seed}_{name}.pt"
+        checkpoint = store.checkpoints(cell['block']) / f"panel{cell['panel']}_seed{seed}_{name}.pt"
         training._atomic(checkpoint, lambda path: torch.save(head.state_dict(), path))
         forecast = _forecast(panel, state_provider, 'A1_A2_EWMA_STATE', readout)
         arms.append(night.Arm(name, night.SELECTED, (night.SPREAD8,), forecast, info=info))

@@ -68,20 +68,26 @@ def _donor(panel, bank, namespace):
 
 
 @cache
-def _f3_law(panel):
+def _f3_law(panel, rotated=False):
     generator = np.random.default_rng(np.random.SeedSequence([F3_DESIGN_SEED, panel]))
     axes, r = np.linalg.qr(generator.standard_normal((P, P)))
     axes = axes * np.sign(np.diag(r))
     axes = axes * np.where(axes.sum(axis=0) < 0, -1., 1.)
     spectra = LAMBDA * np.stack((M0, M1))
-    covariances = np.einsum('ij,sj,kj->sik', axes, spectra, axes)
+    if rotated:
+        identity = np.eye(P // 2)
+        cosine, sine = np.cos(np.pi / 6) * identity, np.sin(np.pi / 6) * identity
+        axes = np.stack((axes, axes @ np.block([[cosine, -sine], [sine, cosine]])))
+        covariances = np.einsum('sij,sj,skj->sik', axes, spectra, axes)
+    else:
+        covariances = np.einsum('ij,sj,kj->sik', axes, spectra, axes)
     covariances = (covariances + covariances.swapaxes(1, 2)) / 2
     return _frozen(axes), _frozen(spectra), _frozen(covariances), _frozen((covariances[0] + covariances[1]) / 2)
 
 
 @cache
-def _reference(generator, namespace, panel):
-    source = NightSource(generator, panel, namespace)
+def _reference(generator, namespace, panel, rotated=False):
+    source = NightSource(generator, panel, namespace, rotated)
     rows = np.concatenate([source.draw('REF', REF_PATHS, REF_DAYS, block).reshape(-1, P)
                            for block in range(REF_ROWS // (REF_PATHS * REF_DAYS))])
     axes, eigenvalues = legacy.reference(rows)
@@ -118,11 +124,14 @@ class NightSource:
     generator: str
     panel: int
     namespace: int = NAMESPACE
+    rotate_f3: bool = False
 
     def __post_init__(self):
         if (self.generator not in GENERATORS or not _is_index(self.panel) or not 0 <= self.panel < REF_PANEL
                 or not _is_index(self.namespace) or self.namespace < 0):
             raise ValueError('only registered NIGHT generators, panels in [0, 2**32-1) and nonnegative namespaces')
+        if not isinstance(self.rotate_f3, bool) or (self.rotate_f3 and self.generator != F3):
+            raise ValueError('rotation is a Boolean option for F3 only')
 
     def donor(self, role):
         """Return the immutable F2 donor of the role's bank, conditional on panel (REF is panel-free)."""
@@ -143,12 +152,14 @@ class NightSource:
         return np.random.default_rng(np.random.SeedSequence([int(v) for v in key]))
 
     def _switching(self, rng, n, days):
-        axes, spectra, _, _ = _f3_law(int(self.panel))
+        axes, spectra, _, _ = _f3_law(int(self.panel), self.rotate_f3)
         uniform = rng.random((n, days))
         jumps = np.concatenate((uniform[:, :1] >= INITIAL[0], uniform[:, 1:] >= STAY), axis=1)
         states = np.cumsum(jumps, axis=1) % 2
-        noise = rng.standard_normal((n, days, P))
-        return (noise * np.sqrt(spectra)[states]) @ axes.T, states
+        noise = rng.standard_normal((n, days, P)) * np.sqrt(spectra)[states]
+        if self.rotate_f3:
+            return np.where(states[..., None] == 0, noise @ axes[0].T, noise @ axes[1].T), states
+        return noise @ axes.T, states
 
     def draw(self, role, n, days, block=0, cell=0):
         """Return observed raw H0 paths only, keyed by namespace, generator, panel, role, cell, block, n, days."""
@@ -169,20 +180,20 @@ class NightSource:
         """Evaluator-only: return the read-only F3 raw state covariances C_0, C_1 as a (2, p, p) array."""
         if self.generator != F3:
             raise ValueError('state covariances exist only for F3')
-        return _f3_law(int(self.panel))[2]
+        return _f3_law(int(self.panel), self.rotate_f3)[2]
 
     def mean_covariance(self):
         """Evaluator-only: return the read-only F3 raw Cbar = (C_0 + C_1) / 2."""
         if self.generator != F3:
             raise ValueError('Cbar exists only for F3')
-        return _f3_law(int(self.panel))[3]
+        return _f3_law(int(self.panel), self.rotate_f3)[3]
 
     def oracle_state(self, states, scale=None):
         """Evaluator-only ORACLE_STATE: C_true[state], divided by outer(scale, scale) when a CommonFit scale is given."""
         states = np.asarray(states)
         if self.generator != F3 or not np.isin(states, (0, 1)).all():
             raise ValueError('ORACLE_STATE needs F3 and states in {0, 1}')
-        return _standardize(_f3_law(int(self.panel))[2][states.astype(np.int64)], scale)
+        return _standardize(self.state_covariances()[states.astype(np.int64)], scale)
 
     def oracle_filter(self, raw, scale=None, *, history=None):
         """Return the privileged day-t forecast using all past days or a stationary restart at the window's left edge."""
@@ -194,8 +205,11 @@ class NightSource:
         x = np.asarray(raw, dtype=float)
         if x.ndim != 3 or x.shape[-1] != P or min(x.shape) < 1 or not np.isfinite(x).all():
             raise ValueError('ORACLE_FILTER needs finite observed raw paths (n, days, p)')
-        axes, spectra, covariances, _ = _f3_law(int(self.panel))
-        projected = (x @ axes)[..., None, :]
+        axes, spectra, covariances, _ = _f3_law(int(self.panel), self.rotate_f3)
+        if self.rotate_f3:
+            projected = np.stack((x @ axes[0], x @ axes[1]), axis=-2)
+        else:
+            projected = (x @ axes)[..., None, :]
         loglik = -.5 * (P * math.log(2 * math.pi) + np.log(spectra).sum(axis=-1)
                         + (projected**2 / spectra).sum(axis=-1))
         if not np.isfinite(loglik).all():
@@ -218,7 +232,7 @@ class NightSource:
     def reference(self):
         """Return descending raw eigenvalues and eigenvectors fitted on independent REF draws."""
         panel = int(self.panel) if self.generator == F3 else 0
-        return _reference(self.generator, int(self.namespace), panel)
+        return _reference(self.generator, int(self.namespace), panel, self.rotate_f3)
 
     def delta(self, intensity, support):
         """Return the historical raw translation on reference axes; F3 admits HEAD, TAIL and DIFFUSE."""

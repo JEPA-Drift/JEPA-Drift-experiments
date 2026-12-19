@@ -41,6 +41,24 @@ def test_f3_filter_matches_one_step_hmm_transition_and_naive_recursion():
     np.testing.assert_allclose(covariance[:, 0], np.broadcast_to(source.mean_covariance(), (3, ns.P, ns.P)))
 
 
+def test_f3_rotation_preserves_state_draws_and_spectra_and_updates_the_filter():
+    shared = ns.NightSource(ns.F3, 1, 2026121930)
+    rotated = ns.NightSource(ns.F3, 1, 2026121930, rotate_f3=True)
+    original, shared_states = shared.draw_with_states('HOLD', 4, 80)
+    paths, states = rotated.draw_with_states('HOLD', 4, 80)
+    covariances = rotated.state_covariances()
+    np.testing.assert_array_equal(states, shared_states)
+    np.testing.assert_array_equal(paths[states == 0], original[states == 0])
+    assert not np.allclose(paths[states == 1], original[states == 1])
+    np.testing.assert_allclose(np.linalg.eigvalsh(covariances), np.linalg.eigvalsh(shared.state_covariances()))
+    first, second = covariances
+    assert np.linalg.norm(first @ second - second @ first) > .1
+    probability, forecast = rotated.oracle_filter(paths)
+    np.testing.assert_allclose(probability, np.stack([_naive_filter(path, covariances) for path in paths]))
+    np.testing.assert_allclose(forecast, np.einsum('nts,sij->ntij', probability, covariances))
+    np.testing.assert_allclose(rotated.j_proxy(rotated.delta(.125, 'TAIL')), .125)
+
+
 def test_f3_filter_is_causal_and_uses_only_observed_paths():
     source = ns.NightSource(ns.F3, 1)
     eigenvalues, axes = np.linalg.eigh(source.mean_covariance())

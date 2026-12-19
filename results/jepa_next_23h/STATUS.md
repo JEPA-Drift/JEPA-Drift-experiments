@@ -17,3 +17,5 @@ With six frozen F3 states, the spectral head lowered HOLD QML for every state. A
 The VALID-weighted aligned residual lowered HOLD QML relative to fixed grouped EWMA on F1 and F2. At nominal 5%, all six location-loss intervals against the identity correction include zero. [Grouped-EWMA residual](D_RESIDUAL.md)
 
 On fresh NIGHT-size F1 and F2 draws, aligned beats the final equal-clock TEMP snapshot on all six location contrasts at comparable observed risk. Grouped EWMA leads aligned in those same six cells. The equal-clock TEMP endpoint has worse HOLD QML than fixed-update TEMP on both generators. [F1/F2 pretext controls](E3.md)
+
+The F3 sensitivity check preserves the spectral head's advantage over the historical head on the same EWMA state after a 30-degree regime-axis rotation. Direct grouped EWMA leads both fitted heads on all three rotated supports, and the TRAIN-fitted HMM leads grouped EWMA. [F3 regime axes](E4.md)
