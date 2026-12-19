@@ -38,12 +38,15 @@ OFFICIAL = {'CAL': 2048, 'HOLD': 2048, 'ALT': 512, 'VOL': 512}
 PILOT = {'CAL': 1024, 'HOLD': 1024, 'ALT': 256, 'VOL': 256}
 ALPHAS, MAIN_ALPHA, TOLERANCE = (.03, .05, .07), .05, .02
 VOL_RATIO = 1.5
+VAR_UP, VAR_DOWN = 'VAR_UP_150', 'VAR_DOWN_067'
+VAR_TARGETS = {VAR_UP: 1.5, VAR_DOWN: 1 / 1.5}
 SEED_FREE = 0
 CELLS = {'TAIL_125': 1, 'DIFFUSE_125': 2, 'TAIL_050': 3, 'VOL': 4, 'HEAD_125': 5, 'RANDOM_RESIDUAL_125': 6,
-         'HEAD_050': 7, 'DIFFUSE_050': 8, 'FACTOR_125': 9}
+         'HEAD_050': 7, 'DIFFUSE_050': 8, 'FACTOR_125': 9, VAR_UP: 10, VAR_DOWN: 11}
 SCENARIOS = {'TAIL_125': ('TAIL', .125), 'DIFFUSE_125': ('DIFFUSE', .125), 'TAIL_050': ('TAIL', .05),
              'VOL': ('VOL', None), 'HEAD_125': ('HEAD', .125), 'RANDOM_RESIDUAL_125': ('RANDOM_RESIDUAL', .125),
-             'HEAD_050': ('HEAD', .05), 'DIFFUSE_050': ('DIFFUSE', .05), 'FACTOR_125': ('FACTOR', .125)}
+             'HEAD_050': ('HEAD', .05), 'DIFFUSE_050': ('DIFFUSE', .05), 'FACTOR_125': ('FACTOR', .125),
+             **{name: ('GLOBAL_COVARIANCE', ratio) for name, ratio in VAR_TARGETS.items()}}
 RANDOM_RESIDUAL = 'RANDOM_RESIDUAL_125'
 STATIC, EWMA, FACTOR_GARCH = 'STATIC', 'EWMA', 'FACTOR_GARCH'
 ORACLE_FILTER, ORACLE_STATE = 'ORACLE_FILTER', 'ORACLE_STATE'
@@ -259,6 +262,8 @@ class Panel:
             return raw, states, 1
         if scenario == 'VOL':
             return inject(raw, ONSET, variance_ratio=VOL_RATIO), states, 1
+        if scenario in VAR_TARGETS:
+            return inject(raw, ONSET, variance_ratio=VAR_TARGETS[scenario]), states, 1
         support, intensity = SCENARIOS[scenario]
         if support == 'RANDOM_RESIDUAL':
             deltas = self.deltas(scenario, first_base + np.arange(len(raw)))
@@ -1033,7 +1038,7 @@ def main(argv=None):
     parser.add_argument('--seed', type=int)
     parser.add_argument('--arm', action='append', choices=nt.ARMS)
     parser.add_argument('--basis', action='append', choices=N2_CONTROL_BASES)
-    parser.add_argument('--scenario', action='append', choices=tuple(SCENARIOS))
+    parser.add_argument('--scenario', action='append', choices=tuple(name for name in SCENARIOS if name not in VAR_TARGETS))
     parser.add_argument('--namespace', type=int, default=NAMESPACE)
     parser.add_argument('--pilot', action='store_true', help='CAL=HOLD=1024, ALT=VOL=256, labeled PILOT_SMALL')
     parser.add_argument('--sub-batch', type=int, default=32)
