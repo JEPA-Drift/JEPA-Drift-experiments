@@ -11,6 +11,8 @@ from .score import _symmetric_finite, prior_variance
 
 INFO, FULL, PC1, BANK = 'PCA_INFO16', 'PCA_FULL', 'PCA_PC1', 'PCA_BANK3'
 BASES = (INFO, FULL, PC1, BANK)
+SCALED = 'PCA_BANK3_Q95'
+SCALE_FIELDS = ('q95_info', 'q95_full', 'q95_pc1')
 WINDOW, GAMMA = 16, 375 / .05
 
 
@@ -69,3 +71,18 @@ def pca_info_arm(panel, base):
                 whitening='CHOLESKY_PCA_ORDER', info_window=WINDOW, info_cost_gamma=GAMMA,
                 info_prior='FULL_WIDTH', pc1_prior='WIDTH_ONE', bank='MAX(INFO,FULL,PC1)')
     return replace(base, bases=BASES, scan=scan, info=info)
+
+
+def scale_bank(arm, scales):
+    """Keep all original scores and add the joint maximum in fixed null-quantile units."""
+    scales = np.array(scales, dtype=np.float64, copy=True)
+    if scales.shape != (3,) or not np.isfinite(scales).all() or np.any(scales <= 0):
+        raise ValueError('the INFO, FULL and PC1 maxima need three finite positive scale factors')
+
+    def scan(batch, covariance):
+        scores = arm.scan(batch, covariance)
+        scaled = np.maximum.reduce([scores[basis] / scale for basis, scale in zip(BASES[:-1], scales, strict=True)])
+        return {**scores, SCALED: scaled}
+
+    info = dict(arm.info, **dict(zip(SCALE_FIELDS, map(float, scales), strict=True)))
+    return replace(arm, bases=(*arm.bases, SCALED), scan=scan, info=info)

@@ -25,3 +25,5 @@ With the same calibrated PCA bank on fresh NIGHT-size F3 draws, the learned HMM 
 With normal VALID selection inside the same recorded training budgets, aligned has no favorable paired loss interval against TEMP_CLOCK on fresh F1 and F2 draws. On F3 it leads on HEAD, trails on TAIL and has an uncertain diffuse contrast. [Equal-clock checkpoint sensitivity](B_CLOCK_VALID.md)
 
 Replacing grouped HMM emissions with full TRAIN covariance matrices while preserving its transition law reduces capped loss on all six F3 location contrasts. Its HOLD QML is within 0.006 of the privileged filter in each law. The privileged filter still has an observed loss advantage on five supports. [Full F3 emissions](F3_EMISSION.md)
+
+Independent marginal scaling lowers capped loss of the guarded PCA bank in all eight F3 comparisons with its raw form. FULL still leads both banks on every support for both forecasts. [PCA bank scale control](C3_BANK_Q95.md)
