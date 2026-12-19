@@ -291,3 +291,7 @@ The J04 reception records the synthetic design, independent phase checks and sci
 | TRAIN and READOUT | `training_metrics.csv` and `representation_diagnostics.csv` in the sealed export contain the epoch selection, controls, rank and scale diagnostics. |
 | CAL and HOLD | `calibration.csv`, `null_checks.csv` and `null_pairs.csv` trace the frozen thresholds, false-alarm fractions, intervals and paired discordances. |
 | ALT | `alt_metrics.csv`, `alt_contrasts.csv` and `detection_curves.csv` trace detections, censoring, RMST and paired contrasts by family. With HOLD at `NULL_INCONCLUSIVE`, the ALT reading is descriptive and conditional on the single fit. |
+
+## JEPA information and transfer
+
+The exploratory L0–L5 report links each risk, exposure, loss and retention result to its aggregate table. Its producer table records the generating script and exact run revision. [Campaign report](../results/jepa_info_transfer_13h/REPORT.md#campaign-disposition)

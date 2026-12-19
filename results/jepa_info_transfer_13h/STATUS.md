@@ -1,6 +1,6 @@
 # Campaign status
 
-**RUNNING** · Deadline 2026-12-20 10:43 UTC. Last scientific admissions by 10:00 UTC.
+**SCIENCE COMPLETE** · The deadline timer remains armed for 2026-12-20 10:43 UTC. Scientific admissions are complete.
 
 - Prior L4 recorded CLOSED with an intact STOP, no pending jobs, no loaded campaign units, and a completed owner turn.
 - The pinned IA modules import in the inherited project environment. Nine focused tests passed with four pandas deprecation warnings. The physical environment has Python 3.12.9, NumPy 2.4.4, pandas 3.1.2 and PyTorch 2.6.0+cu124 with CUDA available.
@@ -16,3 +16,5 @@
 - HAI completed in 33.12 seconds on a common 360,948-second support. Raw head and lag PCA led ALIGNED in the d=4 two-window comparison at 60 seconds with lower HOLD occupancy and unmatched alarm rates.
 - The post-reset L2 learned pilot completed in 118.13 seconds on fresh CAL/HOLD/ALT paths. HMM full emissions led every learned arm on QML and location loss. ALIGNED was 1.44 capped days slower than wall-budget TEMP at identical observed 3.52% location HOLD risk.
 - The portable public-parameter F1-like and F2-style pilot finished in 261.99 seconds. The adaptive clipped raw tail references led ALIGNED substantially on TAIL at d=2, with observed HOLD risks in both result tables.
+- The final scientific receipt was sealed at 23:40:35 UTC on 19 December. The larger L3 follow-up observed worst nuisance risks of 5.66% for STATIC sign and 98.34% for HMM Gaussian at clean CAL, with 512 paired ALT bases. The deadline callback is the sole pending job.
+- The combined verification passed 60 targeted tests. The seven warnings relate to pandas round-trip read option deprecation.

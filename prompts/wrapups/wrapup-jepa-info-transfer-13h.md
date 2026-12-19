@@ -1,4 +1,4 @@
-# JEPA information and transfer learned continuous-law results
+# JEPA information and transfer scientific completion
 
 ## Context
 
@@ -80,6 +80,15 @@ The learned L2 pilot ran in 118.13 seconds. HOLD QML was 11.7272 for HMM full em
 - `l2_learned_paired.csv` SHA-256 `a34ebedef0216bdf7324d9a284a2e879bced8d85dea64bb92038ec646abb1324`
 - `l2_learned_training.csv` SHA-256 `9726e5e3f8799c88fc3bb04ab5e2a45dc71afdf17eaa55353e85ee095e6b6fc3`
 
+The larger L3 follow-up finished in 112.36 seconds. Under clean CAL, worst nuisance risk was 5.66% for sign and 98.34% for HMM Gaussian. Their TAIL losses were 93.21 and 62.42 capped days. Under composite CAL, sign retained a 26.52-day TAIL advantage with different observed clean risks of 4.49% versus 0.00%.
+
+- `l3_followup_calibration.csv` SHA-256 `d5849af54c1d744c4904e73e68ecd9c376f09ee052ba1175de45f8c53bd49e45`
+- `l3_followup_joint.csv` SHA-256 `98566eb8b9037e26273e3730edf1adbf30259f640eae0aaae97ee2f3bfda3535`
+- `l3_followup_location.csv` SHA-256 `139838d3eca75c30d2288edef85f8bb07e3756f9250857f9fec4d6f9ddc8543d`
+- `l3_followup_paired.csv` SHA-256 `04bb04954bafbeded90566966aa9494d09b8e6dc564bf943a05d07cbe2c786bd`
+
+The combined 60 targeted tests passed. Ten scientific units recorded 1,014.50 seconds in total.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
@@ -94,4 +103,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Do not extend the learned F4 grid given the Gaussian pilot. Keep the public financial score and representation contrasts separate and retain the negative findings. The L3 follow-up uses namespace 2026121976 and 2,048 clean CAL/HOLD paths per role, 1,024 paths per nuisance stratum and role, and 512 paired ALT bases. TRAIN and VALID remain fixed.
+The scientific queue is complete. Keep the existing 2026-12-20 10:43 UTC deadline callback as the only pending job. A future study can test the signed location trade-off under a different, fixed nuisance law without changing the existing score or using evaluated paths for threshold selection.

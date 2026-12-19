@@ -137,6 +137,19 @@ With separate any-change endpoints, the HMM/raw and sign/raw hybrids each detect
 
 A single larger F3 follow-up uses evaluation namespace 2026121976 with the same TRAIN and VALID frames and the same location and any-change decision rules. Its independent cohorts include 2,048 clean paths each for CAL and HOLD, 1,024 paths per covariance stratum and role, and 512 signed ALT base pairs. This measures the sampling variability of the observed nuisance-risk and delay trade-off.
 
+| Follow-up location arm | CAL | Clean HOLD | Worst nuisance HOLD | HEAD loss (days) | TAIL loss (days) |
+|---|---|---:|---:|---:|---:|
+| HMM Gaussian | Clean | 5.13% | 98.34% | 88.86 | 62.42 |
+| HMM clipped | Clean | 4.15% | 51.86% | 103.90 | 77.89 |
+| STATIC sign | Clean | 5.96% | 5.66% | 112.87 | 93.21 |
+| HMM Gaussian | Composite | 0.00% | 5.57% | 124.98 | 122.66 |
+| HMM clipped | Composite | 0.00% | 4.98% | 123.34 | 110.54 |
+| STATIC sign | Composite | 4.49% | 4.39% | 114.61 | 96.14 |
+
+The follow-up ran in 112.36 seconds. Under clean CAL the signed TAIL loss exceeded the Gaussian HMM by 30.79 days (paired interval 28.94 to 32.63), alongside a reduction in worst covariance-nuisance risk from 98.34% to 5.66%. Under composite CAL the signed score retained a 26.52-day TAIL advantage (24.76 to 28.27), with worst nuisance risks of 4.39% for signed and 5.57% for Gaussian HMM. Clean risk under the same composite settings was 4.49% and 0.00%, respectively. The loss comparisons under composite calibration are descriptive at these differing achieved risks. With the clean-calibrated any-change endpoint, the HMM/raw and sign/raw hybrids detected rotation in 95.90% of the target windows and pure TAIL in 86.43% and 52.15%, respectively.
+
+[Follow-up location metrics](l3_followup_location.csv) · [Follow-up any-change metrics](l3_followup_joint.csv) · [Follow-up CAL thresholds](l3_followup_calibration.csv) · [Follow-up paired loss](l3_followup_paired.csv)
+
 ## L4 fixed-frame sensitivity
 
 The diagnostic uses 128 independent F3 REF windows with a frozen 31-day history and perturbs only the final raw innovation. It loads the four previous pre-QML encoders read-only, with their original TRAIN transform. Symmetric differences with step .001 in reference-whitened input units estimate per-window Jacobians in each fixed TRAIN-whitened feature frame. The report retains the singular spectrum and the response to HEAD, TAIL and diffuse shifts at J proxies .05 and .125.
@@ -207,3 +220,20 @@ Under the fixed FIT scale, ALIGNED beat SHUFFLED by 2.29–3.11 capped days over
 [Financial metrics](l5_finance_metrics.csv) · [Matched rank-two comparisons](l5_finance_comparisons.csv) · [Training diagnostics](l5_finance_training.csv)
 
 [Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)
+
+## Campaign disposition
+
+The scientific queue completed on 2026-12-19 at 23:40:35 UTC. The ten completed scientific units recorded 1,014.50 seconds of execution. This sum excludes archive acquisition, lock waits, code review and publication. Three of four read-only Claude missions delivered patches. The third mission hit API 429 and the L2 work resumed after the reported 23:20 UTC reset. The first PAMAP2 download command failed before analysis and was corrected before the sole pilot. The combined verification ran 60 targeted tests successfully. The seven warnings concern pandas deprecation of the repository's round-trip parsing argument.
+
+Scientific admissions end with these pilots. The elliptical t7 stress, a second learned-selector law and private financial panels remain deferred. The clearest next experiment is an independent location-only comparison of signed and Gaussian scores on a changed covariance law, using preset nuisance calibration and reporting both clean and nuisance HOLD risk. An eventual claim of a pretext advantage would require an aligned encoder to improve on raw and matched shuffled controls with comparable achieved risk on fresh data.
+
+| Result | Producer | Run revision |
+|---|---|---|
+| L0 HAPT | [Matched public bridge](../../experiments/pca_ia_hapt_bridge.py) | `74fc79f9175a56f6278de568102403f7c97720ed` |
+| L1 F3 selector | [Stable-frame runner](../../experiments/jepa_cond/next_l1_selector.py) | `3edecdbf6a236233cfe680174cc7881505c36121` |
+| L2 statistical controls | [Continuous-law runner](../../experiments/jepa_cond/next_l2_continuous.py) | `04bd178e77587c7c245704aaf097ed47a3b2c9a8` |
+| L2 learned forecasts | [Continuous-law runner](../../experiments/jepa_cond/next_l2_continuous.py) | `4d07f247a4c8ec8b000ee7c2a95e9d52b9d115d7` |
+| L3 pilot and follow-up | [Nuisance runner](../../experiments/jepa_cond/next_l3_nuisance.py) | `454a41541b02b048c9271144069034c4e1c6820e` and `c9f2fafa9480d355d88a8633373b23263d9a5dbf` |
+| L4 retention | [Fixed-frame diagnostic](../../experiments/jepa_cond/next_l4_retention.py) | `752c42c84b8ca1430bad90aa2d3ecd333666e076` |
+| L5 PAMAP2 and HAI | [Event transfer runner](../../experiments/pca_ia_pamap2_jepa.py) | `9c9f15f729869404062a287888c46b0b3a7d794e` and `e976b90867ca2c2f5f27253985bb670bda399d74` |
+| L5 public financial | [Matched financial runner](../../experiments/pca_ia_jepa_finance.py) | `90d437c730da81831fed33435b85192dfb1ce91f` |
