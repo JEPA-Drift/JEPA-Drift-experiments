@@ -40,6 +40,13 @@ def _is_index(value):
     return isinstance(value, (int, np.integer)) and not isinstance(value, (bool, np.bool_))
 
 
+def _advance_filter(current, loglik):
+    log_posterior = np.log(current) + loglik
+    log_posterior -= log_posterior.max(axis=-1, keepdims=True)
+    posterior = np.exp(log_posterior)
+    return (posterior / posterior.sum(axis=-1, keepdims=True)) @ TRANSITION
+
+
 def bank_for(role):
     """Map a NIGHT role to its F2 donor bank (CAL/HOLD/ALT/VOL share EVAL)."""
     if role not in ROLE_IDS:
@@ -177,10 +184,13 @@ class NightSource:
             raise ValueError('ORACLE_STATE needs F3 and states in {0, 1}')
         return _standardize(_f3_law(int(self.panel))[2][states.astype(np.int64)], scale)
 
-    def oracle_filter(self, raw, scale=None):
-        """Evaluator-only ORACLE_FILTER: exact H0 state probabilities and covariance for day t from days before t."""
+    def oracle_filter(self, raw, scale=None, *, history=None):
+        """Return the privileged day-t forecast using all past days or a stationary restart at the window's left edge."""
         if self.generator != F3:
             raise ValueError('ORACLE_FILTER exists only for F3')
+        if history is not None and (not _is_index(history) or history < 1):
+            raise ValueError('ORACLE_FILTER history must be a positive number of days')
+        history = int(history) if history is not None else None
         x = np.asarray(raw, dtype=float)
         if x.ndim != 3 or x.shape[-1] != P or min(x.shape) < 1 or not np.isfinite(x).all():
             raise ValueError('ORACLE_FILTER needs finite observed raw paths (n, days, p)')
@@ -192,12 +202,17 @@ class NightSource:
             raise FloatingPointError('nonfinite F3 log density')
         predicted = np.empty((*x.shape[:2], 2))
         current = np.tile(INITIAL, (len(x), 1))
-        for t in range(x.shape[1]):
+        days = x.shape[1]
+        uninterrupted = days if history is None else min(days, history + 1)
+        for t in range(uninterrupted):
             predicted[:, t] = current
-            log_posterior = np.log(current) + loglik[:, t]
-            log_posterior -= log_posterior.max(axis=1, keepdims=True)
-            posterior = np.exp(log_posterior)
-            current = (posterior / posterior.sum(axis=1, keepdims=True)) @ TRANSITION
+            current = _advance_filter(current, loglik[:, t])
+        if uninterrupted < days:
+            windows = days - uninterrupted
+            current = np.broadcast_to(INITIAL, (len(x), windows, 2))
+            for offset in range(1, history + 1):
+                current = _advance_filter(current, loglik[:, offset:offset + windows])
+            predicted[:, uninterrupted:] = current
         return predicted, _standardize(np.einsum('nts,sij->ntij', predicted, covariances), scale)
 
     def reference(self):

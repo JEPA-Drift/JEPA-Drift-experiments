@@ -65,6 +65,19 @@ def test_f3_filter_is_causal_and_uses_only_observed_paths():
     np.testing.assert_allclose(source.oracle_filter(x, scale)[1], full_cov / np.outer(scale, scale))
 
 
+def test_f3_limited_history_matches_stationary_restarts_for_every_day():
+    source = ns.NightSource(ns.F3, 0)
+    x = source.draw('VALID', 2, 43)
+    for history in (1, 32, np.int64(np.iinfo(np.int64).max)):
+        scores, covariances = source.oracle_filter(x, history=history)
+        for t in range(x.shape[1]):
+            expected, forecast = source.oracle_filter(x[:, max(0, t - history):t + 1])
+            np.testing.assert_allclose(scores[:, t], expected[:, -1], rtol=1e-12, atol=1e-15)
+            np.testing.assert_allclose(covariances[:, t], forecast[:, -1], rtol=1e-12, atol=1e-15)
+    with pytest.raises(ValueError):
+        source.oracle_filter(x, history=0)
+
+
 def test_f3_state_and_mean_covariances_are_spd_with_registered_moments():
     source = ns.NightSource(ns.F3, 0)
     covariances, cbar = source.state_covariances(), source.mean_covariance()
