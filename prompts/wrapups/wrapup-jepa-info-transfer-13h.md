@@ -1,4 +1,4 @@
-# JEPA information and transfer PAMAP2 results
+# JEPA information and transfer HAI bridge
 
 ## Context
 
@@ -55,6 +55,8 @@ The PAMAP2 nested archive hash is 6c2282b5b52775cd0588d450d10a315260c94fa3228b9f
 - `l5_pamap2_training.csv` SHA-256 `73b2967402a60b0fff0b74bf50de79e99f3c90f7dcc18c3ddeb4996217e393f8`
 - `l5_pamap2_fit_channels.csv` SHA-256 `f644c8362459384ada22732ce51f229767e7d97ec2038ea51d30958b63d7ef34`
 
+HAI 22.04 was fetched at publisher pin 2a814cebc9a66b06c9e5cd545e2d72e65d383737. All ten file checksums verify. The checksum manifest using basenames has SHA-256 54b315c1ba2e7924323a795010a51f17f902ed9fb11c71542880c7b7e3af8a49. Seventeen tests and pyflakes passed for the shared event-transfer runner, including the HAI scoring clock.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch. The first PAMAP2 download command passed malformed arguments and failed before analysis. The corrected command verified the nested archive and enabled the single pilot.
@@ -69,4 +71,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot after the reported quota reset. Preserve PAMAP2 native availability and common-support results with separate denominators.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot. The one quota-reset callback arrived at 23:20:30 UTC and the mission was scheduled. Run one HAI retrospective pilot and keep the PAMAP2 and HAI timing and coverage denominators separate.

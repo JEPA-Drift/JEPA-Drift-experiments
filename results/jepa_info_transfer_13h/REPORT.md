@@ -141,4 +141,10 @@ ALIGNED reduced aligned-target DEV MSE from the shuffled controls' 1.007 and .99
 
 [Event results](l5_pamap2_events.csv) · [Quiet risk and exposure](l5_pamap2_risk.csv) · [Training diagnostics](l5_pamap2_training.csv) · [FIT channel selection](l5_pamap2_fit_channels.csv)
 
+### L5 HAI 22.04 extension
+
+The ten public CC BY 4.0 HAI files were acquired directly at ETRI release pin 2a814cebc9a66b06c9e5cd545e2d72e65d383737. The SHA-256 of their ordered checksum manifest using file basenames is `54b315c1ba2e7924323a795010a51f17f902ed9fb11c71542880c7b7e3af8a49`. All 19 configured channels passed ingestion checks. The fixed run roles are train1–2 FIT, train3 DEV, train4 CAL, train5–6 HOLD and test1–4 EVAL.
+
+The HAI pilot reuses the d=4 representation comparison and the continuous IA score on a shared native support. The score starts after a five-row input history and 59 subsequent burn rows at 1 Hz. It uses 30-second two-window means and a mixture with a 120-row memory. Matching at 30, 60 and 120 seconds uses offline control-system event annotations. The files make a retrospective transfer check. Seventeen focused tests and pyflakes passed. The pilot estimates are pending.
+
 [Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)

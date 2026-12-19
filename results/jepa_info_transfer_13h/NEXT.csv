@@ -1,7 +1,7 @@
 block,state,contrast,next_gate
 L0,COMPLETE_NEGATIVE,HAPT common-score PCA vs aligned vs shuffled vs scratch,Raw controls lead the primary estimate at d=2 and fixed moments lead at d=4
 L1,COMPLETE_F3,Stable-frame MLP vs equal-supervision ridge DEV prior and predictable top-k,Defer larger F3 grids after past-top-k and FULL results
-L2,BASELINES_COMPLETE,Continuous covariance law vs EWMA HAR and misspecified HMM,Matched learned contrast on a fresh cohort after quota reset
+L2,CLAUDE_NEURAL_IN_PROGRESS,Continuous covariance law vs EWMA HAR and misspecified HMM,Matched learned contrast on a fresh cohort
 L3,COMPLETE_TRADEOFF,Location risk under scale and correlation nuisance,Signed score retains power under composite calibration at a lower clean efficiency
 L4,COMPLETE_DIAGNOSTIC,Fixed-frame sensitivity and rank retention,The equal-width raw-history anchor covers the HEAD gain
-L5,COMPLETE_PAMAP2,PAMAP2 27-axis vs reduced features and learned vs PCA scores,Reduced input improves availability and does not establish a detection advantage
+L5,COMPLETE_PAMAP2_HAI_READY,Public PAMAP2 and HAI learned vs PCA scores,HAI pilot on the native 1 Hz clock
