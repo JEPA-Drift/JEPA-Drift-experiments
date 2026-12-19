@@ -18,4 +18,24 @@ export MKL_CBWR=COMPATIBLE PYTHONHASHSEED=42
 .venv/bin/python -m experiments.pca_ia_hapt_bridge data/raw/hapt/hapt.zip /tmp/hapt-bridge --steps 300 --seed 0
 ```
 
-Pilot estimates are pending. The [status](STATUS.md) and [queue](NEXT.csv) give the current work and evidence required for each decision.
+The pilot ran in 22.72 seconds on CPU. Common EVAL exposure was 3,991.6 of 6,505.76 seconds (61.35%) across 19 recordings and nine subjects. Of 108 annotated onsets, 89 qualified at 2 seconds and all 108 qualified at 5 and 10 seconds. CAL comprised 106 quiet blocks across five subjects. HOLD comprised 87 such blocks across four subjects.
+
+Selected 5-second results for the two-window mean at the predeclared 5% CAL setting are below. Unmatched rates use scored EVAL time. The complete grid includes all comparators, both scores and three CAL settings.
+
+| Representation | d | Quiet HOLD blocks with alarm | Onsets matched | Unmatched per scored hour | Capped delay (s) |
+|---|---:|---:|---:|---:|---:|
+| ALIGNED | 2 | 2/87 | 73/108 | 354.4 | 3.28 |
+| SHUFFLED | 2 | 2/87 | 61/108 | 199.3 | 3.82 |
+| RAW_SPREAD | 2 | 0/87 | 104/108 | 263.4 | 1.89 |
+| RAW_TAIL | 2 | 2/87 | 106/108 | 318.4 | 1.76 |
+| ALIGNED | 4 | 4/87 | 63/108 | 290.4 | 3.55 |
+| SHUFFLED | 4 | 0/87 | 84/108 | 342.7 | 3.00 |
+| MOMENT | 4 | 1/87 | 73/108 | 269.7 | 3.27 |
+| RAW_TAIL | 4 | 1/87 | 97/108 | 317.5 | 2.24 |
+| RAW_FULL | 6 | 2/87 | 97/108 | 328.3 | 2.40 |
+
+ALIGNED lowered the frozen-target DEV MSE to 0.484 and 0.453 at dimensions two and four. SHUFFLED scored 0.971 and 0.956 on that same aligned DEV objective. The improvement in the pretext objective did not carry to a better event/risk frontier. At dimension two RAW_SPREAD led ALIGNED in recall, delay, quiet HOLD risk and unmatched alarms across all three ALIGNED CAL settings at 5 seconds. At dimension four MOMENT led ALIGNED on those four endpoints at the nominal 5% setting. The matched-dimension ALIGNED mixture found zero of 108 onsets at both dimensions at that setting, with 2/87 quiet HOLD blocks affected in both cases.
+
+These are observed differences on one exploratory subject split. Quiet HOLD risk uses annotation-buffered sustained activity blocks, which can share a recording or subject. Scheduled transition hits coexist with high numbers of unmatched alarms, including for the raw controls. The five-second HAPT result does not justify expanding the ALIGNED sweep. The next contrast is L1 with fixed coordinate identities and equal-supervision linear selection.
+
+[Event results](hapt_bridge_events.csv) · [Risk and exposure](hapt_bridge_risk.csv) · [Training diagnostics](hapt_bridge_training.csv) · [Status](STATUS.md) · [Queue](NEXT.csv)

@@ -1,7 +1,7 @@
 block,state,contrast,next_gate
-L0,READY_PILOT,HAPT common-score PCA vs aligned vs shuffled vs scratch,Compare risk coverage and capped loss
-L1,READY_CLAUDE,Stable-frame MLP vs equal-supervision linear and predictable top-k,Fixed checkpoint and fresh F3 cohorts
-L2,QUEUED,Continuous covariance law vs EWMA HAR and misspecified HMM,L0 or L1 pilot complete
+L0,COMPLETE_NEGATIVE,HAPT common-score PCA vs aligned vs shuffled vs scratch,Raw controls lead the primary estimate at d=2 and fixed moments lead at d=4
+L1,CLAUDE_IN_PROGRESS,Stable-frame MLP vs equal-supervision linear and predictable top-k,Fixed checkpoint and fresh F3 cohorts
+L2,READY_NEXT,Continuous covariance law vs EWMA HAR and misspecified HMM,Dispatch after the single Claude slot clears
 L3,QUEUED,Location risk under scale and correlation nuisance,Separate location and all-change endpoints
 L4,CONDITIONAL,Fixed-frame sensitivity and rank retention,Select using independent diagnostics
 L5,CONDITIONAL,PAMAP2 or F1/F2 common score,Shared exposure and evaluator ready

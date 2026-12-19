@@ -7,5 +7,5 @@
 - The prior fixed-training receipt reports success and its checkpoint files are present for read-only access. HAPT requires a new input-specific encoder.
 - The new owner resumed from the successful idle probe at 22:00:56 UTC. The probe fallback timer was disarmed.
 - The HAPT download passed the ZIP integrity check and read one recording per role. One HAPT FIT recording and one EVAL epoch gave common/native score parity at dimensions 2, 4 and 6 for the mixture and two-window mean, with 31 eligible timestamps per score.
-- The L0 patch from the first read-only Claude mission was reviewed, extended and tested. Thirteen focused tests and pyflakes passed. The HAPT pilot is ready at 300 updates per trained encoder and dimension.
-- The learned stable-frame selector brief is prepared for the second read-only mission.
+- L0 is published and complete at the pilot scale. Thirteen focused tests and pyflakes passed. The 22.72-second HAPT pilot used 300 updates per trained encoder and dimension. ALIGNED reduced its pretext error, with no case for scaling based on the 5-second event/risk comparison.
+- L1 is in its second read-only Claude mission. The F3 pilot will reuse the prior fixed training checkpoint and draw fresh CAL, HOLD and ALT cohorts.
