@@ -124,12 +124,15 @@ class Arm:
     access: str = DEPLOYABLE
     publish: bool = True
     info: dict = field(default_factory=dict)
+    scan: Callable | None = None
 
     @property
     def tag(self):
         """Return the identity used by resume signatures."""
-        return json.dumps([self.name, self.snapshot, list(self.bases), self.alias, self.access, self.info],
-                          sort_keys=True, default=str)
+        identity = [self.name, self.snapshot, list(self.bases), self.alias, self.access, self.info]
+        if self.scan is not None:
+            identity.append('CUSTOM_SCAN')
+        return json.dumps(identity, sort_keys=True, default=str)
 
 
 @dataclass(frozen=True)
@@ -557,10 +560,13 @@ def score_batch(panel, arms, batch, qml=False):
     for arm in arms:
         if arm.alias is not None:
             continue
-        wanted = tuple(dict.fromkeys(member for basis in arm.bases for member in JOINT_BANKS.get(basis, (basis,))))
         covariance = arm.forecast(batch)
-        result = score_arms(batch.innovation, {arm.name: covariance}, {b: panel.bases[b] for b in wanted},
-                            device=panel.data.device)[arm.name]
+        if arm.scan is None:
+            wanted = tuple(dict.fromkeys(member for basis in arm.bases for member in JOINT_BANKS.get(basis, (basis,))))
+            result = score_arms(batch.innovation, {arm.name: covariance}, {b: panel.bases[b] for b in wanted},
+                                device=panel.data.device)[arm.name]
+        else:
+            result = arm.scan(batch, covariance)
         scores.update({(arm.name, arm.snapshot, basis): result[basis] for basis in arm.bases})
         if qml:
             quality[arm.name, arm.snapshot] = path_qml(batch.innovation, covariance, panel.data.device)
