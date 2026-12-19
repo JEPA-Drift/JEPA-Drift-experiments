@@ -64,4 +64,12 @@ The pilot does not justify scaling the MLP grid on this F3 law. Its guarded gain
 
 [Metrics](l1_metrics.csv) · [Paired contrasts](l1_paired.csv) · [DEV recipes](l1_dev_selection.csv) · [Mask and alarm diagnostics](l1_diagnostics.csv) · [Privileged oracle](l1_oracles.csv)
 
+## L2 continuous covariance
+
+The third Claude mission returned API 429 at 22:50:42 UTC and no usable L2 patch. The CLI reports a quota reset at 23:20 UTC. The campaign deadline remains 10:43 UTC.
+
+The independent local baseline pilot defines one 20-axis law with two stationary continuous AR(1) drivers at persistence .98 and .72. Bounded group log-volatilities and a lagged rotation act through fixed orthogonal loadings with a covariance ridge of 0.0001. The first pilot uses Gaussian innovations. An elliptical t7 option preserves unit innovation covariance and uses the same Gaussian draw before radial scaling. The pilot separates TRAIN, DEV, REF, CAL, HOLD and ALT. Its location strength is a Gaussian reference proxy in the TRAIN frame.
+
+The pilot compares STATIC, grouped and shrinkage full EWMA, grouped HAR-like 1/5/22-day predictors and a TRAIN-fit two-state HMM with full emissions. All five forecasts use the same target-specific location, scale and correlation scores after a 32-day burn on the 375-day clock. One clean CAL threshold per score separates HOLD risk from the paired location, scale and rotation alternatives. All target changes start on day 126. Paired loss uses 64 bases per target and the strongest dynamic reference by DEV QML. The causal implementation passed six focused tests and pyflakes. Neural forecasts remain pending.
+
 [Status](STATUS.md) · [Queue](NEXT.csv)
