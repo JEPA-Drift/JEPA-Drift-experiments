@@ -165,7 +165,10 @@ def publish(run_dir, output, *, block=BLOCK, design=A_TABLES, dimension=8):
             held = ['null_incidence', 'hold_qml', 'n_cal', 'n_hold']
             matched = rows.loc[rows['scenario'].eq('HOLD'), [*keys, *held]]
             rows = rows.drop(columns=held).merge(matched, on=keys, validate='many_to_one')
-            rows = rows.assign(dimension=dimension, covariance_dimension=20,
+            if dimension is not None:
+                width = rows['basis'].map(dimension) if isinstance(dimension, dict) else dimension
+                rows = rows.assign(dimension=width)
+            rows = rows.assign(covariance_dimension=20,
                                batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
         rows = rows.drop(columns=['final_status'], errors='ignore').assign(campaign='JEPA_NEXT_20261219-130414',
                                                                           scientific_label='EXPLORATORY_NOT_CONFIRMATORY')

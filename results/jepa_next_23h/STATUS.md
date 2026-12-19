@@ -40,4 +40,6 @@ Anchoring the forecast determinant on fresh F3 variance targets improves grouped
 
 Deployment VALID selects 0.50 dynamic weight for all four candidates under faster switching and 0.25 under weaker contrast. The full-emission HMM gains against its frozen counterpart on every support. Under weaker contrast it has no supported gain against grouped EWMA. [Normal deployment retuning](F3_RETUNE.md)
 
-P0 evaluates the common two-emission gate on standard F3 and on weak F3 with its own CAL cohort. The standard ALIGNED-versus-TEMP pre-QML loss intervals include zero, and the full HMM leads ALIGNED on all three standard supports. The P1 current-innovation and selection blocks follow. The IA branch was absent at the P0 checkpoint. [P0 gate pilot](P0_CODEBOOK.md)
+P0 evaluates the common two-emission gate on standard F3 and on weak F3 with its own CAL cohort. The standard ALIGNED-versus-TEMP pre-QML loss intervals include zero, and the full HMM leads ALIGNED on all three standard supports. The IA branch was absent at the P0 checkpoint. [P0 gate pilot](P0_CODEBOOK.md)
+
+With the same rank-eight STATIC PCA coordinates, adaptive selection improves strong TAIL by 6.11 capped days and trades that gain against higher loss on diffuse and random residual shifts. FULL leads both banks with their common guards on all five alternatives. The separate current-innovation representation pilot has been launched. [P1 selection](P1_SELECTOR.md)
