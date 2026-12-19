@@ -211,9 +211,9 @@ def intensity_measure(generator):
 class Panel:
     """Shared CommonFit, VALID sample, TRAIN bases and fixed evaluation draws of one generator panel."""
 
-    def __init__(self, source, raw_train, raw_valid, device, *, historical=True, fallback_geometry=False):
+    def __init__(self, source, raw_train, raw_valid, device, *, historical=True, fallback_geometry=False, common=None):
         raw = np.asarray(raw_train, dtype=np.float64)
-        common = fit_common(raw, source.generator)
+        common = fit_common(raw, source.generator) if common is None else common
         factor = None
         if historical:
             try:

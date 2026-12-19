@@ -145,7 +145,7 @@ A_TABLES = {'METRICS': ('A1_A2', 75), 'ORACLES': ('A1_A2_DIAGNOSTICS', 30),
             'PAIRED': ('A1_A2_PAIRED', 252), 'TRAINING': ('A1_A2_TRAINING', 6)}
 
 
-def publish(run_dir, output, *, block=BLOCK, design=A_TABLES):
+def publish(run_dir, output, *, block=BLOCK, design=A_TABLES, dimension=8):
     """Export completed state diagnostics separately from deployable monitor rows."""
     elapsed = dict(token.split('=', 1) for token in (run_dir / 'eval.time').read_text().split())
     for source, (name, count) in design.items():
@@ -157,7 +157,8 @@ def publish(run_dir, output, *, block=BLOCK, design=A_TABLES):
             held = ['null_incidence', 'hold_qml', 'n_cal', 'n_hold']
             matched = rows.loc[rows['scenario'].eq('HOLD'), [*keys, *held]]
             rows = rows.drop(columns=held).merge(matched, on=keys, validate='many_to_one')
-            rows = rows.assign(dimension=8, covariance_dimension=20, batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
+            rows = rows.assign(dimension=dimension, covariance_dimension=20,
+                               batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
         rows = rows.drop(columns=['final_status'], errors='ignore').assign(campaign='JEPA_NEXT_20261219-130414',
                                                                           scientific_label='EXPLORATORY_NOT_CONFIRMATORY')
         output.mkdir(parents=True, exist_ok=True)
