@@ -14,6 +14,8 @@ BLOCK, HMM, EVAL_NAMESPACE = 'A4_HMM', 'TRAIN_GROUPED_HMM', 2026121924
 MATCHED_BLOCK, MATCHED_NAMESPACE = 'A4_HMM_MATCHED', 2026121925
 TABLES = {'METRICS': ('A4', 90), 'ORACLES': ('A4_DIAGNOSTICS', 30),
           'PAIRED': ('A4_PAIRED', 168), 'HMM_FIT': ('A4_FIT', 6)}
+MATCHED_TABLES = {'METRICS': ('A4_MATCHED', 90), 'ORACLES': ('A4_MATCHED_DIAGNOSTICS', 15),
+                  'PAIRED': ('A4_MATCHED_PAIRED', 168), 'HMM_FIT': ('A4_MATCHED_FIT', 3)}
 
 
 def run(panel_id, device, store, fixed_run=None):
@@ -68,9 +70,11 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--fixed-run', type=Path)
     parser.add_argument('--publish-run', type=Path)
+    parser.add_argument('--matched-publication', action='store_true')
     args = parser.parse_args(argv)
     if args.publish_run is not None:
-        publish(args.publish_run, args.output, block=BLOCK, design=TABLES)
+        block, tables = (MATCHED_BLOCK, MATCHED_TABLES) if args.matched_publication else (BLOCK, TABLES)
+        publish(args.publish_run, args.output, block=block, design=tables)
         return
     if args.root is None:
         parser.error('evaluation requires --root')
