@@ -26,6 +26,8 @@ P0 receipt `78629560-cf54-4753-ba30-f638fcb434e8` exited successfully after 175.
 | P1_DEV_PROJECTION_PROXY.csv | `127df90cf2a02bd4131083ca6a2ee8cf3d7f2236eaf531cbe28412116eda27cc` |
 | P2_TARGET_CHANNELS.csv | `9cea42c29df8c77d3eec5282b391319323c11af4901e58478c201d1c42265a23` |
 | P2_TARGET_CHANNELS_PAIRED.csv | `20d811f55df4ce4dd25d94c99b9748da7a97271674e67783ed71a86e99cfc589` |
+| P2_TARGET_CHANNELS_REPLICATION.csv | `f1fd5d4e05648f09e3a0f197f77d13dae2601bbb69a6d93686411b3bebc85431` |
+| P2_TARGET_CHANNELS_REPLICATION_PAIRED.csv | `bfab10564f3f9ef8fde3e55524000691775d32b5084cef96547e232095ebec79` |
 
 P1 selector receipt `cb9e80bb-e8b3-409d-bf1b-44939dfbe1e7` exited successfully after 102.27 seconds. On the strong TAIL shift the predictable rank-eight selector improves loss by 6.11 days standalone and 2.08 days with identical guards. FULL leads both three-channel banks on all five alternatives. [P1 selector report](../../results/jepa_next_23h/P1_SELECTOR.md)
 
@@ -35,18 +37,20 @@ P1 DEV projection receipt `e9a90f00-84c6-43b7-85ec-0b5b687d1988` exited successf
 
 P2 receipt `87af4c35-b235-490d-bf63-7026de2f501b` exited successfully after 26.70 seconds. The hybrid bank improves the three translations against STATIC and the two scale shifts against the all-HMM bank. Its location component alone alarms on 95.31% of correlation reflections. Each CAL bank maximum matches its three normalized components exactly. [P2 report](../../results/jepa_next_23h/P2_TARGET_CHANNELS.md)
 
+The independent P2 panel-1 receipt `8ef0a737-7ae2-43fb-8faa-d0df00567985` exited successfully after 85.78 seconds. The directions of all six hybrid-versus-STATIC translation contrasts and all four hybrid-versus-HMM scale contrasts agree across the two panels. The second-panel location-only HMM alarms on 96.48% of correlation-reflection trajectories. [P2 replication report](../../results/jepa_next_23h/P2_TARGET_CHANNELS_REPLICATION.md)
+
 ## Errors and Dead Ends
 
 The initial source staging listed a nonexistent package initializer. Staging was corrected before the unit was submitted. P0 completed on its first scientific run.
 
 ## Current State
 
-The owner transfer and callback probe succeeded. The private state and receipts remain under `logs/jepa_next_23h/`. The campaign timer retains its original calendar target. P0, the three P1 pilots and the first P2 panel have finished.
+The owner transfer and callback probe succeeded. P0, the three P1 pilots and both P2 panels have finished. Admissions stopped at 2026-12-19 18:55:03 UTC. STOP is present and the campaign timer is disarmed. The original 2026-12-20 12:04:14 UTC deadline and historical ownership transfer remain in the private state under `logs/jepa_next_23h/`. The campaign consumed 39 successful receipts, including 31 science jobs, six review missions and two probes. The 40 timed scientific phases total 8,025.44 seconds outside the shared lock. Across the six reviews, the CLI reports a nominal model-price estimate of USD 7.758510 and 2,118.014 seconds.
 
 ## Vigilance Points
 
-Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and TEMP pre-QML. The loss contrast at those operating points is descriptive. P1 REF scores cover common-direction shifts. The randomized-direction contrast is used for detection. No IA adapter branch was visible at the P1 checkpoint.
+Weak F3 has a 1.76 percentage point achieved FPR difference between ALIGNED and TEMP pre-QML. The loss contrast at those operating points is descriptive. P1 REF scores cover common-direction shifts. The randomized-direction contrast is used for detection. Both P2 panels use standard F3 dynamics. No IA adapter branch was visible at the final checkpoint.
 
 ## Recommendations
 
-Check the same joint calibration and nuisance alarm rates on the second F3 panel at NIGHT size. Keep the STATIC covariance and conditional location channels distinct until the joint maximum.
+Use the jointly calibrated hybrid as the simple comparator for transfer. Keep the covariance-only nuisance exposure explicit for a location-only deployment. The non-HMM extension, neural selector and real-data transfer remain deferred.

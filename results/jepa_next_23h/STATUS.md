@@ -1,8 +1,8 @@
 # JEPA-NEXT L4 status
 
-`RUNNING` since 2026-12-19 18:14:08 UTC · `EXPLORATORY_NOT_CONFIRMATORY`
+`CLOSED` · admissions stopped 2026-12-19 18:55:03 UTC · `EXPLORATORY_NOT_CONFIRMATORY`
 
-The campaign resumed after the user-directed pause. The owner transfer preserved all earlier receipts and verified the new callback probe. The deadline timer remains armed for 2026-12-20 12:04:14 UTC. [Campaign report](REPORT.md)
+The campaign resumed after the user-directed pause and consumed 39 successful receipts in total. The STOP marker is present, campaign units are inactive and the deadline timer is disarmed. The recorded deadline remains 2026-12-20 12:04:14 UTC. [Campaign report](REPORT.md)
 
 The campaign worktree starts at the NIGHT base in [SESSION.json](SESSION.json). The shared Python 3.12.9 environment imports the NIGHT evaluator and PyTorch detects the NVIDIA L4.
 
@@ -48,4 +48,14 @@ In the current-innovation pilot, ALIGNED rank eight leads TEMP on HEAD and rando
 
 DEV supervision improves the ALIGNED projection on HEAD relative to normal-only fitting. The equal-supervision linear prior leads supervised ALIGNED on both TAIL intensities and diffuse. Raw FULL leads on all five alternatives. P2 tests a common alarm budget for mean, scale and correlation targets. [P1 DEV projection](P1_DEV_PROJECTION.md)
 
-The P2 hybrid improves the three translations against the STATIC bank and both scale changes against the all-HMM bank. Its location component remains sensitive to covariance changes when run alone. A second F3 panel is the follow-up. [P2 target channels](P2_TARGET_CHANNELS.md)
+The P2 hybrid reproduces its translation gains against the STATIC bank and scale gains against the all-HMM bank on a fresh panel at NIGHT size. When the declared target is location, covariance reflection remains a nuisance that frequently triggers the location-only rule on both panels. The public IA branch was absent at the final checkpoint. P3 and real transfer are deferred. [P2 target channels](P2_TARGET_CHANNELS.md) · [Second panel](P2_TARGET_CHANNELS_REPLICATION.md)
+
+The local campaign state and stop marker can be inspected from the L4 checkout.
+
+```bash
+export XDG_RUNTIME_DIR=/run/user/$(id -u)
+export DBUS_SESSION_BUS_ADDRESS=unix:path=$XDG_RUNTIME_DIR/bus
+systemctl --user list-units --all 'jepa-next-l4-20261219-130414-*' --no-pager
+jq '{status,deadline_utc,pending_jobs,close}' logs/jepa_next_23h/state.json
+test -f logs/jepa_next_23h/STOP
+```
