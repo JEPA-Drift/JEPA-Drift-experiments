@@ -1,4 +1,4 @@
-# JEPA information and transfer L4 retention results
+# JEPA information and transfer L5 PAMAP2 bridge
 
 ## Context
 
@@ -46,6 +46,8 @@ On 128 independent REF windows the 3.90-second L4 diagnostic gave strong rank-ei
 - `l4_jacobian_spectrum.csv` SHA-256 `f02a03b8a9355f7ecf13bed4be81d67003498f1b6d6d08467a7a052340e1b131`
 - `l4_retention.csv` SHA-256 `2b1c7b1cf49bbcba7fb44ce09fb451ddac32cc73e3ea490dd5f1078bc22f6741`
 
+Sixteen focused public transfer tests and pyflakes passed. The PAMAP2 bridge supports nine and 27 input axes with the same d=4 output on common scored timestamps. The revised public IA evaluator, its direct dependency and tests are byte-identical to their source at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5.
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
@@ -60,4 +62,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Extend the real-data bridge to PAMAP2 with the revised IA common availability evaluator pinned at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5.
+Acquire public PAMAP2 Protocol directly and run the short common-support pilot. Use HMM full emissions as the dynamic reference for the learned continuous-law pilot after the reported quota reset.

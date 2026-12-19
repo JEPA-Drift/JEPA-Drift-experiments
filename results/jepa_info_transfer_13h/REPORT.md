@@ -127,4 +127,12 @@ The rank-eight ALIGNED anchor increased the HEAD proxy to 0.12199, close to the 
 
 [Sensitivity and retention](l4_retention.csv) · [Jacobian spectrum](l4_jacobian_spectrum.csv)
 
-[Status](STATUS.md) · [Queue](NEXT.csv)
+## L5 PAMAP2 transfer
+
+The pilot uses the revised IA public evaluator and coverage adapter from beac51922d7d1fd5aa4572646e6ef07edb8a1dd5. Public PAMAP2 Protocol recordings use the UCI CC BY 4.0 release by Attila Reiss. The pinned subject roles are unchanged. The two input policies use complete 27-axis bins and a FIT-selected nine-axis subset with at least 80% of samples available per axis within each causal bin.
+
+The HAPT training recipe is reused at a common output dimension of four, with a predeclared 200 updates per trained arm, plus native full-width references. Within either input policy ALIGNED, SHUFFLED and MOMENT share initialization, schedule, architecture and target width. Cross-policy model capacity varies with the input width. The revised IA continuous mixture and causal two-window mean use common exposure and separately calibrated strict CAL cutoffs. The event evaluator charges censored annotations the entire delay horizon. Native exposure is reported separately for each input policy. The report retains quiet block occupancy, emitted alarms, matched and annotated counts, and full and supported time.
+
+Sixteen targeted tests and pyflakes passed. The direct archive acquisition and pilot are pending.
+
+[Revised IA evaluator guide](../pca_ia_risk_next_13h/TRANSFER_JEPA.md) · [Status](STATUS.md) · [Queue](NEXT.csv)

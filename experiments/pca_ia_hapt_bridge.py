@@ -18,13 +18,11 @@ from experiments.pca_ia_recordings import iter_hapt
 from jepadrift.pipelines import save_fair_csv
 
 
-P = 6
 DIMENSIONS = (2, 4)
 BURN = 2 * WINDOW - 1
 LAG = 5
 LEAD = 5
 HIDDEN = 64
-TARGET_DIM = 2 * P
 BATCH = 256
 LR = 1e-3
 STEPS = 300
@@ -98,8 +96,8 @@ def _linear(in_features, out_features, rng):
     return layer
 
 
-def _network(out, rng):
-    return nn.Sequential(nn.Flatten(), _linear(LAG * P, HIDDEN, rng), nn.GELU(), _linear(HIDDEN, out, rng))
+def _network(channels, out, rng):
+    return nn.Sequential(nn.Flatten(), _linear(LAG * channels, HIDDEN, rng), nn.GELU(), _linear(HIDDEN, out, rng))
 
 
 def _embed(net, windows):
@@ -130,9 +128,13 @@ def _moments(windows):
     return np.concatenate([windows.mean(axis=1), (windows ** 2).mean(axis=1)], axis=1)
 
 
-def build_representations(fit, dev, frame, steps=STEPS, seed=SEED):
+def build_representations(fit, dev, frame, steps=STEPS, seed=SEED, *, dimensions=DIMENSIONS, dataset="HAPT"):
     """Fit rank-d causal maps and matched future-window prediction controls on FIT only."""
     location, scale, basis = frame
+    channels = len(location)
+    target_dim = 2 * channels
+    if not dimensions or not all(0 < d < channels for d in dimensions):
+        raise ValueError("learned dimensions must be positive and smaller than the input dimension")
 
     def windows(units):
         found = (lag_windows((v - location) / scale) for u in units for _, v in u.segments)
@@ -140,17 +142,17 @@ def build_representations(fit, dev, frame, steps=STEPS, seed=SEED):
 
     fit_windows = windows(fit)
     every = np.concatenate(fit_windows)
-    lag_mean, lag_white = _whiten(every.reshape(len(every), -1), max(DIMENSIONS))
+    lag_mean, lag_white = _whiten(every.reshape(len(every), -1), max(dimensions))
     random = np.random.default_rng(np.random.SeedSequence([seed, 2]))
-    rotation, _ = np.linalg.qr(random.standard_normal((P, P)))
-    reps = {("RAW_FULL", P): lambda w: w[:, -1] @ basis}
-    for d in DIMENSIONS:
-        for name, axes in (("RAW_HEAD", np.arange(d)), ("RAW_SPREAD", np.linspace(0, P - 1, d, dtype=int)),
-                           ("RAW_TAIL", np.arange(P - d, P))):
+    rotation, _ = np.linalg.qr(random.standard_normal((channels, channels)))
+    reps = {("RAW_FULL", channels): lambda w: w[:, -1] @ basis}
+    for d in dimensions:
+        for name, axes in (("RAW_HEAD", np.arange(d)), ("RAW_SPREAD", np.linspace(0, channels - 1, d, dtype=int)),
+                           ("RAW_TAIL", np.arange(channels - d, channels))):
             reps[name, d] = lambda w, b=basis[:, axes]: w[:, -1] @ b
         reps["RAW_RANDOM", d] = lambda w, b=basis @ rotation[:, :d]: w[:, -1] @ b
         reps["LAG_PCA", d] = lambda w, b=lag_white[:, :d]: (w.reshape(len(w), -1) - lag_mean) @ b
-    target = _network(TARGET_DIM, torch.Generator().manual_seed(seed)).requires_grad_(False)
+    target = _network(channels, target_dim, torch.Generator().manual_seed(seed)).requires_grad_(False)
     context, future = _pairs(fit_windows)
     dev_context, dev_future = _pairs(windows(dev))
     goal, dev_goal = _standard_targets(_embed(target, future), _embed(target, dev_future))
@@ -159,10 +161,10 @@ def build_representations(fit, dev, frame, steps=STEPS, seed=SEED):
     shuffled = goal[shuffle_rng.permutation(len(goal))]
     x = torch.as_tensor(context, dtype=torch.float32)
     rows = []
-    for d in DIMENSIONS:
+    for d in dimensions:
         rng = torch.Generator().manual_seed(seed * 100 + d)
-        start = nn.ModuleDict({"encoder": _network(d, rng), "predictor": nn.Sequential(
-            _linear(d, HIDDEN, rng), nn.GELU(), _linear(HIDDEN, TARGET_DIM, rng))})
+        start = nn.ModuleDict({"encoder": _network(channels, d, rng), "predictor": nn.Sequential(
+            _linear(d, HIDDEN, rng), nn.GELU(), _linear(HIDDEN, target_dim, rng))})
         batch_rng = np.random.default_rng(np.random.SeedSequence([seed, d, 3]))
         batches = torch.as_tensor(batch_rng.integers(0, len(context), (steps, BATCH)))
         models = {"SCRATCH": start}
@@ -180,8 +182,8 @@ def build_representations(fit, dev, frame, steps=STEPS, seed=SEED):
             mean, white = _whiten(_embed(net, every), d)
             reps[arm, d] = lambda w, net=net, mean=mean, white=white: (_embed(net, w) - mean) @ white
             rows.append(dict(
-                dataset="HAPT", representation=arm, dimension=d, steps=0 if arm == "SCRATCH" else steps, seed=seed,
-                batch=BATCH, lr=LR, lag_bins=LAG, lead_bins=LEAD, hidden=HIDDEN, target_dim=TARGET_DIM,
+                dataset=dataset, representation=arm, dimension=d, steps=0 if arm == "SCRATCH" else steps, seed=seed,
+                batch=BATCH, lr=LR, lag_bins=LAG, lead_bins=LEAD, hidden=HIDDEN, target_dim=target_dim,
                 target="SIGNED_AND_ENERGY_MEANS" if arm == "MOMENT" else TARGET,
                 fit_windows=len(every), fit_pairs=len(context), dev_pairs=len(dev_context),
                 dev_target_mse=_mse(model, dev_context, dev_moments if arm == "MOMENT" else dev_goal),

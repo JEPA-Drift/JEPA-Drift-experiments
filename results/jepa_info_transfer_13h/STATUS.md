@@ -12,4 +12,4 @@
 - The L2 Claude mission hit its five-hour limit (API 429). The CLI reports reset at 2026-12-19 23:20 UTC. The 41.89-second Gaussian baseline pilot completed. HMM full emissions led on QML and scale detection. Location comparisons have achieved HOLD risks below the nominal setting.
 - The new-panel L3 pilot completed in 17.89 seconds. Under clean CAL the sign arm reduced worst covariance-nuisance risk to 6.25% versus HMM Gaussian at 97.66%, with a 33.19-day loss increase on pure TAIL. Composite CAL nearly exhausted Gaussian location power.
 - L4 completed in 3.90 seconds on 128 independent REF windows. The ALIGNED anchor recovered the raw HEAD response and remained weak on TAIL, closely matching the equal-width raw-history control.
-- The revised IA PAMAP2 common-support evaluator is available at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5.
+- The PAMAP2 runner extends the HAPT training comparison using the revised IA common-support evaluator at beac51922d7d1fd5aa4572646e6ef07edb8a1dd5. Sixteen targeted tests and pyflakes passed.
