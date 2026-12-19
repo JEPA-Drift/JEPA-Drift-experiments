@@ -97,6 +97,22 @@ The new F3 pilot uses a different panel and seed namespace from the preceding ca
 
 The references are Gaussian location scores using STATIC and the full-emission HMM. One bounded score clips HMM-standardized directional innovations; one uses signs in the fixed TRAIN directions. Both scan two directions of the same eight-coordinate bank. The 375-day clock starts scoring after day 32 and measures capped delay over 125 days from injection on day 126. Signed HEAD and TAIL paths use paired ALT bases, including a combined TAIL and rotation case. The HMM and signed location scores also feed distinct all-change banks with common raw scale and correlation anchors. The all-change banks use clean CAL and report covariance alerts as detections.
 
-The pilot uses 256 clean and 128 per nuisance CAL/HOLD paths, 128 normal VALID backgrounds and 64 ALT bases. Seven focused tests and pyflakes passed. The pilot estimates are pending.
+The pilot used 256 clean and 128 per nuisance CAL/HOLD paths, 128 normal VALID backgrounds and 64 ALT bases. Seven focused tests and pyflakes passed. The pilot ran in 17.89 seconds.
+
+| Location arm | CAL | Clean HOLD | Worst nuisance HOLD | HEAD loss (days) | TAIL loss (days) | TAIL + rotation loss (days) |
+|---|---|---:|---:|---:|---:|---:|
+| STATIC Gaussian | Clean | 5.47% | 90.63% | 115.72 | 96.14 | 87.68 |
+| HMM Gaussian | Clean | 3.52% | 97.66% | 77.52 | 65.90 | 73.93 |
+| HMM clipped | Clean | 6.64% | 56.25% | 99.54 | 80.92 | 106.91 |
+| STATIC sign | Clean | 3.91% | 6.25% | 107.58 | 99.09 | 118.68 |
+| HMM Gaussian | Composite | 0.00% | 1.56% | 125.00 | 124.44 | 125.00 |
+| HMM clipped | Composite | 0.00% | 3.13% | 123.27 | 115.69 | 124.71 |
+| STATIC sign | Composite | 1.95% | 2.34% | 114.25 | 105.48 | 121.96 |
+
+With clean CAL, HMM Gaussian and STATIC sign had similar clean HOLD risks. HMM Gaussian was faster on pure HEAD and TAIL by 30.05 and 33.19 capped days. The sign score held worst nuisance risk to 6.25%, versus 97.66% for HMM Gaussian. With composite CAL, Gaussian nuisance risk fell to 1.56%, at a cost of 47.48 and 58.54 capped days for HEAD and TAIL relative to its clean calibration. The sign score retained an 18.95-day TAIL advantage over Gaussian with composite CAL, at different achieved risks. Clipping alone reduced worst nuisance risk to 56.25% under clean CAL, leaving substantial covariance sensitivity.
+
+With separate any-change endpoints, the HMM/raw and sign/raw hybrids each detected 95.31% of reflection cases and 99.22% of rotation cases in the target window. Their shared raw covariance anchors let both detect those interventions. The HMM hybrid detected 75.00% of HEAD and 85.16% of TAIL translations, versus 22.66% and 45.31% for the sign hybrid. The location-only and any-change estimands are separate.
+
+[Location and nuisance metrics](l3_location.csv) · [Any-change metrics](l3_joint.csv) · [CAL thresholds](l3_calibration.csv) · [Paired loss](l3_paired.csv)
 
 [Status](STATUS.md) · [Queue](NEXT.csv)

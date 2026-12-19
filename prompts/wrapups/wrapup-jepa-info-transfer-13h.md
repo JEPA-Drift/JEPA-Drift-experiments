@@ -1,4 +1,4 @@
-# JEPA information and transfer L3 runner
+# JEPA information and transfer L3 results
 
 ## Context
 
@@ -32,6 +32,13 @@ The L2 Gaussian statistical baseline ran in 41.89 seconds. HMM full emissions le
 
 Seven focused L3 and predecessor tests and pyflakes passed. They cover causal prefixes, signed pairing under nuisance interventions, sign invariance to positive rescaling and the location-only composite CAL rule.
 
+The L3 pilot ran in 17.89 seconds. On clean CAL the HMM Gaussian and STATIC sign location scores reached 3.52% and 3.91% clean HOLD risk, with 97.66% and 6.25% worst nuisance risk. Their pure TAIL losses were 65.90 and 99.09 capped days. Composite CAL raised HMM TAIL loss to 124.44 days.
+
+- `l3_calibration.csv` SHA-256 `55594908781cf1832052f5affbc34fafe32868feb369f7bc59b9ef1ad1b701d7`
+- `l3_joint.csv` SHA-256 `1eeed1e70285aacb525185e9edf7d2bd7f1f48b44efd2fb60d035a26f1f058df`
+- `l3_location.csv` SHA-256 `31d93f752883e5ef8b472981e2bf391f4f8182af0f101c77a59dd5760726b6ab`
+- `l3_paired.csv` SHA-256 `257c4f6013f4510bdf916b34b3ca0dcbd68a8a34265a11e236650e272f93e16d`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
@@ -46,4 +53,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Use HMM full emissions as the declared dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run nuisance-selective location on the new F3 panel while the learned implementation is pending.
+Use HMM full emissions as the dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run a fixed-frame REF diagnostic while that implementation is pending. Preserve the nuisance robustness and delay trade-off of signed scores.
