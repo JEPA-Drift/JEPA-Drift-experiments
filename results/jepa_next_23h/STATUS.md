@@ -29,3 +29,5 @@ Replacing grouped HMM emissions with full TRAIN covariance matrices while preser
 Independent marginal scaling lowers capped loss of the guarded PCA bank in all eight F3 comparisons with its raw form. FULL still leads both banks on every support for both forecasts. [PCA bank scale control](C3_BANK_Q95.md)
 
 In the separate F3 variance task, STATIC leads the learned HMM on both up and down shifts at comparable observed risk. Grouped EWMA has the lowest recall of the tested forecasts for both changes. [Variance targets](E_VARIANCE.md)
+
+With standard F3 training held fixed, the full-emission HMM retains a detection lead over aligned and shuffled forecasts under faster switching. The weaker-contrast law reverses its lead on TAIL and raises its HOLD QML above STATIC. [Frozen F3 transfer](F3_TRANSFER.md)

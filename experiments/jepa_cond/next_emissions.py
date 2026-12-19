@@ -50,6 +50,20 @@ def full_emission_forecast(grouped, states):
     return forecast
 
 
+def full_emission_arm(panel, grouped, fitted):
+    """Keep the grouped HMM transitions and fit its full-covariance forecast arm on TRAIN."""
+    started = perf_counter()
+    common = panel.data.common
+    states = full_emission_covariances(common.residual(panel.data.raw), fitted)
+    forecast = full_emission_forecast(fitted, states)
+    elapsed = perf_counter() - started
+    valid = common.residual(panel.valid)
+    info = dict(grouped.info, head='FULL_GAUSSIAN_EMISSIONS', valid_qml=valid_qml(valid, forecast(valid)),
+                emission_prior_weight=states.shape[-1], emission_fit_seconds=elapsed,
+                fit_wall_seconds=grouped.info['fit_wall_seconds'] + elapsed)
+    return night.Arm(FULL_HMM, night.NONE, (night.SPREAD8,), lambda batch: forecast(batch.innovation), info=info)
+
+
 def run(axes, device, store):
     """Isolate emission covariance restrictions while holding the grouped HMM's transitions fixed."""
     night._configure(device)
@@ -62,16 +76,7 @@ def run(axes, device, store):
     ewma, = night.tuned_arms(panel, (GROUPED,))
     grouped, fitted = hmm_arm(panel)
     known, _ = night.oracle_arms(panel)
-    started = perf_counter()
-    common = panel.data.common
-    states = full_emission_covariances(common.residual(panel.data.raw), fitted)
-    forecast = full_emission_forecast(fitted, states)
-    elapsed = perf_counter() - started
-    valid = common.residual(panel.valid)
-    info = dict(grouped.info, head='FULL_GAUSSIAN_EMISSIONS', valid_qml=valid_qml(valid, forecast(valid)),
-                emission_prior_weight=states.shape[-1], emission_fit_seconds=elapsed,
-                fit_wall_seconds=grouped.info['fit_wall_seconds'] + elapsed)
-    full = night.Arm(FULL_HMM, night.NONE, (night.SPREAD8,), lambda batch: forecast(batch.innovation), info=info)
+    full = full_emission_arm(panel, grouped, fitted)
     arms = [static, *(_warmup(panel, arm) for arm in (ewma, grouped, full, known))]
     contrasts = ((FULL_HMM, HMM), (FULL_HMM, GROUPED), (HMM, GROUPED), (night.ORACLE_FILTER, FULL_HMM))
     pairs = night.resolve_pairs(arms, [(a, night.SPREAD8, b, night.SPREAD8) for a, b in contrasts])

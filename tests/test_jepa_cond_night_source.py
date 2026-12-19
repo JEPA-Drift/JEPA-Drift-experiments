@@ -59,6 +59,25 @@ def test_f3_rotation_preserves_state_draws_and_spectra_and_updates_the_filter():
     np.testing.assert_allclose(rotated.j_proxy(rotated.delta(.125, 'TAIL')), .125)
 
 
+def test_f3_transfer_profiles_change_only_the_prescribed_parameters():
+    standard = ns.NightSource(ns.F3, 0)
+    fast = ns.NightSource(ns.F3, 0, f3_profile='fast')
+    weak = ns.NightSource(ns.F3, 0, f3_profile='weak')
+    for source in (fast, weak):
+        np.testing.assert_allclose(source.mean_covariance(), standard.mean_covariance())
+    states = standard.state_covariances()
+    np.testing.assert_allclose(fast.state_covariances(), states)
+    weak_difference = weak.state_covariances()[1] - weak.state_covariances()[0]
+    np.testing.assert_allclose(weak_difference, .4 * (states[1] - states[0]))
+    x, fast_states = fast.draw_with_states('HOLD', 4, 200)
+    _, standard_states = standard.draw_with_states('HOLD', 4, 200)
+    assert np.count_nonzero(np.diff(fast_states)) > np.count_nonzero(np.diff(standard_states))
+    logs = [_logpdf(x[0, 0], covariance) for covariance in states]
+    posterior = np.exp(logs - np.logaddexp(*logs))
+    probability, _ = fast.oracle_filter(x)
+    np.testing.assert_allclose(probability[0, 1], posterior @ np.array([[.8, .2], [.2, .8]]))
+
+
 def test_f3_filter_is_causal_and_uses_only_observed_paths():
     source = ns.NightSource(ns.F3, 1)
     eigenvalues, axes = np.linalg.eigh(source.mean_covariance())
