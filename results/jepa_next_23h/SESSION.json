@@ -1,0 +1,11 @@
+{
+  "campaign_id": "JEPA_NEXT_20261219-130414",
+  "created_utc": "2026-12-19T13:04:14+00:00",
+  "deadline_utc": "2026-12-20T12:04:14+00:00",
+  "source_repo": "JEPA-Drift/JEPA-Drift-experiments",
+  "base_commit": "c353c2955995efded7272e8c9140a3867d55a10a",
+  "l4_branch": "explore/jepa-next-20261219-130414-l4",
+  "ia_branch": "explore/pca-real-20261219-130414-ia",
+  "mode": "EXPLORATORY_NOT_CONFIRMATORY",
+  "paid_overage_authorized": false
+}
