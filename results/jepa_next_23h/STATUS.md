@@ -23,3 +23,5 @@ The F3 sensitivity check preserves the spectral head's advantage over the histor
 With the same calibrated PCA bank on fresh NIGHT-size F3 draws, the learned HMM leads STATIC, grouped EWMA and all three frozen temporal controls on every location support. Within the HMM, the guarded bank increases capped loss relative to PCA FULL by 10.45–14.50 days. [C3 HMM](C3_HMM.md)
 
 With normal VALID selection inside the same recorded training budgets, aligned has no favorable paired loss interval against TEMP_CLOCK on fresh F1 and F2 draws. On F3 it leads on HEAD, trails on TAIL and has an uncertain diffuse contrast. [Equal-clock checkpoint sensitivity](B_CLOCK_VALID.md)
+
+Replacing grouped HMM emissions with full TRAIN covariance matrices while preserving its transition law reduces capped loss on all six F3 location contrasts. Its HOLD QML is within 0.006 of the privileged filter in each law. The privileged filter still has an observed loss advantage on five supports. [Full F3 emissions](F3_EMISSION.md)

@@ -4,6 +4,7 @@ import numpy as np
 from scipy.stats import multivariate_normal
 
 from experiments.jepa_cond import next_hmm as hm
+from experiments.jepa_cond.next_emissions import full_emission_covariances, full_emission_forecast
 
 
 def test_hmm_filters_from_observed_past_and_restarts_each_trajectory():
@@ -37,3 +38,27 @@ def test_hmm_filters_from_observed_past_and_restarts_each_trajectory():
     assert fitted.scales[0].max() < 1 < fitted.scales[1].min()
     np.testing.assert_allclose(fitted.transition.sum(axis=1), 1.)
     np.linalg.cholesky(fitted.forecast(train))
+
+
+def test_full_emissions_fit_spd_matrices_and_filter_without_lookahead():
+    rng = np.random.default_rng(42)
+    static = np.eye(4)
+    grouped = hm.HmmBaseline(static, [.5, .5], [[.95, .05], [.05, .95]], [[.5, .5], [2., 2.]], 'GIVEN', {}, {})
+    train = rng.normal(size=(8, 120, 4))
+    train[:, 60:] *= 2.
+    train[..., 1] += .5 * train[..., 0]
+    states = full_emission_covariances(train, grouped)
+    assert np.min(np.linalg.eigvalsh(states)) > 0
+    assert np.all(states[:, 0, 1] > .1)
+    forecast = full_emission_forecast(grouped, states)
+    path = train[:1, :6]
+    covariances = forecast(path)
+    posterior = np.empty(2)
+    for k in range(2):
+        posterior[k] = .5 * multivariate_normal.pdf(path[0, 0], cov=states[k])
+    predictive = (posterior / posterior.sum()) @ grouped.transition
+    np.testing.assert_allclose(covariances[0, 0], states.mean(axis=0))
+    np.testing.assert_allclose(covariances[0, 1], np.einsum('k,kij->ij', predictive, states))
+    changed = path.copy()
+    changed[0, 3:] *= 50.
+    np.testing.assert_allclose(forecast(changed)[0, :4], covariances[0, :4])
