@@ -1,0 +1,9 @@
+id,priority,objective,status,reason,artifact
+D1-HAS,1,Evaluate annotated HAS activity transitions,DONE,"15 group-subject keys, three complete accelerometer axes, 64 isolated first transitions; subject-separated proxy HOLD",D/outputs/has/SUMMARY.csv
+D1-INSECTS,1,Evaluate programmed transitions in the abrupt balanced INSECTS stream,DONE,One controlled reordered stream evaluated; high within-stream proxy risk and many unmatched alerts,D/outputs/insects/SUMMARY.csv
+D2,1,Reassess SKAB risk at equal exposure and common full post-event support,DONE,Strong intra-record calibration shift; 25/25 HOLD alerts for INFO at H=120; H=250 common full cohort size 32 with one truncated trial; no external normal recording established,D/outputs/skab/SUMMARY.csv
+D3,1,Independent additional application domain,DONE,"UCI Office Occupancy pilot on a distinct domain, 12 eligible arrivals and held-out proxy risk",D/outputs/additional/SUMMARY.csv
+F1,2,Measure fixed versus per-path dating power on two generators,DONE,Both generators and independent HOLD assessed. More surrogates did not remove the Double CUSUM null excess.,F/outputs/dater-cont/POWER_DATER.csv
+F2,2,Independent false-alarm risk and cause of weak sequential power,DONE,New independent 1600 CAL and 2400 HOLD on F2. Paired risk differences uncertain near nominal 5%; weak alternatives remain near the loss cap.,F/outputs/risk-cont/SUMMARY.csv
+F3,2,Assess transfer beyond 20 FIT-selected assets,DONE,"Targeted 97-asset comparison completed. INFO strong-shift recall fell 10.83 percentage points (paired approximate 95% interval [-13.63,-8.03]); risk difference remained uncertain.",F/outputs/large-cont/PANEL_COMPARISON.csv
+N1,3,Check published Double CUSUM and Two-Way MOSUM implementations,BLOCKED,"Rscript absent on PATH, standard binary paths and installed conda environments; both packages unavailable; existing inspired results retained",N/outputs/reference/R_STATUS.json
