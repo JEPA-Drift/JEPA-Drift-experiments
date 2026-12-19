@@ -59,12 +59,12 @@ def _fit(head, readout, states, target, valid_states, valid_target, batches):
     return rows, best_step, best_qml
 
 
-def _forecast(panel, features, readout):
+def _forecast(panel, state_provider, cache_key, readout):
     def covariance(batch):
-        states = batch.cache.get('A1_A2_EWMA_STATE')
+        states = batch.cache.get(cache_key)
         if states is None:
-            states = torch.as_tensor(features.transform(batch.innovation), device=panel.data.device)
-            batch.cache['A1_A2_EWMA_STATE'] = states
+            states = state_provider(batch)
+            batch.cache[cache_key] = states
         result = panel.static.expand(*states.shape[:2], *panel.static.shape).clone()
         flat = states[:, CONTEXT:].reshape(-1, STATE)
         values = torch.cat([readout(chunk) for chunk in flat.split(PREDICTION_BATCH)])
@@ -72,6 +72,17 @@ def _forecast(panel, features, readout):
         return result
 
     return covariance
+
+
+def _heads(panel, seed):
+    rank5 = panel.data.model(seed)
+    spectral = SpectralCovariance(panel.data.common.covariance, seed=seed).to(panel.data.device)
+
+    def rank5_readout(state):
+        return rank5.readout(state, panel.static.expand(len(state), *panel.static.shape))
+
+    return ((RANK5, rank5.head, rank5_readout, 'RANK5_BOUNDED'),
+            (SPECTRAL, spectral.head, spectral, 'TRAIN_SPECTRAL_GROUP2'))
 
 
 def _readout_arms(panel, store, cell, steps):
@@ -85,15 +96,11 @@ def _readout_arms(panel, store, cell, steps):
     rng = training.stream_generator(panel.source, seed, 'qml')
     batches = training.draw_batches(rng, len(raw_train), raw_train.shape[1], steps, BATCH, 1)
     batches = tuple(torch.as_tensor(index, device=panel.data.device) for index in batches)
-    rank5 = panel.data.model(seed)
-    spectral = SpectralCovariance(common.covariance, seed=seed).to(panel.data.device)
-
-    def rank5_readout(state):
-        return rank5.readout(state, panel.static.expand(len(state), *panel.static.shape))
+    def state_provider(batch):
+        return torch.as_tensor(features.transform(batch.innovation), device=panel.data.device)
 
     arms = []
-    for name, head, readout, head_name in ((RANK5, rank5.head, rank5_readout, 'RANK5_BOUNDED'),
-                                           (SPECTRAL, spectral.head, spectral, 'TRAIN_SPECTRAL_GROUP2')):
+    for name, head, readout, head_name in _heads(panel, seed):
         rows, best, qml = _fit(head, readout, states, target, valid_states, valid_target, batches)
         info = dict(input='TRAIN-standardized log grouped EWMA', head=head_name, state_width=STATE,
                     base=night.STATIC, pretext='NONE', decay=DECAY, fit_updates=steps, selected_updates=best,
@@ -102,7 +109,8 @@ def _readout_arms(panel, store, cell, steps):
                      ('namespace', 'generator', 'panel', 'seed', 'arm', 'updates'))
         checkpoint = store.checkpoints(BLOCK) / f"panel{cell['panel']}_seed{seed}_{name}.pt"
         training._atomic(checkpoint, lambda path: torch.save(head.state_dict(), path))
-        arms.append(night.Arm(name, night.SELECTED, (night.SPREAD8,), _forecast(panel, features, readout), info=info))
+        forecast = _forecast(panel, state_provider, 'A1_A2_EWMA_STATE', readout)
+        arms.append(night.Arm(name, night.SELECTED, (night.SPREAD8,), forecast, info=info))
     return arms
 
 

@@ -11,3 +11,5 @@ C1 is complete on the F1 pilot and larger F2 synthetic panel. On F3 the spectral
 At NIGHT scale on F3 panel 0, the TRAIN-fitted HMM lowered capped loss against all three frozen temporal controls on HEAD, TAIL and diffuse shifts at comparable observed risk. The known filter still led the learned HMM. [A4 matched](A4_MATCHED.md)
 
 In the i.i.d. pilot, aligned pretraining produced no reduction in HOLD QML against STATIC for either law. Its largest location-loss reduction against shuffled at nominal 5% was 0.156 capped days, and no loss interval favored it against fixed-update TEMP. [Gaussian and Student-t7 controls](E_IID.md)
+
+With six frozen F3 states, the spectral head lowered HOLD QML for every state. At nominal 5% the EWMA2 and post-QML TEMP states also had lower capped loss on all three supported contrasts at comparable observed risk. Aligned and shuffled pre-QML states had overlapping paired intervals with zero under the same spectral head. [A3](A3.md)
