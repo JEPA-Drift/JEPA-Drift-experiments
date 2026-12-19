@@ -1,8 +1,8 @@
 # JEPA-NEXT L4 status
 
-`PAUSED_BY_USER` since 2026-12-19 17:19:34 UTC · `EXPLORATORY_NOT_CONFIRMATORY`
+`RUNNING` since 2026-12-19 18:14:08 UTC · `EXPLORATORY_NOT_CONFIRMATORY`
 
-The campaign stopped scheduling on user instruction. All 25 scientific jobs and five review missions completed, together with the callback probe. No jobs remain pending. The STOP marker is present and the owner-thread deadline timer is stopped. The original deadline remains 2026-12-20 12:04:14 UTC. [Campaign report](REPORT.md)
+The campaign resumed after the user-directed pause. The owner transfer preserved all earlier receipts and verified the new callback probe. The deadline timer remains armed for 2026-12-20 12:04:14 UTC. [Campaign report](REPORT.md)
 
 The campaign worktree starts at the NIGHT base in [SESSION.json](SESSION.json). The shared Python 3.12.9 environment imports the NIGHT evaluator and PyTorch detects the NVIDIA L4.
 
@@ -40,4 +40,4 @@ Anchoring the forecast determinant on fresh F3 variance targets improves grouped
 
 Deployment VALID selects 0.50 dynamic weight for all four candidates under faster switching and 0.25 under weaker contrast. The full-emission HMM gains against its frozen counterpart on every support. Under weaker contrast it has no supported gain against grouped EWMA. [Normal deployment retuning](F3_RETUNE.md)
 
-The soft two-prototype head proposal was received as a read-only review. Implementation and evaluation remain open. The IA branch was absent at the last natural checkpoint, so real-data transfer remains open.
+P0 evaluates the common two-emission gate on standard F3 and on weak F3 with its own CAL cohort. The standard ALIGNED-versus-TEMP pre-QML loss intervals include zero, and the full HMM leads ALIGNED on all three standard supports. The P1 current-innovation and selection blocks follow. The IA branch was absent at the P0 checkpoint. [P0 gate pilot](P0_CODEBOOK.md)
