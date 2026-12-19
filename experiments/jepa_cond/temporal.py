@@ -36,6 +36,16 @@ def training_future(paths, path_ids, time_indices, *, role):
     return paths[ids[:, None], times[:, None] + torch.arange(TARGET, device=paths.device)]
 
 
+def _readout_state(state, head):
+    if (not isinstance(state, torch.Tensor) or state.ndim != 2 or state.shape[1] != STATE
+            or not len(state) or not state.is_floating_point()):
+        raise ValueError('readout requires a nonempty floating (batch, 16) state')
+    state = state.to(device=head.weight.device, dtype=head.weight.dtype)
+    if not torch.isfinite(state).all():
+        raise ValueError('readout state must be finite in the head dtype')
+    return state
+
+
 class _Encoder(nn.Module):
     def __init__(self, p):
         super().__init__()
@@ -80,10 +90,19 @@ class TemporalCovariance(nn.Module):
         """Apply bounded marginal and rank-five corrections to a past-only SPD forecast."""
         if context.shape[1] != CONTEXT or baseline.shape != (len(context), len(self.floor), len(self.floor)):
             raise ValueError('inference requires a complete history and matching baseline covariance')
-        state = self.encoder(context)
+        return self._readout(self.encoder(context), baseline)
+
+    def readout(self, state, baseline):
+        """Apply the historical corrections to an external state and its matching baseline."""
+        state = _readout_state(state, self.head)
+        if not isinstance(baseline, torch.Tensor) or baseline.shape != (len(state), len(self.floor), len(self.floor)):
+            raise ValueError('readout requires a matching (batch, p, p) baseline tensor')
+        return self._readout(state, baseline)
+
+    def _readout(self, state, baseline):
         correction = .5 * torch.tanh(self.head(state).double())
         marginal, factor = correction.split((len(self.floor), 5), dim=-1)
-        covariance = baseline.to(dtype=torch.float64, device=context.device)
+        covariance = baseline.to(dtype=torch.float64, device=state.device)
         if not torch.isfinite(covariance).all() or not torch.allclose(covariance, covariance.mT, atol=1e-12, rtol=1e-10):
             raise ValueError('baseline must be a finite symmetric covariance')
         floor = (self.floor - covariance.diagonal(dim1=-1, dim2=-2)).clamp_min(0)
