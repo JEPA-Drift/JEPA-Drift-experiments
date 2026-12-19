@@ -1,0 +1,85 @@
+import argparse
+from pathlib import Path
+from time import perf_counter
+
+from . import night_run as night
+from .next_a import NAMESPACE, SCENARIOS, _warmup, publish
+from .next_b import _b_arm, fixed_training, load_fixed
+from .next_hmm import fit_hmm
+from .night_forecasts import GROUPED, valid_qml
+from .night_source import NightSource
+
+
+BLOCK, HMM, EVAL_NAMESPACE = 'A4_HMM', 'TRAIN_GROUPED_HMM', 2026121924
+MATCHED_BLOCK, MATCHED_NAMESPACE = 'A4_HMM_MATCHED', 2026121925
+TABLES = {'METRICS': ('A4', 90), 'ORACLES': ('A4_DIAGNOSTICS', 30),
+          'PAIRED': ('A4_PAIRED', 168), 'HMM_FIT': ('A4_FIT', 6)}
+
+
+def run(panel_id, device, store, fixed_run=None):
+    """Evaluate the TRAIN-fitted F3 HMM under a common monitor and independent evaluation draws."""
+    night._configure(device)
+    panel = night.Panel.build(night.F3, panel_id, device, namespace=NAMESPACE, historical=False)
+    namespace = EVAL_NAMESPACE if fixed_run is None else MATCHED_NAMESPACE
+    panel.source = NightSource(night.F3, panel_id, namespace)
+    common = panel.data.common
+    block, seed = (BLOCK, night.SEED_FREE) if fixed_run is None else (MATCHED_BLOCK, 101)
+    spec = night.Block(block, (night.F3,), (panel_id,), (seed,))
+    cell = night._cell(spec, 'PILOT_SMALL' if fixed_run is None else 'NIGHT_SIZE', panel, seed)
+    started = perf_counter()
+    fitted = fit_hmm(common.residual(panel.data.raw), common.covariance)
+    seconds = perf_counter() - started
+    valid = common.residual(panel.valid)
+    qml = valid_qml(valid, fitted.forecast(valid))
+    fit_details = dict(fit_namespace=NAMESPACE, train_paths=len(panel.data.raw), train_days=panel.data.raw.shape[1],
+                       fit_seconds=seconds, chosen_init=fitted.init, initial_probabilities=fitted.initial.tolist(),
+                       transition=fitted.transition.tolist(), group_scales=fitted.scales.tolist())
+    rows = [dict(cell, **fit_details, initialization=name, selected=name == fitted.init,
+                 train_nll_per_day=nll, iterations=fitted.iterations_by_init[name], valid_qml=qml if name == fitted.init else None)
+            for name, nll in fitted.nll_by_init.items()]
+    store.upsert('HMM_FIT.csv', rows, ('block', 'namespace', 'panel', 'initialization'))
+    info = dict(fit_namespace=NAMESPACE, input='past innovations', head='GROUPED_GAUSSIAN_HMM', base=night.STATIC,
+                pretext='NONE', state_width=2, valid_qml=qml, fit_wall_seconds=seconds,
+                em_iterations=sum(fitted.iterations_by_init.values()), chosen_init=fitted.init)
+    learned = night.Arm(HMM, night.NONE, (night.SPREAD8,), lambda batch: fitted.forecast(batch.innovation), info=info)
+    static = night.Arm(night.STATIC, night.NONE, (night.SPREAD8,), night.static_forecast(panel))
+    grouped, = night.tuned_arms(panel, (GROUPED,))
+    known, _ = night.oracle_arms(panel)
+    arms = [static, *(_warmup(panel, arm) for arm in (grouped, learned, known))]
+    comparisons = [(a, night.SPREAD8, b, night.SPREAD8) for a, b in
+                   ((HMM, night.STATIC), (HMM, GROUPED), (night.ORACLE_FILTER, HMM))]
+    if fixed_run is not None:
+        fixed = fixed_training(fixed_run, night.F3, panel_id, seed)
+        for method in ('TEMP', 'ALIGNED', 'SHUFFLED'):
+            row = fixed.loc[method]
+            model = load_fixed(panel, fixed_run, method, seed, row['qml_step'])
+            arms.append(_b_arm(panel, method, model, row['qml_step'], row['valid_qml'], row['end_to_end_fit_seconds']))
+            comparisons.append((HMM, night.SPREAD8, method, night.SPREAD8))
+    pairs = night.resolve_pairs(arms, comparisons)
+    night.evaluate(panel, cell, arms, SCENARIOS, pairs, night.PILOT if fixed_run is None else night.OFFICIAL, store)
+
+
+def main(argv=None):
+    """Fit and score the grouped two-state HMM without simulator parameters."""
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument('--panel', type=int, choices=(0, 1))
+    parser.add_argument('--device', choices=('cpu', 'cuda'), default='cuda')
+    parser.add_argument('--root', type=Path)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--fixed-run', type=Path)
+    parser.add_argument('--publish-run', type=Path)
+    args = parser.parse_args(argv)
+    if args.publish_run is not None:
+        publish(args.publish_run, args.output, block=BLOCK, design=TABLES)
+        return
+    if args.root is None:
+        parser.error('evaluation requires --root')
+    if args.fixed_run is not None and args.panel != 0:
+        parser.error('the available fixed checkpoints are from panel 0')
+    store = night.Store(args.output, args.root)
+    for panel in (0, 1) if args.panel is None else (args.panel,):
+        run(panel, args.device, store, args.fixed_run)
+
+
+if __name__ == '__main__':
+    main()

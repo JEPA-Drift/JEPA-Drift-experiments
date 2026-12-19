@@ -141,19 +141,22 @@ def run(panel_id, seed, steps, device, store):
     night.evaluate(panel, cell, arms, SCENARIOS, pairs, night.PILOT, store)
 
 
-def publish(run_dir, output):
-    """Export the completed A1/A2 pilot, keeping privileged rows outside the deployable table."""
+A_TABLES = {'METRICS': ('A1_A2', 75), 'ORACLES': ('A1_A2_DIAGNOSTICS', 30),
+            'PAIRED': ('A1_A2_PAIRED', 252), 'TRAINING': ('A1_A2_TRAINING', 6)}
+
+
+def publish(run_dir, output, *, block=BLOCK, design=A_TABLES):
+    """Export completed state diagnostics separately from deployable monitor rows."""
     elapsed = dict(token.split('=', 1) for token in (run_dir / 'eval.time').read_text().split())
-    design = {'METRICS': ('A1_A2', 75), 'ORACLES': ('A1_A2_DIAGNOSTICS', 30),
-              'PAIRED': ('A1_A2_PAIRED', 252), 'TRAINING': ('A1_A2_TRAINING', 6)}
     for source, (name, count) in design.items():
         rows = pd.read_csv(run_dir / 'tables' / f'{source}.csv', float_precision='round_trip')
-        if len(rows) != count or set(rows['block']) != {BLOCK} or rows.duplicated().any():
-            raise ValueError(f'{source}: expected {count} distinct {BLOCK} rows, observed {len(rows)}')
+        if len(rows) != count or set(rows['block']) != {block} or rows.duplicated().any():
+            raise ValueError(f'{source}: expected {count} distinct {block} rows, observed {len(rows)}')
         if source in ('METRICS', 'ORACLES'):
-            keys = ['arm', 'basis', 'alpha']
-            matched = rows.loc[rows['scenario'].eq('HOLD'), [*keys, 'null_incidence', 'hold_qml', 'n_cal', 'n_hold']]
-            rows = rows.drop(columns=matched.columns[3:]).merge(matched, on=keys, validate='many_to_one')
+            keys = [key for key in night.METRIC_KEY if key != 'scenario']
+            held = ['null_incidence', 'hold_qml', 'n_cal', 'n_hold']
+            matched = rows.loc[rows['scenario'].eq('HOLD'), [*keys, *held]]
+            rows = rows.drop(columns=held).merge(matched, on=keys, validate='many_to_one')
             rows = rows.assign(dimension=8, covariance_dimension=20, batch_elapsed_seconds=float(elapsed['elapsed_seconds']))
         rows = rows.drop(columns=['final_status'], errors='ignore').assign(campaign='JEPA_NEXT_20261219-130414',
                                                                           scientific_label='EXPLORATORY_NOT_CONFIRMATORY')
