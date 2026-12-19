@@ -72,4 +72,23 @@ The independent local baseline pilot defines one 20-axis law with two stationary
 
 The pilot compares STATIC, grouped and shrinkage full EWMA, grouped HAR-like 1/5/22-day predictors and a TRAIN-fit two-state HMM with full emissions. All five forecasts use the same target-specific location, scale and correlation scores after a 32-day burn on the 375-day clock. One clean CAL threshold per score separates HOLD risk from the paired location, scale and rotation alternatives. All target changes start on day 126. Paired loss uses 64 bases per target and the strongest dynamic reference by DEV QML. The causal implementation passed six focused tests and pyflakes. Neural forecasts remain pending.
 
+The Gaussian baseline completed in 41.89 seconds. The two-state HMM had the lowest DEV QML (11.780), ahead of grouped HAR (11.834) and grouped EWMA (11.896), and the same ordering on HOLD. The realized REF location proxy was .1224 for the TRAIN target of .125.
+
+| Target | Forecast | Capped days | Achieved HOLD risk |
+|---|---|---:|---:|
+| Location | HMM full emissions | 115.76 | 1.17% |
+| Location | HAR grouped | 117.45 | 2.73% |
+| Location | STATIC | 122.84 | 1.56% |
+| Scale | HMM full emissions | 69.67 | 4.69% |
+| Scale | EWMA full | 98.86 | 3.52% |
+| Scale | STATIC | 104.89 | 3.52% |
+| Rotation | HAR grouped | 112.61 | 6.64% |
+| Rotation | HMM full emissions | 117.06 | 2.34% |
+
+The scale score with HMM full emissions gained 35.22 capped days versus STATIC (paired interval 27.80 to 42.64) and 29.19 versus shrinkage full EWMA (22.12 to 36.25). The location risks were 0.78–2.73% across all five forecasts, below the nominal 5%; the location differences are descriptive at those observed risks. Rotation was harder to detect. The apparent HAR gain over HMM came with higher HOLD risk. On covariance-only alternatives the HMM location channel alerted on 15.63% of variance-increase paths and 7.81% of rotation paths over the full epoch. All those first alarms fell outside the 125-day target window. These results refer to the declared intervention strengths and this continuous law.
+
+The two-state model remains a strong empirical reference under continuous dynamics. A matched learned comparison needs the same score and a new evaluation cohort. The L3 location nuisance experiment uses a separately declared F3 intervention panel.
+
+[Forecast quality](l2_continuous_forecasts.csv) · [Target and off-target metrics](l2_continuous_metrics.csv) · [Paired loss](l2_continuous_paired.csv)
+
 [Status](STATUS.md) · [Queue](NEXT.csv)

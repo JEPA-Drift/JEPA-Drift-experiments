@@ -24,6 +24,12 @@ The L1 pilot ran for 360.05 seconds. At the nominal .05 setting, raw MLP bank ve
 
 Six focused L2 and related HMM/channel tests and pyflakes passed. The new draw and score tests cover role isolation, paired interventions, positive covariance and predictable forecast prefixes.
 
+The L2 Gaussian statistical baseline ran in 41.89 seconds. HMM full emissions led on DEV and HOLD QML (11.77998 and 11.71308) and scale loss (69.67 capped days at 4.69% HOLD versus STATIC 104.89 at 3.52%). Location risks were all below 3%.
+
+- `l2_continuous_forecasts.csv` SHA-256 `39d27307decf5575fac81e49c60c7e83217d7b755f61d0c68bcc181887faabc6`
+- `l2_continuous_metrics.csv` SHA-256 `db198b3c335c8aede554968596f327592a7809c2bf79fb354409674120bf01c9`
+- `l2_continuous_paired.csv` SHA-256 `de6b9b3dc0c0cae6663a1317c480bcaa179b543355419ec1b620510e70ffbe64`
+
 ## Errors and Dead Ends
 
 The tests report pandas deprecation warnings about the repository's round-trip read setting. The environment is shared and uses PyTorch 2.6.0+cu124. Claude's third mission returned API 429 with a quoted reset at 2026-12-19 23:20 UTC. It delivered no usable L2 patch.
@@ -38,4 +44,4 @@ Use achieved HOLD risks and EVAL unmatched alarms per full and scored hour. Scor
 
 ## Recommendations
 
-Run the continuous-law baseline pilot now. Use the actual Claude reset and dispatch one new bounded mission only when the quota window permits. Defer additional HAPT training and larger F3 selector grids.
+Use HMM full emissions as the declared dynamic reference for the learned continuous-law pilot and collect a fresh evaluation cohort. Run nuisance-selective location on the new F3 panel while the learned implementation is pending.
