@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 
 from experiments.pca_ia_continuous import (
-    ALPHAS, CLOCKS, DOWNCROSS_REARMED, AlarmPolicy, ScoredStream, _runs, evaluate_recording, exposure_maxima,
-    policy_alarms, strict_cutoff, summarize,
+    ALPHAS, CLOCKS, DOWNCROSS_REARMED, AlarmPolicy, ScoredStream, _runs, covered_onsets,
+    evaluate_recording, exposure_maxima, match_onsets, policy_alarms, strict_cutoff, summarize,
 )
 from experiments.pca_ia_hapt_bridge import lag_windows
 from experiments.pca_ia_pamap2_coverage import TRIADS, _features, bin_samples, common_support
@@ -15,6 +15,7 @@ from experiments.pca_ia_real_next import _onsets, feature_segments, fit_pca
 from experiments.pca_ia_recordings import iter_hai, iter_hapt, iter_pamap2
 from experiments.pca_ia_risk_study import _quiet, _quiet_blocks
 from experiments.robust_hapt_contrast import fit_contrast
+from experiments.task_robust_eegmmidb import EEGMMIDB_CLOCK, eegmmidb_annotations, iter_eegmmidb
 from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
 from experiments.task_robust_temporal import fit_temporal
 from jepadrift.pipelines import save_fair_csv
@@ -22,7 +23,8 @@ from jepadrift.pipelines import save_fair_csv
 
 DIMENSION = 4
 EPS = 1e-12
-LOADERS = {"HAPT": iter_hapt, "MHEALTH": iter_mhealth, "HAI": iter_hai, "PAMAP2": iter_pamap2}
+LOADERS = {"HAPT": iter_hapt, "MHEALTH": iter_mhealth, "HAI": iter_hai, "PAMAP2": iter_pamap2,
+           "EEGMMIDB": iter_eegmmidb}
 PAMAP2_INPUTS = {"COMPLETE_27": (np.arange(27), 1.), "ACC_9_AVAILABLE_80": (TRIADS[:, 0].ravel(), .8)}
 
 
@@ -44,14 +46,20 @@ def crop_distance(parts, window, spherical):
     return ScoredStream(*(np.concatenate(column) for column in zip(*chunks, strict=True)))
 
 
-def fit_maps(fit_raw, window, *, rearm_study=False):
-    """Freeze raw, analytic and matched learned maps using only FIT samples and triplets."""
+def fit_maps(fit_raw, window, *, rearm_study=False, primary_only=False):
+    """Freeze raw, analytic and matched learned maps using only FIT samples and triplets.
+
+    ``primary_only`` keeps only the leading raw PCA crop mean and the learned aligned linear map
+    with its adjacent-shuffled counterpart, each at rank DIMENSION.
+    """
     location, scale, basis = fit_pca(np.concatenate(fit_raw))
     fit = [(x - location) / scale for x in fit_raw]
     crop_maps = {}
     mean_maps = {"RAW_HEAD_MEAN": basis[:, :DIMENSION]}
     schedule = [("CONTRAST_LINEAR", 300, False)]
-    if not rearm_study:
+    if primary_only:
+        schedule.append(("SHUFFLED_LINEAR", 300, True))
+    elif not rearm_study:
         crop_center, temporal, _, _ = fit_temporal(fit, window, DIMENSION)
         whitened = temporal["LAG_PCA"]
         lag_axes = whitened / np.linalg.norm(whitened, axis=0)
@@ -88,8 +96,11 @@ def score_segments(segments, window, transforms):
 def run(dataset, archive, output, *, rearm_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
-    hz, window, block, horizons = CLOCKS.get(dataset, CLOCKS["HAPT"])
-    horizon = horizons[1]
+    if dataset == "EEGMMIDB":
+        hz, window, block, horizon = EEGMMIDB_CLOCK
+    else:
+        hz, window, block, horizons = CLOCKS.get(dataset, CLOCKS["HAPT"])
+        horizon = horizons[1]
     cooldown_grid = {"HAPT": (1., 2.), "HAI": (30., 60.)}
     if rearm_study and dataset not in cooldown_grid:
         raise ValueError("the rearm study has frozen policies for HAPT and HAI only")
@@ -100,6 +111,9 @@ def run(dataset, archive, output, *, rearm_study=False):
             AlarmPolicy(f"DOWNCROSS_{delay:g}S", True, delay) for delay in cooldown_grid[dataset])
 
     def feature_inputs(record):
+        if dataset == "EEGMMIDB":
+            segments = list(_runs([(record.timestamps, record.values)], 1 / hz))
+            return segments, {"DEFAULT": segments}
         if dataset != "PAMAP2":
             segments = list(_runs(feature_segments(record, hz), 1 / hz))
             return segments, {"DEFAULT": segments}
@@ -111,7 +125,8 @@ def run(dataset, archive, output, *, rearm_study=False):
         _, feature_policies = feature_inputs(record)
         for key, segments in feature_policies.items():
             fit[key].extend(x for _, x in segments)
-    transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study) for key, inputs in fit.items()}
+    transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study, primary_only=dataset == "EEGMMIDB")
+                  for key, inputs in fit.items()}
     if dataset == "PAMAP2":
         retained = {"NEAR_FAR_EIGEN", "CONTRAST_LINEAR", "SHUFFLED_LINEAR"}
         transforms = {key: (center, scale, {"RAW_HEAD_MEAN": means["RAW_HEAD_MEAN"]},
@@ -131,9 +146,12 @@ def run(dataset, archive, output, *, rearm_study=False):
         for record in load(archive, role):
             if dataset == "MHEALTH":
                 onsets, direct, quiet = mhealth_annotations(record)
+                counts = dict(direct_activity_starts=int(direct.sum()))
+            elif dataset == "EEGMMIDB":
+                onsets, counts, quiet = eegmmidb_annotations(record)
             else:
                 onsets, quiet = _onsets(record, dataset), _quiet(record, dataset)
-                direct = np.zeros(len(onsets), dtype=bool)
+                counts = dict(direct_activity_starts=0)
             blocks, policies = feature_inputs(record)
             if dataset == "PAMAP2":
                 native = {(*arm, key): stream for key, segments in policies.items()
@@ -145,7 +163,7 @@ def run(dataset, archive, output, *, rearm_study=False):
                 scored = score_segments(policies["DEFAULT"], window, transforms["DEFAULT"])
                 streams = {arm: (stream, stream) for arm, stream in scored.items()
                            if not rearm_study or arm[1] == "EUCLIDEAN"}
-            yield record, onsets, direct, quiet, _quiet_blocks(blocks, quiet, block), streams
+            yield record, onsets, counts, quiet, _quiet_blocks(blocks, quiet, block), streams
 
     maxima_fit = defaultdict(list)
     cal = list(prepared("CAL"))
@@ -157,8 +175,9 @@ def run(dataset, archive, output, *, rearm_study=False):
                for arm, samples in maxima_fit.items() for alpha in alphas}
     rows, totals = [], defaultdict(list)
     for role, records in (("CAL", cal), ("HOLD", prepared("HOLD")), ("EVAL", prepared("EVAL"))):
-        for record, onsets, direct, quiet, blocks, streams in records:
-            elapsed = float(record.timestamps[-1] - record.timestamps[0] + 1 / record.rate_hz)
+        for record, onsets, counts, quiet, blocks, streams in records:
+            elapsed = (record.elapsed_s if dataset == "EEGMMIDB" else
+                       float(record.timestamps[-1] - record.timestamps[0] + 1 / record.rate_hz))
             for arm, (stream, source) in streams.items():
                 maxima, supported = exposure_maxima(stream.times, stream.score, blocks)
                 quiet_count = int((supported > 0).sum())
@@ -173,22 +192,31 @@ def run(dataset, archive, output, *, rearm_study=False):
                         emitted = int(np.count_nonzero(np.searchsorted(alarms, active_blocks[:, 1], "right") >
                                                        np.searchsorted(alarms, active_blocks[:, 0], "left")))
                         measures = evaluate_recording(stream, alarms, onsets, horizon, 1 / hz, elapsed, quiet)
+                        if dataset == "EEGMMIDB":
+                            covered = covered_onsets(stream, onsets, horizon)
+                            hit = match_onsets(onsets[covered], alarms, horizon) >= 0
+                            kinds = record.event_labels[np.searchsorted(record.event_onsets, onsets)][covered]
+                            for label in ("T1", "T2"):
+                                mask = kinds == label
+                                measures[f"covered_{label.lower()}"] = int(mask.sum())
+                                measures[f"matched_covered_{label.lower()}"] = int((mask & hit).sum())
                         totals[role, arm, alpha, policy].append(
-                            (quiet_count, observed, emitted, int(direct.sum()), measures))
+                            (quiet_count, observed, emitted, counts, measures))
                         rows.append(dict(role=role, recording=record.unit_id, subject=record.subject_id,
                                          **identify(arm, policy), alpha=alpha, cutoff=cutoff,
                                          quiet_blocks=quiet_count, quiet_above=observed, quiet_emitted=emitted,
-                                         direct_activity_starts=int(direct.sum()), **summarize([measures])))
+                                         **counts, **summarize([measures])))
     summaries = []
     for (role, arm, alpha, policy), items in totals.items():
-        blocks, above, emitted, direct, measures = zip(*items, strict=True)
+        blocks, above, emitted, counts, measures = zip(*items, strict=True)
         n = sum(blocks)
         width = len(transforms["DEFAULT"][0]) if arm[0] == "RAW_FULL_MEAN" else DIMENSION
         summaries.append(dict(role=role, **identify(arm, policy), dimension=width, alpha=alpha,
                               cutoff=cutoffs[arm, alpha], cal_blocks=len(maxima_fit[arm]), quiet_blocks=n,
                               quiet_risk=sum(above) / n if n else np.nan,
                               quiet_emission_risk=sum(emitted) / n if n else np.nan,
-                              direct_activity_starts=sum(direct), **summarize(list(measures))))
+                              **{key: sum(c[key] for c in counts) for key in counts[0]},
+                              **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
     prefix = "d_rearm" if rearm_study else "a0"
     save_fair_csv(pd.DataFrame(rows), output / f"{prefix}_{dataset.lower()}_recordings.csv")

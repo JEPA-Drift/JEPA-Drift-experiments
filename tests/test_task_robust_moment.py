@@ -16,3 +16,10 @@ def test_catoni_factor_bound_and_prefix():
     variance = np.array([4., 1., 1., 1., .25, 4.])
     time_varying = moment_log_factors(values, stake, variance)
     np.testing.assert_array_equal(time_varying[:, :3], moment_log_factors(values[:, :3], stake, variance[:3]))
+
+
+def test_nonzero_mean_bound_covers_each_reflected_expert():
+    tolerance = .12
+    values = np.array([[-1., 1.]]) + tolerance
+    logs = moment_log_factors(values, .15, 1 + tolerance**2, tolerance)
+    assert (np.exp(logs).mean(axis=1) <= 1.).all()
