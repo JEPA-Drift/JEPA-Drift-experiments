@@ -1,7 +1,9 @@
 block,status,next_step
-R0,COMPLETE,Keep the fixed soft score and attained-risk curves
-R1,COMPLETE,Retain the HAPT and t7 EMA ablations at recorded geometry
-R2,COMPLETE,Retain the matched and Gaussian-transferred HMM references
-R3,COMPLETE,Close the selector comparison at the fixed four-axis score
-R4,DELEGATED,Review the adjacent-versus-distant HAPT implementation and run once
-R5,COMPLETE,Retain the HAPT transfer and portable finance risk-delay trade-off
+R0,COMPLETE_LOCALIZED,Keep the fixed soft-score comparison at the measured risks
+R1,COMPLETE_NEGATIVE,Use the fixed EMA ablations at recorded geometry as narrow comparisons
+R2,COMPLETE,Retain the t7-matched and Gaussian-transferred HMM references
+R3,COMPLETE_NEGATIVE,Close the selector comparison at the recorded four-axis score
+R4,COMPLETE_TRADEOFF,Assess the linear alarm reduction on an independent recording cohort with the same risk and delay protocol
+R5,COMPLETE_TRADEOFF,Use the matched HAPT and public conditional-finance results with the observed risks
+EEG,DEFERRED,Requires a local public EDF archive and isolated MNE interpreter
+HAI_PAMAP2,DEFERRED,Retain the pinned prior evidence and common-support requirements

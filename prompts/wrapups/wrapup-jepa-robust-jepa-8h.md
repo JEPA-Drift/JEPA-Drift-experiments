@@ -1,4 +1,4 @@
-# L4 robust monitoring and EMA campaign checkpoint
+# L4 robust monitoring and EMA campaign closeout
 
 ## Context
 
@@ -41,13 +41,19 @@ R5 is complete. On independent GARCH-t and whole-vector FIT bootstrap draws, cli
 - `r0_attained_risk.png` SHA-256 `9a5361babe51d1ab15185486181a57ad3429f017044bb5b94f07ca8efec1162a`
 - `r0_attained_risk.pdf` SHA-256 `ef0739a0bd844c0ff1b902bde30f55c1674647ac131b9e9378c3d9979ed353b7`
 
+R4 is complete. At a shared 6,431.8 seconds and 108 eligible HAPT transitions, the linear contrast matched 98 and emitted 213 unmatched alarms, versus 100 matches and 592 unmatched for raw means. Capped delay was 2.79 versus 2.07 seconds. The MLP matched 105 and emitted 447 unmatched alarms. Both contrast encoders retained rank four.
+
+- `r4_hapt_metrics.csv` SHA-256 `08514c247d6cea5e6ce295a8afa6afa31c4b5b6be3624b781868a21a74d1fc2b`
+- `r4_hapt_pairs.csv` SHA-256 `dcea9ea062f8441bb3de0a553dfc5d6eaeabb023a31402279be16f99f0e6478b`
+- `r4_hapt_training.csv` SHA-256 `1e40ab6504924ffe37e390070b0d15817cbec2c6d0f13f9d78318f040a71b965`
+
 ## Errors and Dead Ends
 
 The local evidence pack's assumed financial module was absent at the L4 base. The exact public IA file was imported and its two interfaces import under the shared interpreter. The t7-matched HMM failed to improve location loss in this pilot.
 
 ## Current State
 
-R0, R1, R2, R3 and R5 have completed. R4 is a single unlabelled adjacent-versus-distant crop comparison delegated in read-only mode. The shared HAPT evaluator passed a segment-boundary smoke check and awaits the reviewed encoders.
+R0 through R5 have completed. Admissions stopped at 03:52:35 UTC. The campaign timer is disarmed, twelve receipts were consumed, and the TUI resumed the same owner. The optional EEG, HAI and PAMAP2 extensions are deferred.
 
 ## Vigilance Points
 
@@ -55,4 +61,4 @@ The martingale reading assumes conditional central symmetry about the specified 
 
 ## Recommendations
 
-Close the EMA and directional comparisons at their recorded settings. Finish the one contrastive HAPT trial and record its disposition.
+Retain the fixed soft-score comparison and assess the linear contrast on an independent recording cohort with the same risk and delay protocol.

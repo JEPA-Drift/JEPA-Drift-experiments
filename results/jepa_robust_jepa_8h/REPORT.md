@@ -45,7 +45,16 @@ On TAIL plus rotation, the normal-only EMA policy had 124.92 capped days versus 
 
 ## R4 task-directed contrastive pilot
 
-The next HAPT pilot uses one FIT-only adjacent-versus-distant objective and no EVAL labels for training or state. Learned linear and MLP encoders share triplets and update counts. Their causal distances are compared with raw two-window means and random Fourier features at the same output dimension and support. This is a small crop-based contrast inspired by temporal contrastive change detection. [Deldari et al., 2021](https://doi.org/10.1145/3442381.3449903).
+The HAPT pilot used one FIT-only adjacent-versus-distant objective. The linear and MLP encoders shared 31,644 triplets, 300 updates, dimension four and a ten-bin crop. Both reached numerical rank four. Every detector scores the squared difference between the two available crop features at the latest timestamp. Each threshold uses CAL quiet blocks. EVAL labels enter the offline metric only. The recipe is inspired by temporal contrastive change detection. [Deldari et al., 2021](https://doi.org/10.1145/3442381.3449903), [training](r4_hapt_training.csv), [producer](../../experiments/robust_hapt_contrast_eval.py).
+
+At nominal 5% CAL, all arms covered the same 108 EVAL transitions and 6,431.8 of 6,505.76 elapsed seconds. The linear contrast emitted 213 unmatched alarms against 592 for raw means and retained 98 versus 100 matches. The paired difference in unmatched alarms was −42.11 per subject [−55.48, −28.74]. The difference in covered matches was −0.22 per subject [−0.77, +0.32]. Mean capped delay rose from 2.07 to 2.79 seconds. The MLP matched 105/108, with +0.56 [+.08, +1.03] matches per subject versus raw means. Its unmatched difference was −16.11 [−33.76, +1.54] per subject and its capped delay was 2.13 seconds. The pilot ran on CPU in 4.76 seconds. All arms used the previously inspected HAPT split. [Metrics](r4_hapt_metrics.csv), [paired contrasts](r4_hapt_pairs.csv).
+
+| Arm | Matched / eligible | Unmatched per scored hour | Precision | Quiet HOLD blocks with emitted alarms |
+| --- | ---: | ---: | ---: | ---: |
+| Raw two-window means | 100/108 | 331.35 | 14.45% | 3/87 |
+| Random Fourier features | 98/108 | 296.65 | 15.61% | 1/87 |
+| Linear contrast | 98/108 | 119.22 | 31.51% | 1/87 |
+| MLP contrast | 105/108 | 250.19 | 19.02% | 2/87 |
 
 ## R5 portable finance
 
@@ -54,3 +63,7 @@ The public GARCH-t and whole-vector FIT bootstrap sources use fresh draws from n
 At nominal 5% composite CAL and TAIL `J=.125`, clipped PCA FULL had 71.91 capped days on GARCH-t and 65.22 on FIT bootstrap, versus 92.70 and 77.23 for the scaled soft bet. The paired excess was +20.78 days [18.11, 23.45] and +12.01 [9.23, 14.78]. The soft bet had lower worst nuisance risks, 3.91% and 4.30%, versus 6.25% and 6.64% for clipped FULL. The soft bet improved the TAIL point estimate against the sign bet on both sources. On bootstrap HEAD the sign bet was faster at 60.04 versus 70.90 days. Support-matched clipped PCA TAIL reached 67.73 and 54.81 days. A deployed monitor still needs a rule to select support.
 
 At nominal 5% clean CAL for any change, the normalized joint bank's clean HOLD risk was 4.30% on GARCH-t and 7.03% on FIT bootstrap. It recalled 4.69% and 1.56% of the declared tail correlation interventions, versus 4.69% and 4.69% for the tail-moment component. The joint bank recalled more location targets than the tail-moment component, with little sensitivity to the covariance interventions tested. Total wall time was 275.27 CPU seconds. These were simulated independent trajectories conditional on FIT. [Metrics](r5_finance_metrics.csv), [paired contrasts](r5_finance_paired.csv).
+
+## Disposition
+
+R0 met its fresh risk and loss gate for the strong TAIL contrast. The real EMA ablation and predictable EMA-axis pilot did not support expansion at their recorded settings. R4 suggests a separate task-directed mechanism for reducing the HAPT alarm burden, with a delay cost for the linear contrast and a smaller alarm reduction from the MLP. A further assessment would use an independent recording cohort and the same exposure, calibration policy and event horizon. The optional EEG pilot was deferred because the inspected worktrees had no local public EDF archive and the campaign interpreter had no MNE. HAI and PAMAP2 extensions were deferred. This closes the authorized comparisons at their recorded seeds, comparators and supports.
