@@ -1,0 +1,8 @@
+step,mission,owner,depends_on,state,acceptance
+C8-ref,width 20 namespace 540 reference,vibe,independent,running,CSV written and reconciled with published width 50
+C10b,pair scan banks and support blindness,claude,reset 14:21Z,prepared,git apply --check clean and p20 pilot under 90 s
+C11a,scatter kernel three estimators,claude,C10b terminal,prepared,five tests pass and trace equality 1e-9
+C11b,three estimators in the C7 harness,claude,C11a applied,prepared,four tests pass and three arms only
+C10c,joint channel and equal-information proxy,claude,C10b applied,prepared,joint cutoff single and proxy identity 1e-12
+C12,C9 transfer at common LOCATION objective,vibe,C9 aggregates and C11,blocked,the flat control recalibrated at LOCATION
+C13,JEPA conditional shape,vibe,torch venv,deferred,no torch on host

@@ -1,0 +1,2 @@
+source,width,bank,bank_pairs,scan_window,batch,pair_chunk,chunk,trajectories_scanned,generation_seconds,scan_seconds,scan_ms_per_trajectory
+GARCH11_T7,20,C8,9,32,16,256,256,3072,2.8649832755327225,0.39853494986891747,0.12973142899378823
