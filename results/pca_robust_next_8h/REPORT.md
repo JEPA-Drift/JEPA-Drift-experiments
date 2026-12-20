@@ -29,3 +29,13 @@ At nominal 5% and the 60 s horizon on HAI EVAL, adding 30 s spacing to the two-w
 ## Independent D0 extension
 
 One predeclared extension uses namespace 2026122001 and 400 NORM, 800 CAL, 2,000 HOLD and 256 paired-sign ALT bases per public source. It retains the original geometry, endpoints, nuisance stratum, CAL grid, directions, horizon, controls and thresholds-by-rank procedure. Compare JOINT with the Huber location arm and the historical raw maximum in both risk readings, with the original pilot shown separately.
+
+At nominal 5% LOCATION and J=0.05, mean recall across HEAD, TAIL and DIFFUSE was 1.8% (F1-like) and 31.3% (F2-style) for JOINT, versus 45.4% and 63.0% for clipped Huber. Mean capped loss was 124.6 and 117.3 days versus 110.3 and 97.2 days. Nuisance HOLD risk was 5.3% and 5.4% for JOINT versus 5.3% and 5.7% for Huber. The equal attained nuisance risk in F1-like makes the location penalty directly visible.
+
+The LOCATION joint cutoff exceeded the clean-CAL joint cutoff on both sources (3.042 vs 1.367, 1.992 vs 1.250), so the diffuse-scale nuisance stratum was binding. In raw Huber score units, the joint cutoff implies 10.86 and 5.78 versus standalone Huber thresholds of 4.33 and 3.17. These are pointwise effective cutoffs from the fixed NORM weights, not max-attribution counts. For clean-calibrated ANY_CHANGE, JOINT HOLD risk was 4.60% and 4.35%. Tail-scale recall was 8.6% and 9.0% for JOINT, 2.7% and 1.2% for Huber, and 13.7% and 9.4% for the raw historical maximum. Tail-moment scores supplied the larger normalized component at the first target-window joint alarm in 21/22 and 22/23 tail-scale detections. Those counts do not distinguish simultaneous threshold crossings. This motivates separate shape and scale endpoints.
+
+The extension exited 0. Cohort, threshold and attribution accounting passed audit. The public simulation mechanism and FIT geometry are shared with the pilot, while the independent cohort namespace is new. [F1-like](d0_expanded/d0_public_f1_like_garch_t.csv) · [F2-style](d0_expanded/d0_public_f2_fit_bootstrap.csv) · [Contract](d0_expanded/d0_contract.csv).
+
+## Independent EEG R03 acquisition
+
+The separate E1 cache verified 60 publisher EDF hashes and 60 converted runs with the original 64-channel order at 160 Hz. It contains CAL S025–S044, HOLD S045–S064 and EVAL S065–S084, disjoint from the initial EEG cohort. Only run R03 was acquired. No E1 detection outcomes were computed. Freeze the spectral recipe before opening new EVAL outcomes. A strict subject-level maximum at nominal 5% requires at least 19 supported CAL subjects and an exchangeability assumption under the fixed run and quiet-exposure protocol.

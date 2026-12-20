@@ -2,7 +2,7 @@
 
 ## Context
 
-Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The admission cutoff is 2026-12-20 10:10 UTC and hard close is 10:46 UTC. This checkpoint includes public D0, D1 and D2, with one predeclared D0 extension.
+Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The amended admission cutoff is 2026-12-20 11:25 UTC and hard close is 12:00 UTC. This checkpoint includes D0, D1, D2 and the independent D0 extension.
 
 ## Validated Results
 
@@ -23,6 +23,11 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | d2_hapt_quiet.csv | `1646b704245b7f86b9e2955a0b0e566c1ad80dd234e90c94c36133c50da88b25` |
 | d2_hai_events.csv | `920dca22b0e551cc7ab5faa640c112611d9a3f22b81bc5e460b263bac32cad66` |
 | d2_hai_quiet.csv | `407a061357e50cdc9b1bbcccac49d7b0cf37b89aa0634ead3e6e70590071caaa` |
+| d0_expanded/d0_contract.csv | `3718a75b86251f5b3077508d6359f2e0ed53fe1ddcbaedcb13acc24e37fffcd2` |
+| d0_expanded/d0_public_f1_like_garch_t.csv | `ee068b3fd2fce1aaad1b7b1cc2074a48347652751a1098118eceffd02b5ac509` |
+| d0_expanded/d0_public_f2_fit_bootstrap.csv | `7ad989729831fe0166c2c1f8568a35f1bcf84bb364c7cc2cfb1f4bd34afed240` |
+| d0_expanded/d0_attribution_public_f1_like_garch_t.csv | `263905b8c153de9cc67ad18759909840430f62d77c17f96bb5631581990320b3` |
+| d0_expanded/d0_attribution_public_f2_fit_bootstrap.csv | `0a40282db949af2ed808f0644937dd735fb5c224f475ebb30d468ae36b6d4670` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -32,7 +37,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The one independent D0 extension uses the design recorded in the campaign report. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The D0 extension exited 0 with 756 event/risk rows and 64 attribution rows per source. E1 independently verified 60 new R03 recordings and remains unscored. The E0 spectral Claude mission is active and the angular finance brief is ready. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 
