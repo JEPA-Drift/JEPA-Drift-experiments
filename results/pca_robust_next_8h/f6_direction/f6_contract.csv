@@ -1,0 +1,2 @@
+l4_pin,namespace,burn_days,length,onset,loss_cap_days,n_cal,n_hold,n_alt,j_proxy,leading_scale,trailing_scale
+558bee7fa8a6ee61821f3dde7bee56481740e912,2026122009,32,375,126,125,256,512,64,0.050000000000000003,0.5,1.8

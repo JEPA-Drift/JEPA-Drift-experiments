@@ -84,6 +84,11 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | p2_hai_kernel/p2_hai_kernel_contract.csv | `8862561e5ab3578ab927a8eaa8db34013442c84f0c254f52fca6ae9de3c8663c` |
 | p2_hai_kernel/p2_hai_kernel_events.csv | `a895ccefae3b057c0a93c881749d9e1788a1aed39b98f0ad3db0f440831c956d` |
 | p2_hai_kernel/p2_hai_kernel_quiet.csv | `81e67177d61dd45aa3e9cbb9bb739a4768a563a658ef892e1d58b763cf2492f6` |
+| f6_direction/f6_contract.csv | `3296f925af30a779ecbf483b8c20bc0b2df92fd93cd243e31945db9b4746f56d` |
+| f6_direction/f6_direction_public_f1_like_garch_t.csv | `f55762ad32fd52bcb567e30ca9c8e92db935dc381cc68aa6cad4236f36f8aeb4` |
+| f6_direction/f6_direction_public_f2_fit_bootstrap.csv | `98c5407c5d0f523b99f08839df8cb72187f4103120ff44f44f219921315d63a5` |
+| f6_direction/f6_thresholds_public_f1_like_garch_t.csv | `45ff3a5e122fd7086a8d5debb8e3eb682edb56a426716a4e99c0d906e19899fe` |
+| f6_direction/f6_thresholds_public_f2_fit_bootstrap.csv | `e2b44be54d21a4261236c17bc20675644557297bf416ec9eb8d525a8a17b522a` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -101,7 +106,7 @@ The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` exited 0. The audit verifie
 
 The P1 HAPT worker `b1e3aa56-0201-4950-bcc3-fe11292caea2` exited 0. The audit reconciled 378 event rows and 441 quiet rows, common support and 106 CAL blocks with rank 102. The P2 HAI worker `85ebf543-1338-467a-99ba-7fefaa950801` exited 0. Its audit reconciled 90 event rows, 30 quiet rows and common support with 719 CAL blocks and rank 684. Eleven focused score and continuous-policy tests passed after generalizing the kernel option.
 
-The F6 financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e912`. Four focused tests passed and the three implemented bank scores matched L4 bitwise on the deterministic probe. The local worker `75976176-1097-4401-b88b-2c30e01e6e18` is admitted. The owner wake `c363ef71-980c-4d1c-94e2-474032287c35` remains scheduled once at 09:20:30 UTC for a subsequent quota recheck.
+The F6 financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e912`. Four focused tests passed and the three implemented bank scores matched L4 bitwise on the deterministic probe. The local worker `75976176-1097-4401-b88b-2c30e01e6e18` exited 0. Its audit reconciled 36 risk and detection rows, six threshold rows and paired capped-loss differences. The owner wake `c363ef71-980c-4d1c-94e2-474032287c35` remains scheduled once at 09:20:30 UTC. A separate F7 brief specifies a fixed-prefix remedy for the F5 centering diagnostic.
 
 ## Vigilance Points
 

@@ -351,3 +351,7 @@ The [producer](../experiments/pca_ia_policy_frontier.py) exports [P1 aggregates]
 ## PCA robust next HAI distribution-change comparison (P2)
 
 The same [producer](../experiments/pca_ia_policy_frontier.py) exports [P2 aggregates](../results/pca_robust_next_8h/p2_hai_kernel/) with `HAI --kernel`. The EVAL report selects `group=ALL,role=EVAL,horizon_s=60` in the events table. HOLD quiet exposure uses `role=HOLD,group=ALL,stratum=QUIET` and the `alarmed_blocks,blocks,quiet_occupancy` columns.
+
+## PCA robust next L4 past-direction transfer (F6)
+
+The [producer](../experiments/pca_ia_l4_direction_transfer.py) exports [F6 aggregates](../results/pca_robust_next_8h/f6_direction/). Select `role=ALT,scenario=SCALE_SWITCH` to read `capped_loss_days` and `loss_diff_vs_raw_direction`. Worst attained HOLD risk is the maximum `alarm_rate` over the two scenarios for the named arm and source.
