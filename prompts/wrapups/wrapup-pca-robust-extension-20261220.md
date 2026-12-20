@@ -52,6 +52,38 @@ Composite cutoffs and their binding stratum:
 F9 is applied and passes `5` focused tests in `1.6 s`; its aggregates are not published in this commit
 (scorer in flight).
 
+## Validated results — F12, added after the F11b block
+
+Namespace `2026122016`, cohorts `(256, 512, 96)`, the same five CAL strata, `alpha = 0.05`, lag 0
+reference and lags 1 and 4 on paired causal differences. Aggregates under
+`results/pca_robust_extension_20261220/f12/`.
+
+| arm | cutoff GARCH-t | binding | cutoff bootstrap | binding |
+| --- | --- | --- | --- | --- |
+| ANGULAR_CENTRED | 5.045 | CENTER_OFFSET_MINUS | 8.785 | CENTER_OFFSET_PLUS |
+| ANGULAR_DIFF_1 | 7.230 | NUISANCE_VOL_COMMON | 7.469 | NUISANCE_VOL_COMMON |
+| ANGULAR_DIFF_4 | 6.172 | CLEAN | 10.446 | NUISANCE_VOL_COMMON |
+| SIGN_CENTRED | 4.693 | CENTER_OFFSET_MINUS | 8.485 | CLEAN |
+| SIGN_DIFF_1 | 6.612 | CLEAN | 8.015 | NUISANCE_VOL_AXIS |
+
+Recall and capped loss at the strong mixing coefficient, GARCH-t then bootstrap: `ANGULAR_CENTRED`
+`0.958` in `64.1` days and `0.688` in `88.0`; `ANGULAR_DIFF_1` `0.698` / `94.4` and `0.750` / `83.7`;
+`ANGULAR_DIFF_4` `0.885` / `72.4` and `0.792` / `86.6`; `SIGN_CENTRED` `0.906` / `71.8` and `0.573` /
+`100.5`; `SIGN_DIFF_1` `0.573` / `101.2` and `0.469` / `105.3`. At the weak coefficient the ranking
+changes again: `0.115` centred against `0.271` for the lag-4 angular arm on GARCH-t, and `0.177`
+against `0.208` for the lag-1 arm on the bootstrap.
+
+`CORRELATION_STRONG_PLUS_OFFSET` reproduces the strong rows to within `0.02` recall on every arm, and
+`OFFSET_AT_ONSET` stays at or below `0.052` recall everywhere, as declared for a one-day spike.
+
+Reading. Differencing does move the binding stratum off the constant offset, but it does not lower the
+cutoff: the lag-4 angular arm costs `1.22x` on GARCH-t and `1.19x` on the bootstrap against the centred
+reference, and the lag-1 arm costs more still. No construction dominates: lag 1 loses power on GARCH-t and
+gains it on the bootstrap, lag 4 trades the same way at weaker amplitude and wins at the weak mixing
+coefficient on GARCH-t. The contemporaneous angular product is therefore not offset-fragile in this
+design, so the differencing trade is real but not a route to a better detector. Interpretation stays
+empirical; no martingale, no anytime-valid claim.
+
 ## Errors and dead ends
 
 1. `f9-correlation-transfer-claude` returned a diff whose scorer called `pca_scores` on a
