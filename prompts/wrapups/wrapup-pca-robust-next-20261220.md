@@ -116,6 +116,8 @@ Claude Code mission `bf5d057e-6ef3-4bcd-8f40-91757976bf39` returned a two-file d
 
 Ownership moved from the quota-blocked Codex thread `01a29178-aa0b-7340-b0ba-d574cc8671e1` to Vibe session `d68e5f2f-abea-2dec-047b-c6ddcf4211a8`. The delivery endpoint is a campaign-local tmux bridge on pane `%7`; `campaign.sh` and every terminal receipt are unmodified. Recorded in `state/VIBE-OWNER.json`.
 
+A table audit checked the published F8 files: 256 CAL, 512 HOLD and 128 sign-paired ALT paths in every stratum, six threshold rows per source, each threshold equal to its stratum maximum, and exact offset invariance of the PREFIX arm. The audit passed. F10 was deferred rather than admitted: the requested common first scored day at 65 would decouple the Huber scale-initialization support that the F8 contract declares, so the contrast would change two factors at once. The remaining limitation is declared in code: F8 exports one cohort per source and no intervals, and the sign-paired structure rules out a naive binomial interval over 128 paths.
+
 ## Vigilance Points
 
 The pilot uses public simulated or FIT-resampled paths. Nuisance-calibrated location and clean-calibrated any-change endpoints have different risk interpretations. Preserve subject and run grouping for EEG.
