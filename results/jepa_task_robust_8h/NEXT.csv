@@ -10,3 +10,6 @@ C0,claude_active,Test weaker correlation alternatives with sign and angular prod
 C1,pilot_complete,Retain the Student predictive density gain and the small change from filtering alone
 D,pilot_complete,Retain the close Student e-SR and finite-epoch delays after delayed onset
 C6,pilot_complete,Retain the sign-product invariance and the angular recall loss at declared rho 0.30 under the single-axis variance break
+C7,pilot_complete,Retain the full shrinkage direction as the clean-target leader and the 12x per-path cost of the low-rank arm as a negative computational result
+C8,pilot_complete,Retain the angular-bank lead over the sign bank on both public sources and the collapse of the single-pair diagnostic under sparse alternatives
+C9,pilot_complete,Retain the frozen dense direction as the dominant arm at the composite cutoff and the flat control as a nuisance-firing arm; width 4 pilot only
