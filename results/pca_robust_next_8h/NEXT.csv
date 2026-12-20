@@ -6,5 +6,6 @@ continuous_policy,exploratory_complete,existing EVAL groups are descriptive
 financial_joint_extension,exploratory_complete,nuisance-calibrated location penalty persists
 eegmmidb_spectral_extension,exploratory_complete,historical cue tradeoff under matched exposure
 eegmmidb_independent_r03,exploratory_complete,weak recall at lower unmatched alarm burden
-financial_angular_channels,implementation_running,read-only diff for location shape and scale
-eegmmidb_covariance,queued,next Claude slot after angular finance implementation
+financial_angular_channels,exploratory_complete,scale-robust shape response was mostly late
+financial_l4_location_transfer,running,strict CAL comparison on common 32-day warmup
+eegmmidb_covariance,implementation_running,read-only covariance diff on the historical EEG contract

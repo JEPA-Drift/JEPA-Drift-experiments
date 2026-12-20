@@ -36,6 +36,13 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | e0_spectral/eegmmidb_compare_quiet_risk.csv | `e6db6b67a99e3a133f30a1131c9f9822d671c2baf1d7c9d00908b518d59c7568` |
 | e1_r03/eegmmidb_e1_events.csv | `1dce5c49389b118cc71f7557369f40ef6818a7473e5abab8e372042f9551f915` |
 | e1_r03/eegmmidb_e1_subject_maxima.csv | `04b5d042b2da730932b3e38203ff1ac5dda530fafcf09458873ac402a6317bae` |
+| f1_angular/f1_contract.csv | `0b132c3d828a75ee41fae7ec0419863412cbe2627657a6b2fe4933666eba387f` |
+| f1_angular/f1_results_public_f1_like_garch_t.csv | `422796c068287964781062e1cf709c7d2f1afdd52a5435ea123d35884879d6c6` |
+| f1_angular/f1_results_public_f2_fit_bootstrap.csv | `d4d00abd0a2522f4fb6ad8a664e02216a81f6097517e8e6f8a878c3722c8c016` |
+| f1_angular/f1_thresholds_public_f1_like_garch_t.csv | `02d58ce40413d93bf9e17a5b3de9b044a27c213b93d8cb4ee5a09c1260a85d18` |
+| f1_angular/f1_thresholds_public_f2_fit_bootstrap.csv | `7fc01c26632f1b3d9a8fbdc5a933140d4670b694e857d5c3a8063d07de9a8495` |
+| f1_angular/f1_attribution_public_f1_like_garch_t.csv | `1d1601b7138f6a67f0bc0ec0306e500848e2576ada290f76cecaad7a286e9b8d` |
+| f1_angular/f1_attribution_public_f2_fit_bootstrap.csv | `b36e8611fc8684276efbb253d546b82fbb0bc82e960e25cb3f8d9cd63d073478` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -45,7 +52,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The D0 extension exited 0 with 756 event/risk rows and 64 attribution rows per source. E0 and E1 both exited 0. E0 uses the matched 0.5 s hop after a 1 s spectral crop; E1 uses 60 separate verified R03 recordings. The EEG tests and aggregate audits covered matched support and subject-level CAL accounting. The angular finance mission is active and the E2 covariance brief is ready. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. D2, the D0 extension, E0 and E1 exited 0 with audited aggregates. F1 exited 0 and its 5,040 risk and endpoint rows per source passed cohort, rank and attribution accounting. Eleven targeted financial tests passed, including the common-clock check for F2. The E2 covariance implementation and the public F2 location transfer are in progress. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 

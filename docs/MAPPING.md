@@ -311,3 +311,7 @@ The [producer](../experiments/pca_ia_policy_frontier.py) writes `d2_hapt_events.
 The [E0 producer](../experiments/pca_ia_eegmmidb.py) with `--compare` writes [matched spectral metrics](../results/pca_robust_next_8h/e0_spectral/). Select `scope=ALL,role=EVAL,alpha=0.05,mask=HEAD,dimension=4,statistic=TWO_WINDOW_MEAN,horizon_s=2` and the feature/reference pair in the report. The timing references use observed within-run alarm counts.
 
 The [E1 producer](../experiments/pca_ia_eegmmidb_e1.py) writes the [independent R03 metrics](../results/pca_robust_next_8h/e1_r03/). Select `scope=ALL,role=EVAL,horizon_s=2,protocol=FIT_FROZEN` in the events table, and compare `PREFIX_MEDIAN` with the same keys. In the subject maxima table, count supported maxima and sum `group_exceeded` by role, feature and protocol. A group exceedance is computed from the first five fully supported quiet blocks.
+
+## PCA robust next angular finance pilot (F1)
+
+The [producer](../experiments/pca_ia_angular_financial.py) exports the [F1 tables](../results/pca_robust_next_8h/f1_angular/). Use `f1_results_*.csv` at `alpha=0.05`. Select `endpoint=SHAPE,arm=ANGULAR_SHAPE` and the HOLD strata for scale robustness; for ALT tail correlation use `recall` and `late_rate`. Select ALT `scenario=LOCATION,j_proxy=0.05,sign=POOLED` and average the three support cells for the report's location recall. The `f1_thresholds_*.csv` tables identify binding strata. The `f1_attribution_*.csv` tables count first crossings by window and component combination.
