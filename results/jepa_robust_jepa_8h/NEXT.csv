@@ -1,7 +1,7 @@
 block,status,next_step
-R0,COMPLETE,Use the fixed soft score without further F3 tuning
-R1,RUNNING,Apply the reviewed teacher implementation and run matched continuous HAPT
+R0,COMPLETE,Keep the fixed soft score and publish attained-risk curves
+R1,COMPLETE,Retain the HAPT and t7 EMA ablations at their recorded geometry
 R2,COMPLETE,Retain the t7-matched and Gaussian-transferred HMM references
-R3,READY_FOR_EMA,Use a predictable fixed-identity mask on current raw innovations at identical score and rank
-R4,CONDITIONAL,Consider one contrastive pilot after R1 and R3
-R5,READY_INPUTS,Use shared HAPT support and independent portable finance draws
+R3,COMPLETE,Close the selector comparison at the fixed four-axis score
+R4,READY,Run one unlabelled adjacent-versus-distant HAPT crop contrast
+R5,RUNNING,Publish the independent portable finance pilot and HAPT transfer disposition

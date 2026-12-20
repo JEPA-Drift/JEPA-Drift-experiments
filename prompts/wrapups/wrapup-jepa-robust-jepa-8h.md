@@ -20,13 +20,26 @@ R0 is complete. On fresh F3 TAIL with rotation, fixed soft `.30` lost 107.06 day
 - `r0_f3_fresh_metrics.csv` SHA-256 `2ca4924d5ca3dc0f4d802abdbc7ffe423dbef5cc8caaba69b738bee1f030b72d`
 - `r0_f3_fresh_pairs.csv` SHA-256 `4c6b29c782fc5013c60ef3f8866b0c4f93179d5ec7dd6fd0e0339cee079199b3`
 
+R1 and R3 are complete. On HAPT an aligned target moved 41.73% and retained numerical rank four. Each aligned encoder matched 47/108 transitions versus 98/108 for raw spread. All three had zero quiet HOLD blocks with emitted alarms, and the online encoder had fewer unmatched alarms per scored hour. On t7 the aligned EMA energy loss exceeded the raw residual loss by 5.19 days on strong TAIL plus rotation at clean risks of 6.64% and 5.86%. The R3 normal-only EMA policy had 124.92 capped days versus 124.32 for the raw MLP, with near risks on TAIL plus rotation. The DEV-specified comparison contained small effects against raw MLP. Shuffled and frozen heads reached similar losses to the aligned teacher arm. The TUI callback triggered a new turn and was consumed once on the same thread.
+
+- `r1_hapt_metrics.csv` SHA-256 `d751a69940509e5d704988c2799ad12a6beba4f6a880448373412fe62931b862`
+- `r1_hapt_training.csv` SHA-256 `00ac24b4e7f5220d04b17c019fa2b3e4d2b0c2bb80aa62d9856f71f9a19f09ef`
+- `r1_hapt_probes.csv` SHA-256 `85cc51bf79b07be5d31e3d71ca28b24f1202254ed5bd739fadb4b294ef329f64`
+- `r1_hapt_pairs.csv` SHA-256 `2487e658c0ee270704ef67408338c4455d56a3c5279b376ebbe91e894135abc6`
+- `r1_t7_metrics.csv` SHA-256 `7542b01b3e4a8c664573cdb6b389f1e8d55c974b070f30d1070f5873e0d31688`
+- `r1_t7_pairs.csv` SHA-256 `466d358ed3380aeb76bd4ec7d1c7a3a35b5060739cc6a2949a7829ecc400ea51`
+- `r1_t7_training.csv` SHA-256 `fa83f3b5ae5388c80f7b5a5428bdb6f83e7c64ef634efa2cd3b375a296ffa0d2`
+- `r3_metrics.csv` SHA-256 `3a56939ba3dceb8a1276700c1d20ed2ef99b2aee24c2e3d990edbf3e4d22988a`
+- `r3_pairs.csv` SHA-256 `fd1dcd9117a578defb211e0cc3de38e0073e36e2d19681a60d0056a694fbdb04`
+- `r3_training.csv` SHA-256 `77da2d9f1bebdb2505d4352f2c8539d534b56ce68327cfac614fcec22dee881c`
+
 ## Errors and Dead Ends
 
 The local evidence pack's assumed financial module was absent at the L4 base. The exact public IA file was imported and its two interfaces import under the shared interpreter. The t7-matched HMM failed to improve location loss in this pilot.
 
 ## Current State
 
-The R0 runner and its fresh follow-up have completed. The R1 read-only mission is active. The pinned continuous scorer and HAPT archive were verified. HAPT integration will run after the teacher implementation passes its tests. The R3 head uses the raw innovation with a fixed identity axis mask chosen from previous observations. The new IA normalizer and seeded portable finance runner passed a prefix and role preflight.
+R0, R1, R2 and R3 have completed. The continuous HAPT transfer is complete. The portable finance unit was dispatched with the new IA normalizer. R4 is a single unlabelled adjacent-versus-distant crop comparison that is ready to delegate in read-only mode.
 
 ## Vigilance Points
 
@@ -34,4 +47,4 @@ The martingale reading assumes conditional central symmetry about the specified 
 
 ## Recommendations
 
-Carry the fixed soft score to the predictable raw-axis comparison with that score shared by all selector arms. Run the fixed EMA ablation on shared continuous HAPT support.
+Close the EMA and directional comparisons at their recorded settings. Finish the portable transfer and the one contrastive HAPT test. Plot calibrated raw-score losses against attained clean and worst nuisance risk.

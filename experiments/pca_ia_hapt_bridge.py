@@ -55,7 +55,7 @@ def lag_windows(values, lag=LAG):
     """Causal past+current windows (n - lag + 1, lag, channels); row i ends at bin i + lag - 1."""
     if len(values) < lag:
         return np.empty((0, lag, values.shape[1]))
-    return np.ascontiguousarray(np.lib.stride_tricks.sliding_window_view(values, lag, axis=0).transpose(0, 2, 1))
+    return np.lib.stride_tricks.sliding_window_view(values, lag, axis=0).transpose(0, 2, 1).copy()
 
 
 def epoch_slices(n, lag=LAG, epoch=EPOCH, burn=BURN):
