@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 09:00:04 UTC
+2026-12-20 09:10:04 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -45,6 +45,14 @@ At matched DEV RMS stakes on clean Student t7, Student and signed magnitude-rank
 - `a2_sensors_mhealth_summary.csv` SHA-256 `2e486920abc2eca9bd620acfcb7fc54a67edf2915bd86a22e0d24d6f7a3b9ef4`
 - `d_matched_energy.csv` SHA-256 `3cc758ea089d14cb815a96ab942c6e53dfd3f46393d251792e1dc666f7ab0e02`
 
+The fixed Student rotation comparison retains a full covariance gain at width 50. For HMM prediction, the predictive density accounts for most of the Student log-score improvement. The HAPT crop-mean map trained on matched triplets yields 104 of 108 Euclidean EVAL matches and 158 unmatched alarms versus 100 and 228 for the flattened map. Catoni and its quadratic envelope both reach 0.39% fixed-boundary risk under skew contamination of Student t3 with known unit variance.
+
+- `a0_lag_ablation_hapt_summary.csv` SHA-256 `455f1b53172b5425279bcaaef8f97da34c6efddf8ac2a264d80757473f026559`
+- `a0_crop_mean_hapt_summary.csv` SHA-256 `0b3d38b31d8ca38d88fecd3dd82c37de850a65d4d93139d0d822e070f6797f35`
+- `b2_covariance_student_width50.csv` SHA-256 `a711d3031b0444b41d789d9b5a4aa668692719850bcab54567e62b203efb2e46`
+- `hmm_predictive_density.csv` SHA-256 `619febf0c53fdc99530a471a14b5d6dc9030da2f7cbeff4d7c1c7567b2f7f9dd`
+- `b1_quadratic_comparison.csv` SHA-256 `b85dc95d9e50b9c2870f46fe129021f52ac7e9dd42d075d9d2984c2a6ef72439`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
@@ -76,7 +84,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG and causal proximity comparisons are complete. The signed-factor pilot matches clean DEV stakes and compares fresh symmetric contamination. The next direction follow-up increases width to 50 with the same unit-covariance Student t3 law, payoff and monitoring rules. The Claude quota callback remains armed at 09:20 UTC.
+The EEG and causal proximity comparisons are complete. The width-50 direction comparison and HAPT uniform-lag controls are complete. The next sensor diagnostic trains the crop-mean map on MHEALTH FIT and recalibrates on the original MHEALTH CAL roles. The Claude quota callback remains armed at 09:20 UTC.
 
 ## 6. Strategic Recommendations for the Next Instance
 

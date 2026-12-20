@@ -30,3 +30,15 @@ def test_asymmetric_contamination_has_centered_unit_variance():
     draws = asymmetric_contamination(rng, (250, 400))
     np.testing.assert_allclose([draws.mean(), draws.var()], [0., 1.], atol=.04)
     assert (draws**3).mean() > 2., (draws**3).mean()
+
+
+def test_quadratic_envelope_matches_the_polynomial_and_stays_finite():
+    values = np.array([[-3., -1., 0., 1., 3., 1e300]])
+    stake, tolerance = .15, .12
+    observed = moment_log_factors(values, stake, 1., mean_bound=tolerance, quadratic=True)
+    x = stake * np.stack((values[0, :-1], -values[0, :-1]), axis=-1)
+    expected = (1 + x + x**2 / 2) / (1 + stake * tolerance + stake**2 / 2)
+    np.testing.assert_allclose(np.exp(observed[0, :-1]), expected)
+    np.testing.assert_equal(np.isfinite(observed).all(), True)
+    np.testing.assert_array_equal(observed[:, :3],
+                                  moment_log_factors(values[:, :3], stake, 1., mean_bound=tolerance, quadratic=True))

@@ -4,7 +4,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from experiments.pca_ia_pamap2_coverage import common_support
-from experiments.task_robust_crop import crop_distance, match_covariance_spectrum, score_segments
+from experiments.task_robust_crop import average_lag_weights, crop_distance, match_covariance_spectrum, score_segments
 from experiments.task_robust_geometry import centered_distance, distance_correlation, radial_squared
 from experiments.task_robust_mhealth import MOTION_ACC, iter_mhealth, mhealth_annotations
 
@@ -30,6 +30,15 @@ def test_spectrum_match_keeps_the_source_mean_and_principal_axes():
     _, axes = np.linalg.eigh(np.cov(source, rowvar=False))
     variance = np.linalg.eigvalsh(np.cov(target, rowvar=False))
     np.testing.assert_allclose(axes.T @ np.cov(matched, rowvar=False) @ axes, np.diag(variance), atol=1e-12)
+
+
+def test_uniform_lags_preserve_constant_crops_and_ignore_lag_order():
+    weights = np.arange(24, dtype=float).reshape(8, 3)
+    uniform = average_lag_weights(weights, 4)
+    constant = np.tile([2., 1.], 4)
+    np.testing.assert_array_equal(constant @ weights, constant @ uniform)
+    crop = np.arange(8).reshape(4, 2)
+    np.testing.assert_array_equal(crop.ravel() @ uniform, crop[::-1].ravel() @ uniform)
 
 
 def test_crop_prefix_clock_and_gap():

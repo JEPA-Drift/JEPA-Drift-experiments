@@ -1,11 +1,11 @@
 task,status,next_decision
-A0,pilot_complete,Retain the HAPT spectrum-matched control and the unequal HOLD operating points
+A0,pilot_complete,Retain the HAPT crop-mean training contrast at the observed operating points
 A1,pilot_complete,Retain the DEV-selected short-crop result and the negative two-scale transfer
-A2,pilot_complete,Retain the weak MHEALTH transfer after adding motion channels at matched support
+A2,ready,Transfer the HAPT crop-mean training recipe to the original MHEALTH axes and fixed subject roles
 A3,pilot_complete,Publish the tested EEG adapter and retain the EEG results locally
 B0,pilot_complete,Retain the Student and magnitude-rank delay gain at the same clean DEV RMS stake
-B1,pilot_complete,Retain the known-moment risk and delay trade-off under asymmetric mean-zero shocks
-B2,ready,Test whether full covariance remains useful at width 50 under a fresh Student scale break
+B1,pilot_complete,Retain the similar risk and capped delay of Catoni and the quadratic envelope
+B2,pilot_complete,Retain the fixed-boundary covariance gain at widths 20 and 50 under the rotated Student scale break
 C0,pilot_complete,Retain the composite calibration cost under a global increase in variance
-C1,pilot_complete,Retain the reported HMM risk and delay trade-off without an emission sweep
+C1,pilot_complete,Retain the Student predictive density gain and the small change from filtering alone
 D,pilot_complete,Retain the gap between persistent and transient detection at matched integrated intensity

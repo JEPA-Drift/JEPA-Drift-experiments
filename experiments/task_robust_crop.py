@@ -124,8 +124,14 @@ def match_covariance_spectrum(source, target):
     return mapping, location - location @ mapping
 
 
+def average_lag_weights(weights, window):
+    """Keep the spatial map of a constant crop and assign it uniform lag weights."""
+    by_lag = weights.reshape(window, -1, weights.shape[-1])
+    return np.tile(by_lag.mean(axis=0), (window, 1))
+
+
 def run(dataset, archive, output, *, rearm_study=False, direct_study=False, analytic_study=False,
-        horizon_study=False, spectrum_study=False, sensor_study=False):
+        horizon_study=False, spectrum_study=False, sensor_study=False, lag_ablation=False, pooled_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
     if dataset == "EEGMMIDB":
@@ -142,13 +148,16 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
         raise ValueError("the analytic study uses the original HAPT or HAI clock")
     if horizon_study and (rearm_study or direct_study or analytic_study or dataset not in ("MHEALTH", "PAMAP2")):
         raise ValueError("the horizon study uses frozen MHEALTH or PAMAP2 scores")
-    if spectrum_study and (dataset != "HAPT" or any((rearm_study, direct_study, analytic_study, horizon_study))):
-        raise ValueError("the covariance spectrum study uses the original HAPT clock")
+    spectrum_control = spectrum_study or lag_ablation
+    hapt_controls = sum((spectrum_study, lag_ablation, pooled_study))
+    if hapt_controls and (dataset != "HAPT" or any((rearm_study, direct_study, analytic_study, horizon_study))
+                          or hapt_controls != 1):
+        raise ValueError("the crop controls use the original HAPT clock")
     if sensor_study:
-        if dataset != "MHEALTH" or any((rearm_study, direct_study, analytic_study, horizon_study, spectrum_study)):
+        if dataset != "MHEALTH" or any((rearm_study, direct_study, analytic_study, horizon_study, hapt_controls)):
             raise ValueError("the sensor study uses the original MHEALTH clock")
         load = partial(iter_mhealth, motion=True)
-    alphas = (.05,) if rearm_study or horizon_study or spectrum_study or sensor_study else ALPHAS
+    alphas = (.05,) if rearm_study or horizon_study or hapt_controls or sensor_study else ALPHAS
     evaluation_horizons = horizons if horizon_study else (horizon,)
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
@@ -186,17 +195,31 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
             maps.update(NEAR_FAR_EIGEN=temporal["NEAR_FAR_EIGEN"], SFA_RIDGE=temporal["SFA_RIDGE"])
         transforms = {"DEFAULT": (center, scale, {}, {name: (matrix, -crop_center @ matrix) for name, matrix in maps.items()})}
     else:
-        transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study or horizon_study,
+        transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study or horizon_study or lag_ablation or pooled_study,
                                     primary_only=spectrum_study or sensor_study or dataset == "EEGMMIDB")
                       for key, inputs in fit.items()}
-    if spectrum_study:
+    if spectrum_control:
         location, scale, _, maps = transforms["DEFAULT"]
         crops = np.concatenate([lag_windows((x - location) / scale, window) for x in fit["DEFAULT"]])
         flat = crops.reshape(len(crops), window * len(location))
-        shuffled, shuffled_bias = maps["SHUFFLED_LINEAR"]
         aligned, aligned_bias = maps["CONTRAST_LINEAR"]
-        mapping, offset = match_covariance_spectrum(flat @ shuffled + shuffled_bias, flat @ aligned + aligned_bias)
-        maps["SHUFFLED_MATCHED_SPECTRUM"] = (shuffled @ mapping, shuffled_bias @ mapping + offset)
+        if lag_ablation:
+            name, matrix, bias = "CONTRAST_UNIFORM_LAGS", average_lag_weights(aligned, window), aligned_bias
+        else:
+            name = "SHUFFLED_MATCHED_SPECTRUM"
+            matrix, bias = maps["SHUFFLED_LINEAR"]
+        control, target = flat @ matrix + bias, flat @ aligned + aligned_bias
+        mapping, offset = match_covariance_spectrum(control, target)
+        if lag_ablation:
+            offset += target.mean(axis=0) - control.mean(axis=0)
+        maps[name] = (matrix @ mapping, bias @ mapping + offset)
+    if pooled_study:
+        location, scale, _, maps = transforms["DEFAULT"]
+        inputs = [(x - location) / scale for x in fit["DEFAULT"]]
+        model = fit_contrast(inputs, DIMENSION, window=window, arms=("CONTRAST_LINEAR",), pool_lags=True)
+        layer = model.encoders["CONTRAST_LINEAR"][-1]
+        weight = layer.weight.double().numpy().T / window
+        maps["CONTRAST_TRAINED_ON_CROP_MEAN"] = (np.tile(weight, (window, 1)), layer.bias.double().numpy())
     if dataset == "PAMAP2":
         retained = {"NEAR_FAR_EIGEN", "CONTRAST_LINEAR", "SHUFFLED_LINEAR"}
         transforms = {key: (center, scale, {"RAW_HEAD_MEAN": means["RAW_HEAD_MEAN"]},
@@ -292,7 +315,8 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
                               **{key: sum(c[key] for c in counts) for key in counts[0]},
                               **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = ("a2_sensors" if sensor_study else "a0_spectrum" if spectrum_study else
+    prefix = ("a0_crop_mean" if pooled_study else "a2_sensors" if sensor_study else
+              "a0_lag_ablation" if lag_ablation else "a0_spectrum" if spectrum_study else
               "a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
               "d_direct" if direct_study else "d_rearm" if rearm_study else "a0")
     if direct_study:
@@ -315,7 +339,9 @@ if __name__ == "__main__":
     study.add_argument("--horizon-study", action="store_true")
     study.add_argument("--spectrum-study", action="store_true")
     study.add_argument("--sensor-study", action="store_true")
+    study.add_argument("--lag-ablation", action="store_true")
+    study.add_argument("--pooled-study", action="store_true")
     args = parser.parse_args()
     run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study,
         analytic_study=args.analytic_study, horizon_study=args.horizon_study, spectrum_study=args.spectrum_study,
-        sensor_study=args.sensor_study)
+        sensor_study=args.sensor_study, lag_ablation=args.lag_ablation, pooled_study=args.pooled_study)

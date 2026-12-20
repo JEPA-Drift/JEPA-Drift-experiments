@@ -93,12 +93,13 @@ def _batched(values, count, shifts=None, *, standardized=False, covariance=False
     return {arm: np.concatenate(chunks) for arm, chunks in samples.items()}
 
 
-def run(output, *, standardized=False, covariance=False, student=False):
+def run(output, *, standardized=False, covariance=False, student=False, wide_student=False):
     """Compare directional priors and scaling on role-isolated paths."""
     rows = []
+    student = student or wide_student
     covariance = covariance or student
-    namespace = 528 if student else 527 if covariance else 526 if standardized else 522
-    widths = (20,) if covariance else (50,) if standardized else (20, 50)
+    namespace = 530 if wide_student else 528 if student else 527 if covariance else 526 if standardized else 522
+    widths = (50,) if wide_student or standardized else (20,) if covariance else (20, 50)
     for width in widths:
         rotation = None
         if covariance:
@@ -151,6 +152,7 @@ if __name__ == "__main__":
     mode.add_argument("--standardized-directions", action="store_true")
     mode.add_argument("--covariance-directions", action="store_true")
     mode.add_argument("--student-covariance-directions", action="store_true")
+    mode.add_argument("--wide-student-covariance", action="store_true")
     args = parser.parse_args()
     run(args.output, standardized=args.standardized_directions, covariance=args.covariance_directions,
-        student=args.student_covariance_directions)
+        student=args.student_covariance_directions, wide_student=args.wide_student_covariance)

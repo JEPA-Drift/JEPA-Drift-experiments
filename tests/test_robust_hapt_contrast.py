@@ -90,6 +90,19 @@ def test_matched_arms_share_one_balanced_schedule_and_keep_finite_rank(fitted):
                                raw / np.linalg.norm(raw, axis=1, keepdims=True), atol=1e-5)
 
 
+def test_pooled_training_preserves_triplet_schedule_and_uses_crop_means(fitted):
+    segments, flat_model = fitted
+    pooled = fit_contrast(segments, DIM, steps=STEPS, arms=("CONTRAST_LINEAR",), pool_lags=True)
+    np.testing.assert_array_equal(pooled.anchors, flat_model.anchors)
+    np.testing.assert_array_equal(pooled.targets, flat_model.targets)
+    np.testing.assert_array_equal(pooled.schedule, flat_model.schedule)
+    x = segments[0]
+    embedded = pooled.encode(x)["CONTRAST_LINEAR"][WINDOW - 1:]
+    layer = pooled.encoders["CONTRAST_LINEAR"][-1]
+    projected = lag_windows(x, WINDOW).mean(axis=1) @ layer.weight.double().numpy().T + layer.bias.double().numpy()
+    np.testing.assert_allclose(embedded, projected / np.linalg.norm(projected, axis=1, keepdims=True), atol=1e-6)
+
+
 def test_invalid_fits_and_segments_are_rejected(fitted):
     segments, model = fitted
     with pytest.raises(ValueError, match="no FIT segment"):

@@ -53,7 +53,8 @@ class ContrastModel:
         return out
 
 
-def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0, arms=ARMS, shuffle_adjacent=False):
+def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0, arms=ARMS, shuffle_adjacent=False,
+                 pool_lags=False):
     """Train linear and MLP encoders on the same FIT crop triplets with a two-way cosine loss."""
     dimension, window = _count(dimension, "dimension", 2), _count(window, "window", 1)
     steps, seed = _count(steps, "steps", 0), _count(seed, "seed", 0)
@@ -83,10 +84,11 @@ def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0, arm
         k = ARMS.index(arm)
         state = np.random.SeedSequence([seed, dimension, window, 1, k]).generate_state(1)[0]
         generator = torch.Generator().manual_seed(int(state))
-        flat = window * channels
+        flat = channels if pool_lags else window * channels
         layers = ([_linear(flat, dimension, generator)] if arm == "CONTRAST_LINEAR" else
                   [_linear(flat, HIDDEN, generator), nn.GELU(), _linear(HIDDEN, dimension, generator)])
-        net = encoders[arm] = nn.Sequential(nn.Flatten(), *layers)
+        pool = (nn.AvgPool2d((window, 1)),) if pool_lags else ()
+        net = encoders[arm] = nn.Sequential(*pool, nn.Flatten(), *layers)
         optimizer = torch.optim.Adam(net.parameters(), lr=LR)
         losses = []
         clock = time.perf_counter()

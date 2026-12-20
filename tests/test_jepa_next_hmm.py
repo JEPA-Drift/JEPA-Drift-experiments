@@ -4,7 +4,9 @@ import numpy as np
 from scipy.stats import multivariate_normal, multivariate_t
 
 from experiments.jepa_cond import next_hmm as hm
-from experiments.jepa_cond.next_emissions import full_emission_covariances, full_emission_filter, full_emission_forecast
+from experiments.jepa_cond.next_emissions import (
+    full_emission_covariances, full_emission_filter, full_emission_forecast, full_emission_log_density,
+)
 
 
 def test_hmm_filters_from_observed_past_and_restarts_each_trajectory():
@@ -73,6 +75,9 @@ def test_student_emissions_match_density_and_keep_predictable_state():
     prior = predict(innovation)
     densities = np.array([multivariate_t.pdf(innovation[0, 0], shape=state * (5 / 7), df=7)
                           for state in states])
+    np.testing.assert_allclose(np.exp(full_emission_log_density(states, nu=7.)(innovation)[0, 0]), densities)
+    gaussian = [multivariate_normal.logpdf(innovation[0, 0], cov=state) for state in states]
+    np.testing.assert_allclose(full_emission_log_density(states)(innovation)[0, 0], gaussian)
     weights = grouped.initial * densities
     np.testing.assert_allclose(prior[0, 1], (weights / weights.sum()) @ grouped.transition)
     changed = innovation.copy()

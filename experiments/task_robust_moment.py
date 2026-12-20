@@ -10,8 +10,8 @@ from experiments.pca_ia_continuous import strict_cutoff
 from jepadrift.pipelines import save_fair_csv
 
 
-def moment_log_factors(values, stake, second_moment, mean_bound=0.):
-    """Return signed Catoni log factors for known conditional moment bounds."""
+def moment_log_factors(values, stake, second_moment, mean_bound=0., *, quadratic=False):
+    """Return reflected Catoni or quadratic log factors for known conditional moment bounds."""
     values = np.asarray(values, dtype=float)
     if values.ndim != 2 or not values.size or not np.isfinite(values).all():
         raise ValueError("values must be a nonempty finite path-by-time array")
@@ -23,11 +23,19 @@ def moment_log_factors(values, stake, second_moment, mean_bound=0.):
     with np.errstate(divide="ignore"):
         log_abs = np.log(np.abs(values)) + np.log(stake)
         bound = np.logaddexp(np.log(stake) + np.log(mean_bound), 2 * np.log(stake) + np.log(second_moment) - half)
+    if quadratic:
+        log_even = np.logaddexp(0., 2 * log_abs - half)
+        ratio = np.sign(values) * np.exp(log_abs - log_even)
+        reflected = np.stack((ratio, -ratio), axis=-1)
+        return log_even[..., None] + np.log1p(reflected) - np.logaddexp(0., bound[..., None])
     phi = np.sign(values) * np.logaddexp(np.logaddexp(0., log_abs), 2 * log_abs - half)
     return np.stack((phi, -phi), axis=-1) - np.logaddexp(0., bound[..., None])
 
 
-def _wealth(values, variance):
+def _wealth(values, variance, *, quadratic=False):
+    if quadratic:
+        return {name: epoch_log_wealth(moment_log_factors(values, .15, 1., quadratic=use_quadratic))
+                for name, use_quadratic in (("CATONI_V1", False), ("QUADRATIC_V1", True))}
     if variance is not None:
         return {name: epoch_log_wealth(moment_log_factors(values, .15, bound)) for name, bound in {
             "CATONI_PREDICTABLE_V": variance,
@@ -42,14 +50,15 @@ def _wealth(values, variance):
     }.items()}
 
 
-def asymmetric_contamination(rng, shape):
-    """Draw independent mean-zero, unit-variance Gaussian observations with asymmetric shocks."""
+def asymmetric_contamination(rng, shape, *, student=False):
+    """Draw mean-zero, unit-variance observations with rare asymmetric shocks."""
     probability, amplitude = .02, 8.
     shock = (rng.random(shape) < probability) - probability
-    return (rng.normal(size=shape) + amplitude * shock) / np.sqrt(1 + amplitude**2 * probability * (1 - probability))
+    base = rng.standard_t(3, size=shape) / np.sqrt(3) if student else rng.normal(size=shape)
+    return (base + amplitude * shock) / np.sqrt(1 + amplitude**2 * probability * (1 - probability))
 
 
-def run(output, *, heteroskedastic=False, contamination=False):
+def run(output, *, heteroskedastic=False, contamination=False, quadratic=False):
     """Compare finite-epoch risk under unit-variance normal and skew mean-zero nulls."""
     days, onset, horizon, shift = 250, 100, 125, .20
     alpha, null_size, alt_size = .05, 1024, 256
@@ -57,6 +66,8 @@ def run(output, *, heteroskedastic=False, contamination=False):
         (0, "NORMAL"), (1, "CENTERED_EXPONENTIAL"))
     if contamination:
         cases = ((4, "NORMAL"), (5, "ASYMMETRIC_CONTAMINATION"))
+    if quadratic:
+        cases = ((8, "NORMAL"), (9, "STUDENT_T3_ASYMMETRIC_CONTAMINATION"))
     variance = np.repeat([1., 4., .25], [75, 75, 100]) if heteroskedastic else None
 
     def draw(law_index, law, role, count):
@@ -64,23 +75,25 @@ def run(output, *, heteroskedastic=False, contamination=False):
         shape = (count, days)
         if law == "ASYMMETRIC_CONTAMINATION":
             return asymmetric_contamination(rng, shape)
+        if law == "STUDENT_T3_ASYMMETRIC_CONTAMINATION":
+            return asymmetric_contamination(rng, shape, student=True)
         values = rng.normal(size=shape) if law == "NORMAL" else rng.exponential(size=shape) - 1.
         return values if variance is None else values * np.sqrt(variance)
 
     cutoffs = {law: {arm: strict_cutoff(scores.max(axis=1), alpha)[0]
-                     for arm, scores in _wealth(draw(i, law, 0, null_size), variance).items()}
+                     for arm, scores in _wealth(draw(i, law, 0, null_size), variance, quadratic=quadratic).items()}
                for i, law in cases}
     rows = []
     for law_index, law in cases:
-        hold = _wealth(draw(law_index, law, 1, null_size), variance)
+        hold = _wealth(draw(law_index, law, 1, null_size), variance, quadratic=quadratic)
         bases = draw(law_index, law, 2, alt_size)
         alternatives = np.stack((bases, bases), axis=1)
         alternatives[:, 0, onset:] += shift
         alternatives[:, 1, onset:] -= shift
-        alt = _wealth(alternatives.reshape(-1, days), variance)
+        alt = _wealth(alternatives.reshape(-1, days), variance, quadratic=quadratic)
         for arm, empirical in cutoffs[law].items():
             rules = [("FIXED_1_OVER_ALPHA", -np.log(alpha))]
-            if contamination:
+            if contamination or quadratic:
                 rules.extend((("CLEAN_CAL", cutoffs["NORMAL"][arm]),
                               ("COMPOSITE_CAL", max(cutoff[arm] for cutoff in cutoffs.values()))))
             else:
@@ -151,8 +164,9 @@ if __name__ == "__main__":
     mode.add_argument("--heteroskedastic", action="store_true")
     mode.add_argument("--bounded-tolerance", action="store_true")
     mode.add_argument("--contamination", action="store_true")
+    mode.add_argument("--quadratic", action="store_true")
     args = parser.parse_args()
     if args.bounded_tolerance:
         run_tolerance(args.output)
     else:
-        run(args.output, heteroskedastic=args.heteroskedastic, contamination=args.contamination)
+        run(args.output, heteroskedastic=args.heteroskedastic, contamination=args.contamination, quadratic=args.quadratic)
