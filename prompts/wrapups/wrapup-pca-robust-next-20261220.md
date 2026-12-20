@@ -101,7 +101,7 @@ The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` exited 0. The audit verifie
 
 The P1 HAPT worker `b1e3aa56-0201-4950-bcc3-fe11292caea2` exited 0. The audit reconciled 378 event rows and 441 quiet rows, common support and 106 CAL blocks with rank 102. The P2 HAI worker `85ebf543-1338-467a-99ba-7fefaa950801` exited 0. Its audit reconciled 90 event rows, 30 quiet rows and common support with 719 CAL blocks and rank 684. Eleven focused score and continuous-policy tests passed after generalizing the kernel option.
 
-The next financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e912`. The specified test isolates the construction of the predictable direction on public financial paths under a fixed scale switch. The owner wake `c363ef71-980c-4d1c-94e2-474032287c35` is scheduled once at 09:20:30 UTC to recheck the recorded Claude quota reset before admission.
+The F6 financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e912`. Four focused tests passed and the three implemented bank scores matched L4 bitwise on the deterministic probe. The local worker `75976176-1097-4401-b88b-2c30e01e6e18` is admitted. The owner wake `c363ef71-980c-4d1c-94e2-474032287c35` remains scheduled once at 09:20:30 UTC for a subsequent quota recheck.
 
 ## Vigilance Points
 
