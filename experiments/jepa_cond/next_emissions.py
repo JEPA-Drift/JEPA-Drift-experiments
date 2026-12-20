@@ -1,4 +1,5 @@
 import argparse
+import math
 from pathlib import Path
 from time import perf_counter
 
@@ -29,23 +30,39 @@ def full_emission_covariances(innovation_train, grouped):
     return (states + states.swapaxes(-1, -2)) / 2
 
 
-def full_emission_forecast(grouped, states):
-    """Filter from observed past innovations with fixed learned transitions and full emissions."""
+def full_emission_filter(grouped, states, *, nu=None):
+    """Return predictive state probabilities for fixed Gaussian or Student covariance emissions."""
     chol = _cholesky(states)
     p = states.shape[-1]
     logdet = 2 * np.log(chol.diagonal(axis1=-2, axis2=-1)).sum(axis=-1)
+    if nu is not None:
+        if not math.isfinite(nu) or nu <= 2:
+            raise ValueError('Student emission degrees of freedom must be finite and exceed two')
+        constant = math.lgamma((nu + p) / 2) - math.lgamma(nu / 2) - p / 2 * math.log((nu - 2) * math.pi)
 
-    def forecast(innovation):
+    def predictive(innovation):
         x = _innovation(innovation, scored=False)
         if x.shape[-1] != p:
             raise ValueError(f'full HMM needs {p} innovation channels')
         whitened = np.linalg.solve(chol, x.reshape(-1, p).T[None, ...])
         quad = np.einsum('kpn,kpn->nk', whitened, whitened).reshape(*x.shape[:2], 2)
-        log_b = -.5 * (quad + logdet + p * np.log(2 * np.pi))
+        if nu is None:
+            log_b = -.5 * (quad + logdet + p * np.log(2 * np.pi))
+        else:
+            log_b = constant - .5 * logdet - (nu + p) / 2 * np.log1p(quad / (nu - 2))
         if not np.isfinite(log_b).all():
             raise FloatingPointError('nonfinite full HMM log density')
-        predicted, _, _, _, _ = _forward(log_b, grouped.initial, grouped.transition)
-        return np.einsum('ntk,kij->ntij', predicted, states)
+        return _forward(log_b, grouped.initial, grouped.transition)[0]
+
+    return predictive
+
+
+def full_emission_forecast(grouped, states):
+    """Filter from observed past innovations with fixed learned transitions and full Gaussian emissions."""
+    predictive = full_emission_filter(grouped, states)
+
+    def forecast(innovation):
+        return np.einsum('ntk,kij->ntij', predictive(innovation), states)
 
     return forecast
 

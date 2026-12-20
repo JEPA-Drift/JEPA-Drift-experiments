@@ -1,0 +1,3 @@
+filter,shock_day,paths,multiplier,mean_next_high_state_change
+GAUSSIAN,126,32,12,0.069294922853151225
+STUDENT_T7,126,32,12,0.062933231412894641

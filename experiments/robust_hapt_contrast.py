@@ -53,7 +53,7 @@ class ContrastModel:
         return out
 
 
-def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0):
+def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0, arms=ARMS, shuffle_adjacent=False):
     """Train linear and MLP encoders on the same FIT crop triplets with a two-way cosine loss."""
     dimension, window = _count(dimension, "dimension", 2), _count(window, "window", 1)
     steps, seed = _count(steps, "steps", 0), _count(seed, "seed", 0)
@@ -64,6 +64,11 @@ def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0):
     anchors, targets = triplet_indices([len(v) for v in values], window)
     if not len(anchors):
         raise ValueError("no FIT segment holds an anchor crop with its adjacent and distant crops")
+    if not arms or len(set(arms)) != len(arms) or not set(arms) <= set(ARMS):
+        raise ValueError("arms must be a nonempty selection of unique contrast encoders")
+    if shuffle_adjacent:
+        shuffle_rng = np.random.default_rng(np.random.SeedSequence([seed, dimension, window, 2]))
+        targets[:, 0] = shuffle_rng.permutation(targets[:, 0])
     windows = torch.as_tensor(np.concatenate([lag_windows(v, window) for v in values]), dtype=torch.float32)
     order_rng = np.random.default_rng(np.random.SeedSequence([seed, dimension, window, 0]))
     draws = steps * BATCH
@@ -74,7 +79,8 @@ def fit_contrast(segments, dimension=4, *, window=WINDOW, steps=300, seed=0):
     batches, anchor_index, target_index = map(torch.as_tensor, (schedule, anchors, targets))
     labels = torch.zeros(BATCH, dtype=torch.long)
     encoders, diagnostics = {}, []
-    for k, arm in enumerate(ARMS):
+    for arm in arms:
+        k = ARMS.index(arm)
         state = np.random.SeedSequence([seed, dimension, window, 1, k]).generate_state(1)[0]
         generator = torch.Generator().manual_seed(int(state))
         flat = window * channels

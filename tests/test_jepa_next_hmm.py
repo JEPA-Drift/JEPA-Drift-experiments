@@ -1,10 +1,10 @@
 from itertools import product
 
 import numpy as np
-from scipy.stats import multivariate_normal
+from scipy.stats import multivariate_normal, multivariate_t
 
 from experiments.jepa_cond import next_hmm as hm
-from experiments.jepa_cond.next_emissions import full_emission_covariances, full_emission_forecast
+from experiments.jepa_cond.next_emissions import full_emission_covariances, full_emission_filter, full_emission_forecast
 
 
 def test_hmm_filters_from_observed_past_and_restarts_each_trajectory():
@@ -62,3 +62,19 @@ def test_full_emissions_fit_spd_matrices_and_filter_without_lookahead():
     changed = path.copy()
     changed[0, 3:] *= 50.
     np.testing.assert_allclose(forecast(changed)[0, :4], covariances[0, :4])
+
+
+def test_student_emissions_match_density_and_keep_predictable_state():
+    static = np.eye(4)
+    grouped = hm.HmmBaseline(static, [.6, .4], [[.9, .1], [.2, .8]], [[.5, .5], [2., 2.]], 'GIVEN', {}, {})
+    states = np.stack((.5 * static, 2 * static))
+    innovation = np.arange(12, dtype=float).reshape(1, 3, 4) / 5
+    predict = full_emission_filter(grouped, states, nu=7.)
+    prior = predict(innovation)
+    densities = np.array([multivariate_t.pdf(innovation[0, 0], shape=state * (5 / 7), df=7)
+                          for state in states])
+    weights = grouped.initial * densities
+    np.testing.assert_allclose(prior[0, 1], (weights / weights.sum()) @ grouped.transition)
+    changed = innovation.copy()
+    changed[:, 1] *= 100
+    np.testing.assert_array_equal(prior[:, :2], predict(changed)[:, :2])

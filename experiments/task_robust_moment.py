@@ -1,0 +1,90 @@
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from experiments.jepa_cond.robust_signed import epoch_log_wealth, signed_log_factors
+from experiments.pca_ia_continuous import strict_cutoff
+from jepadrift.pipelines import save_fair_csv
+
+
+def moment_log_factors(values, stake, second_moment, mean_bound=0.):
+    """Return signed Catoni log factors for known conditional moment bounds."""
+    values = np.asarray(values, dtype=float)
+    if values.ndim != 2 or not values.size or not np.isfinite(values).all():
+        raise ValueError("values must be a nonempty finite path-by-time array")
+    second_moment = np.broadcast_to(np.asarray(second_moment, dtype=float), values.shape)
+    if (not np.isfinite([stake, mean_bound]).all() or stake <= 0 or mean_bound < 0
+            or not np.isfinite(second_moment).all() or np.any(second_moment <= 0)):
+        raise ValueError("stake and second moment must be positive, mean bound nonnegative")
+    half = np.log(2.)
+    with np.errstate(divide="ignore"):
+        log_abs = np.log(np.abs(values)) + np.log(stake)
+        bound = np.logaddexp(np.log(stake) + np.log(mean_bound), 2 * np.log(stake) + np.log(second_moment) - half)
+    phi = np.sign(values) * np.logaddexp(np.logaddexp(0., log_abs), 2 * log_abs - half)
+    return np.stack((phi, -phi), axis=-1) - np.logaddexp(0., bound[..., None])
+
+
+def _wealth(values, variance):
+    if variance is not None:
+        return {name: epoch_log_wealth(moment_log_factors(values, .15, bound)) for name, bound in {
+            "CATONI_PREDICTABLE_V": variance,
+            "CATONI_ENVELOPE_V4": 4.,
+            "CATONI_UNDERSTATED_V": .25 * variance,
+        }.items()}
+    projected = values[..., None]
+    return {name: epoch_log_wealth(factors) for name, factors in {
+        "SIGN": signed_log_factors(projected, stake=.15),
+        "SOFT": signed_log_factors(projected, soft=.30),
+        "CATONI_V1": moment_log_factors(values, .15, 1.),
+    }.items()}
+
+
+def run(output, *, heteroskedastic=False):
+    """Compare finite-epoch risk under unit-variance normal and skew mean-zero nulls."""
+    days, onset, horizon, shift = 250, 100, 125, .20
+    alpha, null_size, alt_size = .05, 1024, 256
+    cases = ((2, "HETEROSKEDASTIC_CENTERED_EXPONENTIAL"),) if heteroskedastic else (
+        (0, "NORMAL"), (1, "CENTERED_EXPONENTIAL"))
+    variance = np.repeat([1., 4., .25], [75, 75, 100]) if heteroskedastic else None
+    rows = []
+    for law_index, law in cases:
+        def draw(role, count):
+            rng = np.random.default_rng(np.random.SeedSequence([20261220, 501, law_index, role]))
+            shape = (count, days)
+            values = rng.normal(size=shape) if law == "NORMAL" else rng.exponential(size=shape) - 1.
+            return values if variance is None else values * np.sqrt(variance)
+
+        cal, hold = _wealth(draw(0, null_size), variance), _wealth(draw(1, null_size), variance)
+        bases = draw(2, alt_size)
+        alternatives = np.stack((bases, bases), axis=1)
+        alternatives[:, 0, onset:] += shift
+        alternatives[:, 1, onset:] -= shift
+        alt = _wealth(alternatives.reshape(-1, days), variance)
+        for arm, scores in cal.items():
+            empirical, _ = strict_cutoff(scores.max(axis=1), alpha)
+            for rule, cutoff in (("FIXED_1_OVER_ALPHA", -np.log(alpha)), ("EMPIRICAL_CAL", empirical)):
+                if rule == "EMPIRICAL_CAL":
+                    hold_crossed, alt_crossed = hold[arm] > cutoff, alt[arm] > cutoff
+                else:
+                    hold_crossed, alt_crossed = hold[arm] >= cutoff, alt[arm] >= cutoff
+                first = np.where(alt_crossed.any(axis=1), alt_crossed.argmax(axis=1), days).reshape(-1, 2)
+                hit = (onset <= first) & (first < onset + horizon)
+                capped = np.where(hit, first - onset + 1, horizon)
+                rows.append(dict(law=law, arm=arm, cutoff_rule=rule, log_cutoff=cutoff,
+                                 horizon_risk=hold_crossed.any(axis=1).mean(), hold_paths=null_size,
+                                 alt_bases=alt_size, epoch_days=days, onset_day=onset + 1, horizon_days=horizon,
+                                 shift=shift, alt_prealarm_rate=(first < onset).mean(),
+                                 capped_mean_days=capped.mean(), recall=hit.mean(),
+                                 recall_plus=hit[:, 0].mean(), recall_minus=hit[:, 1].mean()))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    save_fair_csv(pd.DataFrame(rows), output)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=run.__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--heteroskedastic", action="store_true")
+    args = parser.parse_args()
+    run(args.output, heteroskedastic=args.heteroskedastic)

@@ -1,0 +1,18 @@
+import numpy as np
+
+from experiments.task_robust_moment import moment_log_factors
+
+
+def test_catoni_factor_bound_and_prefix():
+    values = np.array([[-3., -1., 0., 1., 3., 1e300]])
+    stake = .15
+    log_factors = moment_log_factors(values, stake, 1.)
+    assert np.isfinite(log_factors).all()
+    np.testing.assert_array_equal(log_factors[:, :3], moment_log_factors(values[:, :3], stake, 1.))
+    x = stake * np.stack((values[0, :5], -values[0, :5]), axis=-1)
+    upper = (1 + x + x**2 / 2) / (1 + stake**2 / 2)
+    assert (np.exp(log_factors[0, :5]) <= upper + 1e-14).all()
+    assert (np.exp(log_factors[0, [1, 3]]).mean(axis=0) <= 1.).all()
+    variance = np.array([4., 1., 1., 1., .25, 4.])
+    time_varying = moment_log_factors(values, stake, variance)
+    np.testing.assert_array_equal(time_varying[:, :3], moment_log_factors(values[:, :3], stake, variance[:3]))
