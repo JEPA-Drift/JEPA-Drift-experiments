@@ -63,3 +63,9 @@ At nominal 5% LOCATION and J=0.05, pooled recall across HEAD, TAIL and DIFFUSE w
 ## F2 L4 location transfer
 
 The follow-up compares two verbatim L4 signed-score primitives with clipped Huber on the public sources, using four fixed FIT axes, 32 shared warm-up days, new CAL/HOLD/ALT bases and strict empirical cutoffs. The two transferred recipes use fixed sign stake 0.15 and predictable scaling with soft slope 0.15. The report will keep asymmetric and center-offset stress separate from the calibrated nuisance strata. No conditional symmetry assumption is imposed on the bootstrap risk readings.
+
+At nominal 5% COMPOSITE_CAL on the F2-style bootstrap, for a clean HEAD shift with J=0.05, sign and soft scores reduced capped loss by 14.50 and 12.56 days relative to Huber. Their clean HOLD risks were 6.45% and 4.88% versus Huber's 3.12%. For TAIL with a correlation perturbation, sign and soft increased capped loss by 20.70 and 7.69 days. On F1-like, both transfers increased loss across all five prespecified cells. On the asymmetric mean-zero stress, sign alarmed on 10.55% and 21.68% of HOLD paths in the two sources. This identifies a support- and distribution-dependent tradeoff under empirical calibration. [F2-like and F1-like metrics](f2_location/).
+
+## E2 covariance protocol
+
+The E2 worker uses the historical EEG cohort and a fixed nine-channel central montage. It uses forward-only 8–30 Hz SOS filtering, excludes 2 s of filter output and computes trailing 1 s windows at a 0.5 s hop. The prespecified features are log diagonal, a trace-normalized reference log map, log trace, and a matched central-band-energy comparator. A 0.10 trace-scaled covariance shrinkage and floor control conditioning. FIT determines the arithmetic reference and feature PCA. CAL ranks, scorer burn and policy are common across arms. Terminal results are pending their receipt audit.

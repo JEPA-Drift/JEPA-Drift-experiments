@@ -315,3 +315,7 @@ The [E1 producer](../experiments/pca_ia_eegmmidb_e1.py) writes the [independent 
 ## PCA robust next angular finance pilot (F1)
 
 The [producer](../experiments/pca_ia_angular_financial.py) exports the [F1 tables](../results/pca_robust_next_8h/f1_angular/). Use `f1_results_*.csv` at `alpha=0.05`. Select `endpoint=SHAPE,arm=ANGULAR_SHAPE` and the HOLD strata for scale robustness; for ALT tail correlation use `recall` and `late_rate`. Select ALT `scenario=LOCATION,j_proxy=0.05,sign=POOLED` and average the three support cells for the report's location recall. The `f1_thresholds_*.csv` tables identify binding strata. The `f1_attribution_*.csv` tables count first crossings by window and component combination.
+
+## PCA robust next L4 location transfer (F2)
+
+The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [location and threshold tables](../results/pca_robust_next_8h/f2_location/). Select `mode=COMPOSITE_CAL,alpha=0.05,role=ALT,j_proxy=0.05` and the cited support and nuisance to read the paired `loss_diff_vs_huber`. For attained risk select `role=HOLD` and the named stratum. The contract binds the L4 source commit and shared scoring clock.
