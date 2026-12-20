@@ -1,6 +1,7 @@
 import numpy as np
+import pytest
 
-from experiments.task_robust_directions import _draw, directional_banks, preconditioned_directions
+from experiments.task_robust_directions import BLOCK_SIZE, _draw, directional_banks, preconditioned_directions
 
 
 def test_student_paths_use_one_positive_scale_per_day():
@@ -41,3 +42,49 @@ def test_covariance_direction_matches_diagonal_direction_when_state_is_diagonal(
     np.testing.assert_allclose(original[..., 0], original[..., 1])
     paths[:, 3:] *= 4
     np.testing.assert_array_equal(original[:, :3], preconditioned_directions(paths)[:, :3])
+
+
+def test_block_directions_reduce_to_diagonal_and_full_without_moving_default_columns():
+    rng = np.random.default_rng(np.random.SeedSequence(631))
+    paths = rng.normal(size=(2, 40, 6)) + .3
+    default = preconditioned_directions(paths)
+    singles, pairs, whole = (preconditioned_directions(paths, block=size) for size in (1, 3, 6))
+    for extended in (singles, pairs, whole):
+        assert extended.shape == (2, 40, 3)
+        np.testing.assert_array_equal(extended[..., :2], default)
+    np.testing.assert_allclose(singles[..., 2], default[..., 0], rtol=1e-12, atol=1e-12)
+    np.testing.assert_allclose(whole[..., 2], default[..., 1], rtol=1e-12, atol=1e-12)
+    assert not np.allclose(pairs[..., 2], default[..., 0]) and not np.allclose(pairs[..., 2], default[..., 1])
+
+
+def test_block_directions_cannot_see_future_rows():
+    rng = np.random.default_rng(np.random.SeedSequence(632))
+    paths = rng.normal(size=(2, 30, 6))
+    changed = paths.copy()
+    changed[:, 20:] *= 25
+    original, altered = preconditioned_directions(paths, block=3), preconditioned_directions(changed, block=3)
+    np.testing.assert_array_equal(original[:, :20], altered[:, :20])
+    assert not np.array_equal(original[:, 20], altered[:, 20])
+
+
+def test_block_bank_keeps_matched_arms_and_rejects_unfixed_blocks():
+    rng = np.random.default_rng(np.random.SeedSequence(633))
+    paths = rng.normal(size=(2, 60, 6))
+    arm = "FULL_HALF_BLOCK_PAST_HALF"
+    banks = directional_banks(paths, covariance=True, block=3)
+    default = directional_banks(paths, covariance=True)
+    assert list(banks) == ["FULL_HALF_DIAGONAL_PAST_HALF", "FULL_HALF_COVARIANCE_PAST_HALF", arm]
+    assert list(default) == ["RAW_FULL", "FULL_HALF_DIAGONAL_PAST_HALF", "FULL_HALF_COVARIANCE_PAST_HALF"]
+    for name in banks.keys() & default.keys():
+        np.testing.assert_array_equal(banks[name], default[name])
+    assert banks[arm].shape == (2, 28) and np.isfinite(banks[arm]).all()
+    changed = paths.copy()
+    changed[:, 45:] *= 25
+    altered = directional_banks(changed, covariance=True, block=3)[arm]
+    np.testing.assert_array_equal(banks[arm][:, :13], altered[:, :13])
+    for bad in (0, 4, 2., True):
+        with pytest.raises(ValueError):
+            preconditioned_directions(paths, block=bad)
+    with pytest.raises(ValueError):
+        directional_banks(paths, block=3)
+    assert BLOCK_SIZE == 10

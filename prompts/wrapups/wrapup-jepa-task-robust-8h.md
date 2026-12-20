@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 09:21:48 UTC
+2026-12-20 09:28:23 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -60,6 +60,10 @@ The crop-mean control yields zero MHEALTH detections of 24, with fewer spherical
 - `c0_angular_correlation.csv` SHA-256 `9604c007cf03899638a2d25aac82cdea7f4a94f1e0916017e540af9a135f6719`
 - `c0_axis_scale_correlation.csv` SHA-256 `5ee636ac0a8a03840032539d57929ddb333316177ebca21584e22edeaeb95676`
 
+Claude C5 implemented width-50 block covariance. Exact source anchors allowed reconstruction of the malformed unified diff headers and trailing context without editing the implementation. Seven focused tests passed. Under dense rotation at composite CAL, block and full covariance have the same 4.30% worst HOLD risk and attain 17.19% versus 46.09% recall. Isolated projection timings were outside the delivered patch.
+
+- `c5_block_covariance_directions.csv` SHA-256 `4d82eee18b8b77013e957da54608788ed870ba954dd9ee60e0e2244f3b33ebf6`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
@@ -91,7 +95,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG, crop-mean transfer, delayed-horizon and angular/sign correlation pilots are complete. Claude C5 is implementing a block covariance comparison against full and diagonal covariance at width 50. The 09:20 UTC quota callback was consumed once. The owner has recorded the user's Claude Code-only implementation instruction for subsequent work. The hard-stop timer remains armed.
+The EEG, crop-mean transfer, delayed-horizon and angular/sign correlation pilots are complete. The C5 fixed-block covariance comparison is complete. Claude C6 is implementing a weaker correlation target with the same single-axis nuisance. The 09:20 UTC quota callback was consumed once. Claude Code continues all implementations. The hard-stop timer remains armed.
 
 ## 6. Strategic Recommendations for the Next Instance
 
