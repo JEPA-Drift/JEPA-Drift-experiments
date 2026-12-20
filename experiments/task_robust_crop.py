@@ -1,5 +1,6 @@
 import argparse
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,7 @@ from experiments.pca_ia_recordings import iter_hai, iter_hapt, iter_pamap2
 from experiments.pca_ia_risk_study import _quiet, _quiet_blocks
 from experiments.robust_hapt_contrast import fit_contrast
 from experiments.task_robust_eegmmidb import EEGMMIDB_CLOCK, eegmmidb_annotations, iter_eegmmidb
-from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
+from experiments.task_robust_mhealth import MOTION_ACC, iter_mhealth, mhealth_annotations
 from experiments.task_robust_temporal import fit_difference_logit, fit_temporal
 from jepadrift.pipelines import save_fair_csv
 
@@ -124,7 +125,7 @@ def match_covariance_spectrum(source, target):
 
 
 def run(dataset, archive, output, *, rearm_study=False, direct_study=False, analytic_study=False,
-        horizon_study=False, spectrum_study=False):
+        horizon_study=False, spectrum_study=False, sensor_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
     if dataset == "EEGMMIDB":
@@ -143,7 +144,11 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
         raise ValueError("the horizon study uses frozen MHEALTH or PAMAP2 scores")
     if spectrum_study and (dataset != "HAPT" or any((rearm_study, direct_study, analytic_study, horizon_study))):
         raise ValueError("the covariance spectrum study uses the original HAPT clock")
-    alphas = (.05,) if rearm_study or horizon_study or spectrum_study else ALPHAS
+    if sensor_study:
+        if dataset != "MHEALTH" or any((rearm_study, direct_study, analytic_study, horizon_study, spectrum_study)):
+            raise ValueError("the sensor study uses the original MHEALTH clock")
+        load = partial(iter_mhealth, motion=True)
+    alphas = (.05,) if rearm_study or horizon_study or spectrum_study or sensor_study else ALPHAS
     evaluation_horizons = horizons if horizon_study else (horizon,)
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
@@ -156,6 +161,9 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
             return segments, {"DEFAULT": segments}
         if dataset != "PAMAP2":
             segments = list(_runs(feature_segments(record, hz), 1 / hz))
+            if sensor_study:
+                acc = [(times, values[:, MOTION_ACC]) for times, values in segments]
+                return segments, {"ACCEL_9": acc, "MOTION_21": segments}
             return segments, {"DEFAULT": segments}
         raw = list(bin_samples(record.timestamps, record.values, record.rate_hz, hz))
         return raw, {key: _features(raw, axes, floor)[0] for key, (axes, floor) in PAMAP2_INPUTS.items()}
@@ -179,7 +187,7 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
         transforms = {"DEFAULT": (center, scale, {}, {name: (matrix, -crop_center @ matrix) for name, matrix in maps.items()})}
     else:
         transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study or horizon_study,
-                                    primary_only=spectrum_study or dataset == "EEGMMIDB")
+                                    primary_only=spectrum_study or sensor_study or dataset == "EEGMMIDB")
                       for key, inputs in fit.items()}
     if spectrum_study:
         location, scale, _, maps = transforms["DEFAULT"]
@@ -221,6 +229,9 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
                 common = common_support(native, 1 / hz)
                 streams = {(*arm, "NATIVE"): (stream, stream) for arm, stream in native.items()}
                 streams.update({(*arm, "COMMON"): (stream, native[arm]) for arm, stream in common.items()})
+            elif sensor_study:
+                streams = {(*arm, key, "COMMON"): (stream, stream) for key, segments in policies.items()
+                           for arm, stream in score_segments(segments, window, transforms[key]).items()}
             else:
                 scored = score_segments(policies["DEFAULT"], window, transforms["DEFAULT"], direct_weights=direct_weights)
                 streams = {arm: (stream, stream) for arm, stream in scored.items()
@@ -281,7 +292,8 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
                               **{key: sum(c[key] for c in counts) for key in counts[0]},
                               **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = ("a0_spectrum" if spectrum_study else "a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
+    prefix = ("a2_sensors" if sensor_study else "a0_spectrum" if spectrum_study else
+              "a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
               "d_direct" if direct_study else "d_rearm" if rearm_study else "a0")
     if direct_study:
         save_fair_csv(pd.DataFrame(dict(coordinate=np.arange(1, DIMENSION + 1), coefficient=direct_weights,
@@ -302,6 +314,8 @@ if __name__ == "__main__":
     study.add_argument("--analytic-study", action="store_true")
     study.add_argument("--horizon-study", action="store_true")
     study.add_argument("--spectrum-study", action="store_true")
+    study.add_argument("--sensor-study", action="store_true")
     args = parser.parse_args()
     run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study,
-        analytic_study=args.analytic_study, horizon_study=args.horizon_study, spectrum_study=args.spectrum_study)
+        analytic_study=args.analytic_study, horizon_study=args.horizon_study, spectrum_study=args.spectrum_study,
+        sensor_study=args.sensor_study)

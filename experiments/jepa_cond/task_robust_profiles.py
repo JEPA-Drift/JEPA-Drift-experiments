@@ -25,13 +25,24 @@ def mean_profiles(days):
             "RAMP_64": np.minimum(elapsed / RAMP_DAYS, 1.)}
 
 
-def run(output, *, stopped_accounts=False):
+def match_energy(envelope, horizon):
+    """Set the sum of squared changes inside the detection window to the unit abrupt sum."""
+    envelope = np.asarray(envelope, dtype=float)
+    if envelope.ndim != 1 or not 1 <= horizon <= len(envelope) or not np.isfinite(envelope).all():
+        raise ValueError("a finite envelope must cover the detection window")
+    energy = np.square(envelope[:horizon]).sum()
+    if energy == 0:
+        raise ValueError("the detection window must contain a change")
+    return envelope * np.sqrt(horizon / energy)
+
+
+def run(output, *, stopped_accounts=False, matched_energy=False):
     """Compare loss for a fixed TAIL direction under three mean-change profiles."""
     setup = _setup('f4t7')
     weights = unit_weights(setup['static'], setup['basis'])
     shift = setup['shift']('TAIL', .05, setup['axes'][:, -1])
     cases = (CLEAN, ROTATE)
-    namespace = 2026122057 if stopped_accounts else NAMESPACE
+    namespace = 2026122066 if matched_energy else 2026122057 if stopped_accounts else NAMESPACE
 
     def paths(role, n, offset=0):
         return law.draw(role, n, law.T, 't7', namespace + offset)
@@ -41,8 +52,8 @@ def run(output, *, stopped_accounts=False):
             factors = family_log_factors(STUDENT, projected[:, law.CONTEXT:])
             return {"STUDENT_EPOCH": epoch_log_wealth(factors),
                     "STUDENT_STOP_16": epoch_log_wealth(factors, duration=TRANSIENT_DAYS)}
-        return {factor: epoch_log_wealth(family_log_factors(factor, projected[:, law.CONTEXT:]))
-                for factor in (SIGN, SOFT, STUDENT)}
+        factors = (STUDENT,) if matched_energy else (SIGN, SOFT, STUDENT)
+        return {factor: epoch_log_wealth(family_log_factors(factor, projected[:, law.CONTEXT:])) for factor in factors}
 
     cal = {case: scores(nuisance(paths('CAL', N_NULL, i), case, setup['axes']) @ weights)
            for i, case in enumerate(cases)}
@@ -50,9 +61,12 @@ def run(output, *, stopped_accounts=False):
             for i, case in enumerate(cases)}
     base = paths('ALT', N_ALT)
     rows = []
+    abrupt_loss = None
     for profile, envelope in mean_profiles(law.T - law.ONSET + 1).items():
         if stopped_accounts and profile == "RAMP_64":
             continue
+        if matched_energy:
+            envelope = match_energy(envelope, law.H)
         signed = np.repeat(base, 2, axis=0)
         shift_path = envelope[:, None] * shift
         signed[::2, law.ONSET - 1:] += shift_path
@@ -76,6 +90,13 @@ def run(output, *, stopped_accounts=False):
                                capped_days=loss.mean(), prealarm=event['prealarm'].mean())
                 if stopped_accounts:
                     summary.update(calibration=mode, seed_namespace=namespace)
+                if matched_energy:
+                    if profile == 'ABRUPT':
+                        abrupt_loss = loss.mean(axis=1)
+                    summary.update(seed_namespace=namespace, gaussian_j_proxy_peak=.05 * np.square(envelope).max(),
+                                   gaussian_j_proxy_integrated=.05 * np.square(envelope[:law.H]).sum(),
+                                   monitored_days=law.T - law.CONTEXT,
+                                   capped_days_delta_from_abrupt=(loss.mean(axis=1) - abrupt_loss).mean())
                 contrasts.append((loss.mean(axis=1), summary))
             for index, (loss, summary) in enumerate(contrasts):
                 paired = paired_contrast(loss, contrasts[0][0]) if index else {}
@@ -87,6 +108,8 @@ def run(output, *, stopped_accounts=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=run.__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--stopped-accounts', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--stopped-accounts', action='store_true')
+    mode.add_argument('--matched-energy', action='store_true')
     args = parser.parse_args()
-    run(args.output, stopped_accounts=args.stopped_accounts)
+    run(args.output, stopped_accounts=args.stopped_accounts, matched_energy=args.matched_energy)

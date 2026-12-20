@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 08:53:35 UTC
+2026-12-20 09:00:04 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -39,6 +39,12 @@ The FIT covariance spectrum control detects 25 of 108 HAPT transitions in Euclid
 - `b2_covariance_student.csv` SHA-256 `8cb24d83460ebbd7796f2a64f80ce2d7947f5e1223fbb7dc8c4493aaf76e3cf8`
 - `c0_volatility_nuisance_metrics.csv` SHA-256 `4e4d1b5b45e686fe25a345e439dd38a04575c3b0668ce6e112e28ecd8b174fba`
 
+At matched DEV RMS stakes on clean Student t7, Student and signed magnitude-rank factors reduce capped loss by roughly nine days under symmetric contamination relative to sign at similar observed risk. The 21-axis MHEALTH comparison retains the nine-axis support and detects no additional transitions with the aligned maps. Matching integrated Gaussian intensity over 125 days leaves 16-day transient recall at 6.64% versus 57.42% for an abrupt persistent change, at a shared worst HOLD risk of 4.88%.
+
+- `b0_rms_stakes.csv` SHA-256 `9d0085b5bf2022463995339d68253ae4996ec29426beaa4e22b3e0b09f667bf3`
+- `a2_sensors_mhealth_summary.csv` SHA-256 `2e486920abc2eca9bd620acfcb7fc54a67edf2915bd86a22e0d24d6f7a3b9ef4`
+- `d_matched_energy.csv` SHA-256 `3cc758ea089d14cb815a96ab942c6e53dfd3f46393d251792e1dc666f7ab0e02`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
@@ -70,7 +76,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG and causal proximity comparisons are complete. The direction follow-up tested Student t3 with the fixed Gaussian rotation and stakes. The split bank volatility diagnostic used an independent calibration stratum. The next experiment matches the RMS stakes of sign, Student and signed magnitude-rank factors on clean DEV, then compares them under symmetric contamination on fresh roles. The Claude quota callback remains armed at 09:20 UTC.
+The EEG and causal proximity comparisons are complete. The signed-factor pilot matches clean DEV stakes and compares fresh symmetric contamination. The next direction follow-up increases width to 50 with the same unit-covariance Student t3 law, payoff and monitoring rules. The Claude quota callback remains armed at 09:20 UTC.
 
 ## 6. Strategic Recommendations for the Next Instance
 

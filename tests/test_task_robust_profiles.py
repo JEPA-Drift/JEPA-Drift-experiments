@@ -1,7 +1,7 @@
 import numpy as np
 
 from experiments.jepa_cond.robust_signed import epoch_log_wealth, log_sr_wealth
-from experiments.jepa_cond.task_robust_profiles import mean_profiles
+from experiments.jepa_cond.task_robust_profiles import match_energy, mean_profiles
 
 
 def test_frozen_transient_and_ramp_profiles():
@@ -10,6 +10,15 @@ def test_frozen_transient_and_ramp_profiles():
     np.testing.assert_array_equal(profiles['TRANSIENT_16'], np.r_[np.ones(16), np.zeros(109)])
     np.testing.assert_array_equal(profiles['RAMP_64'][:64], np.arange(1, 65) / 64)
     np.testing.assert_array_equal(profiles['RAMP_64'][64:], np.ones(61))
+
+
+def test_energy_match_uses_only_the_detection_window():
+    horizon = 125
+    for envelope in mean_profiles(200).values():
+        normalized = match_energy(envelope, horizon)
+        np.testing.assert_allclose(np.square(normalized[:horizon]).sum(), horizon)
+        np.testing.assert_allclose(normalized[:horizon], match_energy(envelope[:horizon], horizon))
+        np.testing.assert_array_equal(normalized == 0, envelope == 0)
 
 
 def test_stopped_accounts_keep_finished_wealth_in_the_epoch_average():

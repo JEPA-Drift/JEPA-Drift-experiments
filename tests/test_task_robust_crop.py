@@ -6,7 +6,7 @@ import numpy as np
 from experiments.pca_ia_pamap2_coverage import common_support
 from experiments.task_robust_crop import crop_distance, match_covariance_spectrum, score_segments
 from experiments.task_robust_geometry import centered_distance, distance_correlation, radial_squared
-from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
+from experiments.task_robust_mhealth import MOTION_ACC, iter_mhealth, mhealth_annotations
 
 
 def test_geometry_decomposes_adjacent_crops():
@@ -70,7 +70,12 @@ def test_mhealth_retains_unlabeled_clock_and_start_types(tmp_path):
     with ZipFile(archive, "w") as zipped:
         zipped.writestr("MHEALTHDATASET/mHealth_subject4.log", body.getvalue())
     record, = iter_mhealth(archive, "DEV")
+    motion, = iter_mhealth(archive, "DEV", motion=True)
     np.testing.assert_array_equal(record.values[0], [0, 1, 2, 5, 6, 7, 14, 15, 16])
+    np.testing.assert_array_equal(motion.values[0], [0, 1, 2, *range(5, 23)])
+    np.testing.assert_array_equal(motion.values[:, MOTION_ACC], record.values)
+    np.testing.assert_array_equal(motion.timestamps, record.timestamps)
+    np.testing.assert_array_equal(motion.intervals, record.intervals)
     np.testing.assert_array_equal(record.timestamps, np.arange(151) / 50)
     starts, direct, quiet = mhealth_annotations(record)
     np.testing.assert_array_equal(starts, [25 / 50, 140 / 50])
