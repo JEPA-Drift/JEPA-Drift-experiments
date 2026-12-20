@@ -2,7 +2,7 @@
 
 ## Context
 
-Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The admission cutoff is 2026-12-20 10:10 UTC and hard close is 10:46 UTC. This checkpoint includes public D0 and D1.
+Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The admission cutoff is 2026-12-20 10:10 UTC and hard close is 10:46 UTC. This checkpoint includes public D0, D1 and D2, with one predeclared D0 extension.
 
 ## Validated Results
 
@@ -19,6 +19,10 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | eegmmidb_fit.csv | `be165b642342109fe5cf90d1c724989a2493674003842e8c23a6ba676dc45e44` |
 | eegmmidb_quiet_risk.csv | `1f806a975053d3d3e5cf7dee94a5c2df3c49278f53d355ae984b70dada7117e5` |
 | eegmmidb_events.csv | `b765804e9b50b382352f38312b01be07b3499b0c9b6a88e37798c8fef634df6a` |
+| d2_hapt_events.csv | `7debfd857e6ef91a906e3e6256388de196a62fce8b667005659bd4c19b12847d` |
+| d2_hapt_quiet.csv | `1646b704245b7f86b9e2955a0b0e566c1ad80dd234e90c94c36133c50da88b25` |
+| d2_hai_events.csv | `920dca22b0e551cc7ab5faa640c112611d9a3f22b81bc5e460b263bac32cad66` |
+| d2_hai_quiet.csv | `407a061357e50cdc9b1bbcccac49d7b0cf37b89aa0634ead3e6e70590071caaa` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -28,7 +32,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI frontier is admitted. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The one independent D0 extension uses the design recorded in the campaign report. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 

@@ -299,3 +299,7 @@ The [producer](../experiments/pca_ia_robust_financial.py) exports two independen
 ## PCA robust next EEG motor cue pilot (D1)
 
 The [producer](../experiments/pca_ia_eegmmidb.py) exports the [split](../results/pca_robust_next_8h/eegmmidb_contract.csv), [FIT geometry counts](../results/pca_robust_next_8h/eegmmidb_fit.csv), [rest risk](../results/pca_robust_next_8h/eegmmidb_quiet_risk.csv) and [event outcomes](../results/pca_robust_next_8h/eegmmidb_events.csv). The report's fixed comparator selects `resolution_s=1,statistic=TWO_WINDOW_MEAN,head=FULL,horizon_s=2`. Select `scope=ALL` for pooled values and the four subject scopes for individual counts. The 16-setting recall range selects all EVAL pooled settings at `horizon_s=2`. `timing_reference_covered_hits` is the within-run uniform timing reference at observed alarm count.
+
+## PCA robust next HAPT and HAI operating frontier (D2)
+
+The [producer](../experiments/pca_ia_policy_frontier.py) writes `d2_hapt_events.csv` and `d2_hai_events.csv` under [pca_robust_next_8h](../results/pca_robust_next_8h/). For the report, select `group=ALL,role=EVAL,alpha=0.05` and horizon 5 s (HAPT) or 60 s (HAI), then the target, statistic and policy specified in the text. Read `matched_covered`, `covered`, `unmatched`, `unmatched_per_elapsed_hour` and the two `*_reference_covered_hits` columns. In `d2_hapt_quiet.csv` and `d2_hai_quiet.csv`, select `stratum=QUIET,group=ALL,role=HOLD,alpha=0.05` and the cited statistic and policy. Read `blocks`, `above_blocks` and `alarmed_blocks`.

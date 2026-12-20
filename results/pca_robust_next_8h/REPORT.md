@@ -17,3 +17,15 @@ At the 2 s horizon, the fixed FULL / 1 s / two-window row matched 25 of 180 cove
 CAL used 108 fully supported 2 s buffered rest blocks across four subjects. Nominal 5% is attainable at the block rank, while the subject-level rank would require five of four scores. All EEG threshold and risk readings are descriptive. For the fixed row, 13 of 108 HOLD rest blocks exceeded the cutoff and 12 emitted an alarm. The EVAL counts were 3 and 3 of 108. Timing-reference comparisons and per-subject rows show variation without treating within-subject events as independent. [EEG event metrics](eegmmidb_events.csv) · [Quiet risk](eegmmidb_quiet_risk.csv) · [Split contract](eegmmidb_contract.csv).
 
 Checks on resumption covered the financial per-path quantile, deterministic roles, EEG file-to-run identity, feature time and causal prefix, and the continuous score contract. The EEG audit checked per-subject totals, exposure bounds and unchanged thresholds across HOLD and EVAL.
+
+## D2 operating frontier
+
+The pilot reused the existing HAPT and HAI splits. FIT fixed four PCA axes. CAL fixed the strict 2.5%, 5% and 10% quiet-block thresholds. Two-window mean and mixture scores used continuous state with an ordinary downcross policy and a match with one score-window of minimum alarm spacing. Timing references kept the alarm count within each contiguous scored run using 16 uniform and circular draws. The established EVAL splits were already used in earlier work.
+
+At nominal 5% and the 5 s horizon on HAPT EVAL, adding 2 s spacing to the two-window policy preserved 100/108 postural-transition hits and reduced unmatched alarms from 597 to 577, or 330.4 to 319.3 per elapsed hour. The same spaced policy hit 98/255 covered sustained starts, compared with 107.625 and 105.1875 expected hits from the uniform and circular references. On HOLD, 6/87 quiet blocks exceeded the two-window score cutoff and 3 emitted an alarm. The two HAPT target definitions therefore give different operating readings.
+
+At nominal 5% and the 60 s horizon on HAI EVAL, adding 30 s spacing to the two-window policy preserved 20/58 hits and reduced unmatched alarms from 231 to 228 (2.302 to 2.272 per elapsed hour). The spaced mixture gave 4/58 matches with 27 unmatched alarms. On HOLD the mixture had 179/4,136 quiet blocks above cutoff and 80 with emitted alarms. Within-file quiet risk and count-preserving timing references are descriptive. [HAPT events](d2_hapt_events.csv) · [HAPT quiet](d2_hapt_quiet.csv) · [HAI events](d2_hai_events.csv) · [HAI quiet](d2_hai_quiet.csv).
+
+## Independent D0 extension
+
+One predeclared extension uses namespace 2026122001 and 400 NORM, 800 CAL, 2,000 HOLD and 256 paired-sign ALT bases per public source. It retains the original geometry, endpoints, nuisance stratum, CAL grid, directions, horizon, controls and thresholds-by-rank procedure. Compare JOINT with the Huber location arm and the historical raw maximum in both risk readings, with the original pilot shown separately.

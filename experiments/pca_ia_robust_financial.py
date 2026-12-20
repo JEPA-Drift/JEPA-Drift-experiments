@@ -12,6 +12,7 @@ from experiments.pca_ia_robust_next import FINANCIAL_JOINT, financial_joint_norm
 from jepadrift.pipelines import save_fair_csv
 
 NAMESPACE = 20261220
+EXPANSION_NAMESPACE = 2026122001
 CAP = 125
 ALPHAS = (0.025, 0.05, 0.10)
 STRENGTHS = (0.008, 0.05, 0.125)
@@ -30,10 +31,10 @@ def _attribution(scores, scales, day):
     return dict(huber=int((a > b).sum()), moments=int((b > a).sum()), ties=int((a == b).sum()))
 
 
-def pilot(source, fit, n_norm=256, n_cal=400, n_hold=1000, n_alt=128):
+def pilot(source, fit, n_norm=256, n_cal=400, n_hold=1000, n_alt=128, *, namespace=NAMESPACE):
     """Run a paired two-endpoint pilot with independent trajectory cohorts."""
     center, basis, variance = fit_geometry(fit)
-    draw = portable_draw(source, fit - center, basis, variance, namespace=NAMESPACE)
+    draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
     normalizer, scorer = financial_joint_normalizer(basis, variance, draw, n_norm)
 
     def score(paths):
@@ -86,7 +87,7 @@ def pilot(source, fit, n_norm=256, n_cal=400, n_hold=1000, n_alt=128):
             day = np.where(found["JOINT"], first["JOINT"], -1)
             attribution.append(dict(**cell, at="ON_TARGET_ALARM",
                                     **_attribution(arms, normalizer.scales, day)))
-    spec = dict(source=source, namespace=NAMESPACE, length=LENGTH, onset=ONSET, loss_cap_days=CAP,
+    spec = dict(source=source, namespace=namespace, length=LENGTH, onset=ONSET, loss_cap_days=CAP,
                 n_norm=n_norm, n_cal=n_cal, n_hold=n_hold, n_alt=n_alt, **normalizer.scales)
     return pd.DataFrame(rows), pd.DataFrame(attribution), spec
 
@@ -95,12 +96,16 @@ def main():
     parser = argparse.ArgumentParser(description="Public D0 financial normalization pilot.")
     parser.add_argument("out", type=Path)
     parser.add_argument("--d1", type=Path, default=Path("data/derived/d1_etf4"))
+    parser.add_argument("--expanded", action="store_true", help="Run the independent 400/800/2000/256 cohort.")
     args = parser.parse_args()
     _, _, fit = _public_d1_inputs(args.d1)
     args.out.mkdir(parents=True, exist_ok=True)
     specs = []
     for source in SOURCES:
-        results, attribution, spec = pilot(source, fit)
+        if args.expanded:
+            results, attribution, spec = pilot(source, fit, 400, 800, 2000, 256, namespace=EXPANSION_NAMESPACE)
+        else:
+            results, attribution, spec = pilot(source, fit)
         save_fair_csv(results, args.out / f"d0_{source.lower()}.csv")
         save_fair_csv(attribution, args.out / f"d0_attribution_{source.lower()}.csv")
         specs.append(spec)
