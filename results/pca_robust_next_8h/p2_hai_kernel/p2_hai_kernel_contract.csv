@@ -1,0 +1,2 @@
+seed,fit_rows,input_channels,fit_pairs,rff_per_scale,bandwidth,bandwidth_low,bandwidth_high,bin_hz,window_rows,quiet_block_rows
+2026122008,295201,19,2048,64,6.0256424388800891,3.0128212194400446,12.051284877760178,1,30,120

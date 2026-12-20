@@ -81,6 +81,9 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | p1_hapt_kernel/p1_hapt_kernel_contract.csv | `865dde55736af7fccb16d0dfa34c7ffe6200aedb47bbadb7f3d47f67d6968f37` |
 | p1_hapt_kernel/p1_hapt_kernel_events.csv | `68498c7b6a99f43b0777d8dc0373ab179ac407ef60fc855473c2cc871dbe143d` |
 | p1_hapt_kernel/p1_hapt_kernel_quiet.csv | `159d782d037ddee41e0d96808e5217dc856e9467bbe1beff037fefeeb2a3c55c` |
+| p2_hai_kernel/p2_hai_kernel_contract.csv | `8862561e5ab3578ab927a8eaa8db34013442c84f0c254f52fca6ae9de3c8663c` |
+| p2_hai_kernel/p2_hai_kernel_events.csv | `a895ccefae3b057c0a93c881749d9e1788a1aed39b98f0ad3db0f440831c956d` |
+| p2_hai_kernel/p2_hai_kernel_quiet.csv | `81e67177d61dd45aa3e9cbb9bb739a4768a563a658ef892e1d58b763cf2492f6` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -96,7 +99,9 @@ The TUI wake probe delivered its receipt. D0–D2, E0–E3, F1–F3 and P0 have 
 
 The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` exited 0. The audit verified 112 risk and detection rows, eight threshold rows and paired capped-loss differences. The F5 worker `13016eb6-cd86-4d54-bda5-c6a95f18fd84` exited 0. Its audit covered 304 risk and detection rows and 16 threshold rows, with rank and denominator checks and monotone alarm risk under the higher cutoff on identical HOLD paths.
 
-The P1 HAPT worker `b1e3aa56-0201-4950-bcc3-fe11292caea2` exited 0. The audit reconciled 378 event rows and 441 quiet rows, common support and 106 CAL blocks with rank 102. The P2 HAI worker `85ebf543-1338-467a-99ba-7fefaa950801` is admitted. Eleven focused score and continuous-policy tests passed after generalizing the kernel option.
+The P1 HAPT worker `b1e3aa56-0201-4950-bcc3-fe11292caea2` exited 0. The audit reconciled 378 event rows and 441 quiet rows, common support and 106 CAL blocks with rank 102. The P2 HAI worker `85ebf543-1338-467a-99ba-7fefaa950801` exited 0. Its audit reconciled 90 event rows, 30 quiet rows and common support with 719 CAL blocks and rank 684. Eleven focused score and continuous-policy tests passed after generalizing the kernel option.
+
+The next financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e912`. The specified test isolates the construction of the predictable direction on public financial paths under a fixed scale switch. The owner wake `c363ef71-980c-4d1c-94e2-474032287c35` is scheduled once at 09:20:30 UTC to recheck the recorded Claude quota reset before admission.
 
 ## Vigilance Points
 

@@ -112,4 +112,6 @@ For postural transitions at 5 s, the kernel matched 101/108 EVAL events with 432
 
 ## P2 HAI distribution-change transfer
 
-The same kernel construction and controls use the existing HAI files, 1 Hz features, adjacent 30 s windows and the original 60 s primary horizon. FIT fixes the new bandwidth and features, with separate CAL cutoffs at nominal 5%. This comparison measures a transfer across recording domains on the previously examined HAI split. Aggregates are pending.
+The same kernel construction and controls use the existing HAI files, 1 Hz features, adjacent 30 s windows and the original 60 s primary horizon. FIT fixes the new bandwidth and features. Separate strict cutoffs use 719 quiet blocks from one CAL file at nominal 5%.
+
+The kernel matched 12/58 covered EVAL starts with 126 unmatched alarms (1.26 per elapsed hour). Raw mean matched 21/58 with 159 unmatched (1.58 per hour), and raw energy matched 17/58 with 244 unmatched (2.43 per hour). Capped delays were 57.14, 53.40 and 53.34 s, respectively. All scored 360,964 s on the same four EVAL files. In two HOLD files, the kernel issued alarms in 144/4,136 quiet blocks versus 99 for raw mean, despite a lower fraction of scored quiet time above cutoff (0.36% versus 0.52%). The kernel reduced unmatched EVAL burden at a recall cost and increased quiet-block emissions on HOLD. [P2 events and quiet risk](p2_hai_kernel/).

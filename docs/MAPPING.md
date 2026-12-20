@@ -347,3 +347,7 @@ The same [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F5 a
 ## PCA robust next HAPT distribution-change comparison (P1)
 
 The [producer](../experiments/pca_ia_policy_frontier.py) exports [P1 aggregates](../results/pca_robust_next_8h/p1_hapt_kernel/) with `HAPT --kernel`. In the events table select `group=ALL,horizon_s=5` and the target, role and statistic. The report reads `covered,matched_covered,unmatched,capped_mean_delay_covered_s,circular_reference_covered_hits`. The quiet table records CAL exceedance and issuance separately.
+
+## PCA robust next HAI distribution-change comparison (P2)
+
+The same [producer](../experiments/pca_ia_policy_frontier.py) exports [P2 aggregates](../results/pca_robust_next_8h/p2_hai_kernel/) with `HAI --kernel`. The EVAL report selects `group=ALL,role=EVAL,horizon_s=60` in the events table. HOLD quiet exposure uses `role=HOLD,group=ALL,stratum=QUIET` and the `alarmed_blocks,blocks,quiet_occupancy` columns.
