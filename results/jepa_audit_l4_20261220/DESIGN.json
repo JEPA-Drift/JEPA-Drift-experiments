@@ -1,0 +1,28 @@
+{
+  "campaign": "l4-audit-20261220T215656Z",
+  "base": "6fa68f0105046a5778195e9d9b91d92af6faedb7",
+  "question": "C10d-R",
+  "scientific_status": "PARTIAL_KERNEL_ONLY",
+  "executed": ["deterministic identities", "targeted kernel and historical contract tests"],
+  "cohorts_generated": false,
+  "planned": {
+    "clock": {"days": 375, "first_score_day": 65, "onset_day": 126, "end_useful_day": 250, "capped_loss_days": 125},
+    "width": 20,
+    "reserved_pc1": true,
+    "geometry": ["KNOWN_GEOMETRY_DIAGNOSTIC", "FIT_ESTIMATED_WORKING_SCORE"],
+    "sources": ["GAUSSIAN_INDEPENDENT", "C10_COORDINATE_GARCH_T7"],
+    "roles": ["FIT", "DEV", "NORM", "CAL", "HOLD", "ALT"],
+    "support_rng": "separate per base, with paired signs",
+    "support": ["one uniform residual pair among 171", "eight disjoint residual pairs with matched joint Gaussian KL"],
+    "sparse_rho": [0.3, 0.6],
+    "null_strata": ["CLEAN", "SCALE_LAST_RESIDUAL_X2"],
+    "deployed_scores": ["ANGULAR_ROLL32", "ANGULAR_GAUSS_CUSUM", "ANGULAR_LR_CUSUM", "SIGN_LR_CUSUM"],
+    "oracles": ["ORACLE_SUPPORT_ANGULAR_LR", "ORACLE_SUPPORT_RAW_GAUSSIAN_LR"],
+    "oracle_access": "support and parameter, onset unknown",
+    "primary_contrast": "ANGULAR_LR_CUSUM minus ANGULAR_ROLL32, clean Gaussian, one uniform pair, rho 0.3",
+    "calibration": "strict rank on trajectory maxima, taking the highest threshold across null strata",
+    "alpha": 0.05,
+    "pilot_counts": {"FIT": 600, "DEV": 128, "NORM": 128, "CAL": 256, "HOLD": 512, "ALT": 128},
+    "evaluation_counts": {"FIT_replicates": 2, "CAL": 1024, "HOLD": 2048, "ALT": 256}
+  }
+}

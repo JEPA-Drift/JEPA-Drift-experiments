@@ -1,0 +1,5 @@
+task,admitted_utc,ended_utc,elapsed_since_admission_seconds,child_cap_seconds,exit_code,disposition
+probe,2026-12-20T22:09:42Z,2026-12-20T22:10:07Z,25,5,0,RECEIPT_RECOVERED
+claude-l4-1,2026-12-20T22:09:42Z,2026-12-20T22:19:37Z,595,895,0,DIFF_APPLIED
+claude-l4-2,2026-12-20T22:26:19Z,2026-12-20T22:41:14Z,895,895,124,TIMEOUT_NO_DIFF
+claude-l4-2-retry,2026-12-20T22:52:22Z,2026-12-20T23:07:19Z,897,895,124,TIMEOUT_NO_DIFF

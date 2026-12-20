@@ -1,0 +1,7 @@
+task,disposition,reason
+L4-1,DONE,Kernel and targeted tests integrated
+L4-2,CLOSED,Initial and single retry expired without a unified diff
+C10d-R pilot,BLOCKED,Runner unavailable
+C10d-R reevaluation,CLOSED,No DEV selection
+C12b,DEFERRED,Primary decision incomplete
+C13b decision,DONE,Oracle margin unmeasured and training gate unmet
