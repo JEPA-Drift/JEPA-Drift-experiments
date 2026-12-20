@@ -9,3 +9,4 @@ B2,pilot_complete,Retain the limited recall of fixed blocks under dense rotation
 C0,claude_active,Test weaker correlation alternatives with sign and angular products under single-axis scale change
 C1,pilot_complete,Retain the Student predictive density gain and the small change from filtering alone
 D,pilot_complete,Retain the close Student e-SR and finite-epoch delays after delayed onset
+C6,pilot_complete,Retain the sign-product invariance and the angular recall loss at declared rho 0.30 under the single-axis variance break

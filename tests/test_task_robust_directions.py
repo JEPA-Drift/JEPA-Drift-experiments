@@ -1,7 +1,9 @@
 import numpy as np
 import pytest
 
-from experiments.task_robust_directions import BLOCK_SIZE, _draw, directional_banks, preconditioned_directions
+from experiments.task_robust_directions import (
+    BLOCK_SIZE, LOW_RANK, RESIDUAL_FLOOR, RIDGE, _draw, diagonal_target_shrinkage, direction_columns,
+    directional_banks, low_rank_diagonal_parts, low_rank_diagonal_shrinkage, preconditioned_directions)
 
 
 def test_student_paths_use_one_positive_scale_per_day():
@@ -88,3 +90,110 @@ def test_block_bank_keeps_matched_arms_and_rejects_unfixed_blocks():
     with pytest.raises(ValueError):
         directional_banks(paths, block=3)
     assert BLOCK_SIZE == 10
+
+
+def _random_covariances():
+    rng = np.random.default_rng(np.random.SeedSequence(641))
+    samples = rng.normal(size=(4, 80, 50))
+    observations = rng.normal(size=(3, 50))
+    deficient = observations.T @ observations / 3
+    assert np.linalg.matrix_rank(deficient) == 3
+    return np.swapaxes(samples, -1, -2) @ samples / 80, deficient, 1e-6 * deficient[None]
+
+
+def test_regularized_matrices_are_symmetric_positive_definite_even_when_rank_deficient():
+    for covariance in _random_covariances():
+        for build in (diagonal_target_shrinkage, low_rank_diagonal_shrinkage):
+            matrix = build(covariance)
+            assert matrix.shape == covariance.shape and np.isfinite(matrix).all()
+            np.testing.assert_array_equal(matrix, np.swapaxes(matrix, -1, -2))
+            np.linalg.cholesky(matrix)
+            assert np.linalg.eigvalsh(matrix).min() > 0
+
+
+def test_regularized_directions_start_from_the_initial_state_and_ignore_later_days():
+    rng = np.random.default_rng(np.random.SeedSequence(642))
+    paths = rng.normal(size=(3, 30, 12)) + .2
+    options = dict(block=3, diagonal_target=True, low_rank_diagonal=True)
+    columns = direction_columns(**options)
+    assert columns == ("DIAGONAL", "COVARIANCE", "BLOCK", "DIAGONAL_TARGET", "LOW_RANK_DIAGONAL")
+    forecast = preconditioned_directions(paths, **options)
+    assert forecast.shape == (3, 30, 5) and np.isfinite(forecast).all()
+    covariance, mean = np.broadcast_to(np.eye(12), (3, 12, 12)), np.zeros((3, 12))
+    for day in range(3):
+        for column, build in (("DIAGONAL_TARGET", diagonal_target_shrinkage),
+                              ("LOW_RANK_DIAGONAL", low_rank_diagonal_shrinkage)):
+            direction = np.linalg.solve(build(covariance), mean[..., None])[..., 0]
+            variance = (direction * mean).sum(axis=-1)
+            expected = np.divide((direction * paths[:, day]).sum(axis=-1), np.sqrt(np.maximum(variance, 1e-12)),
+                                 out=np.zeros(3), where=variance > 0)
+            np.testing.assert_allclose(forecast[:, day, columns.index(column)], expected, rtol=1e-10, atol=0)
+        covariance = .95 * covariance + .05 * paths[:, day, :, None] * paths[:, day, None, :]
+        mean = .95 * mean + .05 * paths[:, day]
+    np.testing.assert_array_equal(forecast[:, 0], 0.)
+    for day in (0, 7, 20):
+        changed = paths.copy()
+        changed[:, day + 1] = 25 * rng.normal(size=(3, 12))
+        altered = preconditioned_directions(changed, **options)
+        np.testing.assert_array_equal(forecast[:, :day + 1], altered[:, :day + 1])
+        assert not np.array_equal(forecast[:, day + 1], altered[:, day + 1])
+
+
+def test_low_rank_diagonal_is_fixed_rank_eigen_part_plus_positive_residual_diagonal():
+    assert (LOW_RANK, RIDGE, RESIDUAL_FLOOR) == (5, 1e-8, 1e-3)
+    rng = np.random.default_rng(np.random.SeedSequence(643))
+    samples = rng.normal(size=(40, 12)) * np.linspace(.5, 3., 12)
+    covariance = samples.T @ samples / 40
+    low, residual, ridge = low_rank_diagonal_parts(covariance)
+    np.testing.assert_array_equal(low_rank_diagonal_shrinkage(covariance), low + np.diag(residual) + ridge * np.eye(12))
+    np.testing.assert_allclose(ridge, RIDGE * np.trace(covariance) / 12, rtol=1e-14)
+    values, vectors = np.linalg.eigh(covariance)
+    reference = vectors[:, -5:] @ np.diag(values[-5:]) @ vectors[:, -5:].T
+    np.testing.assert_allclose(low, reference, rtol=1e-10, atol=1e-12)
+    assert np.linalg.matrix_rank(low) == 5
+    floor = RESIDUAL_FLOOR * np.diag(covariance).mean()
+    np.testing.assert_allclose(residual, np.maximum(np.diag(covariance) - np.diag(reference), floor),
+                               rtol=1e-10, atol=1e-12)
+    assert (residual > 0).all()
+    observations = rng.normal(size=(3, 50))
+    deficient = observations.T @ observations / 3
+    low, residual, _ = low_rank_diagonal_parts(deficient)
+    np.testing.assert_allclose(low, deficient, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(residual, RESIDUAL_FLOOR * np.trace(deficient) / 50, rtol=1e-12)
+    assert (residual > 0).all()
+
+
+def test_diagonal_target_reduces_to_its_closed_form():
+    variances = np.array([.5, 2., 3.5, 1e-3, 7.])
+    ridged = variances + RIDGE * variances.mean()
+    matrix = diagonal_target_shrinkage(np.diag(variances))
+    np.testing.assert_allclose(matrix, np.diag(ridged), rtol=1e-14, atol=0)
+    mean = np.array([1., -2., .5, .25, 3.])
+    np.testing.assert_allclose(np.linalg.solve(matrix, mean), mean / ridged, rtol=1e-13)
+    rng = np.random.default_rng(np.random.SeedSequence(644))
+    samples = rng.normal(size=(9, 6))
+    covariance = samples.T @ samples / 9
+    covariance = .5 * (covariance + covariance.T)
+    expected = .9 * covariance + .1 * np.diag(np.diag(covariance)) + RIDGE * np.trace(covariance) / 6 * np.eye(6)
+    np.testing.assert_allclose(diagonal_target_shrinkage(covariance), expected, rtol=1e-14, atol=1e-15)
+
+
+def test_regularized_arms_extend_bank_keys_without_moving_matched_arms():
+    rng = np.random.default_rng(np.random.SeedSequence(645))
+    paths = rng.normal(size=(2, 60, 6))
+    matched = ["FULL_HALF_DIAGONAL_PAST_HALF", "FULL_HALF_COVARIANCE_PAST_HALF"]
+    new = ["FULL_HALF_DIAGONAL_TARGET_PAST_HALF", "FULL_HALF_LOW_RANK_DIAGONAL_PAST_HALF"]
+    default = directional_banks(paths, covariance=True)
+    extended = directional_banks(paths, covariance=True, diagonal_target=True, low_rank_diagonal=True)
+    blocked = directional_banks(paths, covariance=True, block=3, diagonal_target=True, low_rank_diagonal=True)
+    assert list(default) == ["RAW_FULL", *matched]
+    assert list(extended) == ["RAW_FULL", *matched, *new]
+    assert list(blocked) == [*matched, "FULL_HALF_BLOCK_PAST_HALF", *new]
+    for name in default:
+        np.testing.assert_array_equal(extended[name], default[name])
+    for name in new:
+        assert extended[name].shape == (2, 28) and np.isfinite(extended[name]).all()
+        np.testing.assert_allclose(blocked[name], extended[name], rtol=1e-12)
+    for flag in ("diagonal_target", "low_rank_diagonal"):
+        with pytest.raises(ValueError):
+            directional_banks(paths, **{flag: True})
