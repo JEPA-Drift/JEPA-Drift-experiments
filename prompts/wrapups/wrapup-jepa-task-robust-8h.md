@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 09:28:23 UTC
+2026-12-20 10:24:00 UTC, refreshed from the 09:28:23 UTC checkpoint after the owner handover
 
 ## 1. Context and Discussion Objectives
 
@@ -64,11 +64,35 @@ Claude C5 implemented width-50 block covariance. Exact source anchors allowed re
 
 - `c5_block_covariance_directions.csv` SHA-256 `4d82eee18b8b77013e957da54608788ed870ba954dd9ee60e0e2244f3b33ebf6`
 
+Claude C6 delivered a declared weak correlation target at mixing coefficient 0.30 on the FIT-standardized tail axes, with the same one-axis variance break and the same one-channel scan. Its unified diff had three malformed hunk headers: the module applied under recount and fuzz, the command-line hunk was applied from the same receipt, and the trailing test block was extracted verbatim from it. Six focused tests passed and the run took 26 seconds of CPU. On GARCH-t the two products are indistinguishable at this amplitude, 4.69 per cent recall each, with the angular product falling to 1.56 per cent under the variance break; on the FIT bootstrap the angular product leads clean at 46.88 against 37.50 per cent, the sign product is exactly invariant to the break at 37.50 per cent, and the angular product loses 12.5 points. The strong-correlation advantage of 98.44 over 96.09 per cent therefore does not survive at 0.30 on GARCH-t.
+
+- `c0_weak_correlation.csv` SHA-256 `7a2b00f0352ee7fa53c5aed968653f24cdd0399fdc2c59e03e58c7628541fa0a`
+
+Claude C7 added one diagonal-target arm, target `.5 C + .5 diag(C)` under the existing `.8 C + .2 target` mixing with a relative ridge of 1e-8, and one fixed rank-5 arm with a floored positive diagonal residual and the same ridge, both symmetric positive definite by construction and both bounded to strictly preceding state. Twelve focused tests passed. On the diffuse target at the composite cutoff the original `.2` identity-shrinkage full direction keeps the highest recall, 54.4 per cent, against 48.4 for the diagonal target, 48.2 for the rank-5 arm and 36.2 for the diagonal arm, at worst-stratum risks of 6.05, 6.84, 5.86 and 3.32 per cent. Under the rotated scale nuisance the diagonal-target arm reaches 52.3 against 47.9 per cent for the full direction with unmatched risks, and the rank-5 arm collapses to 15.9 per cent. Per-path direction cost is 0.85, 6.6, 11.2 and 80.0 milliseconds respectively, so the regularized arms cost 1.7 to 12 times more: no computational benefit is claimed.
+
+- `c7_dense_t3_w50.csv` SHA-256 `9492285306852bc309373ac18352e2d11d6e25298eb5b6cabf26110fb60dc0a4`
+- `c7_dense_t3_w50_direction_seconds.csv` SHA-256 `d4a15e93b1f0220cbf9171c499c1012800db1425566a06cd9847c21c2acfb811`
+
+Claude C8 built a support-blind pair bank of 24 disjoint FIT PCA pairs from PC2 onwards, kept PC1 as its own channel, normalized every channel on the FIT sample, and calibrated the maximum of the whole bank jointly on 400 CAL draws rather than thresholding pairs independently. Six focused tests passed. At matched joint calibration the angular bank beats the sign bank on both public sources: on GARCH-t the diffuse weak alternative reaches 85.2 against 70.3 per cent recall and the sparse strong control 71.9 against 45.3, at clean risks of 5.00 and 4.83 per cent; on the FIT bootstrap, 86.7 against 75.8 and 89.8 against 80.5. The single-pair diagnostic falls to 0.8 to 3.1 per cent on the sparse alternative, so the bank carries the sparse power. The sign bank shows 5.67 per cent scale-nuisance risk on GARCH-t, above the nominal 5 per cent, and that figure is lattice-quantized and descriptive only.
+
+- `c8_pair_bank_w50_t3.csv` SHA-256 `b16c2d3b250344776db3ada0ff1217e7d02d314e46db0ba3226d8b08b4113867`
+
+Claude C9 transferred the frozen dense direction to the public financial sources and reused the flat joint normalizer as the paired control, both calibrated on the same draws. Four focused tests passed. On the native width of four, the transfer arm holds clean risk at 4.69 per cent on GARCH-t and 5.08 on the bootstrap and 3.91 on both under the composite cutoff; on the mean-shift head at amplitude 0.05 it reaches 44.8 per cent recall against 2.1 for the control, and at 0.125 90.1 against 33.9. The control loses nearly all recall under the composite cutoff, 0.0 and 0.5 per cent, and on the bootstrap it fires on a nuisance-only alternative at 30.2 per cent where the transfer stays at 4.2. The width is four, not the fifty the direction was frozen on, and one alpha with 96 alternative bases is a pilot: the reading is directional, not matched power.
+
+- `c9_transfer_metrics.csv` SHA-256 `471dce0ddeeda4811c359c3492c6de575033c6564684d138ea59790c20d08d75`
+- `c9_transfer_paired.csv` SHA-256 `4c5132c412c3017f29a5377cc55eb965e4836582778749b598adc0996142fb18`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
 
 Claude C4 returned HTTP 429 and announced a 09:20 UTC reset. A one-shot callback is scheduled. The owner implemented and tested the logistic comparison locally.
+
+The orchestrating Codex thread became quota-blocked and was not resumed. Two inherited wake loops were stopped rather than edited: one injected `continue` into the old Codex TUI at five-hour intervals and would have re-admitted queued events after the reset, the other probed the shared Claude quota with a `claude-haiku` prompt on the same interval. The old thread identifier is retained as provenance only. The shared finalizer was left byte-identical; the notification substitution is campaign-local, writes a durable event file keyed by the receipt UUID, and sends one literal line to the owner pane under a serializing lock. Delivery was verified by a real receipt opening a fresh owner turn, not by a process return code.
+
+Claude C9's first attempt exited 1 without a diff: the orchestrator relocated the read-only snapshot directory under the running CLI, which had already resolved its working directory by path. It was relaunched with the snapshot in place, and the discharge is recorded as an orchestrator fault, not a model fault.
+
+`make check` is red for reasons that pre-date this session. Three pyflakes warnings exist at `601fcdc` in `experiments/jr03_diagnostic.py` (two unused locals) and `experiments/jepa_fast/trials.py` (unused torch import); they belong to earlier streams and were not touched. This worktree's `.venv` is a symlink to a venv without the torch shim, so the torch contract tests raise ImportError instead of skipping, and `pyarrow` is absent. The Claude read-only snapshots previously stored under `logs/<receipt>/source` were being collected by pytest as test modules; they now live outside the repository tree.
 
 ## 3. Current State of the System and Handover
 
@@ -77,6 +101,8 @@ The TUI owns the campaign and continues consuming receipts. The scoped deadline 
 The second checkpoint `cdaa6608fe52f03bcc53f4c59713e81a7341bf12` added the EEG adapter and bounded-mean test and was also verified remotely. The owner starts a new independent-FIT bank diagnostic with the same matched-prior components and rank calibration. No scientific worker remains from the previous group of extensions.
 
 The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pandas 3.1.2, torch 2.6.0+cu124, and pytest 9.2.0. Scientific jobs use CPU and one BLAS thread. The isolated EDF reader runs Python 3.12.9 and PyEDFlib 0.1.42.
+
+The Vibe owner holds the campaign from 10:01 UTC on branch `explore/jepa-task-robust-20261220-0500-l4`, owner session `674a7b70-acb6-8777-455f-7ba4e98b56e0`, tmux pane `%5`. Published base `601fcdc2e11c2a2be6d0b0e87f0b43cd7db3cd2e` carried no local descendant and no uncommitted patch, so the C6 diff was recovered from its receipt and applied here. Four commits landed: `3a3d906` for the weak correlation target, `d62ffa2` for the dense covariance arms, `9bc37c17` for the blind pair bank, `33e63fd6` for the C7 timings. Every scientific implementation came from Claude Code through a strict read-only wrapper; the owner only applies, tests, runs and commits. Admissions close at 11:25 UTC and the hard stop is 12:00 UTC.
 
 ## 4. Inventory of Attachments and Dependencies
 
@@ -95,9 +121,11 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG, crop-mean transfer, delayed-horizon and angular/sign correlation pilots are complete. The C5 fixed-block covariance comparison is complete. Claude C6 is implementing a weaker correlation target with the same single-axis nuisance. The 09:20 UTC quota callback was consumed once. Claude Code continues all implementations. The hard-stop timer remains armed.
+The EEG, crop-mean transfer, delayed-horizon, angular/sign correlation, weak-correlation and fixed-block covariance pilots are complete. The dense-covariance regularization comparison is complete and negative on the clean target. The blind pair bank is complete and favourable to the angular product. A frozen dense-direction transfer to the public financial sources is in flight. Remaining admissible work is limited by the 11:25 UTC cutoff: a further Pareto arm is worth admitting only if it can return a diff and its pilot by 11:40 UTC.
 
 ## 6. Strategic Recommendations for the Next Instance
 
 Keep the weak independent EEG transfer as a constraint on interpreting HAPT. Keep synthetic location evidence and covariance-target banks separate. Admitting another mechanism requires a distinct hypothesis and a fixed diagnostic before HOLD or EVAL inspection. Preserve local raw signals, per-path records and operational state outside publication.
+
+Two results should shape the next campaign. A regularized covariance target buys nothing on a clean target at matched risk and costs 1.7 to 12 times more per path, so the fixed-block handicap was not the binding constraint. The angular product converts into recall only when the alternative is either dense over the bank or strongly concentrated on a monitored pair: at a 0.30 mixing coefficient on a single unmonitored shape the whole bank stays near the nominal risk, which is the power limit to state honestly rather than tune away. Do not re-run the dense rotation benchmark, and do not re-tune any shrinkage, rank or amplitude on HOLD.
 `````````````
