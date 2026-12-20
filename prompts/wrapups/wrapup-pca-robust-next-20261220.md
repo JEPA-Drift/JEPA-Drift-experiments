@@ -58,6 +58,9 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | e3_supervised/eegmmidb_e3_events.csv | `bba19dd941e3c26b712808e62aadcaf0e5d2d791ef54a887f6f9913939af18f3` |
 | e3_supervised/eegmmidb_e3_quiet_risk.csv | `f192452343dae84acda21cc560d27b196c4ea7111b8e7d33217789e64d5f1d25` |
 | e3_supervised/eegmmidb_e3_support.csv | `26a22bb59953206000d2ead26e1bfe911dfb97ec027980f1984ae120ef377a50` |
+| p0_contrast/eegmmidb_p0_contract.csv | `6a1b8a3f5b278bc950780c1e6d1a62a193935fdc7f6aeacc5fca25138b15cb54` |
+| p0_contrast/eegmmidb_p0_events.csv | `09d04c64771494a3d4f90ca1bf51bf7620346399f9cffb11b2ca2584f43cbaf3` |
+| p0_contrast/eegmmidb_p0_quiet_risk.csv | `f8b9948922284e4ba2e8654e6e7323c291b6d7a947c6ec0aed28830280b30cb3` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -65,9 +68,11 @@ The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twel
 
 The orchestration shell logged `id: unrecognized option '--arg'` after all five D0 exports and exited 1. The source script had been updated while that shell was running. The receipt is preserved. The local worker now replaces its shell with the Python process for scientific runs.
 
+The P0 Claude mission returned exit 1 on an Anthropic quota limit. The P0 local scorer exited 0. Its audit reconciled 270 event rows and 90 risk rows with shared coverage and strict CAL ranks. Six focused tests passed for the P0, E3 and F3 contracts.
+
 ## Current State
 
-The TUI wake probe delivered its receipt. D0–D2, E0–E2 and F1–F2 have published audit findings. The E3 supervised diagnostic exited 0 and 23 focused EEG tests passed. The audit verified shared score support, pooled and subject counts, and CAL rank accounting. FIT-derived parameter and cue-clock exports remain local. The P0 read-only contrast transfer mission is active.
+The TUI wake probe delivered its receipt. D0–D2, E0–E3, F1–F2 and P0 have audited findings. FIT-derived EEG parameters and cue-clock exports remain local. The F3 worker `7ea04e0f-6601-4de6-a98d-1048ed005b7d` was admitted for the three archived-generator cells.
 
 ## Vigilance Points
 

@@ -12,7 +12,8 @@ Status: PARTIAL / EXPLORATORY
 - F2 L4 location transfer: exited 0 with audited empirical CAL and held-out risks. Benefits depended on location support and source.
 - E2 EEG covariance: exited 0 with audited conditioning, common support and event accounting. Shape recall remained low and the central-energy control gave more matches at the same observed unmatched burden.
 - E3 EEG FIT-supervised diagnostic: scorer exited 0 with audited shared support and FIT-only timing reference. The supervised score remained weak at its observed alarm burden.
-- P0 L4 temporal contrast: read-only implementation active for the pinned R4 recipe and matched EEG crop controls.
+- P0 L4 temporal contrast: local implementation and scorer completed. Historical EEG recall and unmatched alarm burden both fell relative to raw lag PCA. The Claude quota refusal is preserved in its receipt.
+- F3 financial dimension pilot: admitted for three pre-2020 source and dimension cells with fixed masks and separate location and shape cutoffs.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.

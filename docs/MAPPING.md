@@ -327,3 +327,7 @@ The [producer](../experiments/pca_ia_eegmmidb_e2.py) exports [E2 tables](../resu
 ## PCA robust next separate EEG cue-state diagnostic (E3)
 
 The [producer](../experiments/pca_ia_eegmmidb_e3.py) exports [E3 aggregates](../results/pca_robust_next_8h/e3_supervised/). In the events table select `scope=ALL,horizon_s=2` and the role and arm. `circular_reference_covered_hits` reports the count-matched circular reference. The HOLD logit quiet occupancy reads `quiet_occupancy` from the pooled HOLD `FIT_LDA_LOGIT` row of the quiet-risk table. The design table records FIT class counts and the support table records the common clock.
+
+## PCA robust next EEG temporal contrast (P0)
+
+The [producer](../experiments/pca_ia_eegmmidb_contrast.py) exports [P0 aggregates](../results/pca_robust_next_8h/p0_contrast/). The report selects `scope=ALL,alpha=0.05,horizon_s=2` in the events table. Read `matched_covered,covered,unmatched,unmatched_per_elapsed_hour,circular_reference_covered_hits` by role and arm. The contract binds the FIT triplet count, crop size, score offset and L4 pin.

@@ -1,0 +1,2 @@
+fit_runs,fit_triplets,fit_crops,initial_loss,last_loss,steps,l4_pin,seed,hop_s,crop_bins,dimension,batch,learning_rate,temperature,first_score_offset
+24,5460,5844,2.5766191482543945,0.81500064432621,300,4e9d3a4dd3ae475c6f485cf85fb4dba590e9ca4e,20261220,0.5,4,4,256,0.001,0.10000000000000001,7
