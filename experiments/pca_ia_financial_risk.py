@@ -23,16 +23,16 @@ def _stationary_fit(fit, rng):
     return fit[indices]
 
 
-def portable_draw(source, centered_fit, basis, variance):
+def portable_draw(source, centered_fit, basis, variance, *, namespace=20261219):
     """Draw independent public-parameter GARCH-t or public FIT whole-vector bootstrap paths."""
     source_id = SOURCES.index(source)
     geometry = np.sqrt(variance)[:, None] * basis.T
 
     def draw(role, n):
-        role_id = ROLES.index(role)
+        role_id = (*ROLES, "NORM").index(role)
         paths = []
         for rep in range(n):
-            seed = np.random.SeedSequence(20261219, spawn_key=(source_id, role_id, rep))
+            seed = np.random.SeedSequence(namespace, spawn_key=(source_id, role_id, rep))
             rng = np.random.default_rng(seed)
             if source_id == 0:
                 path = garch_panel(LENGTH, len(variance), 0.05, 0.93, 7, rng, burn=500) @ geometry

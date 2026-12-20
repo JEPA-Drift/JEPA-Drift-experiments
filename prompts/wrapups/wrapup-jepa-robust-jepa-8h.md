@@ -33,13 +33,21 @@ R1 and R3 are complete. On HAPT an aligned target moved 41.73% and retained nume
 - `r3_pairs.csv` SHA-256 `fd1dcd9117a578defb211e0cc3de38e0073e36e2d19681a60d0056a694fbdb04`
 - `r3_training.csv` SHA-256 `77da2d9f1bebdb2505d4352f2c8539d534b56ce68327cfac614fcec22dee881c`
 
+R5 is complete. On independent GARCH-t and whole-vector FIT bootstrap draws, clipped FULL had 71.91 and 65.22 capped TAIL days versus 92.70 and 77.23 for the scaled soft bet. Clipped FULL had higher worst nuisance risks on each source. The normalized joint bank reached 4.30% and 7.03% clean HOLD risk with weak correlation-target recall. R0 attained-risk curves are available from the published CSVs.
+
+- `r5_finance_metrics.csv` SHA-256 `5e9572802f10c8be2dff3c9535392c7a6c27bedb54d305bdeac232d20eb17303`
+- `r5_finance_paired.csv` SHA-256 `0fecb67185102f7ae0f323f5957d43c6cbd06574a9afd307579a085048149fda`
+- `r5_finance_norm.csv` SHA-256 `491d624a8394b0bf121940d9dabbc6a0f856e8c8a1bd33e90fba8d681cf2ac49`
+- `r0_attained_risk.png` SHA-256 `9a5361babe51d1ab15185486181a57ad3429f017044bb5b94f07ca8efec1162a`
+- `r0_attained_risk.pdf` SHA-256 `ef0739a0bd844c0ff1b902bde30f55c1674647ac131b9e9378c3d9979ed353b7`
+
 ## Errors and Dead Ends
 
 The local evidence pack's assumed financial module was absent at the L4 base. The exact public IA file was imported and its two interfaces import under the shared interpreter. The t7-matched HMM failed to improve location loss in this pilot.
 
 ## Current State
 
-R0, R1, R2 and R3 have completed. The continuous HAPT transfer is complete. The portable finance unit was dispatched with the new IA normalizer. R4 is a single unlabelled adjacent-versus-distant crop comparison that is ready to delegate in read-only mode.
+R0, R1, R2, R3 and R5 have completed. R4 is a single unlabelled adjacent-versus-distant crop comparison delegated in read-only mode. The shared HAPT evaluator passed a segment-boundary smoke check and awaits the reviewed encoders.
 
 ## Vigilance Points
 
@@ -47,4 +55,4 @@ The martingale reading assumes conditional central symmetry about the specified 
 
 ## Recommendations
 
-Close the EMA and directional comparisons at their recorded settings. Finish the portable transfer and the one contrastive HAPT test. Plot calibrated raw-score losses against attained clean and worst nuisance risk.
+Close the EMA and directional comparisons at their recorded settings. Finish the one contrastive HAPT trial and record its disposition.

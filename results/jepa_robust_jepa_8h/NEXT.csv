@@ -1,7 +1,7 @@
 block,status,next_step
-R0,COMPLETE,Keep the fixed soft score and publish attained-risk curves
-R1,COMPLETE,Retain the HAPT and t7 EMA ablations at their recorded geometry
-R2,COMPLETE,Retain the t7-matched and Gaussian-transferred HMM references
+R0,COMPLETE,Keep the fixed soft score and attained-risk curves
+R1,COMPLETE,Retain the HAPT and t7 EMA ablations at recorded geometry
+R2,COMPLETE,Retain the matched and Gaussian-transferred HMM references
 R3,COMPLETE,Close the selector comparison at the fixed four-axis score
-R4,READY,Run one unlabelled adjacent-versus-distant HAPT crop contrast
-R5,RUNNING,Publish the independent portable finance pilot and HAPT transfer disposition
+R4,DELEGATED,Review the adjacent-versus-distant HAPT implementation and run once
+R5,COMPLETE,Retain the HAPT transfer and portable finance risk-delay trade-off

@@ -17,6 +17,8 @@ The fresh F3 follow-up satisfied that gate. Fixed soft and sign CUSUM had respec
 | Pure location | 88.28 | 92.25 | −3.97 [−5.26, −2.68] | 83.30% / 77.54% |
 | Location plus rotation | 107.06 | 119.72 | −12.66 [−13.96, −11.37] | 41.60% / 16.99% |
 
+Attained-risk curves use the predeclared 1%, 5% and 10% composite CAL settings for the strong TAIL plus rotation contrast. [PNG](../../figures/jepa_robust_jepa_8h/r0_attained_risk.png), [PDF](../../figures/jepa_robust_jepa_8h/r0_attained_risk.pdf), [producer](../../experiments/figures/plot_jepa_robust_risk.py).
+
 Under continuous elliptical t7, fixed soft `.30` at nominal 5% composite CAL had 2.34% clean and 3.52% worst nuisance risk versus 4.30% and 4.30% for the static sign CUSUM. At strong pure TAIL the paired loss difference was −7.10 days [−9.90, −4.30]. With rotation it was −13.36 [−16.75, −9.97], with recall 84.38% versus 70.31% and zero prealarms. The 5% Ville threshold gave 2.34% clean risk, 3.12% worst nuisance risk and 87.34 capped days with TAIL plus rotation. Composite risk under the centre offset reached 12.50% for fixed soft and 16.80% for sign CUSUM. The t7 pilot ran on GPU in 47.27 elapsed seconds. These effects concern the score on standardized raw innovations. [Metrics](r0_t7_metrics.csv), [paired contrasts](r0_t7_pairs.csv), [producer](../../experiments/jepa_cond/robust_location.py).
 
 ## R1 EMA teacher and continuous HAPT transfer
@@ -44,3 +46,11 @@ On TAIL plus rotation, the normal-only EMA policy had 124.92 capped days versus 
 ## R4 task-directed contrastive pilot
 
 The next HAPT pilot uses one FIT-only adjacent-versus-distant objective and no EVAL labels for training or state. Learned linear and MLP encoders share triplets and update counts. Their causal distances are compared with raw two-window means and random Fourier features at the same output dimension and support. This is a small crop-based contrast inspired by temporal contrastive change detection. [Deldari et al., 2021](https://doi.org/10.1145/3442381.3449903).
+
+## R5 portable finance
+
+The public GARCH-t and whole-vector FIT bootstrap sources use fresh draws from namespace `2026122093`, independently keyed by source, role and replicate. Evaluation uses the same 375-day epoch, 32-day burn, day-126 onset and 125-day cap on both sources. The normalized joint bank estimates component scales on 128 independent NORM paths and sets the joint threshold on 256 CAL paths. HOLD uses 256 paths and each ALT contrast uses 64 bases. Results are conditional on the public FIT panel and generator parameters. The financial source adapter is the pinned IA module with an added namespace argument and independent NORM role. The normalization class matches IA `4f1834b7d94f8259d358b4d2d13cbb706d20a103`, blob `7d0166e7c5dc2fec83b485317f1543d3f6e7754a`. [Producer](../../experiments/robust_finance.py), [auxiliary producer](../../experiments/pca_ia_robust_next.py), [NORM scales](r5_finance_norm.csv).
+
+At nominal 5% composite CAL and TAIL `J=.125`, clipped PCA FULL had 71.91 capped days on GARCH-t and 65.22 on FIT bootstrap, versus 92.70 and 77.23 for the scaled soft bet. The paired excess was +20.78 days [18.11, 23.45] and +12.01 [9.23, 14.78]. The soft bet had lower worst nuisance risks, 3.91% and 4.30%, versus 6.25% and 6.64% for clipped FULL. The soft bet improved the TAIL point estimate against the sign bet on both sources. On bootstrap HEAD the sign bet was faster at 60.04 versus 70.90 days. Support-matched clipped PCA TAIL reached 67.73 and 54.81 days. A deployed monitor still needs a rule to select support.
+
+At nominal 5% clean CAL for any change, the normalized joint bank's clean HOLD risk was 4.30% on GARCH-t and 7.03% on FIT bootstrap. It recalled 4.69% and 1.56% of the declared tail correlation interventions, versus 4.69% and 4.69% for the tail-moment component. The joint bank recalled more location targets than the tail-moment component, with little sensitivity to the covariance interventions tested. Total wall time was 275.27 CPU seconds. These were simulated independent trajectories conditional on FIT. [Metrics](r5_finance_metrics.csv), [paired contrasts](r5_finance_paired.csv).
