@@ -9,7 +9,8 @@ from jepadrift.monitors.eprocess import first_alarm
 from jepadrift.pipelines import save_fair_csv
 
 from . import next_l2_continuous as law
-from .audit_metrics import first_hits, rank_boundary
+from .audit_metrics import event_outcomes, first_hits, rank_boundary
+from .next_l3_nuisance import CLEAN, ROTATE, nuisance
 from .robust_evidence import SIGN, SOFT, STUDENT, family_log_factors, unit_weights
 from .robust_evidence_sim import _setup
 from .robust_signed import epoch_log_wealth, log_sr_wealth
@@ -70,8 +71,61 @@ def run(output):
     save_fair_csv(pd.DataFrame(window), output / 'b2_sr_horizon.csv')
 
 
+def fixed_window_scores(increments, monitored_days):
+    """Use a common causal prefix and the specified finite-epoch normalization."""
+    prefix = increments[:, :monitored_days]
+    return {'SR': log_sr_wealth(prefix), 'EPOCH': epoch_log_wealth(prefix)}
+
+
+def run_delayed(output):
+    """Compare horizon-specific risk after a delayed onset with Student evidence fixed."""
+    setup = _setup('f4t7')
+    weights = unit_weights(setup['static'], setup['basis'])
+    direction = setup['shift']('TAIL', .05, setup['axes'][:, -1])
+    namespace, windows = 2026122071, (60, 250)
+    days = law.ONSET - 1 + max(windows)
+    cases = (CLEAN, ROTATE)
+
+    def paths(role, count, cell):
+        raw = law.draw(role, count, days, 't7', namespace + cell)
+        return nuisance(raw, cases[cell], setup['axes'])
+
+    def increments(raw):
+        return family_log_factors(STUDENT, raw[:, law.CONTEXT:] @ weights)
+
+    calibration = [increments(paths('CAL', N_CAL, cell)) for cell in range(len(cases))]
+    holdout = [increments(paths('HOLD', N_HOLD, cell)) for cell in range(len(cases))]
+    alt = np.repeat(paths('ALT', N_ALT, 1), 2, axis=0)
+    alt[::2, law.ONSET - 1:] += direction
+    alt[1::2, law.ONSET - 1:] -= direction
+    alt_increments = increments(alt)
+    rows = []
+    for window in windows:
+        end = law.ONSET - 1 + window
+        monitored = end - law.CONTEXT
+        cal = [fixed_window_scores(values, monitored) for values in calibration]
+        hold = [fixed_window_scores(values, monitored) for values in holdout]
+        for arm, scores in fixed_window_scores(alt_increments, monitored).items():
+            theoretical = np.log(monitored / ALPHA) if arm == 'SR' else -np.log(ALPHA)
+            empirical = max(rank_boundary(group[arm].max(axis=1), ALPHA)[0] for group in cal)
+            for rule, boundary in (('THEORETICAL_WINDOW', theoretical), ('COMPOSITE_CAL', empirical)):
+                risk = [(group[arm].max(axis=1) > boundary).mean() for group in hold]
+                first = first_hits(scores, boundary).reshape(-1, 2)
+                first = np.where(first > 0, first + law.CONTEXT, -1)
+                event = event_outcomes(first, trajectory_days=end, onset=law.ONSET, horizon=window)
+                loss = np.where(event['hit'], event['lag'] + 1, window)
+                rows.append(dict(namespace=namespace, accumulator=arm, factor=STUDENT, cutoff_rule=rule,
+                                 cutoff=boundary, horizon_days=window, monitored_days=monitored, onset_day=law.ONSET,
+                                 clean_risk=risk[0], rotated_risk=risk[1], worst_risk=max(risk), cal_per_case=N_CAL,
+                                 hold_per_case=N_HOLD, alt_bases=N_ALT, prealarm=event['prealarm'].mean(),
+                                 recall=event['hit'].mean(), capped_mean_days=loss.mean()))
+    output.mkdir(parents=True, exist_ok=True)
+    save_fair_csv(pd.DataFrame(rows), output / 'd_sr_delayed_horizons.csv')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=run.__doc__)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--delayed-horizons', action='store_true')
     args = parser.parse_args()
-    run(args.output)
+    (run_delayed if args.delayed_horizons else run)(args.output)

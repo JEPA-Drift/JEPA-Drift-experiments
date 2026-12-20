@@ -2,6 +2,7 @@ import numpy as np
 
 from experiments.jepa_cond.robust_signed import epoch_log_wealth, log_sr_wealth
 from experiments.jepa_cond.task_robust_profiles import match_energy, mean_profiles
+from experiments.jepa_cond.task_robust_sr import fixed_window_scores
 
 
 def test_frozen_transient_and_ramp_profiles():
@@ -35,3 +36,7 @@ def test_sr_averages_start_evidence_across_experts():
     expected = [sum(np.prod(factors[0, start:day + 1], axis=0).mean() for start in range(day + 1))
                 for day in range(factors.shape[1])]
     np.testing.assert_allclose(np.exp(log_sr_wealth(np.log(factors))[0]), expected)
+    short = fixed_window_scores(np.log(factors), 2)
+    long = fixed_window_scores(np.log(factors), 3)
+    np.testing.assert_array_equal(short['SR'], long['SR'][:, :2])
+    np.testing.assert_allclose(np.exp(short['EPOCH'][0]), (np.array(expected[:2]) + [1, 0]) / 2)

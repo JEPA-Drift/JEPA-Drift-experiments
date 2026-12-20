@@ -1,11 +1,11 @@
 task,status,next_decision
 A0,pilot_complete,Retain the HAPT crop-mean training contrast at the observed operating points
 A1,pilot_complete,Retain the DEV-selected short-crop result and the negative two-scale transfer
-A2,ready,Transfer the HAPT crop-mean training recipe to the original MHEALTH axes and fixed subject roles
+A2,pilot_complete,Retain the weak MHEALTH transfer of training on crop means
 A3,pilot_complete,Publish the tested EEG adapter and retain the EEG results locally
 B0,pilot_complete,Retain the Student and magnitude-rank delay gain at the same clean DEV RMS stake
 B1,pilot_complete,Retain the similar risk and capped delay of Catoni and the quadratic envelope
-B2,pilot_complete,Retain the fixed-boundary covariance gain at widths 20 and 50 under the rotated Student scale break
-C0,pilot_complete,Retain the composite calibration cost under a global increase in variance
+B2,claude_active,Test a lower-cost block covariance preconditioner on fresh width-50 Student paths
+C0,pilot_complete,Retain the sign-product invariance and its observed comparison with angular correlation
 C1,pilot_complete,Retain the Student predictive density gain and the small change from filtering alone
-D,pilot_complete,Retain the gap between persistent and transient detection at matched integrated intensity
+D,pilot_complete,Retain the close Student e-SR and finite-epoch delays after delayed onset

@@ -2,4 +2,4 @@
 
 `JEPA_TASK_ROBUST_20261220-0500-L4` is running. Admissions close at 11:25 UTC and the hard stop is 12:00 UTC on 2026-12-20.
 
-Catoni and its quadratic envelope have similar risk and delay under the declared Student t3 contamination. The next study transfers the crop-mean training recipe to MHEALTH at the original 5-second horizon. Claude quota reset is 09:20 UTC.
+The sign product preserves correlation detections when one FIT tail axis is rescaled. The quota reset callback was consumed. Claude Code is implementing the width-50 block covariance comparison and owns all subsequent implementations. The interactive Codex TUI owns campaign orchestration and publication.

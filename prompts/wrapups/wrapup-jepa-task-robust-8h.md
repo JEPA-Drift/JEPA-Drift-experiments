@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 09:10:04 UTC
+2026-12-20 09:21:48 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -53,6 +53,13 @@ The fixed Student rotation comparison retains a full covariance gain at width 50
 - `hmm_predictive_density.csv` SHA-256 `619febf0c53fdc99530a471a14b5d6dc9030da2f7cbeff4d7c1c7567b2f7f9dd`
 - `b1_quadratic_comparison.csv` SHA-256 `b85dc95d9e50b9c2870f46fe129021f52ac7e9dd42d075d9d2984c2a6ef72439`
 
+The crop-mean control yields zero MHEALTH detections of 24, with fewer spherical alarms than the flattened map. At delayed onset e-SR and finite-epoch Student losses differ by less than 0.03 day at both 60 and 250 days with composite CAL. The angular product preserves correlation detections when both tail axes receive the same positive scale. The sign product also preserves them under the declared scale increase on only one tail axis. Their observed HOLD comparisons use fresh disjoint roles.
+
+- `a0_crop_mean_mhealth_summary.csv` SHA-256 `27549acd134f89f656a6ca91b1a3c4d302a6d90eba3f40cb3077ac8000e55c60`
+- `d_sr_delayed_horizons.csv` SHA-256 `e5fee8cd8d480a3f6497fe2bde3480a3372bfc115773ecca67edea75861faf32`
+- `c0_angular_correlation.csv` SHA-256 `9604c007cf03899638a2d25aac82cdea7f4a94f1e0916017e540af9a135f6719`
+- `c0_axis_scale_correlation.csv` SHA-256 `5ee636ac0a8a03840032539d57929ddb333316177ebca21584e22edeaeb95676`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
@@ -84,7 +91,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG and causal proximity comparisons are complete. The width-50 direction comparison and HAPT uniform-lag controls are complete. The next sensor diagnostic trains the crop-mean map on MHEALTH FIT and recalibrates on the original MHEALTH CAL roles. The Claude quota callback remains armed at 09:20 UTC.
+The EEG, crop-mean transfer, delayed-horizon and angular/sign correlation pilots are complete. Claude C5 is implementing a block covariance comparison against full and diagonal covariance at width 50. The 09:20 UTC quota callback was consumed once. The owner has recorded the user's Claude Code-only implementation instruction for subsequent work. The hard-stop timer remains armed.
 
 ## 6. Strategic Recommendations for the Next Instance
 

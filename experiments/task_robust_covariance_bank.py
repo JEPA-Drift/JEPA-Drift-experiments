@@ -62,6 +62,75 @@ def global_volatility_break(paths):
     return changed
 
 
+def angular_cross_product(pair):
+    """Return the bounded tail product after removing the common two-axis radius."""
+    scale = np.abs(pair).max(axis=-1, keepdims=True)
+    unit = np.divide(pair, scale, where=scale > 0, out=np.zeros_like(pair, dtype=float))
+    denominator = np.square(unit).sum(axis=-1)
+    numerator = 2 * unit[..., 0] * unit[..., 1]
+    return np.divide(numerator, denominator, where=denominator > 0, out=np.zeros_like(numerator))
+
+
+def tail_axis_break(paths, axis):
+    """Double one FIT tail coordinate from the first changed day."""
+    changed = paths.copy()
+    post = changed[:, ONSET - 1:]
+    post += (post @ axis)[..., None] * axis
+    return changed
+
+
+def run_angular(output, *, axis_scale=False):
+    """Compare standalone correlation scores under a common volatility nuisance."""
+    namespace = 2026122075 if axis_scale else 2026122073
+    fit = synthetic_fit(namespace=namespace)
+    center, basis, variance = fit_geometry(fit)
+    arms = ('SIGN_PRODUCT' if axis_scale else 'CLIPPED_PRODUCT', 'ANGULAR_PRODUCT')
+
+    def disturb(paths):
+        return tail_axis_break(paths, basis[:, -1]) if axis_scale else global_volatility_break(paths)
+
+    def streams(paths):
+        pair = (paths @ basis[:, -2:]) / np.sqrt(variance[-2:])
+        values = np.sign(pair) if axis_scale else np.clip(pair, -8., 8.)
+        return values[..., 0] * values[..., 1], angular_cross_product(pair)
+
+    fit_scales = [(values.mean(), values.var()) for values in streams(fit - center)]
+
+    def score(paths):
+        return {name: pca_scores((values - mean)[..., None], np.eye(1), np.array([var]),
+                                 arms=('FULL',))['FULL'][:, CONTEXT:]
+                for name, values, (mean, var) in zip(arms, streams(paths), fit_scales, strict=True)}
+
+    rows = []
+    for source in SOURCES:
+        draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
+        nuisance_draw = portable_draw(source, fit - center, basis, variance, namespace=namespace + 1)
+        clean_cal = score(draw('CAL', CAL))
+        vol_cal = score(disturb(nuisance_draw('CAL', CAL)))
+        clean_hold = score(draw('HOLD', HOLD))
+        vol_hold = score(disturb(nuisance_draw('HOLD', HOLD)))
+        target = next(paths[0] for case, _, _, _, paths in financial_scenarios(draw('ALT', ALT), basis, variance)
+                      if case == 'TARGET_CORRELATION')
+        alternatives = {'TARGET_CORRELATION': score(target),
+                        'TARGET_CORRELATION_PLUS_VOL': score(disturb(target))}
+        for arm in arms:
+            clean_boundary = rank_boundary(clean_cal[arm].max(axis=1), ALPHA)[0]
+            composite = max(clean_boundary, rank_boundary(vol_cal[arm].max(axis=1), ALPHA)[0])
+            for mode, boundary in (('CLEAN_CAL', clean_boundary), ('COMPOSITE_CAL', composite)):
+                clean_risk = (clean_hold[arm].max(axis=1) > boundary).mean()
+                vol_risk = (vol_hold[arm].max(axis=1) > boundary).mean()
+                for case, values in alternatives.items():
+                    scored = np.pad(values[arm], ((0, 0), (CONTEXT, 0)), constant_values=-np.inf)
+                    event = _outcomes(scored, boundary, 1)
+                    rows.append(dict(source=source, namespace=namespace, arm=arm, case=case, calibration=mode,
+                                     cutoff=boundary, alpha=ALPHA, cal_per_case=CAL, hold_per_case=HOLD,
+                                     alt_bases=ALT, horizon_days=HORIZON, monitored_days=LENGTH - CONTEXT,
+                                     clean_risk=clean_risk, volatility_risk=vol_risk, **_summarize(event, True)))
+    output.mkdir(parents=True, exist_ok=True)
+    name = 'c0_axis_scale_correlation.csv' if axis_scale else 'c0_angular_correlation.csv'
+    save_fair_csv(pd.DataFrame(rows), output / name)
+
+
 def run(output, *, matched_prior=False, fit_stability=False, volatility_nuisance=False):
     """Compare a three-channel covariance bank with the corrected combined-moment bank."""
     matched_prior = matched_prior or fit_stability or volatility_nuisance
@@ -155,6 +224,11 @@ if __name__ == '__main__':
     mode.add_argument('--matched-prior', action='store_true')
     mode.add_argument('--fit-stability', action='store_true')
     mode.add_argument('--volatility-nuisance', action='store_true')
+    mode.add_argument('--angular-correlation', action='store_true')
+    mode.add_argument('--axis-scale-correlation', action='store_true')
     args = parser.parse_args()
-    run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability,
-        volatility_nuisance=args.volatility_nuisance)
+    if args.angular_correlation or args.axis_scale_correlation:
+        run_angular(args.output, axis_scale=args.axis_scale_correlation)
+    else:
+        run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability,
+            volatility_nuisance=args.volatility_nuisance)

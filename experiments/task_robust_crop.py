@@ -149,15 +149,16 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
     if horizon_study and (rearm_study or direct_study or analytic_study or dataset not in ("MHEALTH", "PAMAP2")):
         raise ValueError("the horizon study uses frozen MHEALTH or PAMAP2 scores")
     spectrum_control = spectrum_study or lag_ablation
-    hapt_controls = sum((spectrum_study, lag_ablation, pooled_study))
-    if hapt_controls and (dataset != "HAPT" or any((rearm_study, direct_study, analytic_study, horizon_study))
-                          or hapt_controls != 1):
-        raise ValueError("the crop controls use the original HAPT clock")
+    crop_controls = sum((spectrum_study, lag_ablation, pooled_study))
+    control_datasets = ("HAPT", "MHEALTH") if pooled_study else ("HAPT",)
+    if crop_controls and (dataset not in control_datasets or any((rearm_study, direct_study, analytic_study, horizon_study))
+                          or crop_controls != 1):
+        raise ValueError("crop controls use one fixed study and its original dataset clock")
     if sensor_study:
-        if dataset != "MHEALTH" or any((rearm_study, direct_study, analytic_study, horizon_study, hapt_controls)):
+        if dataset != "MHEALTH" or any((rearm_study, direct_study, analytic_study, horizon_study, crop_controls)):
             raise ValueError("the sensor study uses the original MHEALTH clock")
         load = partial(iter_mhealth, motion=True)
-    alphas = (.05,) if rearm_study or horizon_study or hapt_controls or sensor_study else ALPHAS
+    alphas = (.05,) if rearm_study or horizon_study or crop_controls or sensor_study else ALPHAS
     evaluation_horizons = horizons if horizon_study else (horizon,)
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
