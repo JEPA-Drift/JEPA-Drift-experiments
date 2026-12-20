@@ -4,39 +4,59 @@ from pathlib import Path
 
 import numpy as np
 
-from experiments.pca_ia_risk_transport import transport_scorer
+from experiments.pca_ia_financial_risk import financial_scorer
+
+FINANCIAL_JOINT = ("HUBER_FULL", "STATIC_TAIL_MOMENTS")
+
+
+def _checked_components(scorer, paths):
+    paths = np.asarray(paths, dtype=float)
+    if paths.ndim != 3 or 0 in paths.shape or not np.isfinite(paths).all():
+        raise ValueError("paths must be finite non-empty (base, time, channels)")
+    raw = {name: np.asarray(values, dtype=float) for name, values in scorer(paths).items()}
+    if not raw or "JOINT" in raw:
+        raise ValueError("scorer must provide components and omit the reserved JOINT arm")
+    for name, values in raw.items():
+        if values.shape != paths.shape[:2] or np.isnan(values).any() or np.isposinf(values).any():
+            raise ValueError(f"{name} must hold (base, time) scores without NaN or +inf")
+    return raw
 
 
 @dataclass(frozen=True)
 class JointNormalizer:
     """Frozen positive component scales learned from independent NORM paths."""
     scales: dict[str, float]
+    arms: frozenset[str]
 
     @classmethod
-    def fit(cls, scorer, norm_paths):
-        raw = scorer(np.asarray(norm_paths, dtype=float))
+    def fit(cls, scorer, norm_paths, components=None):
+        raw = _checked_components(scorer, norm_paths)
+        components = tuple(raw if components is None else components)
+        if not components or len(set(components)) != len(components) or not set(components) <= raw.keys():
+            raise ValueError("JOINT needs distinct components present in the scorer")
         scales = {}
-        for name, values in raw.items():
-            value = float(np.quantile(np.asarray(values, dtype=float), 0.95))
+        for name in components:
+            maxima = raw[name].max(axis=1)
+            if not np.isfinite(maxima).all():
+                raise ValueError(f"NORM requires a finite maximum per path for {name}")
+            value = float(np.quantile(maxima, 0.95))
             if not np.isfinite(value) or value <= 0:
                 raise ValueError(f"NORM scale is not positive for {name}: {value!r}")
             scales[name] = value
-        if not scales:
-            raise ValueError("scorer returned no components")
-        return cls(scales)
+        return cls(scales, frozenset(raw))
 
     def score(self, scorer, paths):
-        raw = scorer(np.asarray(paths, dtype=float))
-        if set(raw) != set(self.scales):
+        raw = _checked_components(scorer, paths)
+        if raw.keys() != self.arms:
             raise ValueError("component names differ from frozen NORM contract")
-        scaled = {name: values / self.scales[name] for name, values in raw.items()}
-        return {"JOINT": np.maximum.reduce(tuple(scaled.values())), **scaled}
+        joint = np.maximum.reduce([raw[name] / scale for name, scale in self.scales.items()])
+        return {**raw, "JOINT": joint}
 
 
-def financial_joint_normalizer(basis, variance, norm_paths):
+def financial_joint_normalizer(basis, variance, draw, n_norm):
     """Build the public joint bank from a separate NORM role."""
-    scorer = transport_scorer(basis, variance, adaptive_arms=("FULL",))
-    return JointNormalizer.fit(scorer, norm_paths), scorer
+    scorer = financial_scorer(basis, variance)
+    return JointNormalizer.fit(scorer, draw("NORM", n_norm), FINANCIAL_JOINT), scorer
 
 
 EEGMMIDB_SPLITS = {

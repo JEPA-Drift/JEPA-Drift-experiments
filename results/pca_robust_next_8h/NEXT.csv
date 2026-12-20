@@ -1,5 +1,5 @@
 item,status,blocking_condition
-financial_joint_bank,ready,run independent NORM/CAL/HOLD/ALT draws
-eegmmidb_adapter,ready,install isolated mne and acquire declared EDF subset
-eegmmidb_metrics,deferred,reader and local EDF files
-continuous_policy,D2 deferred,remaining bounded campaign time
+financial_joint_bank,exploratory_complete,post-export wrapper exit retained
+eegmmidb_adapter,running,read-only implementation and local verification
+eegmmidb_metrics,ready_after_adapter,verified cache of 72 recordings
+continuous_policy,D2 queued,D1 disposition

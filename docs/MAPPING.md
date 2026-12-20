@@ -291,3 +291,7 @@ The J04 reception records the synthetic design, independent phase checks and sci
 | TRAIN and READOUT | `training_metrics.csv` and `representation_diagnostics.csv` in the sealed export contain the epoch selection, controls, rank and scale diagnostics. |
 | CAL and HOLD | `calibration.csv`, `null_checks.csv` and `null_pairs.csv` trace the frozen thresholds, false-alarm fractions, intervals and paired discordances. |
 | ALT | `alt_metrics.csv`, `alt_contrasts.csv` and `detection_curves.csv` trace detections, censoring, RMST and paired contrasts by family. With HOLD at `NULL_INCONCLUSIVE`, the ALT reading is descriptive and conditional on the single fit. |
+
+## PCA robust next financial pilot (D0)
+
+The [producer](../experiments/pca_ia_robust_financial.py) exports two independent public-source tables under [pca_robust_next_8h](../results/pca_robust_next_8h/). The `d0_contract.csv` rows identify the NORM scales, cohort sizes and namespace. In `d0_public_*.csv`, select `role=HOLD` and the endpoint, nuisance scenario, nominal alpha and arm to read `alarm_rate`. Select `role=ALT` and the support and J proxy to read `recall`, `capped_loss_days` and the paired contrast. The D0 report's location summaries at J=0.05 average the three support cells equally. In `d0_attribution_*.csv`, select `at=MAXIMUM` for CAL/HOLD and `at=ON_TARGET_ALARM` for ALT.

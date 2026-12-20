@@ -2,8 +2,10 @@
 
 Status: PARTIAL / EXPLORATORY
 
-- D0: COMPLETE for the reusable independent-NORM joint normalizer; no HOLD tuning is implemented.
-- D1: ADAPTER READY; EEGMMIDB files were not acquired because no isolated EDF reader is installed.
-- D2: DEFERRED.
+- D0: corrected bank passed targeted tests. Both public sources and the cohort contract were exported and audited. Scientific disposition is exploratory. The orchestration receipt retains exit 1 after export.
+- D1: 72-run cache verified. Read-only implementation mission admitted. Scientific metrics pending.
+- D2: pending D1 disposition.
+- Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.
+- Campaign clock: admission cutoff 2026-12-20 10:10 UTC. Hard close 10:46 UTC.
