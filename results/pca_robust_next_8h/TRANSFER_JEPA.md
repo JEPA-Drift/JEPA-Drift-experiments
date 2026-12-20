@@ -24,4 +24,4 @@ The Student transfer runs with `python -m experiments.pca_ia_l4_location_transfe
 
 The fixed-offset pilot uses `python -m experiments.pca_ia_l4_location_transfer OUT --offset-calibration`. Its two cutoff modes score identical paths. Only `OFFSET_COMPOSITE_CAL` includes the prespecified positive and negative last-axis offsets in the maximum over CAL cutoffs.
 
-The HAPT kernel pilot uses `python -m experiments.pca_ia_policy_frontier HAPT HAPT_ZIP OUT --hapt-kernel`. `fit_kernel_map` accepts standardized FIT rows and freezes both Gaussian feature banks. `kernel_streams` takes the same timestamped six-channel features for all three causal scores. The original CLI keeps its original scores and cutoffs.
+The distribution-change pilots use `python -m experiments.pca_ia_policy_frontier HAPT HAPT_ZIP OUT --kernel` or `python -m experiments.pca_ia_policy_frontier HAI HAI_DIRECTORY OUT --kernel`. `fit_kernel_map` accepts standardized FIT rows and freezes both Gaussian feature banks. `kernel_streams` uses identical timestamped channels for all three scores within a dataset. The earlier `--hapt-kernel` spelling remains accepted.

@@ -106,4 +106,10 @@ The worst Student-7 HOLD count over the two offsets fell from 163/512 to 14/512 
 
 ## P1 HAPT distribution-change pilot
 
-The comparison uses the existing HAPT splits and 5 Hz feature clock. Raw mean, raw energy and squared random-feature kernel mean distance share the same two adjacent 2 s windows and downcrossing rearm policy. The kernel uses two fixed multiples of a FIT-only median distance and 64 random features per bandwidth. The three cutoffs use the same CAL quiet blocks at nominal 5%. The primary 5 s reading keeps postural transitions and sustained-activity starts separate. Aggregates are pending.
+The comparison uses the existing HAPT splits and 5 Hz feature clock. Raw mean, raw energy and squared random-feature kernel mean distance share the same two adjacent 2 s windows and downcrossing rearm policy. The kernel uses two fixed multiples of a FIT-only median distance and 64 random features per bandwidth. The three cutoffs use the same 106 CAL quiet blocks at nominal 5%.
+
+For postural transitions at 5 s, the kernel matched 101/108 EVAL events with 432 unmatched alarms, versus 100/108 with 439 for raw mean. Capped loss was 2.00 s versus 2.27 s. On HOLD the corresponding counts were 41/44 with 163 unmatched versus 37/44 with 202 unmatched. EVAL sustained activity starts gave the kernel 81/255 matches with 450 unmatched and a circular reference of 81.5 matches. Raw energy matched 87/255 with 453 unmatched. The current HAPT splits support a descriptive transition result. [P1 events and quiet risk](p1_hapt_kernel/).
+
+## P2 HAI distribution-change transfer
+
+The same kernel construction and controls use the existing HAI files, 1 Hz features, adjacent 30 s windows and the original 60 s primary horizon. FIT fixes the new bandwidth and features, with separate CAL cutoffs at nominal 5%. This comparison measures a transfer across recording domains on the previously examined HAI split. Aggregates are pending.

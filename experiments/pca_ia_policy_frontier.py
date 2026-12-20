@@ -19,11 +19,12 @@ DIMENSION = 4
 REPLICATES = 16
 KERNEL_SEED, RFF_PER_SCALE, FIT_PAIRS = 2026122007, 64, 2048
 BANDWIDTH_FACTORS = (.5, 2.)
+KERNEL_PILOTS = {"HAPT": "p1_hapt_kernel", "HAI": "p2_hai_kernel"}
 
 
-def fit_kernel_map(fit):
+def fit_kernel_map(fit, *, seed=KERNEL_SEED):
     """Freeze a two-band Gaussian kernel approximation on standardized FIT rows."""
-    rng = np.random.default_rng(np.random.SeedSequence(KERNEL_SEED))
+    rng = np.random.default_rng(np.random.SeedSequence(seed))
     pairs = rng.integers(len(fit), size=(2, FIT_PAIRS))
     distance = np.linalg.norm(fit[pairs[0]] - fit[pairs[1]], axis=1)
     positive = distance[distance > 0]
@@ -88,7 +89,7 @@ def _quiet_counts(stream, alarms, cutoff, blocks, rows, period):
                 occupied_s=float((occupied[stops] - occupied[starts])[fully_scored].sum() * period))
 
 
-def evaluate(dataset, archive, out, *, hapt_kernel=False):
+def evaluate(dataset, archive, out, *, kernel=False):
     """Compare fixed causal scores and CAL-frozen policies on the existing public splits."""
     load = LOADERS[dataset]
     hz, window, rows, horizons = CLOCKS[dataset]
@@ -97,9 +98,10 @@ def evaluate(dataset, archive, out, *, hapt_kernel=False):
     fit = np.concatenate([x for r in load(archive, "FIT") for _, x in feature_segments(r, hz)])
     center, scale, basis = fit_pca(fit)
     alphas, statistics = ALPHAS, STATISTICS
-    if hapt_kernel:
-        bandwidth, weights, phase = fit_kernel_map((fit - center) / scale)
-        contract = dict(seed=KERNEL_SEED, fit_rows=len(fit), input_channels=len(center),
+    if kernel:
+        seed = KERNEL_SEED + DATASETS.index(dataset)
+        bandwidth, weights, phase = fit_kernel_map((fit - center) / scale, seed=seed)
+        contract = dict(seed=seed, fit_rows=len(fit), input_channels=len(center),
                         fit_pairs=FIT_PAIRS, rff_per_scale=RFF_PER_SCALE, bandwidth=bandwidth,
                         bandwidth_low=BANDWIDTH_FACTORS[0] * bandwidth,
                         bandwidth_high=BANDWIDTH_FACTORS[1] * bandwidth,
@@ -110,7 +112,7 @@ def evaluate(dataset, archive, out, *, hapt_kernel=False):
 
     def prepare(record):
         segments = [(t, (x - center) / scale) for t, x in feature_segments(record, hz)]
-        if hapt_kernel:
+        if kernel:
             streams = kernel_streams(segments, weights, phase, window, period)
         else:
             projected = [(t, x @ basis[:, :DIMENSION]) for t, x in segments]
@@ -160,7 +162,7 @@ def evaluate(dataset, archive, out, *, hapt_kernel=False):
                             for h, horizon in enumerate(horizons):
                                 counts = evaluate_recording(stream, alarms, onsets, horizon, period, elapsed, quiet)
                                 seed = np.random.SeedSequence(20261220, spawn_key=(
-                                    3 if hapt_kernel else 2, DATASETS.index(dataset), role_id, i, s, a, p, j, h))
+                                    3 if kernel else 2, DATASETS.index(dataset), role_id, i, s, a, p, j, h))
                                 u, c = _timing_hits(stream, alarms, onsets, horizon, np.random.default_rng(seed))
                                 counts.update(uniform_reference_covered_hits=u, circular_reference_covered_hits=c)
                                 for group in ("ALL", subject):
@@ -174,10 +176,10 @@ def evaluate(dataset, archive, out, *, hapt_kernel=False):
     risk = pd.concat((pooled, groups), ignore_index=True).assign(dataset=dataset)
     risk["quiet_occupancy"] = risk.occupied_s / risk.scored_s
     risk["quiet_emission_fraction"] = risk.alarmed_blocks / risk.blocks
-    prefix = "p1_hapt_kernel" if hapt_kernel else f"d2_{dataset.lower()}"
+    prefix = KERNEL_PILOTS[dataset] if kernel else f"d2_{dataset.lower()}"
     save_fair_csv(risk, out / f"{prefix}_quiet.csv")
     save_fair_csv(pd.DataFrame(event_rows), out / f"{prefix}_events.csv")
-    if hapt_kernel:
+    if kernel:
         save_fair_csv(pd.DataFrame([contract]), out / f"{prefix}_contract.csv")
 
 
@@ -190,18 +192,18 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--hai", type=Path)
-    parser.add_argument("--hapt-kernel", action="store_true")
+    parser.add_argument("--kernel", "--hapt-kernel", action="store_true")
     args = parser.parse_args()
     if (args.dataset == "BOTH") != (args.hai is not None):
         parser.error("BOTH requires --hai alongside the HAPT archive")
-    if args.hapt_kernel and args.dataset != "HAPT":
-        parser.error("--hapt-kernel requires HAPT")
+    if args.kernel and args.dataset == "BOTH":
+        parser.error("--kernel requires a single dataset")
     args.out.mkdir(parents=True, exist_ok=True)
     if args.dataset == "BOTH":
         evaluate("HAPT", args.archive, args.out)
         evaluate("HAI", args.hai, args.out)
     else:
-        evaluate(args.dataset, args.archive, args.out, hapt_kernel=args.hapt_kernel)
+        evaluate(args.dataset, args.archive, args.out, kernel=args.kernel)
 
 
 if __name__ == "__main__":

@@ -343,3 +343,7 @@ The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F4 aggreg
 ## PCA robust next fixed centering-offset calibration (F5)
 
 The same [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F5 aggregates](../results/pca_robust_next_8h/f5_offset/) with `--offset-calibration`. Compare `COMPOSITE_CAL` and `OFFSET_COMPOSITE_CAL` on identical paths. The offset HOLD count is the larger of the two `CENTER_OFFSET_PLUS` and `CENTER_OFFSET_MINUS` alarm counts. Clean weak-tail sensitivity is `role=ALT,nuisance=CLEAN,support=TAIL,j_proxy=0.05`, with 128 signed paths per source.
+
+## PCA robust next HAPT distribution-change comparison (P1)
+
+The [producer](../experiments/pca_ia_policy_frontier.py) exports [P1 aggregates](../results/pca_robust_next_8h/p1_hapt_kernel/) with `HAPT --kernel`. In the events table select `group=ALL,horizon_s=5` and the target, role and statistic. The report reads `covered,matched_covered,unmatched,capped_mean_delay_covered_s,circular_reference_covered_hits`. The quiet table records CAL exceedance and issuance separately.
