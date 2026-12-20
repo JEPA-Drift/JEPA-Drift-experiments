@@ -2,7 +2,7 @@
 
 ## Context
 
-Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The admission cutoff is 2026-12-20 10:10 UTC and hard close is 10:46 UTC. The public D0 pilot is the scope of this publication.
+Resumed the existing exploration from published checkpoint `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The admission cutoff is 2026-12-20 10:10 UTC and hard close is 10:46 UTC. This checkpoint includes public D0 and D1.
 
 ## Validated Results
 
@@ -15,6 +15,12 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | d0_public_f2_fit_bootstrap.csv | `96ef85e9bf25032b5e70a766a97f3f702c3f2d5c6dbb8e2659d0994a42b5ea83` |
 | d0_attribution_public_f1_like_garch_t.csv | `9b2a38b9edee396428033f045bd615a47caf891071bc78c79e84826f54c322f7` |
 | d0_attribution_public_f2_fit_bootstrap.csv | `1a1aaa41c7cb1c9f850b38bca809c2d535c06d8ea573666f6871f648ec0a6730` |
+| eegmmidb_contract.csv | `ae7a17816c0cfc96742e706ab834629c4077eaf6e50d46e1ddcd21c30507b862` |
+| eegmmidb_fit.csv | `be165b642342109fe5cf90d1c724989a2493674003842e8c23a6ba676dc45e44` |
+| eegmmidb_quiet_risk.csv | `1f806a975053d3d3e5cf7dee94a5c2df3c49278f53d355ae984b70dada7117e5` |
+| eegmmidb_events.csv | `b765804e9b50b382352f38312b01be07b3499b0c9b6a88e37798c8fef634df6a` |
+
+The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
 ## Errors and Dead Ends
 
@@ -22,7 +28,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG recordings passed verification and the D1 implementation mission is active. Scoring and D2 are pending. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI frontier is admitted. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 

@@ -295,3 +295,7 @@ The J04 reception records the synthetic design, independent phase checks and sci
 ## PCA robust next financial pilot (D0)
 
 The [producer](../experiments/pca_ia_robust_financial.py) exports two independent public-source tables under [pca_robust_next_8h](../results/pca_robust_next_8h/). The `d0_contract.csv` rows identify the NORM scales, cohort sizes and namespace. In `d0_public_*.csv`, select `role=HOLD` and the endpoint, nuisance scenario, nominal alpha and arm to read `alarm_rate`. Select `role=ALT` and the support and J proxy to read `recall`, `capped_loss_days` and the paired contrast. The D0 report's location summaries at J=0.05 average the three support cells equally. In `d0_attribution_*.csv`, select `at=MAXIMUM` for CAL/HOLD and `at=ON_TARGET_ALARM` for ALT.
+
+## PCA robust next EEG motor cue pilot (D1)
+
+The [producer](../experiments/pca_ia_eegmmidb.py) exports the [split](../results/pca_robust_next_8h/eegmmidb_contract.csv), [FIT geometry counts](../results/pca_robust_next_8h/eegmmidb_fit.csv), [rest risk](../results/pca_robust_next_8h/eegmmidb_quiet_risk.csv) and [event outcomes](../results/pca_robust_next_8h/eegmmidb_events.csv). The report's fixed comparator selects `resolution_s=1,statistic=TWO_WINDOW_MEAN,head=FULL,horizon_s=2`. Select `scope=ALL` for pooled values and the four subject scopes for individual counts. The 16-setting recall range selects all EVAL pooled settings at `horizon_s=2`. `timing_reference_covered_hits` is the within-run uniform timing reference at observed alarm count.
