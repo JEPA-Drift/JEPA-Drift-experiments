@@ -110,6 +110,10 @@ The F6 financial transfer is pinned to L4 `558bee7fa8a6ee61821f3dde7bee56481740e
 
 The quota wake was received at 09:20:30 UTC. Claude Code Opus 5.5 mission `fb71e632-5207-45cf-b5fb-1c1e89ccd946` returned a two-file diff with exit 0. Both applied files match that diff byte for byte. Eight focused tests passed and pyflakes returned no findings. The F7 scorer `1c67cdcf-0692-4d34-8888-cf203b93f474` is admitted on the two public sources.
 
+The F7 scorer `1c67cdcf-0692-4d34-8888-cf203b93f474` exited 0 at 09:29:59 UTC and its five aggregate tables were audited. Fixed and frozen 32-session prefix centering were compared on 256 CAL, 512 HOLD and 64 sign-paired ALT bases per public source. Prefix centering removed both 0.12 last-axis offsets by construction and raised the strict composite cutoff 2.4 to 4.0 times. Bootstrap clean weak TAIL recall fell from 36/128 to 13/128 for Huber, worst HOLD rose from 16/512 to 25/512, and capped loss at the offsets rose by 4.83 to 10.88 days. Disposition HOLD.
+
+Ownership moved from the quota-blocked Codex thread `01a29178-aa0b-7340-b0ba-d574cc8671e1` to Vibe session `d68e5f2f-abea-2dec-047b-c6ddcf4211a8`. The delivery endpoint is a campaign-local tmux bridge on pane `%7`; `campaign.sh` and every terminal receipt are unmodified. Recorded in `state/VIBE-OWNER.json`.
+
 ## Vigilance Points
 
 The pilot uses public simulated or FIT-resampled paths. Nuisance-calibrated location and clean-calibrated any-change endpoints have different risk interpretations. Preserve subject and run grouping for EEG.
