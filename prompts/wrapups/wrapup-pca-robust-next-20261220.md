@@ -28,6 +28,14 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | d0_expanded/d0_public_f2_fit_bootstrap.csv | `7ad989729831fe0166c2c1f8568a35f1bcf84bb364c7cc2cfb1f4bd34afed240` |
 | d0_expanded/d0_attribution_public_f1_like_garch_t.csv | `263905b8c153de9cc67ad18759909840430f62d77c17f96bb5631581990320b3` |
 | d0_expanded/d0_attribution_public_f2_fit_bootstrap.csv | `0a40282db949af2ed808f0644937dd735fb5c224f475ebb30d468ae36b6d4670` |
+| e0_spectral/eegmmidb_compare_cal_subjects.csv | `60fc525f71b7030f259d7b578e50b2413e9ccc2dbd4569120e49ec561dcf2e99` |
+| e0_spectral/eegmmidb_compare_contract.csv | `ae7a17816c0cfc96742e706ab834629c4077eaf6e50d46e1ddcd21c30507b862` |
+| e0_spectral/eegmmidb_compare_events.csv | `6dde65ffc259e40b09a2f5969b3565964bdedb7ac4b7e3adf124535133be3e61` |
+| e0_spectral/eegmmidb_compare_features.csv | `16173d3a31a99ace4f16f7617ec5b0b5ecfa246a1332cbc178ceacbc4ee57f63` |
+| e0_spectral/eegmmidb_compare_fit.csv | `7ed8485db729f1213e1667261ad59515b8b8cc1e193190b151e6ab0dc96d9be6` |
+| e0_spectral/eegmmidb_compare_quiet_risk.csv | `e6db6b67a99e3a133f30a1131c9f9822d671c2baf1d7c9d00908b518d59c7568` |
+| e1_r03/eegmmidb_e1_events.csv | `1dce5c49389b118cc71f7557369f40ef6818a7473e5abab8e372042f9551f915` |
+| e1_r03/eegmmidb_e1_subject_maxima.csv | `04b5d042b2da730932b3e38203ff1ac5dda530fafcf09458873ac402a6317bae` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -37,7 +45,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The scientific scorer evaluated 36 CAL/HOLD/EVAL runs. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The D0 extension exited 0 with 756 event/risk rows and 64 attribution rows per source. E1 independently verified 60 new R03 recordings and remains unscored. The E0 spectral Claude mission is active and the angular finance brief is ready. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. The D2 HAPT/HAI worker exited 0 and its aggregate accounting passed audit. The D0 extension exited 0 with 756 event/risk rows and 64 attribution rows per source. E0 and E1 both exited 0. E0 uses the matched 0.5 s hop after a 1 s spectral crop; E1 uses 60 separate verified R03 recordings. The EEG tests and aggregate audits covered matched support and subject-level CAL accounting. The angular finance mission is active and the E2 covariance brief is ready. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 

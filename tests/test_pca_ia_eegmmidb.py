@@ -5,8 +5,10 @@ import pytest
 
 from experiments.pca_ia_continuous import ScoredStream
 from experiments.pca_ia_eegmmidb import (
-    CHANNELS, DIMENSIONS, ENERGY_FLOOR, RESOLUTIONS, STATISTICS, Annotations, assess, calibrate,
-    load_run, log_energy, movement_cues, quiet_blocks, read_manifest, rest_intervals, score_run,
+    CHANNELS, DIMENSIONS, ENERGY_FLOOR, LATERAL_PAIRS, OCCIPITAL, RESOLUTIONS, SPECTRAL_HOP_S, STATISTICS,
+    Annotations, assess,
+    band_log_energy, calibrate, channel_indices, common_support, compare_features, load_run, log_energy,
+    masks, movement_cues, quiet_blocks, read_manifest, rest_intervals, score_compare, score_run,
 )
 from experiments.pca_ia_real_next import fit_pca
 from experiments.pca_ia_robust_next import EEGMMIDB_RUNS, EEGMMIDB_SPLITS
@@ -117,3 +119,73 @@ def test_rest_blocks_cues_frozen_policy_and_rank_labels():
     assert label["risk_label"] == "DESCRIPTIVE" and not label["independent_block_claim"]
     small = calibrate(items[:10])
     assert small["cutoff"] == np.inf and not small["rank_admissible"]
+
+
+def test_band_energy_separates_mu_beta_tones_stamped_at_last_sample_without_future_reads():
+    t = np.arange(1600) / 160
+    x = np.random.default_rng(np.random.SeedSequence(43)).normal(scale=1e-9, size=(1600, CHANNELS))
+    x[:, 0] += 1e-5 * np.sin(2 * np.pi * 10 * t)
+    x[:, 1] += 1e-5 * np.sin(2 * np.pi * 20 * t)
+    common = x + 1e-5 * np.sin(2 * np.pi * 24 * t)[:, None]
+    changed = x.copy()
+    changed[1000:] *= 50
+    tone = np.log(0.5e-10)
+    for p in RESOLUTIONS:
+        step = round(p * 160)
+        n = len(np.arange(159, 1000, step))
+        times, f = band_log_energy(x, p)
+        np.testing.assert_array_equal(times, np.arange(159, 1600, step) / 160)
+        mu, beta = f[:, :CHANNELS], f[:, CHANNELS:]
+        np.testing.assert_allclose(mu[:, 0], tone, atol=1e-3)
+        np.testing.assert_allclose(beta[:, 1], tone, atol=1e-3)
+        assert (mu[:, 0] - beta[:, 0] > 10).all() and (beta[:, 1] - mu[:, 1] > 10).all()
+        assert (band_log_energy(common, p, "RAW")[1][:, CHANNELS + 5] > np.log(1e-11)).all()
+        assert (band_log_energy(common, p, "CAR")[1][:, CHANNELS + 5] < np.log(1e-13)).all()
+        for reference in ("RAW", "CAR"):
+            full = band_log_energy(x, p, reference)[1]
+            np.testing.assert_allclose(band_log_energy(x[:1000], p, reference)[1], full[:n], rtol=1e-12)
+            np.testing.assert_allclose(band_log_energy(changed, p, reference)[1][:n], full[:n], rtol=1e-12)
+    with pytest.raises(ValueError):
+        band_log_energy(x, 0.5, "LINKED_EARS")
+
+
+def test_lateral_labels_signs_masks_and_common_support():
+    channels = [f"X{i}." for i in range(CHANNELS)]
+    channels[:10] = ["C3..", "C4..", "C1..", "C2..", "C5..", "C6..", "Fc3.", "O1..", "O2..", "Oz."]
+    pairs = [tuple(channel_indices(channels, pair)) for pair in LATERAL_PAIRS]
+    occipital = channel_indices(channels, OCCIPITAL)
+    assert pairs == [(0, 1), (2, 3), (4, 5)] and channel_indices(channels, ["fc3"]) == [6]
+    for bad, names in ((channels[:-1] + ["c3"], ["C3"]), (channels, ["Cz"])):
+        with pytest.raises(ValueError):
+            channel_indices(bad, names)
+    rng = np.random.default_rng(np.random.SeedSequence(44))
+    t = np.arange(4800) / 160
+    x = rng.normal(scale=1e-6, size=(4800, CHANNELS))
+    x[:, 0] += 1e-5 * np.sin(2 * np.pi * 10 * t)
+    x[:, 3] += 1e-5 * np.sin(2 * np.pi * 20 * t)
+    p = SPECTRAL_HOP_S
+    features = compare_features(x, pairs, occipital)
+    bands, side = features["BAND", "RAW", p][1], features["LATERAL", "RAW", p][1]
+    assert side.shape[1] == 2 * len(LATERAL_PAIRS)
+    np.testing.assert_array_equal(side[:, 0], bands[:, 0] - bands[:, 1])
+    assert (side[:, 0] > 2).all() and (side[:, 4] < -2).all()
+    assert len({t.tobytes() for t, _ in features.values()}) == 1
+    occ = features["OCCIPITAL", "RAW", p][1]
+    np.testing.assert_array_equal(occ, bands[:, [7, 8, 9, 71, 72, 73]])
+    assert [(m, d) for m, d, _ in masks(6)] == [("HEAD", 4), ("SPREAD", 4), ("TAIL", 4), ("FULL", 6)]
+    axes = {(m, d): a.tolist() for m, d, a in masks(CHANNELS)}
+    assert len(axes) == 7 and axes["SPREAD", 4] == [0, 21, 42, 63] and axes["TAIL", 8] == list(range(56, 64))
+    fit = compare_features(rng.normal(scale=1e-6, size=(32000, CHANNELS)), pairs, occipital)
+    frames = {k: fit_pca(v) for k, (_, v) in fit.items()}
+    scored = common_support(dict(score_compare(features, frames)))
+    assert ("LATERAL", "CAR", "FULL", p, "MIXTURE", 6) in scored
+    assert not any(k[0] == "LATERAL" and k[5] > 6 for k in scored)
+    base = dict(score_run({p: features["LOG_ENERGY", "RAW", p]}, {p: frames["LOG_ENERGY", "RAW", p]}))
+    for (p, stat, d), stream in base.items():
+        if d == 16:
+            continue
+        mask = "FULL" if d == CHANNELS else "HEAD"
+        np.testing.assert_array_equal(scored["LOG_ENERGY", "RAW", mask, p, stat, d].score, stream.score)
+    key, s = next(iter(scored.items()))
+    with pytest.raises(ValueError):
+        common_support({**scored, key: ScoredStream(s.times, s.score, ~s.supported, s.run, s.offset)})

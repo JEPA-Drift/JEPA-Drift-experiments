@@ -4,6 +4,7 @@ eegmmidb_adapter,complete,verified cache and causal features
 eegmmidb_metrics,exploratory_complete,four CAL subject groups
 continuous_policy,exploratory_complete,existing EVAL groups are descriptive
 financial_joint_extension,exploratory_complete,nuisance-calibrated location penalty persists
-eegmmidb_spectral_extension,implementation_running,read-only patch and fixed-cohort causal comparison
-eegmmidb_independent_r03,cache_verified,freeze spectral recipe before new EVAL outcomes
-financial_angular_channels,queued,one Claude slot after EEG spectral implementation
+eegmmidb_spectral_extension,exploratory_complete,historical cue tradeoff under matched exposure
+eegmmidb_independent_r03,exploratory_complete,weak recall at lower unmatched alarm burden
+financial_angular_channels,implementation_running,read-only diff for location shape and scale
+eegmmidb_covariance,queued,next Claude slot after angular finance implementation

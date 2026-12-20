@@ -6,9 +6,10 @@ Status: PARTIAL / EXPLORATORY
 - D1: 72-run cache verified, scoring exited 0, and the four aggregate files were audited. Cue coverage and precision are descriptive across four subjects per evaluation split.
 - D2: HAPT/HAI operating-frontier worker exited 0. Four aggregate tables were audited. Results remain exploratory on previously examined EVAL groups.
 - D0 extension: exited 0 on both public sources. Cohort, threshold and attribution accounting audited. Composite location cutoffs reduced recall at similar nuisance alarm risk.
-- D1 spectral extension: Claude Opus 5.5 implementation mission admitted in read-only mode. Signal features and scoring evaluation are pending.
-- E1 independent EEG cohort: all 60 R03 runs verified in a separate cache. CAL S025–S044, HOLD S045–S064 and EVAL S065–S084. Evaluation awaits a frozen spectral recipe.
-- F1 angular finance: implementation brief ready for the next Claude slot.
+- E0 spectral extension: Claude patch adapted, targeted tests passed, and the historical comparison exited 0 with audited matched support. Results are exploratory.
+- E1 independent EEG cohort: all 60 R03 runs verified and scored on three frozen recipes. CAL S025–S044, HOLD S045–S064 and EVAL S065–S084. E1 output accounting and strict subject-level calibration were audited.
+- F1 angular finance: Claude Opus 5.5 read-only implementation active.
+- E2 EEG covariance: implementation brief ready for the next Claude slot.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.

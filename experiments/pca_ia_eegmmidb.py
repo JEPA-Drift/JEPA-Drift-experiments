@@ -21,6 +21,7 @@ from experiments.pca_ia_continuous import (
     strict_cutoff, summarize,
 )
 from experiments.pca_ia_real_next import fit_pca
+from experiments.pca_ia_policy_frontier import _timing_hits
 from experiments.pca_ia_recordings import Recording
 from experiments.pca_ia_risk_study import _timing_reference
 from experiments.pca_ia_robust_next import EEGMMIDB_RUNS, EEGMMIDB_SPLITS
@@ -39,6 +40,24 @@ BUFFER_S, BLOCK_S, ALPHA, HORIZONS = 0.5, 2.0, 0.05, (1.0, 2.0, 3.0)
 ENERGY_FLOOR = 1e-24
 POLICY = DOWNCROSS_REARMED
 SHA256 = re.compile(r"[0-9a-f]{64}")
+REFERENCES = ("RAW", "CAR")
+BANDS = (("MU", 8.0, 13.0), ("BETA", 13.0, 30.0))
+CONTROL_BANDS = (("HIGH", 30.0, 45.0), ("BROAD", 4.0, 45.0))
+LATERAL_PAIRS = (("C3", "C4"), ("C1", "C2"), ("C5", "C6"))
+OCCIPITAL = ("O1", "O2", "Oz")
+MASK_DIMENSIONS = (4, 8)
+SPECTRAL_CROP_S, SPECTRAL_HOP_S = 1.0, 0.5
+COMPARE_ALPHAS = (0.025, 0.05, 0.10)
+TAPER = "PERIODIC_HANN"
+DEFINITIONS = {
+    "LOG_ENERGY": "log(mean square of raw unreferenced volts in the bin + 1e-24 V^2); the D1 baseline",
+    "BAND": ("log(sum over native rfft bins with lo <= f < hi of the one-sided periodic-Hann PSD times "
+             "df + 1e-24 V^2) of the referenced, demeaned trailing crop"),
+    "LATERAL": "BAND log energy of the left minus the homologous right channel per band; fixed sign",
+    "BAND_RATIO": "MU/BETA log energy minus the [4,45) Hz log energy at the same channel",
+    "OCCIPITAL": "MU/BETA band log energy at O1/O2/Oz",
+    "HIGH": "[30,45) Hz band log energy at all channels",
+}
 
 
 @dataclass(frozen=True)
@@ -156,6 +175,109 @@ def log_energy(values, period):
     return times, np.log((x[:n * step].reshape(n, step, x.shape[1]) ** 2).mean(axis=1) + ENERGY_FLOOR)
 
 
+def channel_indices(channels, names):
+    """Indices of cache labels after case folding and stripping trailing dots only.
+
+    'C3..' and 'Fc3.' match 'c3' and 'FC3'. Labels colliding after that normalization, empty labels
+    and missing names raise instead of being guessed.
+    """
+    keys = [str(c).rstrip(".").casefold() for c in channels]
+    if len(set(keys)) != len(keys) or "" in keys:
+        raise ValueError("channel labels are ambiguous after case and trailing-dot normalization")
+    wanted = [n.rstrip(".").casefold() for n in names]
+    missing = [n for n in wanted if n not in keys]
+    if missing:
+        raise ValueError(f"cache lacks channels {missing}")
+    return [keys.index(n) for n in wanted]
+
+
+def band_log_energy(values, period, reference="RAW", *, bands=BANDS):
+    """Return log integrated one-sided Hann power on trailing 1 s crops at a fixed hop."""
+    step = round(period * RATE)
+    crop = round(SPECTRAL_CROP_S * RATE)
+    if step < 1 or step != period * RATE or crop % step:
+        raise ValueError("hop must be a positive whole-sample divisor of the spectral crop")
+    x = np.asarray(values, dtype=float)
+    if x.ndim != 2 or x.shape[1] == 0 or not np.isfinite(x).all():
+        raise ValueError("spectral values must be finite sample-by-channel input")
+    if reference == "CAR":
+        x = x - x.mean(axis=1, keepdims=True)
+    elif reference != "RAW":
+        raise ValueError(f"unknown reference {reference!r}")
+    if len(x) < crop:
+        return np.empty(0), np.empty((0, len(bands) * x.shape[1]))
+    times = np.arange(crop - 1, len(x), step) / RATE
+    bins = np.lib.stride_tricks.sliding_window_view(x, crop, axis=0)[::step].swapaxes(1, 2)
+    taper = 0.5 - 0.5 * np.cos(2 * np.pi * np.arange(crop) / crop)
+    spectrum = np.fft.rfft((bins - bins.mean(axis=1, keepdims=True)) * taper[:, None], axis=1)
+    freqs = np.fft.rfftfreq(crop, 1 / RATE)
+    one_sided = np.where((freqs > 0) & (freqs < RATE / 2), 2.0, 1.0)
+    psd = np.abs(spectrum) ** 2 * one_sided[:, None] / (RATE * (taper ** 2).sum())
+    return times, np.concatenate([
+        np.log(psd[:, (freqs >= lo) & (freqs < hi)].sum(axis=1) * (RATE / crop) + ENERGY_FLOOR)
+        for _, lo, hi in bands], axis=1)
+
+
+def lateral(bands, pairs):
+    """Fixed signed left-minus-right log band energies, band-major: MU pairs, then BETA pairs."""
+    width = bands.shape[1] // len(BANDS)
+    return np.column_stack([bands[:, b * width + left] - bands[:, b * width + right]
+                            for b in range(len(BANDS)) for left, right in pairs])
+
+
+def compare_features(values, pairs, occipital=None):
+    """All compare families on the baseline grid: {(family, reference, period): (times, rows)}."""
+    p = SPECTRAL_HOP_S
+    baseline_times, baseline = log_energy(values, p)
+    trim = round(SPECTRAL_CROP_S / p) - 1
+    out = {("LOG_ENERGY", "RAW", p): (baseline_times[trim:], baseline[trim:])}
+    width = values.shape[1]
+    for reference in REFERENCES:
+        extra = CONTROL_BANDS if reference == "RAW" else ()
+        times, all_bands = band_log_energy(values, p, reference, bands=BANDS + extra)
+        bands = all_bands[:, :2 * width]
+        out["BAND", reference, p] = times, bands
+        out["LATERAL", reference, p] = times, lateral(bands, pairs)
+        if reference == "RAW":
+            out["BAND_RATIO", reference, p] = times, bands - np.tile(all_bands[:, 3 * width:], (1, 2))
+            out["HIGH", reference, p] = times, all_bands[:, 2 * width:3 * width]
+            if occipital is not None:
+                indices = [b * width + i for b in range(len(BANDS)) for i in occipital]
+                out["OCCIPITAL", reference, p] = times, bands[:, indices]
+    return out
+
+
+def feature_labels(family, channels):
+    """Output column labels in feature order, using cache labels without trailing dots."""
+    names = [str(c).rstrip(".") for c in channels]
+    if family == "LOG_ENERGY":
+        return [f"LOGE:{c}" for c in names]
+    if family in ("BAND", "BAND_RATIO"):
+        return [f"{band}:{c}" for band, _, _ in BANDS for c in names]
+    if family == "HIGH":
+        return [f"HIGH:{c}" for c in names]
+    if family == "OCCIPITAL":
+        return [f"{band}:{c}" for band, _, _ in BANDS for c in OCCIPITAL]
+    return [f"{band}:{left}-{right}" for band, _, _ in BANDS for left, right in LATERAL_PAIRS]
+
+
+def feature_table(channels, sets):
+    """One aggregate row per (family, reference) documenting definitions and column labels."""
+    rows = []
+    for family, reference in sets:
+        labels, spectral = feature_labels(family, channels), family != "LOG_ENERGY"
+        ranges = (CONTROL_BANDS[:1] if family == "HIGH" else
+                  BANDS + CONTROL_BANDS[1:] if family == "BAND_RATIO" else BANDS)
+        bands = ";".join(f"{b}[{lo:g},{hi:g})Hz" for b, lo, hi in ranges)
+        rows.append(dict(family=family, reference=reference, columns=len(labels),
+                         crop_s=SPECTRAL_CROP_S if spectral else SPECTRAL_HOP_S, hop_s=SPECTRAL_HOP_S,
+                         taper=TAPER if spectral else "NONE", bands=bands if spectral else "BROADBAND",
+                         native_spacing_hz=1 / SPECTRAL_CROP_S if spectral else math.nan,
+                         definition=DEFINITIONS[family],
+                         labels=";".join(labels)))
+    return pd.DataFrame(rows)
+
+
 def score_run(features, frames):
     """Label-free continuous scores of one run for each (resolution, statistic, head).
 
@@ -170,6 +292,46 @@ def score_run(features, frames):
                 memory = round(MEMORY_S / p) if stat == "MIXTURE" else None
                 yield (p, stat, d), score_stream([(times, y)], np.arange(d), stat, round(COMPARE_S / p), p,
                                                   memory_rows=memory)
+
+
+def masks(p):
+    """Deterministic FIT-PCA axis sets: HEAD/SPREAD/TAIL of 4/8/16 axes where fewer than p, then FULL."""
+    for d in MASK_DIMENSIONS:
+        if d < p:
+            yield "HEAD", d, np.arange(d)
+            yield "SPREAD", d, np.linspace(0, p - 1, d, dtype=int)
+            yield "TAIL", d, np.arange(p - d, p)
+    yield "FULL", p, np.arange(p)
+
+
+def score_compare(features, frames):
+    """Label-free scores keyed (family, reference, mask, period, statistic, dimension) for one run.
+
+    The run is one segment, so every score starts fresh at its first row; frames are FIT-only per
+    (family, reference, period), and the SPREAD/TAIL axes reuse the repository's real-data masks.
+    """
+    for (family, reference, p), (times, x) in features.items():
+        center, scale, basis = frames[family, reference, p]
+        y = ((x - center) / scale) @ basis
+        dimension = x.shape[1]
+        axes_sets = (masks(dimension) if family in ("LOG_ENERGY", "BAND", "LATERAL")
+                     else (("FULL", dimension, np.arange(dimension)),))
+        for mask, d, axes in axes_sets:
+            for stat in STATISTICS:
+                memory = round(MEMORY_S / p) if stat == "MIXTURE" else None
+                yield (family, reference, mask, p, stat, d), score_stream(
+                    [(times, y)], axes, stat, round(COMPARE_S / p), p, memory_rows=memory)
+
+
+def common_support(scored):
+    """Matched-analysis check: arms at one period share times and supported rows, with finite scores."""
+    first = {}
+    for key, s in scored.items():
+        times, supported = first.setdefault(key[3], (s.times, s.supported))
+        if (not np.array_equal(times, s.times) or not np.array_equal(supported, s.supported)
+                or not np.isfinite(s.score[s.supported]).all()):
+            raise ValueError(f"arm {key} breaks the common support or has non-finite supported scores")
+    return scored
 
 
 def rest_intervals(ann):
@@ -194,18 +356,18 @@ def movement_cues(ann):
     return ann.onset_s[(ann.code > 0) & np.r_[False, ann.code[:-1] == 0]]
 
 
-def calibrate(items):
+def calibrate(items, alpha=ALPHA):
     """Fit a descriptive strict block-rank cutoff and report the CAL subject count."""
     groups = len({g for g, _ in items})
-    cutoff, rank = strict_cutoff(np.array([m for _, m in items], dtype=float), ALPHA)
-    group_rank = math.ceil((groups + 1) * (1 - Fraction(str(ALPHA))))
-    return dict(alpha=ALPHA, cutoff=cutoff, rank=rank, cal_blocks=len(items), cal_groups=groups,
+    cutoff, rank = strict_cutoff(np.array([m for _, m in items], dtype=float), alpha)
+    group_rank = math.ceil((groups + 1) * (1 - Fraction(str(alpha))))
+    return dict(alpha=alpha, cutoff=cutoff, rank=rank, cal_blocks=len(items), cal_groups=groups,
                 rank_admissible=rank <= len(items), group_rank=group_rank,
                 group_rank_admissible=group_rank <= groups, dependence="BLOCKS_DEPENDENT_WITHIN_SUBJECT",
                 risk_label="DESCRIPTIVE", independent_block_claim=False)
 
 
-def assess(stream, cutoff, ann, rows, period, *, rng=None):
+def assess(stream, cutoff, ann, rows, period, *, rng=None, comparison=False):
     """Frozen-cutoff quiet-risk counts and per-horizon cue matching for one scored HOLD/EVAL run.
 
     Alarms come from one uninterrupted policy pass over the run; annotations only select rest blocks
@@ -226,7 +388,10 @@ def assess(stream, cutoff, ann, rows, period, *, rng=None):
     events = {}
     for h in HORIZONS:
         counts = evaluate_recording(stream, alarms, cues, h, period, rows / RATE, quiet)
-        if rng is not None:
+        if rng is not None and comparison:
+            uniform, circular = _timing_hits(stream, alarms, cues, h, rng)
+            counts.update(timing_reference_covered_hits=uniform, circular_reference_covered_hits=circular)
+        elif rng is not None:
             counts["timing_reference_covered_hits"] = (
                 _timing_reference(stream, len(alarms), cues, h, rng) if len(alarms) and len(cues) else 0.0
             )
@@ -234,48 +399,97 @@ def assess(stream, cutoff, ann, rows, period, *, rng=None):
     return risk, events
 
 
-def evaluate(root, out):
-    """Validate all 72 runs, fit FIT-only geometry, score causally, then annotate and save aggregates."""
+def _period(key):
+    return key[3] if len(key) == 6 else key[0]
+
+
+def _seed_index(key):
+    """Timing seed slot shared across feature families at the same score, hop and mask width."""
+    if len(key) == 6:
+        _, _, mask, p, stat, d = key
+        key = p, stat, CHANNELS if mask == "FULL" else d
+    return KEYS.index(key)
+
+
+def _design(key):
+    if len(key) == 6:
+        family, reference, mask, p, stat, d = key
+        lead = dict(family=family, reference=reference, mask=mask)
+        head = "FULL" if mask == "FULL" else f"{mask}_{d}"
+    else:
+        (p, stat, d), lead = key, {}
+        head = "FULL" if d == CHANNELS else f"HEAD_{d}"
+    return dict(**lead, resolution_s=p, statistic=stat, head=head, dimension=d, compare_s=COMPARE_S,
+                memory_s=MEMORY_S if stat == "MIXTURE" else math.nan)
+
+
+def _fit_frames(runs, describe):
+    """FIT-only scaling and PCA per feature key with mandatory finite and full-rank checks."""
+    frames, rows = {}, []
+    for key in runs[0][2]:
+        fit = np.concatenate([f[key][1] for e, _, f in runs if e.role == "FIT"])
+        if not np.isfinite(fit).all():
+            raise ValueError(f"FIT features are not finite for {key}")
+        center, scale, basis = fit_pca(fit)
+        rank = int(np.linalg.matrix_rank((fit - center) / scale))
+        if rank < fit.shape[1] or not np.isfinite(basis).all():
+            raise ValueError(f"FIT rank {rank} is below {fit.shape[1]} for {key}")
+        frames[key] = center, scale, basis
+        rows.append(dict(**describe(key), fit_runs=sum(e.role == "FIT" for e, _, _ in runs),
+                         fit_rows=len(fit), numerical_rank=rank))
+    return frames, rows
+
+
+def evaluate(root, out, compare=False):
+    """Validate all 72 runs, fit FIT-only geometry, score causally, then annotate and save aggregates.
+
+    ``compare`` scores the LOG_ENERGY baseline and spectral and spatial features with matched
+    timestamps and burn. It writes eegmmidb_compare_*.csv with feature definitions.
+    """
     entries, channels = read_manifest(root)
+    pairs = [tuple(channel_indices(channels, pair)) for pair in LATERAL_PAIRS] if compare else None
+    occipital = channel_indices(channels, OCCIPITAL) if compare else None
     runs = []
     for entry in entries:
         record, ann = load_run(entry, channels)
-        runs.append((entry, ann, {p: log_energy(record.values, p) for p in RESOLUTIONS}))
-    frames, fit_rows = {}, []
-    for p in RESOLUTIONS:
-        fit = np.concatenate([f[p][1] for e, _, f in runs if e.role == "FIT"])
-        center, scale, basis = fit_pca(fit)
-        rank = int(np.linalg.matrix_rank((fit - center) / scale))
-        if rank < CHANNELS:
-            raise ValueError(f"FIT log-energy rank {rank} is below {CHANNELS} at {p} s")
-        frames[p] = center, scale, basis
-        fit_rows.append(dict(resolution_s=p, fit_runs=sum(e.role == "FIT" for e, _, _ in runs),
-                             fit_rows=len(fit), numerical_rank=rank))
-    scored = {e: dict(score_run(f, frames)) for e, _, f in runs if e.role in ("CAL", "HOLD", "EVAL")}
+        runs.append((entry, ann, compare_features(record.values, pairs, occipital) if compare
+                     else {p: log_energy(record.values, p) for p in RESOLUTIONS}))
+    roles = ("CAL", "HOLD", "EVAL")
+    if compare:
+        frames, fit_rows = _fit_frames(runs, lambda k: dict(family=k[0], reference=k[1], resolution_s=k[2],
+                                                             columns=runs[0][2][k][1].shape[1]))
+        scored = {e: common_support(dict(score_compare(f, frames))) for e, _, f in runs if e.role in roles}
+    else:
+        frames, fit_rows = _fit_frames(runs, lambda p: dict(resolution_s=p))
+        scored = {e: dict(score_run(f, frames)) for e, _, f in runs if e.role in roles}
 
-    cal = {key: [] for key in KEYS}
+    cal = {}
     for e, ann, _ in runs:
         if e.role == "CAL":
-            for (p, stat, d), s in scored[e].items():
+            for key, s in scored[e].items():
+                p = _period(key)
                 maxima, counts = exposure_maxima(s.times, s.score, quiet_blocks(e.rows, p, rest_intervals(ann)))
-                cal[p, stat, d].extend((e.subject, m) for m in maxima[counts == round(BLOCK_S / p)])
-    cutoffs = {key: calibrate(items) for key, items in cal.items()}
+                cal.setdefault(key, []).extend((e.subject, m) for m in maxima[counts == round(BLOCK_S / p)])
+    alphas = COMPARE_ALPHAS if compare else (ALPHA,)
+    cutoffs = {(key, alpha): calibrate(items, alpha) for key, items in cal.items() for alpha in alphas}
     risk, events = {}, {}
     for e, ann, _ in runs:
         if e.role in ("HOLD", "EVAL"):
             for key, s in scored[e].items():
-                seed = np.random.SeedSequence(20261220, spawn_key=(1, e.subject, e.run, KEYS.index(key)))
-                counts, matched = assess(s, cutoffs[key]["cutoff"], ann, e.rows, key[0],
-                                         rng=np.random.default_rng(seed))
-                risk.setdefault((e.role, key), {}).setdefault(e.subject, []).append(counts)
-                for h, row in matched.items():
-                    events.setdefault((e.role, key, h), {}).setdefault(e.subject, []).append(row)
+                for alpha_index, alpha in enumerate(alphas):
+                    seed_key = (1, e.subject, e.run, _seed_index(key))
+                    if compare:
+                        seed_key += (alpha_index,)
+                    seed = np.random.SeedSequence(20261220, spawn_key=seed_key)
+                    counts, matched = assess(s, cutoffs[key, alpha]["cutoff"], ann, e.rows, _period(key),
+                                             rng=np.random.default_rng(seed), comparison=compare)
+                    risk.setdefault((e.role, key, alpha), {}).setdefault(e.subject, []).append(counts)
+                    for h, row in matched.items():
+                        events.setdefault((e.role, key, alpha, h), {}).setdefault(e.subject, []).append(row)
 
-    def design(role, key, scope, subjects):
-        p, stat, d = key
-        return dict(role=role, resolution_s=p, statistic=stat, head="FULL" if d == CHANNELS else f"HEAD_{d}",
-                    dimension=d, compare_s=COMPARE_S, memory_s=MEMORY_S if stat == "MIXTURE" else math.nan,
-                    policy=POLICY.name, **cutoffs[key], scope=scope, subjects=subjects)
+    def design(role, key, alpha, scope, subjects):
+        return dict(role=role, **_design(key), policy=POLICY.name, **cutoffs[key, alpha], scope=scope,
+                    subjects=subjects)
 
     def scopes(by_subject):
         yield "ALL", len(by_subject), [r for rows in by_subject.values() for r in rows]
@@ -283,18 +497,18 @@ def evaluate(root, out):
             yield f"S{subject:03d}", 1, rows
 
     risk_rows, event_rows = [], []
-    for (role, key), by_subject in risk.items():
+    for (role, key, alpha), by_subject in risk.items():
         for scope, subjects, rows in scopes(by_subject):
             total = {k: sum(r[k] for r in rows) for k in rows[0]}
             blocks = total["quiet_blocks"]
-            risk_rows.append(dict(**design(role, key, scope, subjects), **total,
-                                  quiet_scored_s=total["quiet_rows"] * key[0],
+            risk_rows.append(dict(**design(role, key, alpha, scope, subjects), **total,
+                                  quiet_scored_s=total["quiet_rows"] * _period(key),
                                   block_risk=_ratio(total["quiet_blocks_above"], blocks),
                                   block_alarm_rate=_ratio(total["quiet_blocks_with_alarms"], blocks),
                                   quiet_occupancy=_ratio(total["quiet_rows_above"], total["quiet_rows"])))
-    for (role, key, _), by_subject in events.items():
+    for (role, key, alpha, _), by_subject in events.items():
         for scope, subjects, rows in scopes(by_subject):
-            event_rows.append(dict(**design(role, key, scope, subjects), **summarize(rows)))
+            event_rows.append(dict(**design(role, key, alpha, scope, subjects), **summarize(rows)))
     inventory = pd.DataFrame([
         dict(role=e.role, subject=e.subject, samples=e.rows, cues_after_rest=len(movement_cues(a)),
              **dict(zip(CODES, np.bincount(a.code, minlength=3).tolist())))
@@ -306,17 +520,32 @@ def evaluate(root, out):
     contract["recorded_s"] = contract["samples"] / RATE
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, frame in (("contract", contract), ("fit", pd.DataFrame(fit_rows)),
-                        ("quiet_risk", pd.DataFrame(risk_rows)), ("events", pd.DataFrame(event_rows))):
-        save_fair_csv(frame, out / f"eegmmidb_{name}.csv")
+    tables = [("contract", contract), ("fit", pd.DataFrame(fit_rows)),
+              ("quiet_risk", pd.DataFrame(risk_rows)), ("events", pd.DataFrame(event_rows))]
+    if compare:
+        tables.append(("features", feature_table(channels, dict.fromkeys(k[:2] for k in frames))))
+        maxima_rows = []
+        for key, items in cal.items():
+            groups = {}
+            for subject, value in items:
+                groups.setdefault(subject, []).append(value)
+            for subject, values in groups.items():
+                maxima_rows.append(dict(**_design(key), subject=subject, blocks=len(values),
+                                        quiet_maximum=max(values)))
+        tables.append(("cal_subjects", pd.DataFrame(maxima_rows)))
+    for name, frame in tables:
+        save_fair_csv(frame, out / f"eegmmidb_{'compare_' if compare else ''}{name}.csv")
 
 
 def main():
     parser = argparse.ArgumentParser(description="D1 causal EEGMMIDB log-energy PCA alarms from a local cache.")
     parser.add_argument("cache", type=Path, help="converted EEGMMIDB v1.0.0 cache root with READY.json")
     parser.add_argument("out", type=Path, help="output directory for aggregate CSVs")
+    parser.add_argument("--compare", action="store_true",
+                        help="add RAW/CAR mu-beta band and C3/C4, C1/C2, C5/C6 lateral families beside the "
+                             "baseline on matched settings; writes eegmmidb_compare_*.csv")
     args = parser.parse_args()
-    evaluate(args.cache, args.out)
+    evaluate(args.cache, args.out, compare=args.compare)
 
 
 if __name__ == "__main__":
