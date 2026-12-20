@@ -1,0 +1,13 @@
+# Robust signed monitoring and predictive objectives
+
+Exploratory L4 campaign beginning at L4 `4e95c82e9a50b843db44ea9953d1a4e9c192fb6c` with initial IA evidence at `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`. The continuous HAPT scorer matches that IA pin byte for byte. The public financial source and scorer were imported from blob `20ecf033b34e0d22d518a66e48157a3dd4fe09ab` at that pin. The HAPT archive SHA-256 is `4ac4ae064227c07045a99551876b54d204837e995e298b6488559e209b3deb09`.
+
+## R0 signed monitoring
+
+The signed core mixes positive and negative experts and equal-prior start dates within a fixed 343-day monitored epoch following a 32-day burn. The Ville boundary applies when each predictable scalar projection is centrally symmetric conditional on the past, or when the vector is centrally symmetric for the adaptive rules used here. The empirical comparison also calibrates clean and composite boundaries on separate CAL strata. The two stress laws deliberately violate the symmetry condition. The implementation and predecessor tests passed with warnings treated as errors.
+
+## R2 continuous elliptical Student t7
+
+The F4 continuous law multiplies the Gaussian innovation vector by `sqrt(5 / chi_square_7)`. The squared radial multiplier has expectation one. The 375-day epoch starts scoring on day 33, onset is day 126, and the loss cap is 125 monitored days. Signed location effects average both signs within 64 independent ALT bases. Clean CAL and HOLD use 256 paths each. TRAIN and DEV draws are separate from evaluation. Both t7-matched and frozen Gaussian forecasts use fresh t7 CAL boundaries. Gaussian QML is a forecast diagnostic. Location `J=.05` and `.125` use a Gaussian covariance proxy for intensity on this elliptical law.
+
+At nominal 5% clean CAL and `J=.125`, Gaussian-fit HMM had 103.59 capped days and 67.19% recall at 5.86% clean HOLD risk. The t7-fit HMM had 117.50 days and 34.38% recall at 5.08% clean HOLD risk. The paired loss difference was −13.91 days, with a conditional 95% interval of [−17.55, −10.26]. Matched HAR reached 110.64 days at 4.30% clean HOLD risk. At `J=.05`, the two HMMs recalled 7.81% and 1.56% of signed paths. The location channel's worst risk across the two covariance interventions was 34.38% for Gaussian-fit HMM and 31.25% for t7-fit HMM. Both clean risk and covariance sensitivity matter to the location comparison. The covariance-score rows separately count these interventions as targets. The pilot ran on CPU in 447.92 seconds. [Metrics](r2_metrics.csv), [paired contrasts](r2_pairs.csv), [producer](../../experiments/jepa_cond/robust_tails.py).

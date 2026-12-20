@@ -295,3 +295,7 @@ The J04 reception records the synthetic design, independent phase checks and sci
 ## JEPA information and transfer
 
 The exploratory L0–L5 report links each risk, exposure, loss and retention result to its aggregate table. Its producer table records the generating script and exact run revision. [Campaign report](../results/jepa_info_transfer_13h/REPORT.md#campaign-disposition)
+
+## Robust signed monitoring and predictive objectives
+
+The exploratory R0–R5 report identifies the clocks, evaluation roles, source pins, producers and aggregate tables for each completed comparison. [Campaign report](../results/jepa_robust_jepa_8h/REPORT.md)
