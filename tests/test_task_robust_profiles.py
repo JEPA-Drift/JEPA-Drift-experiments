@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiments.jepa_cond.robust_signed import epoch_log_wealth
+from experiments.jepa_cond.robust_signed import epoch_log_wealth, log_sr_wealth
 from experiments.jepa_cond.task_robust_profiles import mean_profiles
 
 
@@ -19,3 +19,10 @@ def test_stopped_accounts_keep_finished_wealth_in_the_epoch_average():
                      for start in range(day + 1)) + (factors.shape[1] - day - 1) * factors.shape[2])
                 / (factors.shape[1] * factors.shape[2]) for day in range(factors.shape[1])]
     np.testing.assert_allclose(np.exp(epoch_log_wealth(np.log(factors), duration=duration)[0]), expected)
+
+
+def test_sr_averages_start_evidence_across_experts():
+    factors = np.array([[[1.5, .5], [2., .25], [.75, 4.]]])
+    expected = [sum(np.prod(factors[0, start:day + 1], axis=0).mean() for start in range(day + 1))
+                for day in range(factors.shape[1])]
+    np.testing.assert_allclose(np.exp(log_sr_wealth(np.log(factors))[0]), expected)

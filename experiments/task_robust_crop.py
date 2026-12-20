@@ -82,8 +82,8 @@ def fit_maps(fit_raw, window, *, rearm_study=False, primary_only=False):
     return location, scale, mean_maps, crop_maps
 
 
-def score_segments(segments, window, transforms, *, direct_weights=None):
-    """Apply each frozen map with both radial and unit-sphere geometry on common crop support."""
+def crop_coordinates(segments, window, transforms):
+    """Apply each frozen map to the same causal crop support."""
     location, scale, mean_maps, crop_maps = transforms
     parts = {name: [] for name in (*mean_maps, *crop_maps)}
     for times, raw in segments:
@@ -94,6 +94,12 @@ def score_segments(segments, window, transforms, *, direct_weights=None):
             parts[name].append((times, mean @ matrix))
         for name, (matrix, bias) in crop_maps.items():
             parts[name].append((times, flat @ matrix + bias))
+    return parts
+
+
+def score_segments(segments, window, transforms, *, direct_weights=None):
+    """Score each frozen map with both radial and unit-sphere geometry."""
+    parts = crop_coordinates(segments, window, transforms)
     if direct_weights is not None:
         chunks = parts["LAG_WHITENED"]
         return {("LAG_WHITENED", "EUCLIDEAN"): crop_distance(chunks, window, False),
@@ -102,7 +108,7 @@ def score_segments(segments, window, transforms, *, direct_weights=None):
             for name, chunks in parts.items() for geometry in ("EUCLIDEAN", "SPHERE")}
 
 
-def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
+def run(dataset, archive, output, *, rearm_study=False, direct_study=False, analytic_study=False, horizon_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
     if dataset == "EEGMMIDB":
@@ -115,7 +121,12 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
         raise ValueError("the rearm study has frozen policies for HAPT and HAI only")
     if direct_study and (rearm_study or dataset not in ("HAPT", "MHEALTH")):
         raise ValueError("the direct study uses the fixed HAPT or MHEALTH clock without a rearm study")
-    alphas = (.05,) if rearm_study else ALPHAS
+    if analytic_study and (rearm_study or direct_study or dataset not in ("HAPT", "HAI")):
+        raise ValueError("the analytic study uses the original HAPT or HAI clock")
+    if horizon_study and (rearm_study or direct_study or analytic_study or dataset not in ("MHEALTH", "PAMAP2")):
+        raise ValueError("the horizon study uses frozen MHEALTH or PAMAP2 scores")
+    alphas = (.05,) if rearm_study or horizon_study else ALPHAS
+    evaluation_horizons = horizons if horizon_study else (horizon,)
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
         alarm_policies.extend(
@@ -137,16 +148,20 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
         for key, segments in feature_policies.items():
             fit[key].extend(x for _, x in segments)
     direct_weights = None
-    if direct_study:
+    if direct_study or analytic_study:
         inputs = fit["DEFAULT"]
         center, scale, _ = fit_pca(np.concatenate(inputs))
         standardized = [(x - center) / scale for x in inputs]
-        crop_center, temporal, _, _ = fit_temporal(standardized, window, DIMENSION)
-        matrix = temporal["LAG_PCA"]
-        direct_weights, intercept, pairs, ridge = fit_difference_logit(standardized, window, matrix)
-        transforms = {"DEFAULT": (center, scale, {}, {"LAG_WHITENED": (matrix, -crop_center @ matrix)})}
+        crop_center, temporal, _, _ = fit_temporal(standardized, window, DIMENSION, include_sfa=analytic_study)
+        maps = {"LAG_WHITENED": temporal["LAG_PCA"]}
+        if direct_study:
+            direct_weights, intercept, pairs, ridge = fit_difference_logit(standardized, window, maps["LAG_WHITENED"])
+        else:
+            maps.update(NEAR_FAR_EIGEN=temporal["NEAR_FAR_EIGEN"], SFA_RIDGE=temporal["SFA_RIDGE"])
+        transforms = {"DEFAULT": (center, scale, {}, {name: (matrix, -crop_center @ matrix) for name, matrix in maps.items()})}
     else:
-        transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study, primary_only=dataset == "EEGMMIDB")
+        transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study or horizon_study,
+                                    primary_only=dataset == "EEGMMIDB")
                       for key, inputs in fit.items()}
     if dataset == "PAMAP2":
         retained = {"NEAR_FAR_EIGEN", "CONTRAST_LINEAR", "SHUFFLED_LINEAR"}
@@ -212,23 +227,24 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
                             alarms = alarms[np.isin(alarms, stream.times)]
                         emitted = int(np.count_nonzero(np.searchsorted(alarms, active_blocks[:, 1], "right") >
                                                        np.searchsorted(alarms, active_blocks[:, 0], "left")))
-                        measures = evaluate_recording(stream, alarms, onsets, horizon, 1 / hz, elapsed, quiet)
-                        if dataset == "EEGMMIDB":
-                            covered = covered_onsets(stream, onsets, horizon)
-                            hit = match_onsets(onsets[covered], alarms, horizon) >= 0
-                            kinds = record.event_labels[np.searchsorted(record.event_onsets, onsets)][covered]
-                            for label in ("T1", "T2"):
-                                mask = kinds == label
-                                measures[f"covered_{label.lower()}"] = int(mask.sum())
-                                measures[f"matched_covered_{label.lower()}"] = int((mask & hit).sum())
-                        totals[role, arm, alpha, policy].append(
-                            (quiet_count, observed, emitted, counts, measures))
-                        rows.append(dict(role=role, recording=record.unit_id, subject=record.subject_id,
-                                         **identify(arm, policy), alpha=alpha, cutoff=cutoff,
-                                         quiet_blocks=quiet_count, quiet_above=observed, quiet_emitted=emitted,
-                                         **counts, **summarize([measures])))
+                        for evaluation_horizon in evaluation_horizons:
+                            measures = evaluate_recording(stream, alarms, onsets, evaluation_horizon, 1 / hz, elapsed, quiet)
+                            if dataset == "EEGMMIDB":
+                                covered = covered_onsets(stream, onsets, evaluation_horizon)
+                                hit = match_onsets(onsets[covered], alarms, evaluation_horizon) >= 0
+                                kinds = record.event_labels[np.searchsorted(record.event_onsets, onsets)][covered]
+                                for label in ("T1", "T2"):
+                                    mask = kinds == label
+                                    measures[f"covered_{label.lower()}"] = int(mask.sum())
+                                    measures[f"matched_covered_{label.lower()}"] = int((mask & hit).sum())
+                            totals[role, arm, alpha, policy, evaluation_horizon].append(
+                                (quiet_count, observed, emitted, counts, measures))
+                            rows.append(dict(role=role, recording=record.unit_id, subject=record.subject_id,
+                                             **identify(arm, policy), alpha=alpha, cutoff=cutoff,
+                                             quiet_blocks=quiet_count, quiet_above=observed, quiet_emitted=emitted,
+                                             **counts, **summarize([measures])))
     summaries = []
-    for (role, arm, alpha, policy), items in totals.items():
+    for (role, arm, alpha, policy, _), items in totals.items():
         blocks, above, emitted, counts, measures = zip(*items, strict=True)
         n = sum(blocks)
         width = len(transforms["DEFAULT"][0]) if arm[0] == "RAW_FULL_MEAN" else DIMENSION
@@ -239,7 +255,8 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
                               **{key: sum(c[key] for c in counts) for key in counts[0]},
                               **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = "d_direct" if direct_study else "d_rearm" if rearm_study else "a0"
+    prefix = ("a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
+              "d_direct" if direct_study else "d_rearm" if rearm_study else "a0")
     if direct_study:
         save_fair_csv(pd.DataFrame(dict(coordinate=np.arange(1, DIMENSION + 1), coefficient=direct_weights,
                                        intercept=intercept, fit_triplets=pairs, ridge=ridge)),
@@ -256,5 +273,8 @@ if __name__ == "__main__":
     study = parser.add_mutually_exclusive_group()
     study.add_argument("--rearm-study", action="store_true")
     study.add_argument("--direct-study", action="store_true")
+    study.add_argument("--analytic-study", action="store_true")
+    study.add_argument("--horizon-study", action="store_true")
     args = parser.parse_args()
-    run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study)
+    run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study,
+        analytic_study=args.analytic_study, horizon_study=args.horizon_study)

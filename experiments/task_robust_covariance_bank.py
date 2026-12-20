@@ -1,5 +1,6 @@
 import argparse
 from collections import defaultdict
+from itertools import product
 from pathlib import Path
 
 import numpy as np
@@ -54,16 +55,17 @@ def _with_banks(raw, scales, banks):
             for name, values in (raw | joint).items()}
 
 
-def run(output, *, matched_prior=False):
+def run(output, *, matched_prior=False, fit_stability=False):
     """Compare a three-channel covariance bank with the corrected combined-moment bank."""
-    namespace = NAMESPACE + int(matched_prior)
+    matched_prior = matched_prior or fit_stability
+    namespaces = (2026122060, 2026122061, 2026122062, 2026122063) if fit_stability else (NAMESPACE + int(matched_prior),)
     banks = BANKS | {MATCHED: (LOCATION, MATCH_SCALE, MATCH_CORRELATION)} if matched_prior else BANKS
     references = ((MATCHED, SPLIT), (MATCHED, COMBINED), (SPLIT, COMBINED)) if matched_prior else ((SPLIT, COMBINED),)
-    fit = synthetic_fit(namespace=namespace)
-    center, basis, variance = fit_geometry(fit)
-    score = component_scorer(basis, variance, matched_prior=matched_prior)
     metrics, scales_rows, pairs = [], [], []
-    for source in SOURCES:
+    for namespace, source in product(namespaces, SOURCES):
+        fit = synthetic_fit(namespace=namespace)
+        center, basis, variance = fit_geometry(fit)
+        score = component_scorer(basis, variance, matched_prior=matched_prior)
         draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
         norm = score(draw('NORM', NORM))
         supported = {name: values[:, CONTEXT:] for name, values in norm.items()}
@@ -73,7 +75,8 @@ def run(output, *, matched_prior=False):
         scales = {name: float(np.quantile(values.max(axis=1), .95)) for name, values in supported.items()}
         if any(not np.isfinite(value) or value <= 0 for value in scales.values()):
             raise ValueError(f'{source}: invalid positive NORM scales {scales}')
-        scales_rows.extend(dict(source=source, component=name, scale=value, norm_paths=NORM)
+        fit_id = dict(namespace=namespace) if fit_stability else {}
+        scales_rows.extend(dict(source=source, component=name, scale=value, norm_paths=NORM, **fit_id)
                            for name, value in scales.items())
         calibration = draw('CAL', CAL)
         _checked_adapter(lambda paths: _with_banks(score(paths), scales, banks), calibration[:3])
@@ -110,7 +113,7 @@ def run(output, *, matched_prior=False):
                 pairs.append(dict(identity, arm=name, reference=reference,
                                   **paired_contrast(left[key].mean(axis=1), right[key].mean(axis=1), binary=role == 'HOLD')))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = 'c0_matched_prior' if matched_prior else 'c0_split_bank'
+    prefix = 'c0_fit_stability' if fit_stability else 'c0_matched_prior' if matched_prior else 'c0_split_bank'
     for label, rows in (('metrics', metrics), ('scales', scales_rows), ('pairs', pairs)):
         save_fair_csv(pd.DataFrame(rows), output / f'{prefix}_{label}.csv')
 
@@ -118,6 +121,8 @@ def run(output, *, matched_prior=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=run.__doc__)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--matched-prior', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--matched-prior', action='store_true')
+    mode.add_argument('--fit-stability', action='store_true')
     args = parser.parse_args()
-    run(args.output, matched_prior=args.matched_prior)
+    run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability)

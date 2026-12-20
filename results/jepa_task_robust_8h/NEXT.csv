@@ -1,11 +1,11 @@
 task,status,next_decision
-A0,pilot_complete,Compare matched operating points on HAPT and preserve the exploratory interpretation
-A1,pilot_complete,Keep the analytic map as a matched control without attributing detection quality to the DEV proxy
-A2,pilot_complete,Keep the weak onset result and consider a separate predeclared clock diagnostic
+A0,pilot_complete,Retain the exploratory FIT and DEV geometry and effective rank comparison
+A1,pilot_complete,Retain the DEV-selected short-crop result and the negative two-scale transfer
+A2,pilot_complete,Retain the weak recall across all three fixed matching horizons
 A3,pilot_complete,Publish the tested EEG adapter and retain the EEG results locally
 B0,pilot_complete,Keep the Student factor comparison and the cost of matching its shape to the known generator
 B1,pilot_complete,Retain the fixed-boundary cost and the empirical composite result for the known mean tolerance
-B2,pilot_complete,Retain the scale-switch gain and test other nuisance forms only under a distinct fixed design
-C0,active,Measure paired correlation and location results across four independent synthetic FIT panels
+B2,ready,Test whether full covariance remains useful under a fresh rotated Student t3 scale break
+C0,pilot_complete,Retain the stable direction of correlation and location differences across four synthetic FIT panels
 C1,pilot_complete,Retain the reported HMM risk and delay trade-off without an emission sweep
 D,pilot_complete,Retain the low short transient recall under both account durations

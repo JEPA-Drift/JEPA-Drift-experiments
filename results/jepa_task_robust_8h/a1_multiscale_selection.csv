@@ -1,0 +1,3 @@
+crop_rows,dev_quiet_blocks,dev_eligible,dev_fraction_event_max_above_quiet_cutoff,selected,alpha
+5,41,24,1,True,0.050000000000000003
+20,41,24,0,False,0.050000000000000003

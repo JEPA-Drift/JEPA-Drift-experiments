@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 08:21:50 UTC
+2026-12-20 08:43:45 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -24,6 +24,13 @@ The direct logistic score on fixed crop coordinates improves HAPT and fails to t
 - `b2_standardized_direction.csv` SHA-256 `ba02391df262574ae194ef85aefcf53222d1b3b9ac331057eab248c7aa034c63`
 - `c0_matched_prior_metrics.csv` SHA-256 `bb43081ff553678242125a90461fc0699996fc73f88d09008c22aead2f3b268c`
 - `d_stopped_accounts.csv` SHA-256 `ddf3f25f94ffdf72949eaa3e5c848f70caead6c05e8bc895eedaab833664a0e6`
+
+The single 1-second HAPT crop and the two-scale bank reach the same 105 of 108 matches. MHEALTH reaches zero of 24 with either. The aligned HAPT map has DEV effective rank 1.21 versus 3.75 for shuffled training. Full past covariance raises rotated Gaussian recall from 13.28% to 49.22% at the fixed boundary, with observed worst HOLD risk rising from 2.93% to 3.12%. The split public-finance bank reduces correlation capped loss under all four synthetic FITs for both null generators while increasing location loss. The fixed-gamma e-SR and empirical fixed-horizon checks are reported separately.
+
+- `a0_geometry.csv` SHA-256 `43e0dfabe8e84a5b73f12ed9ec127de26eec8751fb5d1c81b3c50a46a1167834`
+- `a1_multiscale_summary.csv` SHA-256 `11862eedf4c5c43e4f26a05fae7c953e275073357ebf5275df3ab5d654eb47a8`
+- `b2_covariance_direction.csv` SHA-256 `2d54eae079611f1f8fac884ba0120b64642360a0b7607d655f6a89216a768a2d`
+- `c0_fit_stability_pairs.csv` SHA-256 `d95c6878fd6c550f81e8bde6cabd3373d340687559e0aa085f09cd4365880f28`
 
 ### Errors and Dead Ends
 
@@ -56,7 +63,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG and causal proximity comparisons are complete. The matched-prior bank gain varies across the two observed synthetic FITs. An independent-FIT stability diagnostic is the pending comparison. It must preserve fixed NORM, CAL and HOLD roles, and report paired differences separately within each FIT.
+The EEG and causal proximity comparisons are complete. The independent-FIT bank diagnostic uses fixed NORM, CAL and HOLD roles and reports paired differences separately within each FIT. The direction follow-up tests new Student t3 paths with a rotated scale break under the same Gaussian pilot design and stakes. The Claude quota callback remains armed at 09:20 UTC.
 
 ## 6. Strategic Recommendations for the Next Instance
 

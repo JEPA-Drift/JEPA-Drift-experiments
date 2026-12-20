@@ -5,7 +5,20 @@ import numpy as np
 
 from experiments.pca_ia_pamap2_coverage import common_support
 from experiments.task_robust_crop import crop_distance, score_segments
+from experiments.task_robust_geometry import centered_distance, distance_correlation, radial_squared
 from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
+
+
+def test_geometry_decomposes_adjacent_crops():
+    z = np.array([[1., 0.], [2., 0.], [0., 2.], [0., 3.]])
+    radial = radial_squared(z, 1)
+    unit_z = z / np.linalg.norm(z, axis=1, keepdims=True)
+    angular = np.linalg.norm(z[1:], axis=1) * np.linalg.norm(z[:-1], axis=1)
+    angular *= np.square(np.diff(unit_z, axis=0)).sum(axis=1)
+    np.testing.assert_array_equal(radial + angular, np.square(np.diff(z, axis=0)).sum(axis=1))
+    np.testing.assert_array_equal(radial[:2], radial_squared(z[:3], 1))
+    d = centered_distance(radial)
+    np.testing.assert_allclose(distance_correlation(d, centered_distance(3 * radial + 1)), 1.)
 
 
 def test_crop_prefix_clock_and_gap():

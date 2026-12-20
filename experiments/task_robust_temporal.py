@@ -25,7 +25,7 @@ def crop_triplets(segments, window):
             yield crops[anchors[first:last] - first], crops[targets[first:last] - first]
 
 
-def fit_temporal(segments, window, dimension):
+def fit_temporal(segments, window, dimension, *, include_sfa=False):
     """Fit lag PCA and a near/far generalized eigenmap on identical anchor crops."""
     width = segments[0].shape[1] * window
     if not 1 <= dimension <= width:
@@ -50,6 +50,10 @@ def fit_temporal(segments, window, dimension):
     _, pca = eigh(covariance, subset_by_index=leading)
     _, contrast = eigh(distant / count, adjacent + ridge * np.eye(width), subset_by_index=leading)
     maps = {"LAG_PCA": pca[:, ::-1], "NEAR_FAR_EIGEN": contrast[:, ::-1]}
+    if include_sfa:
+        variance_ridge = max(.01 * np.trace(covariance) / width, 1e-12)
+        _, slow = eigh(adjacent, covariance + variance_ridge * np.eye(width), subset_by_index=(0, dimension - 1))
+        maps["SFA_RIDGE"] = slow
     return center, {name: v / np.sqrt(np.maximum(np.sum(v * (covariance @ v), axis=0), 1e-12))
                     for name, v in maps.items()}, count, ridge
 

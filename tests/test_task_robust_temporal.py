@@ -16,3 +16,12 @@ def test_temporal_map_uses_same_run_triplets_and_finite_rank():
     center, maps, count, ridge = fit_temporal([left, right], 3, 4)
     assert center.shape == (9,) and count == 40 and ridge > 0
     assert all(v.shape == (9, 4) and np.isfinite(v).all() for v in maps.values())
+
+
+def test_sfa_selects_the_slow_direction_at_fixed_projected_scale():
+    clock = np.arange(120)
+    values = np.column_stack((np.sin(clock / 14), 3 * (-1.)**clock))
+    _, maps, _, _ = fit_temporal([values], 1, 1, include_sfa=True)
+    sfa = np.diff(values @ maps["SFA_RIDGE"], axis=0)
+    lag_pca = np.diff(values @ maps["LAG_PCA"], axis=0)
+    assert np.square(sfa).mean() < .01 * np.square(lag_pca).mean()

@@ -58,6 +58,21 @@ def epoch_log_wealth(log_factors, *, duration=None):
     return out
 
 
+def log_sr_wealth(log_factors):
+    """Return the log of the equal-weight mean of Shiryaev–Roberts accounts."""
+    b = np.asarray(log_factors)
+    if b.ndim != 3 or not b.size or b.dtype.kind not in 'iuf' or np.isnan(b).any() or np.isposinf(b).any():
+        raise ValueError('SR requires nonempty path-by-day-by-expert log factors without NaN or +inf')
+    paths, days, experts = b.shape
+    offset = math.log(experts)
+    running = np.full((paths, experts), -np.inf)
+    out = np.empty((paths, days))
+    for t in range(days):
+        running = np.logaddexp(running, 0.) + b[:, t]
+        out[:, t] = np.logaddexp.reduce(running, axis=-1) - offset
+    return out
+
+
 def predictable_projections(standardized, *, decay=.95):
     """Return past-scaled and past-direction projections that keep conditional central symmetry."""
     x = np.asarray(standardized)

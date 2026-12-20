@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiments.task_robust_directions import directional_banks
+from experiments.task_robust_directions import directional_banks, preconditioned_directions
 
 
 def test_log_mixture_is_arithmetic_and_paths_are_independent():
@@ -24,3 +24,11 @@ def test_standardized_direction_mixture_cannot_see_future_rows():
     original = directional_banks(paths, standardized=True)[arm]
     altered = directional_banks(changed, standardized=True)[arm]
     np.testing.assert_array_equal(original[:, :13], altered[:, :13])
+
+
+def test_covariance_direction_matches_diagonal_direction_when_state_is_diagonal():
+    paths = np.array([[[1., 0.], [0., 2.], [2., 0.], [0., -3.], [1., 0.]]])
+    original = preconditioned_directions(paths)
+    np.testing.assert_allclose(original[..., 0], original[..., 1])
+    paths[:, 3:] *= 4
+    np.testing.assert_array_equal(original[:, :3], preconditioned_directions(paths)[:, :3])
