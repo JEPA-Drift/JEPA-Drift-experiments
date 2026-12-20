@@ -4,8 +4,8 @@ Campaign `JEPA_ROBUST_JEPA_20261220-0346-L4` on `explore/jepa-robust-jepa-202612
 
 | Work | State | Evidence |
 | --- | --- | --- |
-| R0 signed core | Implemented and tested | Fair sign-path enumeration, predictive prefix and independent path checks. F3 pilot staged for dispatch. |
-| R1 EMA teacher | Ready for read-only implementation | The HAPT continuous comparison is prepared. |
-| R2 Student t7 | Statistical pilot complete | Matched and transferred forecasts evaluated on shared t7 paths. Robust signed t7 comparison pending R0. |
-| R3 and R4 | Conditional | Follow the scientific gates. |
+| R0 signed core | Complete | The fresh F3 follow-up met its loss and risk gate. The t7 stress showed a similar TAIL and rotation effect. |
+| R1 EMA teacher | Read-only implementation dispatched | The HAPT continuous comparison is prepared. |
+| R2 Student t7 | Complete | Matched and transferred forecasts evaluated on shared t7 paths. R0 also evaluated signed location under t7. |
+| R3 and R4 | Conditional | The R3 causal mask and fixed-identity mixture checks passed. The R3 integration awaits the EMA implementation. R4 follows the scientific gates. |
 | R5 | Public producer imports checked | HAPT and portable finance available. |

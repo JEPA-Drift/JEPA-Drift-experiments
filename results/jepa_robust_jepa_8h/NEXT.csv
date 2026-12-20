@@ -1,7 +1,7 @@
 block,status,next_step
-R0,READY,Run signed and soft factors on F3 and the continuous t7 law under the predeclared risk protocol
-R1,READY,Implement the EMA teacher and run the matched continuous HAPT pilot
-R2,COMPLETE,Use the shared location risk pilot to assess whether soft scores recover delay
-R3,CONDITIONAL,Use a predictable direction on current raw innovations at identical score and rank
+R0,COMPLETE,Use the fixed soft score without further F3 tuning
+R1,RUNNING,Apply the reviewed teacher implementation and run matched continuous HAPT
+R2,COMPLETE,Retain the t7-matched and Gaussian-transferred HMM references
+R3,READY_FOR_EMA,Use a predictable fixed-identity mask on current raw innovations at identical score and rank
 R4,CONDITIONAL,Consider one contrastive pilot after R1 and R3
-R5,READY_INPUTS,Reuse the pinned HAPT scorer and use fresh independent portable finance draws
+R5,READY_INPUTS,Use shared HAPT support and independent portable finance draws
