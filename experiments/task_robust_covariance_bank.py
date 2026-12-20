@@ -1,0 +1,123 @@
+import argparse
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from experiments.jepa_cond.audit_metrics import first_hits, paired_contrast, rank_boundary
+from experiments.jepa_cond.temporal import CONTEXT
+from experiments.pca_ia_financial_risk import SOURCES, financial_scenarios, portable_draw
+from experiments.pca_ia_matched_transfer import LENGTH, ONSET, _checked_adapter, masked_scan, pca_scores
+from experiments.pca_ia_risk_transport import fit_geometry, transport_scorer
+from experiments.robust_finance import HORIZON, _outcomes, _summarize
+from experiments.task_robust_bank_maxima import synthetic_fit
+from jepadrift.pipelines import save_fair_csv
+
+
+NAMESPACE, ALPHA, NORM, CAL, HOLD, ALT = 2026122055, .05, 128, 400, 600, 128
+LOCATION, MOMENTS, SCALE, CORRELATION = 'HUBER_FULL', 'STATIC_TAIL_MOMENTS', 'TAIL_SCALE', 'TAIL_CORRELATION'
+COMBINED, SPLIT = 'BANK_COMBINED_MOMENTS', 'BANK_SPLIT_MOMENTS'
+BANKS = {COMBINED: (LOCATION, MOMENTS), SPLIT: (LOCATION, SCALE, CORRELATION)}
+MATCH_SCALE, MATCH_CORRELATION, MATCHED = 'TAIL_SCALE_PRIOR3', 'TAIL_CORRELATION_PRIOR3', 'BANK_SPLIT_PRIOR3'
+
+
+def component_scorer(basis, variance, *, matched_prior=False):
+    """Use the historical tail-moment streams and scan their two component groups separately."""
+    huber = transport_scorer(basis, variance, normalizations=('HUBER',), adaptive_arms=('FULL',))
+
+    def score(paths):
+        parts = defaultdict(list)
+        for start in range(0, len(paths), 64):
+            chunk = paths[start:start + 64]
+            tail = np.clip((chunk @ basis[:, -2:]) / np.sqrt(variance[-2:]), -8, 8)
+            scale = (tail**2 - 1) / np.sqrt(2)
+            corr = (tail[..., 0] * tail[..., 1])[..., None]
+            parts[LOCATION].append(huber(chunk)[LOCATION])
+            for name, coordinates in ((MOMENTS, np.concatenate((scale, corr), axis=-1)),
+                                      (SCALE, scale), (CORRELATION, corr)):
+                width = coordinates.shape[-1]
+                parts[name].append(pca_scores(coordinates, np.eye(width), np.ones(width), arms=('FULL',))['FULL'])
+                if matched_prior and name in (SCALE, CORRELATION):
+                    s2 = 2 * np.log(LENGTH / ALPHA) / (LENGTH * 3)
+                    parts[f'{name}_PRIOR3'].append(masked_scan(coordinates, np.ones_like(coordinates, dtype=bool), s2)[0])
+        return {name: np.concatenate(chunks) for name, chunks in parts.items()}
+
+    return score
+
+
+def _with_banks(raw, scales, banks):
+    normalized = {name: values / scales[name] for name, values in raw.items()}
+    joint = {bank: np.maximum.reduce([normalized[name] for name in components])
+             for bank, components in banks.items()}
+    return {name: np.pad(values[:, CONTEXT:], ((0, 0), (CONTEXT, 0)), constant_values=-np.inf)
+            for name, values in (raw | joint).items()}
+
+
+def run(output, *, matched_prior=False):
+    """Compare a three-channel covariance bank with the corrected combined-moment bank."""
+    namespace = NAMESPACE + int(matched_prior)
+    banks = BANKS | {MATCHED: (LOCATION, MATCH_SCALE, MATCH_CORRELATION)} if matched_prior else BANKS
+    references = ((MATCHED, SPLIT), (MATCHED, COMBINED), (SPLIT, COMBINED)) if matched_prior else ((SPLIT, COMBINED),)
+    fit = synthetic_fit(namespace=namespace)
+    center, basis, variance = fit_geometry(fit)
+    score = component_scorer(basis, variance, matched_prior=matched_prior)
+    metrics, scales_rows, pairs = [], [], []
+    for source in SOURCES:
+        draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
+        norm = score(draw('NORM', NORM))
+        supported = {name: values[:, CONTEXT:] for name, values in norm.items()}
+        if any(values.shape != (NORM, LENGTH - CONTEXT) or not np.isfinite(values).all()
+               for values in supported.values()):
+            raise ValueError(f'{source}: invalid supported NORM scores')
+        scales = {name: float(np.quantile(values.max(axis=1), .95)) for name, values in supported.items()}
+        if any(not np.isfinite(value) or value <= 0 for value in scales.values()):
+            raise ValueError(f'{source}: invalid positive NORM scales {scales}')
+        scales_rows.extend(dict(source=source, component=name, scale=value, norm_paths=NORM)
+                           for name, value in scales.items())
+        calibration = draw('CAL', CAL)
+        _checked_adapter(lambda paths: _with_banks(score(paths), scales, banks), calibration[:3])
+        cal = _with_banks(score(calibration), scales, banks)
+        cutoffs = {name: rank_boundary(values.max(axis=1), ALPHA)[0] for name, values in cal.items()}
+        cases = [('HOLD', 'CLEAN', 1, draw('HOLD', HOLD))]
+        for kind, support, strength, signs, paths in financial_scenarios(draw('ALT', ALT), basis, variance):
+            if (kind == 'TARGET_CORRELATION' or (kind == 'TARGET_VOL' and not matched_prior)
+                    or (kind == 'MEAN' and support == 'TAIL' and strength == .125)):
+                cases.append(('ALT', kind, len(signs), paths.swapaxes(0, 1).reshape(-1, LENGTH, len(variance))))
+        for role, case, signs, paths in cases:
+            raw = score(paths)
+            levels = _with_banks(raw, scales, banks)
+            identity = dict(source=source, namespace=namespace, role=role, case=case, alpha=ALPHA, cal_paths=CAL,
+                            bases=len(paths) // signs, signs=signs, onset=ONSET, first_supported_day=CONTEXT + 1,
+                            horizon_days=HORIZON)
+            outcomes = {}
+            for name, boundary in cutoffs.items():
+                event = outcomes[name] = _outcomes(levels[name], boundary, signs)
+                wins = {}
+                if name in banks:
+                    first = first_hits(levels[name], boundary)
+                    active = np.flatnonzero(first > 0)
+                    labels = banks[name]
+                    at = np.column_stack([raw[component][active, first[active] - 1] / scales[component]
+                                          for component in labels])
+                    winner = at.argmax(axis=1)
+                    wins = {f'win_{component}': int((winner == i).sum()) for i, component in enumerate(labels)}
+                    wins['win_ties'] = int(((at == at.max(axis=1, keepdims=True)).sum(axis=1) > 1).sum())
+                metrics.append(dict(identity, arm=name, cutoff=boundary, **_summarize(event, role == 'ALT'), **wins))
+            key = 'loss' if role == 'ALT' else 'alarm'
+            for name, reference in references:
+                left, right = outcomes[name], outcomes[reference]
+                pairs.append(dict(identity, arm=name, reference=reference,
+                                  **paired_contrast(left[key].mean(axis=1), right[key].mean(axis=1), binary=role == 'HOLD')))
+    output.mkdir(parents=True, exist_ok=True)
+    prefix = 'c0_matched_prior' if matched_prior else 'c0_split_bank'
+    for label, rows in (('metrics', metrics), ('scales', scales_rows), ('pairs', pairs)):
+        save_fair_csv(pd.DataFrame(rows), output / f'{prefix}_{label}.csv')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=run.__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--matched-prior', action='store_true')
+    args = parser.parse_args()
+    run(args.output, matched_prior=args.matched_prior)

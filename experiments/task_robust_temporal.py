@@ -4,6 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.linalg import eigh
+from scipy.optimize import minimize
+from scipy.special import expit
 
 from experiments.pca_ia_hapt_bridge import lag_windows
 from experiments.pca_ia_real_next import feature_segments
@@ -50,6 +52,35 @@ def fit_temporal(segments, window, dimension):
     maps = {"LAG_PCA": pca[:, ::-1], "NEAR_FAR_EIGEN": contrast[:, ::-1]}
     return center, {name: v / np.sqrt(np.maximum(np.sum(v * (covariance @ v), axis=0), 1e-12))
                     for name, v in maps.items()}, count, ridge
+
+
+def fit_difference_logit(segments, window, matrix):
+    """Fit balanced temporal-proximity weights for squared differences of frozen coordinates."""
+    differences = [np.square((targets - anchors[:, None]) @ matrix)
+                   for anchors, targets in crop_triplets(segments, window)]
+    if not differences:
+        raise ValueError("FIT requires complete temporal triplets")
+    pairs = np.concatenate(differences)
+    rows = pairs.reshape(-1, matrix.shape[1])
+    if not np.isfinite(rows).all():
+        raise ValueError("FIT squared differences must be finite")
+    peak = np.maximum(rows.max(axis=0), 1e-12)
+    scale = np.maximum(peak * np.sqrt(np.mean((rows / peak)**2, axis=0)), 1e-12)
+    design = np.column_stack((rows / scale, np.ones(len(rows))))
+    sign = np.tile([-1., 1.], len(pairs))
+    ridge = .01
+
+    def objective(parameters):
+        margin = -sign * (design @ parameters)
+        gradient = design.T @ (-sign * expit(margin)) / len(rows)
+        gradient[:-1] += ridge * parameters[:-1]
+        loss = np.logaddexp(0., margin).mean() + ridge / 2 * np.square(parameters[:-1]).sum()
+        return loss, gradient
+
+    result = minimize(objective, np.zeros(design.shape[1]), method="L-BFGS-B", jac=True)
+    if not result.success or not np.isfinite(result.x).all():
+        raise RuntimeError(f"FIT proximity logit failed: {result.message}")
+    return result.x[:-1] / scale, float(result.x[-1]), len(pairs), ridge
 
 
 def hai_proxy(archive, output):

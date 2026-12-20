@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 08:07:27 UTC
+2026-12-20 08:21:50 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -15,18 +15,27 @@ The public bank correction uses independent NORM path maxima on supported days. 
 
 The EEG converter and runner completed on the frozen cohort and eight relevant tests passed. The two bounded-mean tests passed, with 13.28% worst observed risk for the zero tolerance at the fixed cutoff and 0.29% with the valid tolerance.
 
+The direct logistic score on fixed crop coordinates improves HAPT and fails to transfer to MHEALTH. Forming a past direction after scaling improves diffuse recall during the declared scale switch. Separation of the scale and correlation components improves correlation recall on both portable models even at matched per-axis prior variance. Stopping Student wealth accounts after 16 days yields no alarms during the weak transient on either arm.
+
 - `c2_bank_metrics.csv` SHA-256 `5746218128959630bc7db986ca3e28e77bd1073297842d3dc562b2d3b38e559c`
 - `c2_bank_scales.csv` SHA-256 `318af08d0d4cb0b0a5b723d482ab421216d8ea4b3e8406b9e67a5132999245c0`
 - `d_mean_profiles.csv` SHA-256 `914b281b51fec1a8642ce6bc3dd36361206c67fc93fb64164b2e28c25599bf4f`
 - `b1_mean_tolerance.csv` SHA-256 `dcd6f197cd6e636aa9adb447cc9bb9ddb9bde2c50feb3a6ec4196abc52c02649`
+- `b2_standardized_direction.csv` SHA-256 `ba02391df262574ae194ef85aefcf53222d1b3b9ac331057eab248c7aa034c63`
+- `c0_matched_prior_metrics.csv` SHA-256 `bb43081ff553678242125a90461fc0699996fc73f88d09008c22aead2f3b268c`
+- `d_stopped_accounts.csv` SHA-256 `ddf3f25f94ffdf72949eaa3e5c848f70caead6c05e8bc895eedaab833664a0e6`
 
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
 
+Claude C4 returned HTTP 429 and announced a 09:20 UTC reset. A one-shot callback is scheduled. The owner implemented and tested the logistic comparison locally.
+
 ## 3. Current State of the System and Handover
 
 The TUI owns the campaign and continues consuming receipts. The scoped deadline timer is armed. The first publication checkpoint `1c40f10c7442adf79c7c7f1f6c6a385933a06878` was verified on the dedicated remote branch. The 72 EDF runs from subjects S025–048 passed metadata checks. Claude C3 supplied the adapter, and the owner applied and tested the diff against the real public cohort. Derived EDF features, EEG aggregate tables and synthetic path winner records remain in ignored local paths. The old campaign and its timers are outside this campaign's ownership.
+
+The second checkpoint `cdaa6608fe52f03bcc53f4c59713e81a7341bf12` added the EEG adapter and bounded-mean test and was also verified remotely. The owner starts a new independent-FIT bank diagnostic with the same matched-prior components and rank calibration. No scientific worker remains from the previous group of extensions.
 
 The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pandas 3.1.2, torch 2.6.0+cu124, and pytest 9.2.0. Scientific jobs use CPU and one BLAS thread. The isolated EDF reader runs Python 3.12.9 and PyEDFlib 0.1.42.
 
@@ -40,12 +49,14 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
   - Signed factor comparisons on independently generated public simulation paths.
 - **`experiments/task_robust_bank_maxima.py`**
   - Independent path-maximum NORM and separate CAL. Machine-readable aggregate tables and optional local first-alarm winners.
+- **`experiments/task_robust_covariance_bank.py`**
+  - Combined and split covariance score banks on public synthetic GARCH-t and whole-FIT-vector bootstrap models.
 - **`results/jepa_task_robust_8h/REPORT.md`, `STATUS.md` and `NEXT.csv`**
   - Scientific summary, live disposition, and remaining extensions.
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG conversion and causal-prefix validation have resolved the prior dependency. The next distinct diagnostic measures the effect of replacing distance with a frozen FIT proximity score while preserving input map, support and alarm clock.
+The EEG and causal proximity comparisons are complete. The matched-prior bank gain varies across the two observed synthetic FITs. An independent-FIT stability diagnostic is the pending comparison. It must preserve fixed NORM, CAL and HOLD roles, and report paired differences separately within each FIT.
 
 ## 6. Strategic Recommendations for the Next Instance
 

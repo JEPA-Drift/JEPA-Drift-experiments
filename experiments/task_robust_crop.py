@@ -17,7 +17,7 @@ from experiments.pca_ia_risk_study import _quiet, _quiet_blocks
 from experiments.robust_hapt_contrast import fit_contrast
 from experiments.task_robust_eegmmidb import EEGMMIDB_CLOCK, eegmmidb_annotations, iter_eegmmidb
 from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
-from experiments.task_robust_temporal import fit_temporal
+from experiments.task_robust_temporal import fit_difference_logit, fit_temporal
 from jepadrift.pipelines import save_fair_csv
 
 
@@ -28,10 +28,14 @@ LOADERS = {"HAPT": iter_hapt, "MHEALTH": iter_mhealth, "HAI": iter_hai, "PAMAP2"
 PAMAP2_INPUTS = {"COMPLETE_27": (np.arange(27), 1.), "ACC_9_AVAILABLE_80": (TRIADS[:, 0].ravel(), .8)}
 
 
-def crop_distance(parts, window, spherical):
+def crop_distance(parts, window, spherical, *, weights=None):
     """Score consecutive nonoverlapping crops at the latest observation of the second crop."""
     burn = 2 * window - 1
     chunks = []
+    if weights is not None:
+        weights = np.asarray(weights, dtype=float)
+        if weights.ndim != 1 or not np.isfinite(weights).all():
+            raise ValueError("crop-distance weights must form a finite vector")
     for run, (times, z) in enumerate(parts):
         if z.ndim != 2 or len(z) != max(0, len(times) - window + 1) or not np.isfinite(z).all():
             raise ValueError("crop coordinates must be finite and aligned to the original run")
@@ -39,7 +43,8 @@ def crop_distance(parts, window, spherical):
             z = z / np.maximum(np.linalg.norm(z, axis=1, keepdims=True), EPS)
         index = np.arange(len(times))
         score = np.full(len(times), -np.inf)
-        score[burn:] = np.square(z[window:] - z[:-window]).sum(axis=1)
+        squared = np.square(z[window:] - z[:-window])
+        score[burn:] = squared.sum(axis=1) if weights is None else squared @ weights
         chunks.append((times, score, index >= burn, np.full(len(times), run), index))
     if not chunks:
         return ScoredStream(*(np.empty(0, dtype=t) for t in (float, float, bool, int, int)))
@@ -77,7 +82,7 @@ def fit_maps(fit_raw, window, *, rearm_study=False, primary_only=False):
     return location, scale, mean_maps, crop_maps
 
 
-def score_segments(segments, window, transforms):
+def score_segments(segments, window, transforms, *, direct_weights=None):
     """Apply each frozen map with both radial and unit-sphere geometry on common crop support."""
     location, scale, mean_maps, crop_maps = transforms
     parts = {name: [] for name in (*mean_maps, *crop_maps)}
@@ -89,11 +94,15 @@ def score_segments(segments, window, transforms):
             parts[name].append((times, mean @ matrix))
         for name, (matrix, bias) in crop_maps.items():
             parts[name].append((times, flat @ matrix + bias))
+    if direct_weights is not None:
+        chunks = parts["LAG_WHITENED"]
+        return {("LAG_WHITENED", "EUCLIDEAN"): crop_distance(chunks, window, False),
+                ("LAG_LOGISTIC", "EUCLIDEAN"): crop_distance(chunks, window, False, weights=direct_weights)}
     return {(name, geometry): crop_distance(chunks, window, geometry == "SPHERE")
             for name, chunks in parts.items() for geometry in ("EUCLIDEAN", "SPHERE")}
 
 
-def run(dataset, archive, output, *, rearm_study=False):
+def run(dataset, archive, output, *, rearm_study=False, direct_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
     if dataset == "EEGMMIDB":
@@ -104,6 +113,8 @@ def run(dataset, archive, output, *, rearm_study=False):
     cooldown_grid = {"HAPT": (1., 2.), "HAI": (30., 60.)}
     if rearm_study and dataset not in cooldown_grid:
         raise ValueError("the rearm study has frozen policies for HAPT and HAI only")
+    if direct_study and (rearm_study or dataset not in ("HAPT", "MHEALTH")):
+        raise ValueError("the direct study uses the fixed HAPT or MHEALTH clock without a rearm study")
     alphas = (.05,) if rearm_study else ALPHAS
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
@@ -125,8 +136,18 @@ def run(dataset, archive, output, *, rearm_study=False):
         _, feature_policies = feature_inputs(record)
         for key, segments in feature_policies.items():
             fit[key].extend(x for _, x in segments)
-    transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study, primary_only=dataset == "EEGMMIDB")
-                  for key, inputs in fit.items()}
+    direct_weights = None
+    if direct_study:
+        inputs = fit["DEFAULT"]
+        center, scale, _ = fit_pca(np.concatenate(inputs))
+        standardized = [(x - center) / scale for x in inputs]
+        crop_center, temporal, _, _ = fit_temporal(standardized, window, DIMENSION)
+        matrix = temporal["LAG_PCA"]
+        direct_weights, intercept, pairs, ridge = fit_difference_logit(standardized, window, matrix)
+        transforms = {"DEFAULT": (center, scale, {}, {"LAG_WHITENED": (matrix, -crop_center @ matrix)})}
+    else:
+        transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study, primary_only=dataset == "EEGMMIDB")
+                      for key, inputs in fit.items()}
     if dataset == "PAMAP2":
         retained = {"NEAR_FAR_EIGEN", "CONTRAST_LINEAR", "SHUFFLED_LINEAR"}
         transforms = {key: (center, scale, {"RAW_HEAD_MEAN": means["RAW_HEAD_MEAN"]},
@@ -160,7 +181,7 @@ def run(dataset, archive, output, *, rearm_study=False):
                 streams = {(*arm, "NATIVE"): (stream, stream) for arm, stream in native.items()}
                 streams.update({(*arm, "COMMON"): (stream, native[arm]) for arm, stream in common.items()})
             else:
-                scored = score_segments(policies["DEFAULT"], window, transforms["DEFAULT"])
+                scored = score_segments(policies["DEFAULT"], window, transforms["DEFAULT"], direct_weights=direct_weights)
                 streams = {arm: (stream, stream) for arm, stream in scored.items()
                            if not rearm_study or arm[1] == "EUCLIDEAN"}
             yield record, onsets, counts, quiet, _quiet_blocks(blocks, quiet, block), streams
@@ -218,7 +239,11 @@ def run(dataset, archive, output, *, rearm_study=False):
                               **{key: sum(c[key] for c in counts) for key in counts[0]},
                               **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = "d_rearm" if rearm_study else "a0"
+    prefix = "d_direct" if direct_study else "d_rearm" if rearm_study else "a0"
+    if direct_study:
+        save_fair_csv(pd.DataFrame(dict(coordinate=np.arange(1, DIMENSION + 1), coefficient=direct_weights,
+                                       intercept=intercept, fit_triplets=pairs, ridge=ridge)),
+                      output / f"{prefix}_{dataset.lower()}_fit.csv")
     save_fair_csv(pd.DataFrame(rows), output / f"{prefix}_{dataset.lower()}_recordings.csv")
     save_fair_csv(pd.DataFrame(summaries), output / f"{prefix}_{dataset.lower()}_summary.csv")
 
@@ -228,6 +253,8 @@ if __name__ == "__main__":
     parser.add_argument("dataset", choices=tuple(LOADERS))
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--rearm-study", action="store_true")
+    study = parser.add_mutually_exclusive_group()
+    study.add_argument("--rearm-study", action="store_true")
+    study.add_argument("--direct-study", action="store_true")
     args = parser.parse_args()
-    run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study)
+    run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study)

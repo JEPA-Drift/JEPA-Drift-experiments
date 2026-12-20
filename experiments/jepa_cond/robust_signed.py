@@ -24,8 +24,8 @@ def signed_log_factors(projected, *, soft=None, stake=.15):
         return math.log(2.) - np.logaddexp(0., -2. * (soft * z))
 
 
-def epoch_log_wealth(log_factors):
-    """Return log wealth of the equal expert and start-day mixture, a martingale for fair factors."""
+def epoch_log_wealth(log_factors, *, duration=None):
+    """Average start-day wealth, optionally stopping each account after a fixed duration."""
     b = np.asarray(log_factors)
     if b.ndim != 3 or b.size == 0 or b.dtype.kind not in 'iuf':
         raise ValueError('epoch wealth requires numeric (paths, days, experts) log factors')
@@ -33,11 +33,25 @@ def epoch_log_wealth(log_factors):
     if np.isnan(b).any() or np.isposinf(b).any():
         raise ValueError('log factors must not contain NaN or positive infinity')
     paths, days, experts = b.shape
+    if duration is not None and (isinstance(duration, (bool, np.bool_))
+                                 or not isinstance(duration, (int, np.integer)) or duration < 1):
+        raise ValueError('duration must be a positive integer')
     with np.errstate(divide='ignore'):
         inactive = np.log(np.arange(days - 1, -1, -1, dtype=np.float64))
     offset = math.log(days) + math.log(experts)
     running = np.full((paths, experts), -np.inf)
     out = np.empty((paths, days))
+    if duration is not None and duration < days:
+        active = np.full((paths, duration, experts), -np.inf)
+        stopped = np.full_like(running, -np.inf)
+        for t in range(days):
+            slot = t % duration
+            stopped = np.logaddexp(stopped, active[:, slot])
+            active[:, slot] = 0.
+            active += b[:, t, None, :]
+            total = np.logaddexp(np.logaddexp.reduce(active, axis=1), stopped)
+            out[:, t] = np.logaddexp.reduce(np.logaddexp(inactive[t], total), axis=-1) - offset
+        return out
     for t in range(days):
         running = np.logaddexp(running, 0.) + b[:, t]
         out[:, t] = np.logaddexp.reduce(np.logaddexp(inactive[t], running), axis=-1) - offset

@@ -5,7 +5,7 @@ A2,pilot_complete,Keep the weak onset result and consider a separate predeclared
 A3,pilot_complete,Publish the tested EEG adapter and retain the EEG results locally
 B0,pilot_complete,Keep the Student factor comparison and the cost of matching its shape to the known generator
 B1,pilot_complete,Retain the fixed-boundary cost and the empirical composite result for the known mean tolerance
-B2,pilot_complete,Retain the sparse-diffuse and scale-switch trade-offs before choosing one prior extension
-C0,pilot_complete,Keep the independent path-maximum NORM scales and the low correlation-recall result
+B2,pilot_complete,Retain the scale-switch gain and test other nuisance forms only under a distinct fixed design
+C0,active,Measure paired correlation and location results across four independent synthetic FIT panels
 C1,pilot_complete,Retain the reported HMM risk and delay trade-off without an emission sweep
-D,active,Compare Euclidean and ridge logistic crop scores on the same rank-four FIT map
+D,pilot_complete,Retain the low short transient recall under both account durations

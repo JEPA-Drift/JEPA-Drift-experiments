@@ -15,7 +15,7 @@ ALPHA, MAGNITUDE, NULL_SIZE, ALT_SIZE = .05, .50, 512, 192
 STRATA = ("CLEAN", "SCALE_SWITCH")
 
 
-def directional_banks(paths, burn=BURN):
+def directional_banks(paths, burn=BURN, *, standardized=False):
     """Use past-only raw scaling and a past-direction channel in equal start mixtures."""
     raw, direction = predictable_projections(paths)
     direction, _ = predictable_projections(direction)
@@ -25,13 +25,19 @@ def directional_banks(paths, burn=BURN):
         return epoch_log_wealth(signed_log_factors(projection[:, burn:], soft=.30))
 
     full, adaptive = wealth(raw), wealth(direction)
+    if standardized:
+        _, standardized_direction = predictable_projections(raw)
+        standardized_direction, _ = predictable_projections(standardized_direction)
+        adapted = wealth(standardized_direction)
+        return {"RAW_FULL": full, "FULL_HALF_PAST_HALF": np.logaddexp(full, adaptive) - np.log(2.),
+                "FULL_HALF_STANDARDIZED_PAST_HALF": np.logaddexp(full, adapted) - np.log(2.)}
     return {"RAW_SPREAD_8": wealth(raw[:, :, spread]), "RAW_FULL": full, "PAST_DIRECTION": adaptive,
             "FULL_HALF_PAST_HALF": np.logaddexp(full, adaptive) - np.log(2.)}
 
 
-def _draw(width, role, stratum, count):
+def _draw(width, role, stratum, count, namespace=522):
     for replica in range(count):
-        rng = np.random.default_rng(np.random.SeedSequence([20261220, 522, width, role, stratum, replica]))
+        rng = np.random.default_rng(np.random.SeedSequence([20261220, namespace, width, role, stratum, replica]))
         values = rng.normal(size=(DAYS, width))
         if stratum:
             values[ONSET - 1:, :width // 2] *= .5
@@ -39,7 +45,7 @@ def _draw(width, role, stratum, count):
         yield values
 
 
-def _batched(values, count, shifts=None):
+def _batched(values, count, shifts=None, *, standardized=False):
     samples = defaultdict(list)
     for start in range(0, count, 32):
         size = min(32, count - start)
@@ -48,25 +54,30 @@ def _batched(values, count, shifts=None):
             paths = np.repeat(paths, 2, axis=0)
             paths[::2, ONSET - 1:] += shifts
             paths[1::2, ONSET - 1:] -= shifts
-        for arm, scores in directional_banks(paths).items():
+        for arm, scores in directional_banks(paths, standardized=standardized).items():
             samples[arm].append(scores)
     return {arm: np.concatenate(chunks) for arm, chunks in samples.items()}
 
 
-def run(output):
+def run(output, *, standardized=False):
     """Compare directional priors and scaling on role-isolated Gaussian panel paths."""
     rows = []
-    for width in (20, 50):
-        cal = [_batched(_draw(width, 0, s, NULL_SIZE), NULL_SIZE) for s in range(len(STRATA))]
-        hold = [_batched(_draw(width, 1, s, NULL_SIZE), NULL_SIZE) for s in range(len(STRATA))]
+    namespace = 526 if standardized else 522
+    for width in ((50,) if standardized else (20, 50)):
+        def score_stratum(role, stratum, count, shift=None):
+            return _batched(_draw(width, role, stratum, count, namespace), count, shift, standardized=standardized)
+
+        cal = [score_stratum(0, s, NULL_SIZE) for s in range(len(STRATA))]
+        hold = [score_stratum(1, s, NULL_SIZE) for s in range(len(STRATA))]
         tail = np.zeros(width)
         tail[-1] = MAGNITUDE
         diffuse = np.full(width, MAGNITUDE / np.sqrt(width))
         directions = {"RAW_SPREAD_8": 8, "RAW_FULL": width, "PAST_DIRECTION": 1,
-                      "FULL_HALF_PAST_HALF": width + 1}
-        for target, shift in (("TAIL_AXIS", tail), ("DIFFUSE", diffuse)):
+                      "FULL_HALF_PAST_HALF": width + 1, "FULL_HALF_STANDARDIZED_PAST_HALF": width + 1}
+        targets = (("DIFFUSE", diffuse),) if standardized else (("TAIL_AXIS", tail), ("DIFFUSE", diffuse))
+        for target, shift in targets:
             for stratum, nuisance in enumerate(STRATA):
-                alt = _batched(_draw(width, 2, stratum, ALT_SIZE), ALT_SIZE, shift)
+                alt = score_stratum(2, stratum, ALT_SIZE, shift)
                 for arm, scores in alt.items():
                     empirical = max(rank_boundary(group[arm].max(axis=1), ALPHA)[0] for group in cal)
                     for rule, cutoff in (("FIXED_1_OVER_ALPHA", -np.log(ALPHA)), ("COMPOSITE_CAL", empirical)):
@@ -89,5 +100,6 @@ def run(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=run.__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--standardized-directions", action="store_true")
     args = parser.parse_args()
-    run(args.output)
+    run(args.output, standardized=args.standardized_directions)

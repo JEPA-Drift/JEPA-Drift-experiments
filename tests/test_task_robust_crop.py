@@ -18,6 +18,11 @@ def test_crop_prefix_clock_and_gap():
     np.testing.assert_array_equal(raw.times[raw.supported], np.r_[times[3:], times[3:] + 3])
     np.testing.assert_array_equal(raw.supported, sphere.supported)
     np.testing.assert_array_equal(raw.score[raw.supported], np.full(6, 32.))
+    weighted = crop_distance([(times, coordinates), (times + 3, coordinates)], 2, False, weights=[2., -.25])
+    weighted_prefix = crop_distance([(times[:5], coordinates[:4])], 2, False, weights=[2., -.25])
+    np.testing.assert_array_equal(weighted_prefix.score, weighted.score[:5])
+    np.testing.assert_array_equal(weighted.supported, raw.supported)
+    np.testing.assert_array_equal(weighted.score[weighted.supported], np.full(6, 28.))
 
 
 def test_common_support_preserves_policy_with_no_valid_input():

@@ -55,10 +55,10 @@ def pca_scores(raw, basis, variance, *, arms=PCA_ARMS):
     """Reuse the F score kernels and prior convention on a FIT-centred input batch."""
     y = (raw @ basis) / np.sqrt(variance)
     b, t, p = y.shape
-    cost = cost_vectors(504, p)["MIX"]
     s2 = 2 * np.log(LENGTH / ALPHA) / (LENGTH * p)
     if not arms or len(set(arms)) != len(arms) or not set(arms) <= set(PCA_ARMS):
         raise ValueError(f"arms must be distinct members of {PCA_ARMS}")
+    cost = cost_vectors(504, p)["MIX"] if "INFO" in arms or "PREFIX" in arms else None
     out = {}
     for arm in arms:
         if arm in ("INFO", "PREFIX"):
