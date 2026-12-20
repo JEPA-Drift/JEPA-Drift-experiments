@@ -68,6 +68,11 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | f3_dimension/f3_thresholds_20_f1_fgjr_t.csv | `48445aab748ae73dd856239bdb79f3c8018c37a98143e5088bdc1a6b9620d79c` |
 | f3_dimension/f3_thresholds_20_f2_sboot.csv | `d0ee422edae4100995e5347aa88769f1aafd79e04ccd7517704aef879468d4ee` |
 | f3_dimension/f3_thresholds_97_f2_sboot.csv | `2c47beed5c0e87185a69627bd758ddb51cfdf2ebad3c1900f920b53efdf122db` |
+| f4_student/f4_student_contract.csv | `84524a8827bda13209785c1f825d2f7dea03ee3a22030f758cf82ad9991e25d9` |
+| f4_student/f4_student_location_public_f1_like_garch_t.csv | `169f9f052d492d945801a2c586600f50535f2c6af344f5318909e986bd8e1fd7` |
+| f4_student/f4_student_location_public_f2_fit_bootstrap.csv | `373c9a02f939303f203791aa435d2b6771b6937089307d1441fff4d62d5be5ad` |
+| f4_student/f4_student_thresholds_public_f1_like_garch_t.csv | `9d36ac5781e536593a17c21516c160248a5aa59891841ab03194aa9cb12a855d` |
+| f4_student/f4_student_thresholds_public_f2_fit_bootstrap.csv | `43f95f3df563816d29f79f3efc995f9e272a9fb6aaaccffbc78ac56f986fcf8e` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -81,7 +86,7 @@ The P0 Claude mission returned exit 1 on an Anthropic quota limit. The P0 local 
 
 The TUI wake probe delivered its receipt. D0–D2, E0–E3, F1–F3 and P0 have audited findings. FIT-derived EEG parameters and cue-clock exports remain local. The F3 worker `7ea04e0f-6601-4de6-a98d-1048ed005b7d` exited 0. The audit reconciled 165 risk and detection rows, 15 threshold rows, strict CAL ranks, denominators and capped loss bounds.
 
-The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` is admitted. Three focused location and dimension tests passed, including causal prefix, identical scores for historical arms and Student factor reflection. All four transferred functions match the pinned L4 AST.
+The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` exited 0. The audit verified 112 risk and detection rows, eight threshold rows and paired capped-loss differences. The F5 worker `13016eb6-cd86-4d54-bda5-c6a95f18fd84` is admitted. Four focused tests passed, including the comparison of the two cutoff policies on common offset scenarios.
 
 ## Vigilance Points
 

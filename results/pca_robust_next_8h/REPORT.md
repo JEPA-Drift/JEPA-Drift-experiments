@@ -94,4 +94,10 @@ The angular score gave identical clean and diffuse-scale-up HOLD alarm rates in 
 
 ## F4 L4 Student factor transfer
 
-The pilot compares the pinned Student-7 factor with sign on the same FIT-standardized projections and 32-day burn. The soft adaptive and clipped Huber arms are retained as controls. The original L4 shift parameter is 0.30. The two public sources use fresh CAL, HOLD and ALT bases and a single nominal 5% composite CAL reading. Risk is empirical under each source and stress. Conditional central symmetry would be required for a martingale interpretation of the signed factors. Aggregates are pending.
+The pilot compares the pinned Student-7 factor with sign on the same FIT-standardized projections and 32-day burn. The soft adaptive and clipped Huber arms are retained as controls. The original L4 shift parameter is 0.30. The two public sources use 256 fresh CAL, 512 HOLD and 64 ALT bases per cell and a single nominal 5% composite CAL reading. Risk is empirical under each source and stress. Conditional central symmetry would be required for a martingale interpretation of the signed factors.
+
+On clean TAIL at Gaussian intensity proxy `J=0.05`, Student-7 gave 103.09 capped days versus 115.38 for sign on GARCH-t and 99.08 versus 119.16 on the bootstrap. The worst attained HOLD risk across the three calibrated strata was 39/512 versus 35/512 on GARCH-t and 20/512 versus 15/512 on the bootstrap. On bootstrap TAIL with a correlation perturbation, Student-7 gave 104.41 capped days versus 102.70 for Huber. The separate positive centering-offset stress produced 184/512 and 199/512 Student alarms in the two sources. [F4 aggregates](f4_student/).
+
+## F5 fixed centering-offset calibration
+
+F5 adds empirical CAL strata at plus and minus 0.12 FIT standard deviations on the last PCA axis. The offset is present from the first session. Both cutoff policies use the same fixed scores and new paths. ALT also includes the weak TAIL shifts on each offset background, with the shift beginning on day 126. The comparison measures the detection cost of treating those two offsets as declared null scenarios. Aggregate results are pending.

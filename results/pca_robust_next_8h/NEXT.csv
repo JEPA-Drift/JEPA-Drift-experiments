@@ -12,4 +12,5 @@ eegmmidb_covariance,exploratory_complete,shape lagged central energy at matched 
 eegmmidb_fit_supervised_diagnostic,exploratory_complete,weak signal score and strong timing-only reference
 eegmmidb_l4_contrast,exploratory_complete,intermediate operating point between spherical and raw lag PCA
 financial_dimension_support,exploratory_complete,privileged support gains and source-dependent angular HOLD risk
-financial_l4_student_transfer,scoring_running,Student-7 and sign factors compared on fresh public paths
+financial_l4_student_transfer,exploratory_complete,shorter tail delay versus sign and higher attained risk
+financial_fixed_offset_calibration,scoring_running,measure the cost of including both fixed offset scenarios in CAL

@@ -335,3 +335,7 @@ The [producer](../experiments/pca_ia_eegmmidb_contrast.py) exports [P0 aggregate
 ## PCA robust next financial support and dimension (F3)
 
 The [producer](../experiments/pca_ia_financial_dimension.py) exports [F3 aggregates](../results/pca_robust_next_8h/f3_dimension/). In each dimension and source table, the ALT detection denominator is `n_base * n_signs`. Select the arm, scenario and support to read `recall,capped_loss_days`. The worst calibrated HOLD risk is the maximum `alarm_rate` over `role=HOLD,in_calibration=True` for the arm. Shape-target risk uses the clean and diffuse-scale null strata. The threshold tables record stratum cutoffs, strict ranks and binding strata.
+
+## PCA robust next L4 Student factor transfer (F4)
+
+The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F4 aggregates](../results/pca_robust_next_8h/f4_student/) with `--student-transfer`. Select `role=ALT,support=TAIL,j_proxy=0.05` and the cited nuisance to read `capped_loss_days` and `loss_diff_vs_sign`. Worst attained HOLD risk ranges over the three rows per arm with `role=HOLD,calibrated=True`. The positive offset stress has `nuisance=CENTER_OFFSET`.

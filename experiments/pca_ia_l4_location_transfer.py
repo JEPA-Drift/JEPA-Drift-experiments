@@ -17,6 +17,7 @@ L4_PIN = "4e9d3a4dd3ae475c6f485cf85fb4dba590e9ca4e"
 STUDENT_PIN = "cdaa6608fe52f03bcc53f4c59713e81a7341bf12"
 NAMESPACE, BURN = 2026122003, 32
 STUDENT_NAMESPACE = 2026122005
+OFFSET_NAMESPACE, OFFSET_SIZE = 2026122006, .12
 COHORTS = (256, 512, 64)
 CAL_STRATA = ("CLEAN", "NUISANCE_VOL", "NUISANCE_SHAPE")
 
@@ -41,28 +42,40 @@ def location_scores(paths, basis, variance, *, student_transfer=False):
     return {arm: np.pad(v, ((0, 0), (BURN, 0)), constant_values=-np.inf) for arm, v in scores.items()}
 
 
-def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64, *, student_transfer=False):
+def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64, *, student_transfer=False, offset_calibration=False):
     """Evaluate the pinned L4 location scores and Huber with empirical CAL thresholds."""
     center, basis, variance = fit_geometry(fit)
+    student_transfer = student_transfer or offset_calibration
     namespace = STUDENT_NAMESPACE if student_transfer else NAMESPACE
+    tail = np.sqrt(variance[-1]) * basis[:, -1]
+    offsets = {}
+    if offset_calibration:
+        namespace = OFFSET_NAMESPACE
+        offsets = {"CENTER_OFFSET_PLUS": OFFSET_SIZE, "CENTER_OFFSET_MINUS": -OFFSET_SIZE}
     draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
 
     def score(paths):
         return location_scores(paths, basis, variance, student_transfer=student_transfer)
 
+    def reading(paths, nuisance):
+        if nuisance in offsets:
+            return paths + offsets[nuisance] * tail
+        return null_reading(paths, basis, variance, nuisance)
+
     cal, hold = draw("CAL", n_cal), draw("HOLD", n_hold)
     _checked_adapter(score, cal[:2])
-    cal_scores = {key: score(null_reading(cal, basis, variance, key)) for key in CAL_STRATA}
-    hold_scores = {key: score(null_reading(hold, basis, variance, key)) for key in (*CAL_STRATA, "NUISANCE_CORRELATION")}
-    tail = np.sqrt(variance[-1]) * basis[:, -1]
+    cal_scores = {key: score(reading(cal, key)) for key in (*CAL_STRATA, *offsets)}
+    hold_scores = {key: score(reading(hold, key)) for key in (*cal_scores, "NUISANCE_CORRELATION")}
     rng = np.random.default_rng(np.random.SeedSequence(namespace, spawn_key=(SOURCES.index(source), 100)))
-    hold_scores["CENTER_OFFSET"] = score(hold + .12 * tail)
+    if not offset_calibration:
+        hold_scores["CENTER_OFFSET"] = score(hold + OFFSET_SIZE * tail)
     hold_scores["MEAN_ZERO_SKEW"] = score(hold + .85 * (rng.exponential(size=hold.shape[:2]) - 1)[..., None] * tail)
     alt = draw("ALT", n_alt)
     alternatives = {}
     settings = {("HEAD", .05), ("TAIL", .05), ("DIFFUSE", .05), ("TAIL", .125)}
-    for nuisance, wanted in (("CLEAN", settings), ("NUISANCE_CORRELATION", {("TAIL", .05)})):
-        base = null_reading(alt, basis, variance, nuisance)
+    for nuisance in ("CLEAN", "NUISANCE_CORRELATION", *offsets):
+        wanted = settings if nuisance == "CLEAN" else {("TAIL", .05)}
+        base = reading(alt, nuisance)
         for kind, support, j, signs, paths in paired_paths(base, basis, variance):
             if kind == "MEAN" and (support, j) in wanted:
                 flat = score(paths.reshape(-1, LENGTH, fit.shape[1]))
@@ -70,6 +83,8 @@ def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64, *, student_transfer=Fals
     records, thresholds = [], []
     composite = ("COMPOSITE_CAL", CAL_STRATA)
     modes = (composite,) if student_transfer else (("CLEAN_CAL", ("CLEAN",)), composite)
+    if offset_calibration:
+        modes += (("OFFSET_COMPOSITE_CAL", (*CAL_STRATA, *offsets)),)
     alphas = (.05,) if student_transfer else ALPHAS
     for mode, strata in modes:
         for alpha in alphas:
@@ -107,20 +122,27 @@ def main():
     parser = argparse.ArgumentParser(description="Transfer fixed L4 signed location scores to public ETF-4 simulations.")
     parser.add_argument("out", type=Path)
     parser.add_argument("--d1", type=Path, default=Path("data/derived/d1_etf4"))
-    parser.add_argument("--student-transfer", action="store_true")
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--student-transfer", action="store_true")
+    variants.add_argument("--offset-calibration", action="store_true")
     args = parser.parse_args()
     _, _, fit = _public_d1_inputs(args.d1)
     args.out.mkdir(parents=True, exist_ok=True)
     prefix = "f4_student" if args.student_transfer else "f2"
+    if args.offset_calibration:
+        prefix = "f5_offset"
     for source in SOURCES:
-        rows, thresholds = pilot(source, fit, *COHORTS, student_transfer=args.student_transfer)
+        rows, thresholds = pilot(source, fit, *COHORTS, student_transfer=args.student_transfer,
+                                 offset_calibration=args.offset_calibration)
         save_fair_csv(rows, args.out / f"{prefix}_location_{source.lower()}.csv")
         save_fair_csv(thresholds, args.out / f"{prefix}_thresholds_{source.lower()}.csv")
     contract = dict(l4_pin=L4_PIN, namespace=NAMESPACE, burn_days=BURN, length=LENGTH,
                     onset=ONSET, loss_cap_days=CAP, n_cal=COHORTS[0], n_hold=COHORTS[1], n_alt=COHORTS[2])
-    if args.student_transfer:
+    if args.student_transfer or args.offset_calibration:
         contract.update(student_pin=STUDENT_PIN, namespace=STUDENT_NAMESPACE,
                         student_nu=STUDENT_NU, student_delta=STUDENT_DELTA)
+    if args.offset_calibration:
+        contract.update(namespace=OFFSET_NAMESPACE, center_offset_size=OFFSET_SIZE, center_offset_axis="LAST_FIT_PC")
     save_fair_csv(pd.DataFrame([contract]), args.out / f"{prefix}_contract.csv")
 
 
