@@ -131,6 +131,26 @@ initialisation, is moot once the weighting itself is closed.
    `MKL_INTERFACE_LAYER`. Workers call absolute interpreters and never activate; not repaired, shared
    environment.
 
+## Validated results — F14, added after the F10A block
+
+Namespace `2026122018`, third declared generator `DECLARED_GARCH_T4_STRONG` (`alpha = 0.12`,
+`beta = 0.86`, `nu = 4`) built on `jepadrift.sim.garch_panel` in whitened coordinates and embedded into
+the FIT geometry, embedding verified by re-whitening to `1e-12`. Same clock, strata, cohorts and mixing
+coefficients as F9; `SOURCES` was not edited.
+
+| arm | cutoff | binding | recall mixing 0.60 | capped loss | recall mixing 0.30 |
+| --- | --- | --- | --- | --- | --- |
+| ANGULAR_PRODUCT | 4.641 | CLEAN | 0.9688 | 61.6 | 0.1771 |
+| ANGULAR_PRODUCT_MARGINAL | 4.573 | NUISANCE_VOL_COMMON | 0.9688 | 61.1 | 0.1875 |
+| SIGN_PRODUCT | 4.541 | CLEAN | 0.8958 | 71.8 | 0.1562 |
+| CLIPPED_PRODUCT | 32.951 | NUISANCE_VOL_AXIS | 0.0521 | 122.6 | 0.0208 |
+
+The F9 ordering replicates on a heavier, more persistent source: angular, then sign at `-7.3` recall
+points and `+10.2` capped days, then clipped at `-91.7` points with a cutoff `7.1x` the angular one. The
+clipped arm does not rise, so the scale-invariance reading of F9 survives and the result is not an
+artefact of the two published generators. The marginal standardization remains a wash: `-0.36` and
+`-0.51` paired days here against `+2.3` and `+0.9` on GARCH-t.
+
 ## Current State
 
 `experiments/pca_ia_extension_f11.py` and `tests/test_pca_ia_extension_f11.py` are published with the

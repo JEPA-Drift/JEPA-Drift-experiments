@@ -1,6 +1,9 @@
 experiment,status,namespace,artifacts,decision
-f11b_temporal_contrast,DONE,2026122015,results/pca_robust_extension_20261220/f11/f11b_*,offset invariance exact but no power at equal composite calibration; keep HUBER_FIXED
-f9_correlation_transfer,CODE_ONLY,2026122012,,scorer in flight; no arm selected
+f9_correlation_transfer,DONE,2026122012,results/pca_robust_extension_20261220/f9,angular and sign transfer; angular best at mixing 0.60; clipped destroyed by scale nuisance
 f11_temporal_contrast_v1,WITHDRAWN,2026122014,state/out/f11-degenerate-withdrawn,clip at HUBER then running max caps the score at its own cutoff; superseded by f11b
-f10a_centre_variance,PENDING,,,next pilot if F9 also fails at J=0.125
-f12_difference_products,PENDING,,,only if F9 is informative
+f11b_temporal_contrast,DONE,2026122015,results/pca_robust_extension_20261220/f11,exact offset invariance but no power at equal composite calibration; keep HUBER_FIXED
+f12_difference_products,DONE,2026122016,results/pca_robust_extension_20261220/f12,differencing moves the binding stratum but raises the cutoff; no construction dominates
+f10a_centre_shrinkage,CLOSED,2026122017,results/pca_robust_extension_20261220/f10a,V32/(1/32) is 1.0426 and 0.7398; shrinkage_verdict CLOSED; no winner
+f10b_prefix_length,NOT_EXECUTED,,,premise moot once the weighting itself is closed
+f14_third_source,DONE,2026122018,results/pca_robust_extension_20261220/f14,F9 ordering replicates on GARCH(1,1)-t4: angular 0.969 then sign 0.896 then clipped 0.052
+real_panel_transfer,NOT_OPENED,,,authorised after F9 but outside this window; needs the pre-2020 D2/D3 pipeline and injection
