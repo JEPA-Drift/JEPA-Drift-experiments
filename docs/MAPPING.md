@@ -331,3 +331,7 @@ The [producer](../experiments/pca_ia_eegmmidb_e3.py) exports [E3 aggregates](../
 ## PCA robust next EEG temporal contrast (P0)
 
 The [producer](../experiments/pca_ia_eegmmidb_contrast.py) exports [P0 aggregates](../results/pca_robust_next_8h/p0_contrast/). The report selects `scope=ALL,alpha=0.05,horizon_s=2` in the events table. Read `matched_covered,covered,unmatched,unmatched_per_elapsed_hour,circular_reference_covered_hits` by role and arm. The contract binds the FIT triplet count, crop size, score offset and L4 pin.
+
+## PCA robust next financial support and dimension (F3)
+
+The [producer](../experiments/pca_ia_financial_dimension.py) exports [F3 aggregates](../results/pca_robust_next_8h/f3_dimension/). In each dimension and source table, the ALT detection denominator is `n_base * n_signs`. Select the arm, scenario and support to read `recall,capped_loss_days`. The worst calibrated HOLD risk is the maximum `alarm_rate` over `role=HOLD,in_calibration=True` for the arm. Shape-target risk uses the clean and diffuse-scale null strata. The threshold tables record stratum cutoffs, strict ranks and binding strata.

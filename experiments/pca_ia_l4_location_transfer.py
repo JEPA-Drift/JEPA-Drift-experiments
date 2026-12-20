@@ -7,18 +7,21 @@ import pandas as pd
 from experiments.pca_ia_angular_financial import null_reading, stratified_cutoff
 from experiments.pca_ia_financial_risk import SOURCES, portable_draw
 from experiments.pca_ia_l4_signed import epoch_log_wealth, predictable_projections, signed_log_factors
+from experiments.pca_ia_l4_student import STUDENT_DELTA, STUDENT_NU, student_shift_log_factors
 from experiments.pca_ia_matched_transfer import LENGTH, ONSET, _checked_adapter, _first, _public_d1_inputs, paired_paths, pca_scores
 from experiments.pca_ia_risk_transport import HUBER, fit_geometry, predictable_scale
 from experiments.pca_ia_robust_financial import ALPHAS, CAP
 from jepadrift.pipelines import save_fair_csv
 
 L4_PIN = "4e9d3a4dd3ae475c6f485cf85fb4dba590e9ca4e"
+STUDENT_PIN = "cdaa6608fe52f03bcc53f4c59713e81a7341bf12"
 NAMESPACE, BURN = 2026122003, 32
+STUDENT_NAMESPACE = 2026122005
 COHORTS = (256, 512, 64)
 CAL_STRATA = ("CLEAN", "NUISANCE_VOL", "NUISANCE_SHAPE")
 
 
-def location_scores(paths, basis, variance):
+def location_scores(paths, basis, variance, *, student_transfer=False):
     """Score common FIT axes after a fixed burn; the scoring clocks start together."""
     paths = np.asarray(paths, dtype=float)
     if paths.ndim != 3 or paths.shape[1] <= BURN or paths.shape[2] != len(variance):
@@ -33,23 +36,26 @@ def location_scores(paths, basis, variance):
         "L4_SIGN": epoch_log_wealth(signed_log_factors(z[:, BURN:], stake=.15)),
         "L4_SOFT_ADAPTIVE": epoch_log_wealth(signed_log_factors(scaled[:, BURN:], soft=.15)),
     }
+    if student_transfer:
+        scores["L4_STUDENT7"] = epoch_log_wealth(student_shift_log_factors(z[:, BURN:]))
     return {arm: np.pad(v, ((0, 0), (BURN, 0)), constant_values=-np.inf) for arm, v in scores.items()}
 
 
-def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64):
-    """Evaluate the two pinned L4 location scores and Huber with empirical CAL thresholds."""
+def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64, *, student_transfer=False):
+    """Evaluate the pinned L4 location scores and Huber with empirical CAL thresholds."""
     center, basis, variance = fit_geometry(fit)
-    draw = portable_draw(source, fit - center, basis, variance, namespace=NAMESPACE)
+    namespace = STUDENT_NAMESPACE if student_transfer else NAMESPACE
+    draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
 
     def score(paths):
-        return location_scores(paths, basis, variance)
+        return location_scores(paths, basis, variance, student_transfer=student_transfer)
 
     cal, hold = draw("CAL", n_cal), draw("HOLD", n_hold)
     _checked_adapter(score, cal[:2])
     cal_scores = {key: score(null_reading(cal, basis, variance, key)) for key in CAL_STRATA}
     hold_scores = {key: score(null_reading(hold, basis, variance, key)) for key in (*CAL_STRATA, "NUISANCE_CORRELATION")}
     tail = np.sqrt(variance[-1]) * basis[:, -1]
-    rng = np.random.default_rng(np.random.SeedSequence(NAMESPACE, spawn_key=(SOURCES.index(source), 100)))
+    rng = np.random.default_rng(np.random.SeedSequence(namespace, spawn_key=(SOURCES.index(source), 100)))
     hold_scores["CENTER_OFFSET"] = score(hold + .12 * tail)
     hold_scores["MEAN_ZERO_SKEW"] = score(hold + .85 * (rng.exponential(size=hold.shape[:2]) - 1)[..., None] * tail)
     alt = draw("ALT", n_alt)
@@ -62,8 +68,11 @@ def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64):
                 flat = score(paths.reshape(-1, LENGTH, fit.shape[1]))
                 alternatives[nuisance, support, j] = {arm: v.reshape(len(signs), n_alt, LENGTH) for arm, v in flat.items()}
     records, thresholds = [], []
-    for mode, strata in (("CLEAN_CAL", ("CLEAN",)), ("COMPOSITE_CAL", CAL_STRATA)):
-        for alpha in ALPHAS:
+    composite = ("COMPOSITE_CAL", CAL_STRATA)
+    modes = (composite,) if student_transfer else (("CLEAN_CAL", ("CLEAN",)), composite)
+    alphas = (.05,) if student_transfer else ALPHAS
+    for mode, strata in modes:
+        for alpha in alphas:
             cuts = {}
             for arm in cal_scores["CLEAN"]:
                 maxima = {key: paths[arm].max(axis=1) for key, paths in cal_scores.items()}
@@ -83,11 +92,14 @@ def pilot(source, fit, n_cal=256, n_hold=512, n_alt=64):
                 losses = {arm: np.where(found[arm], day - ONSET + 1, CAP) for arm, day in days.items()}
                 for arm, day in days.items():
                     paired = (losses[arm] - losses["HUBER_FULL"]).mean(axis=0)
+                    extra = {}
+                    if student_transfer:
+                        extra["loss_diff_vs_sign"] = (losses[arm] - losses["L4_SIGN"]).mean()
                     records.append(dict(source=source, mode=mode, alpha=alpha, arm=arm, role="ALT", nuisance=nuisance,
                                         support=support, j_proxy=j, n_base=n_alt, n_signs=day.shape[0],
                                         recall=found[arm].mean(), capped_loss_days=losses[arm].mean(),
                                         alarm_rate=(day > 0).mean(), prealarm_rate=((day > 0) & (day < ONSET)).mean(),
-                                        loss_diff_vs_huber=paired.mean()))
+                                        loss_diff_vs_huber=paired.mean(), **extra))
     return pd.DataFrame(records), pd.DataFrame(thresholds)
 
 
@@ -95,16 +107,21 @@ def main():
     parser = argparse.ArgumentParser(description="Transfer fixed L4 signed location scores to public ETF-4 simulations.")
     parser.add_argument("out", type=Path)
     parser.add_argument("--d1", type=Path, default=Path("data/derived/d1_etf4"))
+    parser.add_argument("--student-transfer", action="store_true")
     args = parser.parse_args()
     _, _, fit = _public_d1_inputs(args.d1)
     args.out.mkdir(parents=True, exist_ok=True)
+    prefix = "f4_student" if args.student_transfer else "f2"
     for source in SOURCES:
-        rows, thresholds = pilot(source, fit, *COHORTS)
-        save_fair_csv(rows, args.out / f"f2_location_{source.lower()}.csv")
-        save_fair_csv(thresholds, args.out / f"f2_thresholds_{source.lower()}.csv")
-    save_fair_csv(pd.DataFrame([dict(l4_pin=L4_PIN, namespace=NAMESPACE, burn_days=BURN, length=LENGTH,
-                                    onset=ONSET, loss_cap_days=CAP, n_cal=COHORTS[0],
-                                    n_hold=COHORTS[1], n_alt=COHORTS[2])]), args.out / "f2_contract.csv")
+        rows, thresholds = pilot(source, fit, *COHORTS, student_transfer=args.student_transfer)
+        save_fair_csv(rows, args.out / f"{prefix}_location_{source.lower()}.csv")
+        save_fair_csv(thresholds, args.out / f"{prefix}_thresholds_{source.lower()}.csv")
+    contract = dict(l4_pin=L4_PIN, namespace=NAMESPACE, burn_days=BURN, length=LENGTH,
+                    onset=ONSET, loss_cap_days=CAP, n_cal=COHORTS[0], n_hold=COHORTS[1], n_alt=COHORTS[2])
+    if args.student_transfer:
+        contract.update(student_pin=STUDENT_PIN, namespace=STUDENT_NAMESPACE,
+                        student_nu=STUDENT_NU, student_delta=STUDENT_DELTA)
+    save_fair_csv(pd.DataFrame([contract]), args.out / f"{prefix}_contract.csv")
 
 
 if __name__ == "__main__":

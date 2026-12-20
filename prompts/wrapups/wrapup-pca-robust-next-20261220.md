@@ -61,6 +61,13 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | p0_contrast/eegmmidb_p0_contract.csv | `6a1b8a3f5b278bc950780c1e6d1a62a193935fdc7f6aeacc5fca25138b15cb54` |
 | p0_contrast/eegmmidb_p0_events.csv | `09d04c64771494a3d4f90ca1bf51bf7620346399f9cffb11b2ca2584f43cbaf3` |
 | p0_contrast/eegmmidb_p0_quiet_risk.csv | `f8b9948922284e4ba2e8654e6e7323c291b6d7a947c6ec0aed28830280b30cb3` |
+| f3_dimension/f3_contract.csv | `c74882286424d1a25ce61fe0c57fddc7d9e2ba7055f590833b85be65288ebc3b` |
+| f3_dimension/f3_dimension_20_f1_fgjr_t.csv | `1183c7caf05d0bddce8c2945f3dc418cc5e420bad9e94ca3b4fa7aa0312da235` |
+| f3_dimension/f3_dimension_20_f2_sboot.csv | `f9ac8c375d1770ac10930d35aec374a8ab2edee6599069c4e70b7256a06f23c7` |
+| f3_dimension/f3_dimension_97_f2_sboot.csv | `2ee96debd69adf567e96109f3e7f9d6d2c98e02571177557706a523b9d27b8bd` |
+| f3_dimension/f3_thresholds_20_f1_fgjr_t.csv | `48445aab748ae73dd856239bdb79f3c8018c37a98143e5088bdc1a6b9620d79c` |
+| f3_dimension/f3_thresholds_20_f2_sboot.csv | `d0ee422edae4100995e5347aa88769f1aafd79e04ccd7517704aef879468d4ee` |
+| f3_dimension/f3_thresholds_97_f2_sboot.csv | `2c47beed5c0e87185a69627bd758ddb51cfdf2ebad3c1900f920b53efdf122db` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -72,7 +79,9 @@ The P0 Claude mission returned exit 1 on an Anthropic quota limit. The P0 local 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. D0–D2, E0–E3, F1–F2 and P0 have audited findings. FIT-derived EEG parameters and cue-clock exports remain local. The F3 worker `7ea04e0f-6601-4de6-a98d-1048ed005b7d` was admitted for the three archived-generator cells.
+The TUI wake probe delivered its receipt. D0–D2, E0–E3, F1–F3 and P0 have audited findings. FIT-derived EEG parameters and cue-clock exports remain local. The F3 worker `7ea04e0f-6601-4de6-a98d-1048ed005b7d` exited 0. The audit reconciled 165 risk and detection rows, 15 threshold rows, strict CAL ranks, denominators and capped loss bounds.
+
+The F4 worker `06d72d30-b226-4fec-a2f4-f31abd279443` is admitted. Three focused location and dimension tests passed, including causal prefix, identical scores for historical arms and Student factor reflection. All four transferred functions match the pinned L4 AST.
 
 ## Vigilance Points
 

@@ -1,0 +1,4 @@
+dimension,source,namespace,n_cal,n_hold,n_alt,length,onset,loss_cap_days
+20,F1_FGJR_T,2026122004,96,192,48,375,126,125
+20,F2_SBOOT,2026122004,96,192,48,375,126,125
+97,F2_SBOOT,2026122004,96,192,48,375,126,125

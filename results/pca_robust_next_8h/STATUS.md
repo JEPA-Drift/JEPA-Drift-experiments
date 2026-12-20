@@ -13,7 +13,8 @@ Status: PARTIAL / EXPLORATORY
 - E2 EEG covariance: exited 0 with audited conditioning, common support and event accounting. Shape recall remained low and the central-energy control gave more matches at the same observed unmatched burden.
 - E3 EEG FIT-supervised diagnostic: scorer exited 0 with audited shared support and FIT-only timing reference. The supervised score remained weak at its observed alarm burden.
 - P0 L4 temporal contrast: local implementation and scorer completed. Historical EEG recall and unmatched alarm burden both fell relative to raw lag PCA. The Claude quota refusal is preserved in its receipt.
-- F3 financial dimension pilot: admitted for three pre-2020 source and dimension cells with fixed masks and separate location and shape cutoffs.
+- F3 financial dimension pilot: exited 0 with audited strict ranks and HOLD/ALT denominators in three pre-2020 cells. Matched masks retained sensitivity to their injected support. The shape channel retained scale-up invariance and showed source-dependent held-out risk.
+- F4 Student factor transfer: admitted with frozen Student-7 and sign factors on common public-source paths under one empirical composite cutoff per arm.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.
