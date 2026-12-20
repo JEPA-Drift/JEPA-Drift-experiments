@@ -19,7 +19,7 @@ Status: PARTIAL / EXPLORATORY
 - P1 HAPT distribution-change pilot: exited 0 with audited common support. The kernel improved the postural transition comparison versus raw means, with sustained-start matches close to the circular reference.
 - P2 HAI distribution-change transfer: exited 0 with audited shared support and strict CAL ranks. The kernel had fewer unmatched EVAL alarms at lower recall and more HOLD quiet-block emissions than raw mean.
 - F6 L4 past-direction transfer: exited 0 with audited shared path counts and strict cutoffs. The standardized direction improved switched loss versus the raw past direction. The fixed bank remained competitive.
-- F7 prefix centering: one comparison is specified for the F5 offset diagnostic. The owner quota callback remains scheduled for 2026-12-20 09:20:30 UTC.
+- F7 prefix centering: Claude Code returned the implementation in read-only mode. The patch passed eight targeted checks and the public scorer is admitted.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.
