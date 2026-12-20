@@ -1,11 +1,11 @@
 task,status,next_decision
-A0,pilot_complete,Retain the exploratory FIT and DEV geometry and effective rank comparison
+A0,pilot_complete,Retain the HAPT spectrum-matched control and the unequal HOLD operating points
 A1,pilot_complete,Retain the DEV-selected short-crop result and the negative two-scale transfer
 A2,pilot_complete,Retain the weak recall across all three fixed matching horizons
 A3,pilot_complete,Publish the tested EEG adapter and retain the EEG results locally
-B0,pilot_complete,Keep the Student factor comparison and the cost of matching its shape to the known generator
-B1,pilot_complete,Retain the fixed-boundary cost and the empirical composite result for the known mean tolerance
-B2,ready,Test whether full covariance remains useful under a fresh rotated Student t3 scale break
-C0,pilot_complete,Retain the stable direction of correlation and location differences across four synthetic FIT panels
+B0,ready,Compare sign and Student and magnitude-rank factors at the same clean DEV RMS stake
+B1,pilot_complete,Retain the known-moment risk and delay trade-off under asymmetric mean-zero shocks
+B2,pilot_complete,Retain the full covariance gain in Gaussian and Student rotation pilots
+C0,pilot_complete,Retain the composite calibration cost under a global increase in variance
 C1,pilot_complete,Retain the reported HMM risk and delay trade-off without an emission sweep
 D,pilot_complete,Retain the low short transient recall under both account durations

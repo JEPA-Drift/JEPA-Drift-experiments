@@ -42,34 +42,54 @@ def _wealth(values, variance):
     }.items()}
 
 
-def run(output, *, heteroskedastic=False):
+def asymmetric_contamination(rng, shape):
+    """Draw independent mean-zero, unit-variance Gaussian observations with asymmetric shocks."""
+    probability, amplitude = .02, 8.
+    shock = (rng.random(shape) < probability) - probability
+    return (rng.normal(size=shape) + amplitude * shock) / np.sqrt(1 + amplitude**2 * probability * (1 - probability))
+
+
+def run(output, *, heteroskedastic=False, contamination=False):
     """Compare finite-epoch risk under unit-variance normal and skew mean-zero nulls."""
     days, onset, horizon, shift = 250, 100, 125, .20
     alpha, null_size, alt_size = .05, 1024, 256
     cases = ((2, "HETEROSKEDASTIC_CENTERED_EXPONENTIAL"),) if heteroskedastic else (
         (0, "NORMAL"), (1, "CENTERED_EXPONENTIAL"))
+    if contamination:
+        cases = ((4, "NORMAL"), (5, "ASYMMETRIC_CONTAMINATION"))
     variance = np.repeat([1., 4., .25], [75, 75, 100]) if heteroskedastic else None
+
+    def draw(law_index, law, role, count):
+        rng = np.random.default_rng(np.random.SeedSequence([20261220, 501, law_index, role]))
+        shape = (count, days)
+        if law == "ASYMMETRIC_CONTAMINATION":
+            return asymmetric_contamination(rng, shape)
+        values = rng.normal(size=shape) if law == "NORMAL" else rng.exponential(size=shape) - 1.
+        return values if variance is None else values * np.sqrt(variance)
+
+    cutoffs = {law: {arm: strict_cutoff(scores.max(axis=1), alpha)[0]
+                     for arm, scores in _wealth(draw(i, law, 0, null_size), variance).items()}
+               for i, law in cases}
     rows = []
     for law_index, law in cases:
-        def draw(role, count):
-            rng = np.random.default_rng(np.random.SeedSequence([20261220, 501, law_index, role]))
-            shape = (count, days)
-            values = rng.normal(size=shape) if law == "NORMAL" else rng.exponential(size=shape) - 1.
-            return values if variance is None else values * np.sqrt(variance)
-
-        cal, hold = _wealth(draw(0, null_size), variance), _wealth(draw(1, null_size), variance)
-        bases = draw(2, alt_size)
+        hold = _wealth(draw(law_index, law, 1, null_size), variance)
+        bases = draw(law_index, law, 2, alt_size)
         alternatives = np.stack((bases, bases), axis=1)
         alternatives[:, 0, onset:] += shift
         alternatives[:, 1, onset:] -= shift
         alt = _wealth(alternatives.reshape(-1, days), variance)
-        for arm, scores in cal.items():
-            empirical, _ = strict_cutoff(scores.max(axis=1), alpha)
-            for rule, cutoff in (("FIXED_1_OVER_ALPHA", -np.log(alpha)), ("EMPIRICAL_CAL", empirical)):
-                if rule == "EMPIRICAL_CAL":
-                    hold_crossed, alt_crossed = hold[arm] > cutoff, alt[arm] > cutoff
-                else:
+        for arm, empirical in cutoffs[law].items():
+            rules = [("FIXED_1_OVER_ALPHA", -np.log(alpha))]
+            if contamination:
+                rules.extend((("CLEAN_CAL", cutoffs["NORMAL"][arm]),
+                              ("COMPOSITE_CAL", max(cutoff[arm] for cutoff in cutoffs.values()))))
+            else:
+                rules.append(("EMPIRICAL_CAL", empirical))
+            for rule, cutoff in rules:
+                if rule == "FIXED_1_OVER_ALPHA":
                     hold_crossed, alt_crossed = hold[arm] >= cutoff, alt[arm] >= cutoff
+                else:
+                    hold_crossed, alt_crossed = hold[arm] > cutoff, alt[arm] > cutoff
                 first = np.where(alt_crossed.any(axis=1), alt_crossed.argmax(axis=1), days).reshape(-1, 2)
                 hit = (onset <= first) & (first < onset + horizon)
                 capped = np.where(hit, first - onset + 1, horizon)
@@ -130,8 +150,9 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--heteroskedastic", action="store_true")
     mode.add_argument("--bounded-tolerance", action="store_true")
+    mode.add_argument("--contamination", action="store_true")
     args = parser.parse_args()
     if args.bounded_tolerance:
         run_tolerance(args.output)
     else:
-        run(args.output, heteroskedastic=args.heteroskedastic)
+        run(args.output, heteroskedastic=args.heteroskedastic, contamination=args.contamination)

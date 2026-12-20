@@ -65,10 +65,12 @@ def directional_banks(paths, burn=BURN, *, standardized=False, covariance=False)
             "FULL_HALF_PAST_HALF": np.logaddexp(full, adaptive) - np.log(2.)}
 
 
-def _draw(width, role, stratum, count, namespace=522, rotation=None):
+def _draw(width, role, stratum, count, namespace=522, rotation=None, *, student=False):
     for replica in range(count):
         rng = np.random.default_rng(np.random.SeedSequence([20261220, namespace, width, role, stratum, replica]))
         values = rng.normal(size=(DAYS, width))
+        if student:
+            values /= np.sqrt(rng.chisquare(3, size=(DAYS, 1)))
         if stratum:
             values[ONSET - 1:, :width // 2] *= .5
             values[ONSET - 1:, width // 2:] *= 1.8
@@ -91,19 +93,20 @@ def _batched(values, count, shifts=None, *, standardized=False, covariance=False
     return {arm: np.concatenate(chunks) for arm, chunks in samples.items()}
 
 
-def run(output, *, standardized=False, covariance=False):
-    """Compare directional priors and scaling on role-isolated Gaussian panel paths."""
+def run(output, *, standardized=False, covariance=False, student=False):
+    """Compare directional priors and scaling on role-isolated paths."""
     rows = []
-    namespace = 527 if covariance else 526 if standardized else 522
+    covariance = covariance or student
+    namespace = 528 if student else 527 if covariance else 526 if standardized else 522
     widths = (20,) if covariance else (50,) if standardized else (20, 50)
     for width in widths:
         rotation = None
         if covariance:
-            rng = np.random.default_rng(np.random.SeedSequence([20261220, namespace, width, 3]))
+            rng = np.random.default_rng(np.random.SeedSequence([20261220, 527, width, 3]))
             rotation = np.linalg.qr(rng.normal(size=(width, width)))[0]
 
         def score_stratum(role, stratum, count, shift=None):
-            return _batched(_draw(width, role, stratum, count, namespace, rotation), count, shift,
+            return _batched(_draw(width, role, stratum, count, namespace, rotation, student=student), count, shift,
                             standardized=standardized, covariance=covariance)
 
         cal = [score_stratum(0, s, NULL_SIZE) for s in range(len(STRATA))]
@@ -128,6 +131,8 @@ def run(output, *, standardized=False, covariance=False):
                         event = event_outcomes(first, trajectory_days=DAYS, onset=ONSET, horizon=HORIZON)
                         capped = np.where(event["hit"], event["lag"] + 1, HORIZON)
                         comparison = dict(namespace=namespace, composite_nuisance=strata[1]) if covariance else {}
+                        if student:
+                            comparison["law"] = "UNIT_COVARIANCE_STUDENT_T3"
                         rows.append(dict(width=width, arm=arm, simultaneous_directions=directions[arm],
                                          cutoff_rule=rule, log_cutoff=cutoff, clean_risk=risk[0],
                                          scale_switch_risk=risk[1], worst_risk=max(risk), cal_per_stratum=NULL_SIZE,
@@ -145,5 +150,7 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--standardized-directions", action="store_true")
     mode.add_argument("--covariance-directions", action="store_true")
+    mode.add_argument("--student-covariance-directions", action="store_true")
     args = parser.parse_args()
-    run(args.output, standardized=args.standardized_directions, covariance=args.covariance_directions)
+    run(args.output, standardized=args.standardized_directions, covariance=args.covariance_directions,
+        student=args.student_covariance_directions)

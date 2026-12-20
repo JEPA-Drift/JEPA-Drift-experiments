@@ -4,7 +4,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from experiments.pca_ia_pamap2_coverage import common_support
-from experiments.task_robust_crop import crop_distance, score_segments
+from experiments.task_robust_crop import crop_distance, match_covariance_spectrum, score_segments
 from experiments.task_robust_geometry import centered_distance, distance_correlation, radial_squared
 from experiments.task_robust_mhealth import iter_mhealth, mhealth_annotations
 
@@ -19,6 +19,17 @@ def test_geometry_decomposes_adjacent_crops():
     np.testing.assert_array_equal(radial[:2], radial_squared(z[:3], 1))
     d = centered_distance(radial)
     np.testing.assert_allclose(distance_correlation(d, centered_distance(3 * radial + 1)), 1.)
+
+
+def test_spectrum_match_keeps_the_source_mean_and_principal_axes():
+    source = np.array([[1., 1.], [1., 3.], [4., 1.], [4., 3.], [5., 5.]])
+    target = np.array([[1., 3.], [3., 1.], [-1., 0.], [4., 2.], [0., 0.]])
+    mapping, offset = match_covariance_spectrum(source, target)
+    matched = source @ mapping + offset
+    np.testing.assert_allclose(matched.mean(axis=0), source.mean(axis=0))
+    _, axes = np.linalg.eigh(np.cov(source, rowvar=False))
+    variance = np.linalg.eigvalsh(np.cov(target, rowvar=False))
+    np.testing.assert_allclose(axes.T @ np.cov(matched, rowvar=False) @ axes, np.diag(variance), atol=1e-12)
 
 
 def test_crop_prefix_clock_and_gap():

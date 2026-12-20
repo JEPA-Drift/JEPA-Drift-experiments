@@ -55,12 +55,23 @@ def _with_banks(raw, scales, banks):
             for name, values in (raw | joint).items()}
 
 
-def run(output, *, matched_prior=False, fit_stability=False):
+def global_volatility_break(paths):
+    """Apply the declared diffuse 1.5-fold variance increase from the first changed day."""
+    changed = paths.copy()
+    changed[:, ONSET - 1:] *= np.sqrt(1.5)
+    return changed
+
+
+def run(output, *, matched_prior=False, fit_stability=False, volatility_nuisance=False):
     """Compare a three-channel covariance bank with the corrected combined-moment bank."""
-    matched_prior = matched_prior or fit_stability
+    matched_prior = matched_prior or fit_stability or volatility_nuisance
     namespaces = (2026122060, 2026122061, 2026122062, 2026122063) if fit_stability else (NAMESPACE + int(matched_prior),)
     banks = BANKS | {MATCHED: (LOCATION, MATCH_SCALE, MATCH_CORRELATION)} if matched_prior else BANKS
     references = ((MATCHED, SPLIT), (MATCHED, COMBINED), (SPLIT, COMBINED)) if matched_prior else ((SPLIT, COMBINED),)
+    if volatility_nuisance:
+        namespaces = (2026122064,)
+        banks = {name: banks[name] for name in (COMBINED, MATCHED)}
+        references = ((MATCHED, COMBINED),)
     metrics, scales_rows, pairs = [], [], []
     for namespace, source in product(namespaces, SOURCES):
         fit = synthetic_fit(namespace=namespace)
@@ -81,39 +92,58 @@ def run(output, *, matched_prior=False, fit_stability=False):
         calibration = draw('CAL', CAL)
         _checked_adapter(lambda paths: _with_banks(score(paths), scales, banks), calibration[:3])
         cal = _with_banks(score(calibration), scales, banks)
-        cutoffs = {name: rank_boundary(values.max(axis=1), ALPHA)[0] for name, values in cal.items()}
+        cutoffs = {name: rank_boundary(values.max(axis=1), ALPHA)[0] for name, values in cal.items()
+                   if not volatility_nuisance or name in banks}
+        calibration_rules = {None: cutoffs}
         cases = [('HOLD', 'CLEAN', 1, draw('HOLD', HOLD))]
+        if volatility_nuisance:
+            nuisance_draw = portable_draw(source, fit - center, basis, variance, namespace=namespace + 1)
+            nuisance_cal = _with_banks(score(global_volatility_break(nuisance_draw('CAL', CAL))), scales, banks)
+            composite = {name: max(boundary, rank_boundary(nuisance_cal[name].max(axis=1), ALPHA)[0])
+                         for name, boundary in cutoffs.items()}
+            calibration_rules = {'CLEAN_CAL': cutoffs, 'COMPOSITE_CAL': composite}
+            cases.append(('HOLD', 'NUISANCE_VOL', 1, global_volatility_break(nuisance_draw('HOLD', HOLD))))
         for kind, support, strength, signs, paths in financial_scenarios(draw('ALT', ALT), basis, variance):
+            if volatility_nuisance and kind != 'TARGET_CORRELATION':
+                continue
             if (kind == 'TARGET_CORRELATION' or (kind == 'TARGET_VOL' and not matched_prior)
                     or (kind == 'MEAN' and support == 'TAIL' and strength == .125)):
-                cases.append(('ALT', kind, len(signs), paths.swapaxes(0, 1).reshape(-1, LENGTH, len(variance))))
+                paths = paths.swapaxes(0, 1).reshape(-1, LENGTH, len(variance))
+                cases.append(('ALT', kind, len(signs), paths))
+                if volatility_nuisance:
+                    cases.append(('ALT', 'TARGET_CORRELATION_PLUS_VOL', len(signs), global_volatility_break(paths)))
         for role, case, signs, paths in cases:
             raw = score(paths)
             levels = _with_banks(raw, scales, banks)
             identity = dict(source=source, namespace=namespace, role=role, case=case, alpha=ALPHA, cal_paths=CAL,
                             bases=len(paths) // signs, signs=signs, onset=ONSET, first_supported_day=CONTEXT + 1,
                             horizon_days=HORIZON)
-            outcomes = {}
-            for name, boundary in cutoffs.items():
-                event = outcomes[name] = _outcomes(levels[name], boundary, signs)
-                wins = {}
-                if name in banks:
-                    first = first_hits(levels[name], boundary)
-                    active = np.flatnonzero(first > 0)
-                    labels = banks[name]
-                    at = np.column_stack([raw[component][active, first[active] - 1] / scales[component]
-                                          for component in labels])
-                    winner = at.argmax(axis=1)
-                    wins = {f'win_{component}': int((winner == i).sum()) for i, component in enumerate(labels)}
-                    wins['win_ties'] = int(((at == at.max(axis=1, keepdims=True)).sum(axis=1) > 1).sum())
-                metrics.append(dict(identity, arm=name, cutoff=boundary, **_summarize(event, role == 'ALT'), **wins))
-            key = 'loss' if role == 'ALT' else 'alarm'
-            for name, reference in references:
-                left, right = outcomes[name], outcomes[reference]
-                pairs.append(dict(identity, arm=name, reference=reference,
-                                  **paired_contrast(left[key].mean(axis=1), right[key].mean(axis=1), binary=role == 'HOLD')))
+            for rule, boundaries in calibration_rules.items():
+                if rule:
+                    identity.update(calibration=rule, nuisance_variance_multiplier=1.5)
+                outcomes = {}
+                for name, boundary in boundaries.items():
+                    event = outcomes[name] = _outcomes(levels[name], boundary, signs)
+                    wins = {}
+                    if name in banks:
+                        first = first_hits(levels[name], boundary)
+                        active = np.flatnonzero(first > 0)
+                        labels = banks[name]
+                        at = np.column_stack([raw[component][active, first[active] - 1] / scales[component]
+                                              for component in labels])
+                        winner = at.argmax(axis=1)
+                        wins = {f'win_{component}': int((winner == i).sum()) for i, component in enumerate(labels)}
+                        wins['win_ties'] = int(((at == at.max(axis=1, keepdims=True)).sum(axis=1) > 1).sum())
+                    metrics.append(dict(identity, arm=name, cutoff=boundary, **_summarize(event, role == 'ALT'), **wins))
+                key = 'loss' if role == 'ALT' else 'alarm'
+                for name, reference in references:
+                    left, right = outcomes[name], outcomes[reference]
+                    pairs.append(dict(identity, arm=name, reference=reference,
+                                      **paired_contrast(left[key].mean(axis=1), right[key].mean(axis=1),
+                                                        binary=role == 'HOLD')))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = 'c0_fit_stability' if fit_stability else 'c0_matched_prior' if matched_prior else 'c0_split_bank'
+    prefix = ('c0_volatility_nuisance' if volatility_nuisance else 'c0_fit_stability' if fit_stability else
+              'c0_matched_prior' if matched_prior else 'c0_split_bank')
     for label, rows in (('metrics', metrics), ('scales', scales_rows), ('pairs', pairs)):
         save_fair_csv(pd.DataFrame(rows), output / f'{prefix}_{label}.csv')
 
@@ -124,5 +154,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--matched-prior', action='store_true')
     mode.add_argument('--fit-stability', action='store_true')
+    mode.add_argument('--volatility-nuisance', action='store_true')
     args = parser.parse_args()
-    run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability)
+    run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability,
+        volatility_nuisance=args.volatility_nuisance)

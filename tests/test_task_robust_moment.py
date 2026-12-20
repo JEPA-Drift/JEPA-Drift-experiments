@@ -1,6 +1,6 @@
 import numpy as np
 
-from experiments.task_robust_moment import moment_log_factors
+from experiments.task_robust_moment import asymmetric_contamination, moment_log_factors
 
 
 def test_catoni_factor_bound_and_prefix():
@@ -23,3 +23,10 @@ def test_nonzero_mean_bound_covers_each_reflected_expert():
     values = np.array([[-1., 1.]]) + tolerance
     logs = moment_log_factors(values, .15, 1 + tolerance**2, tolerance)
     assert (np.exp(logs).mean(axis=1) <= 1.).all()
+
+
+def test_asymmetric_contamination_has_centered_unit_variance():
+    rng = np.random.default_rng(np.random.SeedSequence([20261220, 501, 6]))
+    draws = asymmetric_contamination(rng, (250, 400))
+    np.testing.assert_allclose([draws.mean(), draws.var()], [0., 1.], atol=.04)
+    assert (draws**3).mean() > 2., (draws**3).mean()

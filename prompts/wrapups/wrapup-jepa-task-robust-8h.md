@@ -1,5 +1,5 @@
 `````````````markdown
-2026-12-20 08:43:45 UTC
+2026-12-20 08:53:35 UTC
 
 ## 1. Context and Discussion Objectives
 
@@ -32,6 +32,13 @@ The single 1-second HAPT crop and the two-scale bank reach the same 105 of 108 m
 - `b2_covariance_direction.csv` SHA-256 `2d54eae079611f1f8fac884ba0120b64642360a0b7607d655f6a89216a768a2d`
 - `c0_fit_stability_pairs.csv` SHA-256 `d95c6878fd6c550f81e8bde6cabd3373d340687559e0aa085f09cd4365880f28`
 
+The FIT covariance spectrum control detects 25 of 108 HAPT transitions in Euclidean geometry against 32 for the original shuffled map and 100 for the aligned map, with different HOLD occupancies. Full covariance reaches 76.56% recall versus 17.19% for diagonal preconditioning on rotated Student t3 paths at the fixed threshold. Catoni fixed-boundary risk under finite-variance asymmetric shocks is 0.39%. Composite CAL reduces volatility-only HOLD risk to 4.00% for each tested covariance bank and law, with a large loss in correlation-only recall. The moment comparison also verified byte-for-byte output equivalence for the two original modes.
+
+- `a0_spectrum_hapt_summary.csv` SHA-256 `0bc9da7d7eb0264c915d753779a68bbfda68f54e149007d53d235f5a4717a71c`
+- `b1_contamination.csv` SHA-256 `ac725c9e2bf73a4e8aab53e4ebf159e1832fbae14de6b8202300f861943deee7`
+- `b2_covariance_student.csv` SHA-256 `8cb24d83460ebbd7796f2a64f80ce2d7947f5e1223fbb7dc8c4493aaf76e3cf8`
+- `c0_volatility_nuisance_metrics.csv` SHA-256 `4e4d1b5b45e686fe25a345e439dd38a04575c3b0668ce6e112e28ecd8b174fba`
+
 ### Errors and Dead Ends
 
 Claude C0 hit the 8-minute-45-second runtime limit without a diff. The local scorer and the independent acquisition continued. The initial EEG download returned HTTP 502 after seven verified files. A bounded resume acquired the remainder. MNE setup failed during extraction of a shared-cache package. An isolated PyEDFlib prefix and package cache resolved reader setup.
@@ -63,7 +70,7 @@ The previous L4 environment reports Python 3.12.9, NumPy 2.4.4, SciPy 1.17.1, pa
 
 ## 5. Hypotheses and Conditional Decision Trees
 
-The EEG and causal proximity comparisons are complete. The independent-FIT bank diagnostic uses fixed NORM, CAL and HOLD roles and reports paired differences separately within each FIT. The direction follow-up tests new Student t3 paths with a rotated scale break under the same Gaussian pilot design and stakes. The Claude quota callback remains armed at 09:20 UTC.
+The EEG and causal proximity comparisons are complete. The direction follow-up tested Student t3 with the fixed Gaussian rotation and stakes. The split bank volatility diagnostic used an independent calibration stratum. The next experiment matches the RMS stakes of sign, Student and signed magnitude-rank factors on clean DEV, then compares them under symmetric contamination on fresh roles. The Claude quota callback remains armed at 09:20 UTC.
 
 ## 6. Strategic Recommendations for the Next Instance
 

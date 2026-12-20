@@ -1,6 +1,15 @@
 import numpy as np
 
-from experiments.task_robust_directions import directional_banks, preconditioned_directions
+from experiments.task_robust_directions import _draw, directional_banks, preconditioned_directions
+
+
+def test_student_paths_use_one_positive_scale_per_day():
+    gaussian = next(_draw(3, 0, 0, 1, namespace=528))
+    student = next(_draw(3, 0, 0, 1, namespace=528, student=True))
+    scale = student[:, :1] / gaussian[:, :1]
+    np.testing.assert_array_less(0., scale)
+    np.testing.assert_allclose(student, gaussian * scale)
+    np.testing.assert_array_equal(student, next(_draw(3, 0, 0, 2, namespace=528, student=True)))
 
 
 def test_log_mixture_is_arithmetic_and_paths_are_independent():

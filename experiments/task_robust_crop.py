@@ -108,7 +108,23 @@ def score_segments(segments, window, transforms, *, direct_weights=None):
             for name, chunks in parts.items() for geometry in ("EUCLIDEAN", "SPHERE")}
 
 
-def run(dataset, archive, output, *, rearm_study=False, direct_study=False, analytic_study=False, horizon_study=False):
+def match_covariance_spectrum(source, target):
+    """Rescale source principal axes to the target spectrum while preserving the source mean."""
+    source, target = np.asarray(source, dtype=float), np.asarray(target, dtype=float)
+    if (source.ndim != 2 or source.shape != target.shape or min(source.shape) < 2
+            or not np.isfinite(source).all() or not np.isfinite(target).all()):
+        raise ValueError("spectrum matching needs finite aligned crop matrices")
+    source_eigenvalues, axes = np.linalg.eigh(np.cov(source, rowvar=False))
+    eigenvalues = np.linalg.eigvalsh(np.cov(target, rowvar=False))
+    if min(source_eigenvalues[0], eigenvalues[0]) <= 0:
+        raise ValueError("spectrum matching requires full-rank FIT covariance matrices")
+    mapping = (axes * np.sqrt(eigenvalues / source_eigenvalues)) @ axes.T
+    location = source.mean(axis=0)
+    return mapping, location - location @ mapping
+
+
+def run(dataset, archive, output, *, rearm_study=False, direct_study=False, analytic_study=False,
+        horizon_study=False, spectrum_study=False):
     """Evaluate fixed-role crop comparisons with matched support and CAL-only thresholds."""
     load = LOADERS[dataset]
     if dataset == "EEGMMIDB":
@@ -125,7 +141,9 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
         raise ValueError("the analytic study uses the original HAPT or HAI clock")
     if horizon_study and (rearm_study or direct_study or analytic_study or dataset not in ("MHEALTH", "PAMAP2")):
         raise ValueError("the horizon study uses frozen MHEALTH or PAMAP2 scores")
-    alphas = (.05,) if rearm_study or horizon_study else ALPHAS
+    if spectrum_study and (dataset != "HAPT" or any((rearm_study, direct_study, analytic_study, horizon_study))):
+        raise ValueError("the covariance spectrum study uses the original HAPT clock")
+    alphas = (.05,) if rearm_study or horizon_study or spectrum_study else ALPHAS
     evaluation_horizons = horizons if horizon_study else (horizon,)
     alarm_policies = [DOWNCROSS_REARMED]
     if rearm_study:
@@ -161,8 +179,16 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
         transforms = {"DEFAULT": (center, scale, {}, {name: (matrix, -crop_center @ matrix) for name, matrix in maps.items()})}
     else:
         transforms = {key: fit_maps(inputs, window, rearm_study=rearm_study or horizon_study,
-                                    primary_only=dataset == "EEGMMIDB")
+                                    primary_only=spectrum_study or dataset == "EEGMMIDB")
                       for key, inputs in fit.items()}
+    if spectrum_study:
+        location, scale, _, maps = transforms["DEFAULT"]
+        crops = np.concatenate([lag_windows((x - location) / scale, window) for x in fit["DEFAULT"]])
+        flat = crops.reshape(len(crops), window * len(location))
+        shuffled, shuffled_bias = maps["SHUFFLED_LINEAR"]
+        aligned, aligned_bias = maps["CONTRAST_LINEAR"]
+        mapping, offset = match_covariance_spectrum(flat @ shuffled + shuffled_bias, flat @ aligned + aligned_bias)
+        maps["SHUFFLED_MATCHED_SPECTRUM"] = (shuffled @ mapping, shuffled_bias @ mapping + offset)
     if dataset == "PAMAP2":
         retained = {"NEAR_FAR_EIGEN", "CONTRAST_LINEAR", "SHUFFLED_LINEAR"}
         transforms = {key: (center, scale, {"RAW_HEAD_MEAN": means["RAW_HEAD_MEAN"]},
@@ -255,7 +281,7 @@ def run(dataset, archive, output, *, rearm_study=False, direct_study=False, anal
                               **{key: sum(c[key] for c in counts) for key in counts[0]},
                               **summarize(list(measures))))
     output.mkdir(parents=True, exist_ok=True)
-    prefix = ("a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
+    prefix = ("a0_spectrum" if spectrum_study else "a2_horizon" if horizon_study else "a1_analytic" if analytic_study else
               "d_direct" if direct_study else "d_rearm" if rearm_study else "a0")
     if direct_study:
         save_fair_csv(pd.DataFrame(dict(coordinate=np.arange(1, DIMENSION + 1), coefficient=direct_weights,
@@ -275,6 +301,7 @@ if __name__ == "__main__":
     study.add_argument("--direct-study", action="store_true")
     study.add_argument("--analytic-study", action="store_true")
     study.add_argument("--horizon-study", action="store_true")
+    study.add_argument("--spectrum-study", action="store_true")
     args = parser.parse_args()
     run(args.dataset, args.archive, args.output, rearm_study=args.rearm_study, direct_study=args.direct_study,
-        analytic_study=args.analytic_study, horizon_study=args.horizon_study)
+        analytic_study=args.analytic_study, horizon_study=args.horizon_study, spectrum_study=args.spectrum_study)
