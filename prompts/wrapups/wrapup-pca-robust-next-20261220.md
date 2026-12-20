@@ -48,6 +48,12 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | f2_location/f2_location_public_f2_fit_bootstrap.csv | `fb10adf7bceb1c4ddcab734b707593429259c54154fd5f4556bbacd87106f581` |
 | f2_location/f2_thresholds_public_f1_like_garch_t.csv | `b3f2f78450236b55d031b8d4a94fd8099650ca764ce647df355a02fc9bbaa6f4` |
 | f2_location/f2_thresholds_public_f2_fit_bootstrap.csv | `4dc0546a646806dba74d4f5605206deeaa8eb8e591088c553684c81ac2073511` |
+| e2_covariance/eegmmidb_e2_covariance.csv | `3598f8c80ebeb56478b19f4f92e26e573af26f559886fe40451136a869a9b830` |
+| e2_covariance/eegmmidb_e2_design.csv | `28966805301f331aa74dbaaf055ff76d82bf886547233715d0533ae52bda4055` |
+| e2_covariance/eegmmidb_e2_events.csv | `dbe57e49818a32d410a778f9a9db27e48d9035df3b6cde13f3d9f579a19ff9f9` |
+| e2_covariance/eegmmidb_e2_fit.csv | `17a5fda76ac6eb31bc36557b9fadcff098a499ef03e6037fce0418e45664973b` |
+| e2_covariance/eegmmidb_e2_quiet_risk.csv | `cd3fcad363944bb5a2c1422b698c43f5b3415dada22c64d6715704a1b5acbc20` |
+| e2_covariance/eegmmidb_e2_support.csv | `1bc2b0a36ac14333a24199264f4d6517dfece9067ade4dadff3e9c1f208e9437` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -57,7 +63,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. D2, the D0 extension, E0 and E1 exited 0 with audited aggregates. F1 exited 0 and its 5,040 risk and endpoint rows per source passed cohort, rank and attribution accounting. F2 exited 0 and its empirical CAL and HOLD tables passed audit. Nineteen targeted EEG tests passed before admitting the E2 covariance scorer. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. D2, the D0 extension, E0 and E1 exited 0 with audited aggregates. F1 exited 0 and its 5,040 risk and endpoint rows per source passed cohort, rank and attribution accounting. F2 exited 0 and its empirical CAL and HOLD tables passed audit. E2 exited 0 with audited covariance conditioning, common support and event counts. The E3 FIT-supervised diagnostic implementation is active. The initial incomplete checkpoint remains part of branch history.
 
 ## Vigilance Points
 

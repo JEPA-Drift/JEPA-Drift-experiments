@@ -319,3 +319,7 @@ The [producer](../experiments/pca_ia_angular_financial.py) exports the [F1 table
 ## PCA robust next L4 location transfer (F2)
 
 The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [location and threshold tables](../results/pca_robust_next_8h/f2_location/). Select `mode=COMPOSITE_CAL,alpha=0.05,role=ALT,j_proxy=0.05` and the cited support and nuisance to read the paired `loss_diff_vs_huber`. For attained risk select `role=HOLD` and the named stratum. The contract binds the L4 source commit and shared scoring clock.
+
+## PCA robust next EEG covariance pilot (E2)
+
+The [producer](../experiments/pca_ia_eegmmidb_e2.py) exports [E2 tables](../results/pca_robust_next_8h/e2_covariance/). The report's event comparison selects `scope=ALL,horizon_s=2` and the named role, family and mask in `eegmmidb_e2_events.csv`. The conditioning range comes from `eegmmidb_e2_covariance.csv`. The first feature and supported times come from `eegmmidb_e2_support.csv`.

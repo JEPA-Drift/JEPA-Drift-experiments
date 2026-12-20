@@ -10,7 +10,8 @@ Status: PARTIAL / EXPLORATORY
 - E1 independent EEG cohort: all 60 R03 runs verified and scored on three frozen recipes. CAL S025–S044, HOLD S045–S064 and EVAL S065–S084. E1 output accounting and strict subject-level calibration were audited.
 - F1 angular finance: public pilot exited 0 and thresholds, first alarms and attribution passed audit. Angular shape passed the scale control and produced mostly late alarms under tail correlation.
 - F2 L4 location transfer: exited 0 with audited empirical CAL and held-out risks. Benefits depended on location support and source.
-- E2 EEG covariance: Claude patch accepted after focused checks. Historical-cohort scorer admitted.
+- E2 EEG covariance: exited 0 with audited conditioning, common support and event accounting. Shape recall remained low and the central-energy control gave more matches at the same observed unmatched burden.
+- E3 EEG FIT-supervised diagnostic: Claude read-only implementation active. This is separate from the unsupervised comparisons.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.

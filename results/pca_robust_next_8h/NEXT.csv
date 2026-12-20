@@ -8,4 +8,5 @@ eegmmidb_spectral_extension,exploratory_complete,historical cue tradeoff under m
 eegmmidb_independent_r03,exploratory_complete,weak recall at lower unmatched alarm burden
 financial_angular_channels,exploratory_complete,scale-robust shape response was mostly late
 financial_l4_location_transfer,exploratory_complete,source- and support-dependent risk-loss tradeoff
-eegmmidb_covariance,scoring_running,terminal output and covariance exposure audit
+eegmmidb_covariance,exploratory_complete,shape lagged central energy at matched observed burden
+eegmmidb_fit_supervised_diagnostic,implementation_running,read-only implementation and offline evaluation on the historical cohort
