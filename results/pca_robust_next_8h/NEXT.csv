@@ -13,4 +13,5 @@ eegmmidb_fit_supervised_diagnostic,exploratory_complete,weak signal score and st
 eegmmidb_l4_contrast,exploratory_complete,intermediate operating point between spherical and raw lag PCA
 financial_dimension_support,exploratory_complete,privileged support gains and source-dependent angular HOLD risk
 financial_l4_student_transfer,exploratory_complete,shorter tail delay versus sign and higher attained risk
-financial_fixed_offset_calibration,scoring_running,measure the cost of including both fixed offset scenarios in CAL
+financial_fixed_offset_calibration,exploratory_complete,offset risk fell and clean weak-tail sensitivity nearly vanished
+hapt_distribution_change,scoring_running,matched random-feature kernel mean and energy scores

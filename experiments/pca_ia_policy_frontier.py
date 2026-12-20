@@ -17,6 +17,34 @@ STATISTICS = ("MIXTURE", "TWO_WINDOW_MEAN")
 ALPHAS = (0.025, 0.05, 0.10)
 DIMENSION = 4
 REPLICATES = 16
+KERNEL_SEED, RFF_PER_SCALE, FIT_PAIRS = 2026122007, 64, 2048
+BANDWIDTH_FACTORS = (.5, 2.)
+
+
+def fit_kernel_map(fit):
+    """Freeze a two-band Gaussian kernel approximation on standardized FIT rows."""
+    rng = np.random.default_rng(np.random.SeedSequence(KERNEL_SEED))
+    pairs = rng.integers(len(fit), size=(2, FIT_PAIRS))
+    distance = np.linalg.norm(fit[pairs[0]] - fit[pairs[1]], axis=1)
+    positive = distance[distance > 0]
+    if not len(positive) or not np.isfinite(distance).all():
+        raise ValueError("the FIT kernel needs finite, nonidentical rows")
+    bandwidth = float(np.median(positive))
+    scales = bandwidth * np.repeat(BANDWIDTH_FACTORS, RFF_PER_SCALE)
+    weights = rng.normal(size=(fit.shape[1], len(scales))) / scales
+    phase = rng.uniform(0, 2 * np.pi, size=len(scales))
+    return bandwidth, weights, phase
+
+
+def kernel_streams(segments, weights, phase, window, period):
+    """Compare raw adjacent-window means, energy and squared kernel mean distance."""
+    dims = np.arange(weights.shape[0])
+    mapped = [(t, np.sqrt(2 / len(phase)) * np.cos(x @ weights + phase)) for t, x in segments]
+    return {
+        "RAW_MEAN": score_stream(segments, dims, "TWO_WINDOW_MEAN", window, period),
+        "RAW_ENERGY": score_stream(segments, dims, "TWO_WINDOW_ENERGY", window, period),
+        "RFF_MMD": score_stream(mapped, np.arange(len(phase)), "TWO_WINDOW_MEAN", window, period),
+    }
 
 
 def timing_alarms(stream, alarms, rng):
@@ -60,18 +88,34 @@ def _quiet_counts(stream, alarms, cutoff, blocks, rows, period):
                 occupied_s=float((occupied[stops] - occupied[starts])[fully_scored].sum() * period))
 
 
-def evaluate(dataset, archive, out):
-    """Compare two fixed causal scores and CAL-frozen policies on the existing public splits."""
+def evaluate(dataset, archive, out, *, hapt_kernel=False):
+    """Compare fixed causal scores and CAL-frozen policies on the existing public splits."""
     load = LOADERS[dataset]
     hz, window, rows, horizons = CLOCKS[dataset]
     period = 1 / hz
     policies = (DOWNCROSS_REARMED, AlarmPolicy("WINDOW_COOLDOWN", True, window * period))
     fit = np.concatenate([x for r in load(archive, "FIT") for _, x in feature_segments(r, hz)])
     center, scale, basis = fit_pca(fit)
+    alphas, statistics = ALPHAS, STATISTICS
+    if hapt_kernel:
+        bandwidth, weights, phase = fit_kernel_map((fit - center) / scale)
+        contract = dict(seed=KERNEL_SEED, fit_rows=len(fit), input_channels=len(center),
+                        fit_pairs=FIT_PAIRS, rff_per_scale=RFF_PER_SCALE, bandwidth=bandwidth,
+                        bandwidth_low=BANDWIDTH_FACTORS[0] * bandwidth,
+                        bandwidth_high=BANDWIDTH_FACTORS[1] * bandwidth,
+                        bin_hz=hz, window_rows=window, quiet_block_rows=rows)
+        alphas, statistics = (.05,), ("RAW_MEAN", "RAW_ENERGY", "RFF_MMD")
+        policies = (DOWNCROSS_REARMED,)
     del fit
 
     def prepare(record):
-        segments = [(t, ((x - center) / scale) @ basis[:, :DIMENSION]) for t, x in feature_segments(record, hz)]
+        segments = [(t, (x - center) / scale) for t, x in feature_segments(record, hz)]
+        if hapt_kernel:
+            streams = kernel_streams(segments, weights, phase, window, period)
+        else:
+            projected = [(t, x @ basis[:, :DIMENSION]) for t, x in segments]
+            streams = {stat: score_stream(projected, np.arange(DIMENSION), stat, window, period,
+                                          memory_rows=rows if stat == "MIXTURE" else None) for stat in statistics}
         quiet = _quiet(record, dataset)
         strata = {"QUIET": _quiet_blocks(segments, quiet, rows)}
         if dataset == "HAPT":
@@ -80,8 +124,6 @@ def evaluate(dataset, archive, out):
                 mask = codes == activity
                 a, b = record.timestamps[left[mask]] + 1, record.timestamps[right[mask] - 1] - 1
                 strata[f"ACTIVITY_{activity}"] = _quiet_blocks(segments, np.column_stack((a, b))[a <= b], rows)
-        streams = {stat: score_stream(segments, np.arange(DIMENSION), stat, window, period,
-                                      memory_rows=rows if stat == "MIXTURE" else None) for stat in STATISTICS}
         targets = {"ORIGINAL_TARGET": _onsets(record, dataset)}
         if dataset == "HAPT":
             target = (codes > 0) & (codes <= 6) & (left > 0)
@@ -91,14 +133,14 @@ def evaluate(dataset, archive, out):
 
     cal = [prepare(r) for r in load(archive, "CAL")]
     cuts, n_cal = {}, {}
-    for stat in STATISTICS:
+    for stat in statistics:
         maxima = []
         for _, _, _, strata, streams, _ in cal:
             stream = streams[stat]
             mx, support = exposure_maxima(stream.times, stream.score, strata["QUIET"])
             maxima.extend(mx[support == rows])
         n_cal[stat] = len(maxima)
-        for alpha in ALPHAS:
+        for alpha in alphas:
             cuts[stat, alpha] = strict_cutoff(maxima, alpha)
 
     event_cells, quiet_rows = {}, []
@@ -106,7 +148,7 @@ def evaluate(dataset, archive, out):
         prepared = cal if role == "CAL" else (prepare(r) for r in load(archive, role))
         for i, (subject, elapsed, quiet, strata, streams, targets) in enumerate(prepared):
             for s, (stat, stream) in enumerate(streams.items()):
-                for a, alpha in enumerate(ALPHAS):
+                for a, alpha in enumerate(alphas):
                     cutoff, rank = cuts[stat, alpha]
                     for p, policy in enumerate(policies):
                         design = (role, stat, alpha, policy.name, policy.cooldown_s, cutoff, rank, n_cal[stat])
@@ -118,7 +160,7 @@ def evaluate(dataset, archive, out):
                             for h, horizon in enumerate(horizons):
                                 counts = evaluate_recording(stream, alarms, onsets, horizon, period, elapsed, quiet)
                                 seed = np.random.SeedSequence(20261220, spawn_key=(
-                                    2, DATASETS.index(dataset), role_id, i, s, a, p, j, h))
+                                    3 if hapt_kernel else 2, DATASETS.index(dataset), role_id, i, s, a, p, j, h))
                                 u, c = _timing_hits(stream, alarms, onsets, horizon, np.random.default_rng(seed))
                                 counts.update(uniform_reference_covered_hits=u, circular_reference_covered_hits=c)
                                 for group in ("ALL", subject):
@@ -132,8 +174,11 @@ def evaluate(dataset, archive, out):
     risk = pd.concat((pooled, groups), ignore_index=True).assign(dataset=dataset)
     risk["quiet_occupancy"] = risk.occupied_s / risk.scored_s
     risk["quiet_emission_fraction"] = risk.alarmed_blocks / risk.blocks
-    save_fair_csv(risk, out / f"d2_{dataset.lower()}_quiet.csv")
-    save_fair_csv(pd.DataFrame(event_rows), out / f"d2_{dataset.lower()}_events.csv")
+    prefix = "p1_hapt_kernel" if hapt_kernel else f"d2_{dataset.lower()}"
+    save_fair_csv(risk, out / f"{prefix}_quiet.csv")
+    save_fair_csv(pd.DataFrame(event_rows), out / f"{prefix}_events.csv")
+    if hapt_kernel:
+        save_fair_csv(pd.DataFrame([contract]), out / f"{prefix}_contract.csv")
 
 
 _DESIGN = ("role", "statistic", "alpha", "policy", "cooldown_s", "cutoff", "rank", "cal_blocks")
@@ -145,15 +190,18 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--hai", type=Path)
+    parser.add_argument("--hapt-kernel", action="store_true")
     args = parser.parse_args()
     if (args.dataset == "BOTH") != (args.hai is not None):
         parser.error("BOTH requires --hai alongside the HAPT archive")
+    if args.hapt_kernel and args.dataset != "HAPT":
+        parser.error("--hapt-kernel requires HAPT")
     args.out.mkdir(parents=True, exist_ok=True)
     if args.dataset == "BOTH":
         evaluate("HAPT", args.archive, args.out)
         evaluate("HAI", args.hai, args.out)
     else:
-        evaluate(args.dataset, args.archive, args.out)
+        evaluate(args.dataset, args.archive, args.out, hapt_kernel=args.hapt_kernel)
 
 
 if __name__ == "__main__":

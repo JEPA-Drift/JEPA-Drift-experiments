@@ -100,4 +100,10 @@ On clean TAIL at Gaussian intensity proxy `J=0.05`, Student-7 gave 103.09 capped
 
 ## F5 fixed centering-offset calibration
 
-F5 adds empirical CAL strata at plus and minus 0.12 FIT standard deviations on the last PCA axis. The offset is present from the first session. Both cutoff policies use the same fixed scores and new paths. ALT also includes the weak TAIL shifts on each offset background, with the shift beginning on day 126. The comparison measures the detection cost of treating those two offsets as declared null scenarios. Aggregate results are pending.
+F5 adds empirical CAL strata at plus and minus 0.12 FIT standard deviations on the last PCA axis. The offset is present from the first session. Both cutoff policies use the same fixed scores and new paths. ALT also includes the weak TAIL shifts on each offset background, with the shift beginning on day 126.
+
+The worst Student-7 HOLD count over the two offsets fell from 163/512 to 14/512 on GARCH-t and from 229/512 to 15/512 on the bootstrap. On clean weak TAIL shifts, Student recall fell from 67/128 and 94/128 to 1/128 on both sources. Capped loss rose from 101.98 to 124.99 days on GARCH-t and from 91.98 to 124.93 days on the bootstrap. Under offset calibration, Huber matched 25/128 and 32/128 clean weak TAIL shifts, with worst offset HOLD counts of 24/512 and 16/512. The tested tolerance reduces sensitivity considerably. [F5 aggregates](f5_offset/).
+
+## P1 HAPT distribution-change pilot
+
+The comparison uses the existing HAPT splits and 5 Hz feature clock. Raw mean, raw energy and squared random-feature kernel mean distance share the same two adjacent 2 s windows and downcrossing rearm policy. The kernel uses two fixed multiples of a FIT-only median distance and 64 random features per bandwidth. The three cutoffs use the same CAL quiet blocks at nominal 5%. The primary 5 s reading keeps postural transitions and sustained-activity starts separate. Aggregates are pending.

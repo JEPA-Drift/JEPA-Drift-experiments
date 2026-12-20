@@ -339,3 +339,7 @@ The [producer](../experiments/pca_ia_financial_dimension.py) exports [F3 aggrega
 ## PCA robust next L4 Student factor transfer (F4)
 
 The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F4 aggregates](../results/pca_robust_next_8h/f4_student/) with `--student-transfer`. Select `role=ALT,support=TAIL,j_proxy=0.05` and the cited nuisance to read `capped_loss_days` and `loss_diff_vs_sign`. Worst attained HOLD risk ranges over the three rows per arm with `role=HOLD,calibrated=True`. The positive offset stress has `nuisance=CENTER_OFFSET`.
+
+## PCA robust next fixed centering-offset calibration (F5)
+
+The same [producer](../experiments/pca_ia_l4_location_transfer.py) exports [F5 aggregates](../results/pca_robust_next_8h/f5_offset/) with `--offset-calibration`. Compare `COMPOSITE_CAL` and `OFFSET_COMPOSITE_CAL` on identical paths. The offset HOLD count is the larger of the two `CENTER_OFFSET_PLUS` and `CENTER_OFFSET_MINUS` alarm counts. Clean weak-tail sensitivity is `role=ALT,nuisance=CLEAN,support=TAIL,j_proxy=0.05`, with 128 signed paths per source.

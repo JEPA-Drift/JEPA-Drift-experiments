@@ -15,7 +15,8 @@ Status: PARTIAL / EXPLORATORY
 - P0 L4 temporal contrast: local implementation and scorer completed. Historical EEG recall and unmatched alarm burden both fell relative to raw lag PCA. The Claude quota refusal is preserved in its receipt.
 - F3 financial dimension pilot: exited 0 with audited strict ranks and HOLD/ALT denominators in three pre-2020 cells. Matched masks retained sensitivity to their injected support. The shape channel retained scale-up invariance and showed source-dependent held-out risk.
 - F4 Student factor transfer: exited 0 with audited shared path counts and strict cutoffs. Student improved weak-tail delay versus sign at higher attained HOLD risk. The centering-offset stress exposed a larger risk.
-- F5 fixed centering-offset calibration: admitted with two symmetric offset strata and shared forward comparisons on fresh public-source draws.
+- F5 fixed centering-offset calibration: exited 0 with audited shared-cohort cutoffs. The offset-aware Student cutoff reduced offset risk and left one clean weak-tail detection per source.
+- P1 HAPT distribution-change pilot: admitted on the existing splits with three matched scores and a single CAL level.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.

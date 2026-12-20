@@ -23,3 +23,5 @@ The dimensional finance runner is `python -m experiments.pca_ia_financial_dimens
 The Student transfer runs with `python -m experiments.pca_ia_l4_location_transfer OUT --student-transfer`. The port matches the AST of the factor and its three helpers from `experiments/jepa_cond/robust_evidence.py` at L4 commit `cdaa6608fe52f03bcc53f4c59713e81a7341bf12`. The transfer uses the existing fixed FIT projections and signed start-day mixture with a fresh seed namespace. The original location CLI keeps its original namespace and outputs.
 
 The fixed-offset pilot uses `python -m experiments.pca_ia_l4_location_transfer OUT --offset-calibration`. Its two cutoff modes score identical paths. Only `OFFSET_COMPOSITE_CAL` includes the prespecified positive and negative last-axis offsets in the maximum over CAL cutoffs.
+
+The HAPT kernel pilot uses `python -m experiments.pca_ia_policy_frontier HAPT HAPT_ZIP OUT --hapt-kernel`. `fit_kernel_map` accepts standardized FIT rows and freezes both Gaussian feature banks. `kernel_streams` takes the same timestamped six-channel features for all three causal scores. The original CLI keeps its original scores and cutoffs.
