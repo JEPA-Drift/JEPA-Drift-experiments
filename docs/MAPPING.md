@@ -355,3 +355,9 @@ The same [producer](../experiments/pca_ia_policy_frontier.py) exports [P2 aggreg
 ## PCA robust next L4 past-direction transfer (F6)
 
 The [producer](../experiments/pca_ia_l4_direction_transfer.py) exports [F6 aggregates](../results/pca_robust_next_8h/f6_direction/). Select `role=ALT,scenario=SCALE_SWITCH` to read `capped_loss_days` and `loss_diff_vs_raw_direction`. Worst attained HOLD risk is the maximum `alarm_rate` over the two scenarios for the named arm and source.
+
+## PCA counter-audit F15-R D1 exposure
+
+The [inventory script](../tools/ops/pca_audit_d1_inventory.py) supplies the aggregate rows in
+[EXPOSURE.csv](../results/pca_audit_next_20261220T215208Z/EXPOSURE.csv). Read
+`complete_observations`, `disjoint_epoch_375` and `candidate_epoch_375` by role.

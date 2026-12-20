@@ -1,0 +1,35 @@
+{
+  "campaign": "ia-audit-20261220T215208Z",
+  "base": "a3488c3d9e7f1488a5cd1f187d461f3b963b0106",
+  "status": "EXPLORATORY_INVENTORY_ONLY",
+  "clock": {
+    "admitted_at_utc": "2026-12-20T21:52:10Z",
+    "cutoff_utc": "2026-12-21T03:22:10Z",
+    "deadline_utc": "2026-12-21T03:52:10Z"
+  },
+  "inventory": {
+    "source": "D1 ETF-4 public",
+    "date_ceiling": "2019-12-31",
+    "role_date_boundaries": ["2008-01-01", "2013-01-01", "2016-01-01", "2018-01-01", "2020-01-01"],
+    "embargo_sessions_after_role_boundary": 65,
+    "epoch_days": 375,
+    "native_null": "UNIDENTIFIED",
+    "diagnostic_windows_scored": 0
+  },
+  "prespecified_f15r_pilot": {
+    "execution": "NOT_RUN",
+    "objective": "innovation correlation changes under distinct marginal GARCH states",
+    "state_only_days": [1, 64],
+    "first_accumulation_and_score_day": 65,
+    "onset_day": 126,
+    "useful_delay_days": 125,
+    "loss_days_for_prealarm_late_or_missing": 125,
+    "nominal_rank_alpha": 0.05,
+    "strict_crossing": true,
+    "calibration_strata": ["CLEAN", "SCALE_AXIS_X2", "OFFSET_PLUS_0_12", "OFFSET_MINUS_0_12"],
+    "main_contrast": ["ANGULAR_EWMA", "ANGULAR_FIT"],
+    "rho0": 0.4,
+    "conditional_gaussian_kl_target": 0.0471553397356,
+    "main_nuisance": "SCALE_AXIS_X2"
+  }
+}

@@ -1,0 +1,6 @@
+task,status,reason
+inventory,DONE,Bounded D1 exposure exported
+IA-1,BLOCKED,Current Claude capacity and L4-1 coordination unverified
+IA-2,BLOCKED,Reviewed IA-1 diff required
+F15-R DEV and pilot,BLOCKED,Reviewed harness and positive control required
+Fresh reevaluation and D1 transport,DEFERRED,Requires a useful prespecified DEV contrast
