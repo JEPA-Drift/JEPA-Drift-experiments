@@ -15,7 +15,30 @@ deadline 18:44:20Z | cutoff 18:14:20Z | base commit 6122af0f | state space logs/
 | ec02d490… | claude-c10b | rc 0, applied, 5 tests pass, pilot 12.4 s |
 | 59fbfa98… | claude-c11a | rc 0, applied, 5 tests pass |
 | fe034b8f… | claude-c11b | rc 0, applied, 4 tests pass, pilot 74 s |
-| c48e0777-d33d-4796-aa9d-d33ca0903ba0 | claude-c10c | running since 14:38:36Z |
+| c48e0777… | claude-c10c | rc 0, applied, 8 tests pass, joint channel and equal-information proxy |
+| b3b4ad7e… | claude-c12 | rc 0, applied, 4 tests pass |
+| 5a446c03… | science-c12run | rc 0, 480 LOCATION rows and 96 ANY_CHANGE rows |
+
+Published: commit `ac55a78b` on `origin/explore/jepa-task-extension-20261220`.
+
+## C12 — one objective, five arms
+
+GARCH-t, composite cutoff, alpha .05, HEAD .05: `RAW_BANK_LOCATION` 0.578, `HALF_RAW_HALF_FULL` 0.578,
+`STUDENT_RANK` 0.500, `STANDALONE_ADAPTIVE` 0.448, `HUBER_SOFT` 0.448. At alpha .125: 0.693, 0.656,
+0.594, 0.583, 0.573. The fixed raw bank equals the half-dense arm and the adaptive direction alone is
+last, so the published C9 headline compared two objectives rather than two estimators. `HUBER_SOFT`
+differs from the transfer arm on every row, so it is a separate arm that loses 0.13 recall — not the
+duplicate Claude predicted.
+
+ANY_CHANGE endpoint kept separate: `FLAT_Q95_JOINT_ORIGINAL` at 0.000 (alpha .05) and 0.016 (alpha .125),
+never labelled a false alarm under shape change.
+
+## Campaign state
+
+All five missions landed and were verified with targeted tests only. C11 stopped on its own criterion
+(no gain), C13 deferred for lack of a qualified torch environment, nothing installed. No timer or worker
+of this campaign remains armed.
+
 
 ## C10b — support blindness measured
 

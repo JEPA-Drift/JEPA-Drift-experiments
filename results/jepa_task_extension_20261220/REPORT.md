@@ -1,36 +1,51 @@
 # REPORT — JEPA task extension, campaign 20261220
 
-Exploratory only. Contrasts are descriptive; no equivalence of risk, ARL or anytime-validity is claimed.
+Exploratory only. Contrasts are descriptive; no equivalence of risk, ARL or anytime-validity is claimed,
+and no KL gain is asserted, which the data-processing inequality forbids.
 
-## Why this campaign exists
+## What this campaign established
 
-C8 measured pair detection with a bank whose support was fixed before any target existed, but the
-published sparse target `pairs[len(pairs)//2]` of the historical C8 bank always lies inside that bank.
-The 24 pairs cover 24 of the 1176 residual pairs at width 50, so C8 supports a claim about the aligned
-support, not about an unknown one. C10 replaces this with banks declared a priori, targets drawn by an
-independent stream, and an explicit aligned / unknown decomposition.
+1. **Support blindness is real and quantified.** With the historical C8 bank at width 20 (9 of 171
+   residual pairs, 5.26 % coverage), a sparse break on a covered pair is detected at 0.612 while the same
+   break on an uncovered pair is detected at 0.034, at the null level of 0.031. The all-pairs bank
+   removes the dependence (0.245 covered, 0.190 uncovered). C8 therefore supports a statement about its
+   own support, never about unknown correlations.
+2. **Diffuse breaks need the quadratic channel and equal-information framing.** At width 20 the L2
+   channel reaches 1.000 on a dense break that spreads rho .3 over every pair, but only 0.115 when the
+   same Gaussian information as one sparse pair is spread over 171 pairs (`rho_k` = 0.0515). The first
+   number is not comparable to a single sparse pair at rho .3; the second is, and it is far harder.
+3. **Robust scatter preconditioning buys nothing here.** Radially winsorised second moments land within
+   0.04 of the classical estimate in every cell, at identical cost (10.55 against 11.04 ms per
+   trajectory). The angular estimate halves diffuse recall (0.245 against 0.542) and matches the
+   classical one only on a direction-dominated break, because it discards magnitude.
+4. **The published C9 contrast measured two objectives.** Scored under one common LOCATION statistic and
+   one common calibration rule, the fixed raw bank matches the half-dense arm exactly (0.578 against
+   0.578 at alpha .05) and the standalone adaptive direction is the worst of five (0.448). The
+   44.8 %-against-2.1 % headline compared a LOCATION arm with an ANY_CHANGE control whose composite
+   cutoff sits at 17.33 in log scale.
 
-## Corrected reading of the previous lot
+## Corrections applied to the prior reading
 
-| claim | published value | source file |
-| --- | --- | --- |
-| C7 calibration size | cal 512, hold 512 per stratum, 192 ALT bases, namespace 530 | `c7_dense_t3_w50.csv` |
-| C8 calibration size | cal 400, hold 600 per stratum, 128 ALT bases | `c8_pair_bank/c8_pair_bank_w50_t3.csv` |
-| C7 dense direction cost | 6.595 ms per path (0.848 diagonal, 80.025 low rank, 11.231 diagonal target) | `c7_dense_t3_w50_direction_seconds.csv` |
-| C8 sparse unknown, rho .3, GARCH-t | sign 1.56 %, angular 2.34 % | `c8_pair_bank/c8_pair_bank_w50_t3.csv` |
-| C8 sparse unknown, rho .3, FIT bootstrap | sign 14.84 %, angular 17.19 % | same |
-| C9 endpoints | LOCATION `TRANSFER_FULL_SHRINKAGE`, ANY_CHANGE `FLAT_Q95_JOINT_ORIGINAL` | `c9_transfer_pilot/` |
+| claim | published | measured | source |
+| --- | --- | --- | --- |
+| C7 calibration size | 512/512/192, namespace 530, 343 days | confirmed | `c0_prior_audit_c7.csv` |
+| C8 calibration size | 400/600/128, 24 pairs | confirmed | `c0_prior_audit_c8.csv` |
+| C7 direction cost | 0.848 / 6.595 / 11.231 / 80.025 ms per path | confirmed | `c0_prior_audit_c7.csv` |
+| C9 endpoints | LOCATION `TRANSFER_FULL_SHRINKAGE` vs ANY_CHANGE `FLAT_Q95_JOINT_ORIGINAL` | confirmed, but incomparable | `c12_prior_location.csv` |
+| dense break comparability | dense recall 1.000 | 0.115 at equal information | `c10c_*_w20.csv` |
 
-Namespace 530 is reused across the C7 arms, so its arms are not independent replications of the
-width-50 t3 experiment. The low-rank arm rebuilds a dense matrix from `eigh` and solves dense: its
-80 ms is a measured cost, not an `O(pr^2)` saving, and its failure is not attributable to rotation
-leaving an unmeasured subspace alone.
+## Method notes that bind future reading
 
-## C10 design (in flight)
+- Composite calibration is only as sharp as the CAL sample: 256 paths give a 2.8 % rank granularity and
+  the observed HOLD risk reached 7.4–8.2 % against a nominal 5 %.
+- Every pilot keeps its own result directory, its own namespace (540, 610, 6150, 6201) and its own
+  declared mixing; seeds go through `SeedSequence` only.
+- Timing is reported per trajectory and in total, never per day.
 
-`experiments/task_extension_pair_scan.py`, NumPy + pandas only: FIT geometry with PC1 excluded and
-monitored separately, banks C8 / FIT4 / ALL fixed before targets, targets on an independent seed
-(1 random, 1 inside C8, 1 outside C8, 4, 8, dense; mixing .3 and .6 declared, not realised),
-prefix rolling windows L in {16, 32, 64} on prefix sums, MAX for sparse and L2 for dense with
-independent NORM scales, one strict CAL rank boundary per cell and a composite over strata.
-Realised marginal ratio and realised correlation are reported next to the declared mixing.
+## Stopped or deferred
+
+- The C11 line stopped on its own criterion: no gain, so no p97 transfer and no mean-robustification
+  mission.
+- C13 is deferred: no qualified torch environment exists on this host and nothing was installed into the
+  shared venv.
+- Nothing from this campaign touches `main`; publication is the exploratory branch only.
