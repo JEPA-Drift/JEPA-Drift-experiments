@@ -1544,3 +1544,9 @@ L'avenant signé accepte la qualification bornée avant intégration et diffère
 ## C-jepa-gaussian-phase-audits — contrôles indépendants avant CAL et ALT (2026-12-09)
 
 Le lanceur opérationnel local a exécuté les contrôles indépendants avant CAL et ALT à partir des états scellés. La mission Claude en lecture seule a servi à la revue finale. Les sources scientifiques, graines, cohortes, seuils et règles de sélection d'époque sont restés ceux du GO. HOLD a donné `NULL_INCONCLUSIVE` et la lecture ALT est descriptive pour l'ajustement unique. [Réception J04](audits/jepa_gaussian_j04_reception.md)
+
+## C-pca-ia-f9-blocked — transfert de correlation non admis, source L4 absente (2026-12-20)
+
+F9 devait transférer les scores signe et angulaire du banc de covariance L4 publié, module `experiments/task_robust_covariance_bank.py` au commit `142a92936c1df4deff34928c82aa478c57d91a66`. Ce module et ce commit ne sont présents sur aucune copie locale : la recherche ne trouve ni `task_robust_covariance_bank.py` ni `robust_signed.py` sous `/home/m53`, et le pin n'est référencé par aucun fichier du dépôt. Les contrats de transfert F1 et F6 citent des pins L4 sans disposer du checkout correspondant.
+
+F9 n'a donc pas été admis. Une mission Claude en lecture seule aurait dû reconstituer les définitions de score faute de source, ce qui produit des nombres non traçables. Aucun banc de paires de substitution n'a été introduit : L4 développe cet algorithme et la fenêtre interdit une nouvelle direction sélectionnée. Le bras de contrôle aligné sur le support et la paire d'écart prédéterminée restent non exécutés. Le brief pré-écrit est conservé dans l'état de campagne pour une fenêtre où le checkout L4 est disponible.

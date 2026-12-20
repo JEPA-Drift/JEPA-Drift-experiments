@@ -20,6 +20,7 @@ Status: PARTIAL / EXPLORATORY
 - P2 HAI distribution-change transfer: exited 0 with audited shared support and strict CAL ranks. The kernel had fewer unmatched EVAL alarms at lower recall and more HOLD quiet-block emissions than raw mean.
 - F6 L4 past-direction transfer: exited 0 with audited shared path counts and strict cutoffs. The standardized direction improved switched loss versus the raw past direction. The fixed bank remained competitive.
 - F7 prefix centering: exited 0 with audited shared cohorts and strict cutoffs. The frozen prefix mean removed the declared last-axis offsets by construction and raised the calibrated cutoff 2.4 to 4.0 times. Clean weak-tail recall fell and HOLD risk did not improve. Disposition HOLD; the protocol stands as a last-axis diagnostic.
+- F8 shrunk prefix centering: exited 0 with audited shared cohorts and the declared weight `288/913`. The calibration kept the cutoff within 0.91 to 1.05 times the fixed one and lifted clean weak-tail recall in all four score and source cells. The offset cells were mixed and attained HOLD risk rose against the fixed policy while staying below the full prefix. No arm selected.
 - Initial PARTIAL checkpoint: `4f1834b7d94f8259d358b4d2d13cbb706d20a103`. The legacy process exit receipts are unavailable.
 - Base: `beac51922d7d1fd5aa4572646e6ef07edb8a1dd5`.
 - Branch: `explore/pca-robust-next-20261220-0346`.

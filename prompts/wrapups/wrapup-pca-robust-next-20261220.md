@@ -112,6 +112,8 @@ The quota wake was received at 09:20:30 UTC. Claude Code Opus 5.5 mission `fb71e
 
 The F7 scorer `1c67cdcf-0692-4d34-8888-cf203b93f474` exited 0 at 09:29:59 UTC and its five aggregate tables were audited. Fixed and frozen 32-session prefix centering were compared on 256 CAL, 512 HOLD and 64 sign-paired ALT bases per public source. Prefix centering removed both 0.12 last-axis offsets by construction and raised the strict composite cutoff 2.4 to 4.0 times. Bootstrap clean weak TAIL recall fell from 36/128 to 13/128 for Huber, worst HOLD rose from 16/512 to 25/512, and capped loss at the offsets rose by 4.83 to 10.88 days. Disposition HOLD.
 
+Claude Code mission `bf5d057e-6ef3-4bcd-8f40-91757976bf39` returned a two-file diff at exit 0 and both applied files match it; thirteen focused tests and pyflakes passed, committed as `93ee964`. The F8 scorer `a4518f1d-ab0c-4f87-a3aa-675fcd3f798b` exited 0 in 152 s. The declared weight `288/913` kept the strict cutoff within 0.91 to 1.05 times fixed against 2.8 to 3.5 for the full prefix, lifted clean weak TAIL recall in all four score and source cells (45/128 against 31/128 worst case) and left the offset cells mixed, with worst HOLD 35/512 against 32/512 and pooled 62/2560 against 45/2560. No arm selected. F9 was blocked: the pinned L4 covariance bank is absent from every local checkout, recorded as `C-pca-ia-f9-blocked`.
+
 Ownership moved from the quota-blocked Codex thread `01a29178-aa0b-7340-b0ba-d574cc8671e1` to Vibe session `d68e5f2f-abea-2dec-047b-c6ddcf4211a8`. The delivery endpoint is a campaign-local tmux bridge on pane `%7`; `campaign.sh` and every terminal receipt are unmodified. Recorded in `state/VIBE-OWNER.json`.
 
 ## Vigilance Points
