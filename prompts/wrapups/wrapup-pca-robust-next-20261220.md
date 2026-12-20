@@ -54,6 +54,10 @@ Five targeted tests passed. Each source exported 756 risk and detection rows and
 | e2_covariance/eegmmidb_e2_fit.csv | `17a5fda76ac6eb31bc36557b9fadcff098a499ef03e6037fce0418e45664973b` |
 | e2_covariance/eegmmidb_e2_quiet_risk.csv | `cd3fcad363944bb5a2c1422b698c43f5b3415dada22c64d6715704a1b5acbc20` |
 | e2_covariance/eegmmidb_e2_support.csv | `1bc2b0a36ac14333a24199264f4d6517dfece9067ade4dadff3e9c1f208e9437` |
+| e3_supervised/eegmmidb_e3_design.csv | `910b16daa94fcb556f917ab16125beee83113c2c7fa18d77cf6375bb28cdece6` |
+| e3_supervised/eegmmidb_e3_events.csv | `bba19dd941e3c26b712808e62aadcaf0e5d2d791ef54a887f6f9913939af18f3` |
+| e3_supervised/eegmmidb_e3_quiet_risk.csv | `f192452343dae84acda21cc560d27b196c4ea7111b8e7d33217789e64d5f1d25` |
+| e3_supervised/eegmmidb_e3_support.csv | `26a22bb59953206000d2ead26e1bfe911dfb97ec027980f1984ae120ef377a50` |
 
 The D1 scientific worker exited 0. The whole fixed EEG cache was processed. Twelve tests covered the EEG and shared continuous contracts. The aggregate audit reconciled subject and pooled counts and checked threshold invariance and exposure.
 
@@ -63,7 +67,7 @@ The orchestration shell logged `id: unrecognized option '--arg'` after all five 
 
 ## Current State
 
-The TUI wake probe delivered its receipt. All 72 declared EEG runs passed cache verification. D2, the D0 extension, E0 and E1 exited 0 with audited aggregates. F1 exited 0 and its 5,040 risk and endpoint rows per source passed cohort, rank and attribution accounting. F2 exited 0 and its empirical CAL and HOLD tables passed audit. E2 exited 0 with audited covariance conditioning, common support and event counts. The E3 FIT-supervised diagnostic implementation is active. The initial incomplete checkpoint remains part of branch history.
+The TUI wake probe delivered its receipt. D0–D2, E0–E2 and F1–F2 have published audit findings. The E3 supervised diagnostic exited 0 and 23 focused EEG tests passed. The audit verified shared score support, pooled and subject counts, and CAL rank accounting. FIT-derived parameter and cue-clock exports remain local. The P0 read-only contrast transfer mission is active.
 
 ## Vigilance Points
 

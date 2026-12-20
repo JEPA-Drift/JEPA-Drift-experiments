@@ -9,4 +9,5 @@ eegmmidb_independent_r03,exploratory_complete,weak recall at lower unmatched ala
 financial_angular_channels,exploratory_complete,scale-robust shape response was mostly late
 financial_l4_location_transfer,exploratory_complete,source- and support-dependent risk-loss tradeoff
 eegmmidb_covariance,exploratory_complete,shape lagged central energy at matched observed burden
-eegmmidb_fit_supervised_diagnostic,implementation_running,read-only implementation and offline evaluation on the historical cohort
+eegmmidb_fit_supervised_diagnostic,exploratory_complete,weak signal score and strong timing-only reference
+eegmmidb_l4_contrast,implementation_running,linear temporal contrast with matched lag-PCA controls

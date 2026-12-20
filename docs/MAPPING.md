@@ -323,3 +323,7 @@ The [producer](../experiments/pca_ia_l4_location_transfer.py) exports [location 
 ## PCA robust next EEG covariance pilot (E2)
 
 The [producer](../experiments/pca_ia_eegmmidb_e2.py) exports [E2 tables](../results/pca_robust_next_8h/e2_covariance/). The report's event comparison selects `scope=ALL,horizon_s=2` and the named role, family and mask in `eegmmidb_e2_events.csv`. The conditioning range comes from `eegmmidb_e2_covariance.csv`. The first feature and supported times come from `eegmmidb_e2_support.csv`.
+
+## PCA robust next separate EEG cue-state diagnostic (E3)
+
+The [producer](../experiments/pca_ia_eegmmidb_e3.py) exports [E3 aggregates](../results/pca_robust_next_8h/e3_supervised/). In the events table select `scope=ALL,horizon_s=2` and the role and arm. `circular_reference_covered_hits` reports the count-matched circular reference. The HOLD logit quiet occupancy reads `quiet_occupancy` from the pooled HOLD `FIT_LDA_LOGIT` row of the quiet-risk table. The design table records FIT class counts and the support table records the common clock.
