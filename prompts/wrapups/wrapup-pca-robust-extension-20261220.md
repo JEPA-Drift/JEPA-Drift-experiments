@@ -84,6 +84,30 @@ coefficient on GARCH-t. The contemporaneous angular product is therefore not off
 design, so the differencing trade is real but not a route to a better detector. Interpretation stays
 empirical; no martingale, no anytime-valid claim.
 
+## Validated results — F10A, added after the F12 block
+
+Namespace `2026122017`, cohorts of F8, the five F8 strata, `alpha = 0.05`, three policies on identical
+paths: `FIXED`, `SHRUNK_F8` (weight `0.315444` read from the F8 module) and `SHRUNK_MEASURED`
+(`b^2/(b^2+V32)`). The `DEV` role does not exist in `portable_draw`, so the variance was measured on the
+`NORM` role under a fresh namespace; the substitution is recorded in the contract
+(`dev_role_substituted = True`) and the same draw is used for both sources.
+
+| source | V32 | V32 / (1/32) | weight measured | centre-error SD F8 / measured | cutoff FIXED / F8 / measured |
+| --- | --- | --- | --- | --- | --- |
+| GARCH-t | 0.032582 | 1.0426 | 0.306503 | 0.05625 / 0.05466 | 6.630 / 6.478 / 6.432 |
+| bootstrap | 0.023117 | 0.7398 | 0.383821 | 0.04493 / 0.05467 | 5.740 / 5.299 / 5.952 |
+
+`shrinkage_verdict = CLOSED`, `shrinkage_winner = NONE` on both sources, under the criterion declared
+before the reading: `BEATS_FIXED_IFF` every source and score has a worst calibrated HOLD risk at most the
+`FIXED` one and a mean paired capped loss strictly below it. The verdict is consistent with the measured
+ratio: a `V32` within `+4%` and `-26%` of `1/32` means the independent unit-variance assumption behind the
+F8 weight was nearly right, so re-weighting the prefix mean cannot move the delay materially. The
+measured weight lowers the centre-error SD by `3%` on GARCH-t and raises it by `22%` on the bootstrap,
+which is the correct behaviour of a larger weight on a source whose 32-day mean is less variable.
+
+F10B is therefore not executed: its premise, that the F8 refusal confounded prefix length with Huber
+initialisation, is moot once the weighting itself is closed.
+
 ## Errors and dead ends
 
 1. `f9-correlation-transfer-claude` returned a diff whose scorer called `pca_scores` on a
