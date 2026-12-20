@@ -21,6 +21,7 @@ LOCATION, MOMENTS, SCALE, CORRELATION = 'HUBER_FULL', 'STATIC_TAIL_MOMENTS', 'TA
 COMBINED, SPLIT = 'BANK_COMBINED_MOMENTS', 'BANK_SPLIT_MOMENTS'
 BANKS = {COMBINED: (LOCATION, MOMENTS), SPLIT: (LOCATION, SCALE, CORRELATION)}
 MATCH_SCALE, MATCH_CORRELATION, MATCHED = 'TAIL_SCALE_PRIOR3', 'TAIL_CORRELATION_PRIOR3', 'BANK_SPLIT_PRIOR3'
+WEAK_NAMESPACE, WEAK_RHO = 2026122077, .30
 
 
 def component_scorer(basis, variance, *, matched_prior=False):
@@ -79,9 +80,27 @@ def tail_axis_break(paths, axis):
     return changed
 
 
-def run_angular(output, *, axis_scale=False):
+def weak_correlation_target(paths, basis, variance, rho=WEAK_RHO):
+    """Mix the first FIT-standardized tail axis into the second one from the first changed day.
+
+    The update is a declared transform, not a realized correlation: dependent or non-unit starting
+    coordinates do not end with correlation rho or unchanged marginal variance.
+    """
+    if not 0 < rho < 1:
+        raise ValueError('the declared mixing coefficient must lie in (0, 1)')
+    changed = np.array(paths, dtype=float)
+    post = changed[:, ONSET - 1:]
+    first = (post @ basis[:, -2]) / np.sqrt(variance[-2])
+    second = (post @ basis[:, -1]) / np.sqrt(variance[-1])
+    mixed = np.sqrt(1 - rho**2) * second + rho * first
+    post += ((mixed - second) * np.sqrt(variance[-1]))[..., None] * basis[:, -1]
+    return changed
+
+
+def run_angular(output, *, axis_scale=False, weak_target=False):
     """Compare standalone correlation scores under a common volatility nuisance."""
-    namespace = 2026122075 if axis_scale else 2026122073
+    axis_scale = axis_scale or weak_target
+    namespace = WEAK_NAMESPACE if weak_target else 2026122075 if axis_scale else 2026122073
     fit = synthetic_fit(namespace=namespace)
     center, basis, variance = fit_geometry(fit)
     arms = ('SIGN_PRODUCT' if axis_scale else 'CLIPPED_PRODUCT', 'ANGULAR_PRODUCT')
@@ -101,6 +120,9 @@ def run_angular(output, *, axis_scale=False):
                                  arms=('FULL',))['FULL'][:, CONTEXT:]
                 for name, values, (mean, var) in zip(arms, streams(paths), fit_scales, strict=True)}
 
+    label = 'TARGET_WEAK_CORRELATION' if weak_target else 'TARGET_CORRELATION'
+    declared = (dict(target_rho=WEAK_RHO, nuisance_namespace=namespace + 1, onset=ONSET, axis_variance_multiplier=4.)
+                if weak_target else {})
     rows = []
     for source in SOURCES:
         draw = portable_draw(source, fit - center, basis, variance, namespace=namespace)
@@ -109,10 +131,12 @@ def run_angular(output, *, axis_scale=False):
         vol_cal = score(disturb(nuisance_draw('CAL', CAL)))
         clean_hold = score(draw('HOLD', HOLD))
         vol_hold = score(disturb(nuisance_draw('HOLD', HOLD)))
-        target = next(paths[0] for case, _, _, _, paths in financial_scenarios(draw('ALT', ALT), basis, variance)
-                      if case == 'TARGET_CORRELATION')
-        alternatives = {'TARGET_CORRELATION': score(target),
-                        'TARGET_CORRELATION_PLUS_VOL': score(disturb(target))}
+        if weak_target:
+            target = weak_correlation_target(draw('ALT', ALT), basis, variance)
+        else:
+            target = next(paths[0] for case, _, _, _, paths in financial_scenarios(draw('ALT', ALT), basis, variance)
+                          if case == 'TARGET_CORRELATION')
+        alternatives = {label: score(target), f'{label}_PLUS_VOL': score(disturb(target))}
         for arm in arms:
             clean_boundary = rank_boundary(clean_cal[arm].max(axis=1), ALPHA)[0]
             composite = max(clean_boundary, rank_boundary(vol_cal[arm].max(axis=1), ALPHA)[0])
@@ -122,12 +146,13 @@ def run_angular(output, *, axis_scale=False):
                 for case, values in alternatives.items():
                     scored = np.pad(values[arm], ((0, 0), (CONTEXT, 0)), constant_values=-np.inf)
                     event = _outcomes(scored, boundary, 1)
-                    rows.append(dict(source=source, namespace=namespace, arm=arm, case=case, calibration=mode,
-                                     cutoff=boundary, alpha=ALPHA, cal_per_case=CAL, hold_per_case=HOLD,
+                    rows.append(dict(source=source, namespace=namespace, **declared, arm=arm, case=case,
+                                     calibration=mode, cutoff=boundary, alpha=ALPHA, cal_per_case=CAL, hold_per_case=HOLD,
                                      alt_bases=ALT, horizon_days=HORIZON, monitored_days=LENGTH - CONTEXT,
                                      clean_risk=clean_risk, volatility_risk=vol_risk, **_summarize(event, True)))
     output.mkdir(parents=True, exist_ok=True)
-    name = 'c0_axis_scale_correlation.csv' if axis_scale else 'c0_angular_correlation.csv'
+    name = ('c0_weak_correlation.csv' if weak_target else
+            'c0_axis_scale_correlation.csv' if axis_scale else 'c0_angular_correlation.csv')
     save_fair_csv(pd.DataFrame(rows), output / name)
 
 
@@ -226,9 +251,10 @@ if __name__ == '__main__':
     mode.add_argument('--volatility-nuisance', action='store_true')
     mode.add_argument('--angular-correlation', action='store_true')
     mode.add_argument('--axis-scale-correlation', action='store_true')
+    mode.add_argument('--weak-correlation-target', action='store_true')
     args = parser.parse_args()
-    if args.angular_correlation or args.axis_scale_correlation:
-        run_angular(args.output, axis_scale=args.axis_scale_correlation)
+    if args.angular_correlation or args.axis_scale_correlation or args.weak_correlation_target:
+        run_angular(args.output, axis_scale=args.axis_scale_correlation, weak_target=args.weak_correlation_target)
     else:
         run(args.output, matched_prior=args.matched_prior, fit_stability=args.fit_stability,
             volatility_nuisance=args.volatility_nuisance)

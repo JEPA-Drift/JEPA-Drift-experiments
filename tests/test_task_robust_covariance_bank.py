@@ -1,9 +1,9 @@
 import numpy as np
 
-from experiments.pca_ia_financial_risk import financial_scorer
+from experiments.pca_ia_financial_risk import financial_scenarios, financial_scorer
 from experiments.task_robust_covariance_bank import (
-    CORRELATION, LOCATION, MATCH_CORRELATION, MATCH_SCALE, MOMENTS, ONSET, SCALE,
-    angular_cross_product, component_scorer, global_volatility_break, tail_axis_break,
+    CORRELATION, LOCATION, MATCH_CORRELATION, MATCH_SCALE, MOMENTS, ONSET, SCALE, WEAK_NAMESPACE, WEAK_RHO,
+    angular_cross_product, component_scorer, global_volatility_break, tail_axis_break, weak_correlation_target,
 )
 
 
@@ -53,3 +53,31 @@ def test_tail_axis_break_preserves_signs_and_the_other_axes():
     np.testing.assert_allclose(changed[:, ONSET - 1:] @ axis, 2 * (raw[:, ONSET - 1:] @ axis))
     np.testing.assert_allclose(changed @ orthogonal, raw @ orthogonal)
     np.testing.assert_array_equal(np.sign(changed @ axis), np.sign(raw @ axis))
+
+
+
+def test_weak_correlation_target_mixes_only_the_second_tail_axis_from_onset():
+    raw = np.tile([5., -7., 2., 3.], (2, ONSET + 3, 1))
+    original = raw.copy()
+    changed = weak_correlation_target(raw, np.eye(4), np.array([9., 4., 4., 9.]))
+    np.testing.assert_array_equal(raw, original)
+    np.testing.assert_array_equal(changed[:, :ONSET - 1], raw[:, :ONSET - 1])
+    np.testing.assert_array_equal(changed[..., :3], raw[..., :3])
+    np.testing.assert_allclose(changed[:, ONSET - 1:, 3], 3 * (np.sqrt(1 - .3**2) + .3))
+    assert (WEAK_NAMESPACE, WEAK_RHO) == (2026122077, .30)
+
+
+def test_weak_correlation_target_uses_fit_standardized_formula_in_rotated_raw_space():
+    rng = np.random.default_rng(np.random.SeedSequence(6277))
+    basis = np.linalg.qr(rng.standard_normal((5, 5)))[0]
+    variance = np.array([4., 2., 1., .5, .25])
+    raw = rng.standard_t(5, size=(3, ONSET + 20, 5))
+    changed = weak_correlation_target(raw, basis, variance)
+    before, after = (raw @ basis) / np.sqrt(variance), (changed @ basis) / np.sqrt(variance)
+    np.testing.assert_array_equal(changed[:, :ONSET - 1], raw[:, :ONSET - 1])
+    np.testing.assert_allclose(after[..., :-1], before[..., :-1], rtol=0, atol=1e-12)
+    expected = np.sqrt(1 - WEAK_RHO**2) * before[:, ONSET - 1:, -1] + WEAK_RHO * before[:, ONSET - 1:, -2]
+    np.testing.assert_allclose(after[:, ONSET - 1:, -1], expected, rtol=0, atol=1e-12)
+    strong = next(paths[0] for case, _, _, _, paths in financial_scenarios(raw, basis, variance)
+                  if case == 'TARGET_CORRELATION')
+    np.testing.assert_allclose(weak_correlation_target(raw, basis, variance, rho=.6), strong, rtol=0, atol=1e-12)
