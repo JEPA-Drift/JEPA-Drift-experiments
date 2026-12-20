@@ -1,0 +1,6 @@
+experiment,status,namespace,artifacts,decision
+f11b_temporal_contrast,DONE,2026122015,results/pca_robust_extension_20261220/f11/f11b_*,offset invariance exact but no power at equal composite calibration; keep HUBER_FIXED
+f9_correlation_transfer,CODE_ONLY,2026122012,,scorer in flight; no arm selected
+f11_temporal_contrast_v1,WITHDRAWN,2026122014,state/out/f11-degenerate-withdrawn,clip at HUBER then running max caps the score at its own cutoff; superseded by f11b
+f10a_centre_variance,PENDING,,,next pilot if F9 also fails at J=0.125
+f12_difference_products,PENDING,,,only if F9 is informative
