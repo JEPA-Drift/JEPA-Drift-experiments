@@ -1,0 +1,174 @@
+{
+  "counts": {
+    "alt": 128,
+    "cal": 256,
+    "hold": 512
+  },
+  "design": {
+    "alt_cells": [
+      [
+        0.0,
+        "WEAK",
+        "CLEAN"
+      ],
+      [
+        0.0,
+        "WEAK",
+        "SCALE_AXIS_X2"
+      ],
+      [
+        0.0,
+        "STRONG",
+        "CLEAN"
+      ],
+      [
+        0.0,
+        "STRONG",
+        "SCALE_AXIS_X2"
+      ],
+      [
+        0.4,
+        "WEAK",
+        "CLEAN"
+      ],
+      [
+        0.4,
+        "WEAK",
+        "SCALE_AXIS_X2"
+      ],
+      [
+        0.4,
+        "STRONG",
+        "CLEAN"
+      ],
+      [
+        0.4,
+        "STRONG",
+        "SCALE_AXIS_X2"
+      ],
+      [
+        0.4,
+        "STRONG",
+        "OFFSET_PLUS_0_12"
+      ],
+      [
+        0.4,
+        "STRONG",
+        "OFFSET_MINUS_0_12"
+      ]
+    ],
+    "arms": [
+      "ANGULAR_FIT",
+      "SIGN_FIT",
+      "ANGULAR_EWMA",
+      "KENDALL64"
+    ],
+    "calibration": {
+      "alpha": 0.05,
+      "rule": "MAX_OVER_STRATA_OF_STRICT_CUTOFF_OF_PATH_MAXIMA",
+      "strata": [
+        "CLEAN",
+        "SCALE_AXIS_X2",
+        "OFFSET_PLUS_0_12",
+        "OFFSET_MINUS_0_12"
+      ]
+    },
+    "directions": [
+      1,
+      -1
+    ],
+    "endpoint": {
+      "cap": 125,
+      "loss": "FIRST_HIT_DAY_MINUS_125",
+      "risk_days": [
+        65,
+        375
+      ],
+      "useful": [
+        126,
+        250
+      ]
+    },
+    "hold": {
+      "equivalence": 0.01,
+      "flag": 0.07,
+      "interval": "TANGO_PAIRED_90"
+    },
+    "kernel": {
+      "alternative": "OWN_CAUSAL_RECURRENCE_ON_THE_SAME_NORMALS",
+      "burn_days": 1000,
+      "deployable_arms": "ANGULAR_FIT+SIGN_FIT+ANGULAR_EWMA+KENDALL64",
+      "ewma_decay": 0.95,
+      "ewma_floor": "FIT_EWMA_STATE_QUANTILE_0.01",
+      "ewma_initial_state": 1.0,
+      "first_scored_day": 65,
+      "fit_length": 600,
+      "fit_reference": "FIT_MEAN_AND_SD_PER_AXIS",
+      "garch_alpha": 0.05,
+      "garch_beta": 0.93,
+      "garch_omega": 0.02,
+      "generator": "BIVARIATE_GAUSSIAN_DISTINCT_PER_AXIS_GARCH_11",
+      "initial_variance": 1.0,
+      "innovation_coupling": "EPS_1=Z_1;EPS_2=RHO_T*Z_1+SQRT(1-RHO_T^2)*Z_2",
+      "j_targets": "WEAK=0.0471553397356+STRONG=0.2231435513142",
+      "kendall": "ROLLING_TAU_A_TIED_PAIRS_ZERO_FIXED_DENOMINATOR",
+      "kendall_window": 64,
+      "kl_tolerance": 1e-10,
+      "length": 375,
+      "namespace": 202612201501,
+      "nuisance_axis": 2,
+      "nuisance_order": "AFTER_GENERATION_NO_FEEDBACK_SAME_MAP_ON_NULL_AND_TARGET",
+      "nuisances": "CLEAN+SCALE_AXIS_X2+OFFSET_PLUS_0_12+OFFSET_MINUS_0_12",
+      "offset_size": 0.12,
+      "offset_start_day": 1,
+      "offset_unit": "FIT_SD_OF_AXIS_2",
+      "onset": 126,
+      "privileged_access": "LATENT_GARCH_VARIANCE_AND_ZERO_GENERATOR_CENTER",
+      "privileged_arm": "ORACLE_STATE",
+      "privileged_selection": "EXCLUDED_FROM_DEPLOYABLE_SELECTION",
+      "rho0s": "0.0+0.4",
+      "rho_bound": 0.999,
+      "rng_key": "SEEDSEQUENCE(NAMESPACE,SPAWN_KEY=(ROLE_INDEX,REPLICATE))",
+      "roles": "FIT+DEV+NORM+CAL+HOLD+ALT",
+      "scale_factor": 2.0,
+      "scale_start_day": 126,
+      "scan_cutoffs_release": "IA2",
+      "stream_moments": "FIT_DAYS_65_ON",
+      "support_days": "1..64",
+      "target_kl": "KL(N(0,R_RHO1)||N(0,R_RHO0))_BRENTQ_EACH_SIDE_SPD_CHECKED",
+      "update_order": "X_T=SQRT(H_T)*EPS_T_THEN_H_T+1=OMEGA+ALPHA*X_T^2+BETA*H_T_PER_AXIS"
+    },
+    "key": "SEEDSEQUENCE([SEED,NAMESPACE,RHO0_KEY,FIT_ID]).GENERATE_STATE(4,UINT32)_LITTLE_ENDIAN_WORDS",
+    "primary": {
+      "arm": "ANGULAR_EWMA",
+      "interval": "NORMAL_95",
+      "j": "WEAK",
+      "minus": "ANGULAR_FIT",
+      "nuisance": "SCALE_AXIS_X2",
+      "outcome": "BASE_CAPPED_LOSS_DIRECTIONS_AVERAGED_FIRST",
+      "rho0": 0.4
+    },
+    "privileged_arm": "ORACLE_STATE",
+    "reference_arm": "ANGULAR_FIT",
+    "rho0_keys": {
+      "0.0": 0,
+      "0.4": 400
+    },
+    "scan": {
+      "clock_length": 375,
+      "first_input_day": 65,
+      "hit": "STRICT_GT",
+      "k": 1,
+      "kernel": "pca_info_online.masked_scan",
+      "onset_reset": false,
+      "s2": 0.04758751093079681,
+      "two_sided": true
+    },
+    "stage": "IA2_F15R"
+  },
+  "design_hash": "2ca49ab489b88ae2d59f0b115494549ad6df29645986a9f3b8168ed6688fefae",
+  "fit_id": 2,
+  "mode": "pilot",
+  "namespace": 202612202248252,
+  "seed": 20261220
+}

@@ -1,0 +1,9 @@
+task,status,reason
+IA-1,DONE,Claude kernel applied; 21 targeted tests passed
+IA-2 synthetic runner,DONE,Claude correction tested; same-key replay matched
+DEV,DONE,27 of 27 checks passed; the seal preceded official CAL
+F15-R pilot,DONE,Audited common nominal risk only
+F15-R reevaluation,NOT_ADMITTED,Material improvement and paired risk comparability gates missed
+D1 descriptive or conditional transport,NOT_ADMITTED,Pilot gates missed; one disjoint HOLD epoch
+D1 metadata validation,DONE,Claude fix qualified against the unchanged public inventory; aggregate output byte-identical
+Publication and closeout,CLOSED,Campaign stop at 04:50:51 UTC; dedicated exploratory publication branch
