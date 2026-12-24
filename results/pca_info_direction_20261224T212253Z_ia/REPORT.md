@@ -28,6 +28,26 @@ In the stronger unknown sparse cell with a 64-day window, LR-JS and unshrunk LR 
 
 Each width uses 128 CAL and 256 HOLD epochs, and 64 independent ALT bases per drift and J with two signed shifts on the same background. The cohorts are disjoint by seed. Warm-up days 1–64 enter the estimates, the first score is day 65, and the change starts day 126 without an onset reset. First hits on days 126–250 are useful. The loss is day minus 125 for useful hits and 125 for early, late and missed first hits. Paired intervals use averages over the two signs within each base. The four-window LR-JS bank took 0.75 ms per ALT path in the K=20 run. INFO-MIX-W128 took 16.74 ms per path with the existing all-starts scan. These are implementation timings for the scored suites. [Design](gaussian_k20/DESIGN.json), [cost](gaussian_k20/COST.csv).
 
+## M1 Gaussian pilot at K=97
+
+For stronger unknown sparse shifts, LR-JS returned 102.63 days of capped loss at nominal 0.05, compared with 117.86 for FULL-MIX at similar observed HOLD counts, 12/256 and 11/256. The difference versus INFO was −19.55 days with a pointwise paired 95% interval [−26.05, −13.05], alongside 12/256 versus 5/256 HOLD alarms. At nominal 0.025 the losses were 107.70 and 123.02 days with 5/256 and 3/256 HOLD alarms. The attained-risk differences limit the comparisons to their observed operating points. [K=97 power](gaussian_k97/OUTCOMES.csv), [paired contrasts](gaussian_k97/PAIRED.csv), [HOLD risk](gaussian_k97/HOLD.csv).
+
+| Unknown sparse, K=97, J=0.22314, nominal 0.05 | HOLD alarms | Useful hits / 128 | Capped loss, days | Useful-hit delay, days |
+|---|---:|---:|---:|---:|
+| LR-JS bank | 12/256 | 59 | 102.63 | 76.46 |
+| Unshrunk LR bank | 19/256 | 28 | 112.97 | 70.00 |
+| INFO-MIX-W128 | 5/256 | 15 | 122.17 | 100.87 |
+| PREFIX-MIX-W128 | 9/256 | 42 | 119.25 | 107.48 |
+| FULL-MIX | 11/256 | 48 | 117.86 | 105.96 |
+| Head/tail bank | 16/256 | 2 | 124.94 | 121.00 |
+| Direction-and-magnitude oracle | 17/256 | 124 | 28.98 | 25.89 |
+
+Weak unknown sparse shifts yielded 3/128 useful hits for LR-JS, none for INFO and 96/128 for the direction-and-magnitude oracle at nominal 0.05. LR-JS minus INFO loss was −1.06 days [−2.54, 0.41]. For strong diffuse shifts the FULL mixture recalled 61/128 and LR-JS recalled 59/128, with 117.52 and 110.34 days of loss. Useful-hit delay is conditional on which paths alarm and can fall when recall falls. [K=97 power](gaussian_k97/OUTCOMES.csv), [paired contrasts](gaussian_k97/PAIRED.csv).
+
+For the stronger unknown sparse shift at day 190 with a 64-day window, LR-JS retained 0.224 of the injected Gaussian information along its estimated direction at K=97, compared with 0.596 at K=20. At K=97 its mean expected increment was 0.034 nats/day, versus −0.557 for the unshrunk estimator with projected fraction 0.229. Shrinkage reduced amplitude error. Directional retention fell at the larger width. In this implementation the K=97 LR-JS bank spent 2.50 ms per ALT path and INFO-MIX-W128 spent 64.40 ms per path. [K=97 diagnostics](gaussian_k97/DIAGNOSTICS.csv), [K=20 diagnostics](gaussian_k20/DIAGNOSTICS.csv), [K=97 cost](gaussian_k97/COST.csv).
+
+The transfer uses LR-JS as the single finalist. The selection was frozen from the base-averaged DEV loss, with equal weight on all 16 cells across both widths, two KL values and four support families. LR-JS averaged 108.87 days, followed by capped full mean at 110.66. The selection compares the jointly calibrated window banks at a nominal DEV level of 0.05. The reported HOLD and ALT operating points use separate frozen CAL cutoffs. The pilot omitted Huber and multiscale controls. [Selection receipt](M2_SELECTION.json), [K=20 DEV](gaussian_k20/DEV.csv), [K=97 DEV](gaussian_k97/DEV.csv).
+
 ## Prior evidence and decision context
 
 | Question | Existing evidence | Reading for this campaign |

@@ -1,0 +1,205 @@
+{
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_PATH_MAXIMA",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "cohort": [
+      "DEV_NULL",
+      "DEV_ALT",
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "drift": [
+      "HEAD",
+      "SPARSE_UNKNOWN",
+      "DIFFUSE",
+      "TAIL"
+    ],
+    "j": [
+      0.05,
+      0.2231435513
+    ],
+    "stream": [
+      "BACKGROUND",
+      "DIRECTION"
+    ]
+  },
+  "data": {
+    "j": "SQUARED_SHIFT_NORM / 2",
+    "noise": "KNOWN_WHITENED_IID_N(0,I)",
+    "signs": "PLUS AND MINUS SHIFTS SHARE BACKGROUND AND DIRECTION",
+    "source": "SYNTHETIC_ONLY",
+    "support": "K // 4 AXES, EQUAL MAGNITUDES, RANDOM SIGNS; DIFFUSE IS ISOTROPIC"
+  },
+  "diagnostics": {
+    "days": [
+      126,
+      142,
+      158,
+      190,
+      250
+    ],
+    "gain": "J - MSE / 2",
+    "use": "OFFLINE_ONLY",
+    "zero": "COSINE UNDEFINED, PROJECTED FRACTION 0, GAIN 0"
+  },
+  "dimensions": [
+    97
+  ],
+  "evidence": {
+    "gamma": 7500.0,
+    "role": "FIXED_EVIDENCE_BUDGET_FOR_MASK_SELECTION_NOT_ATTAINED_RISK"
+  },
+  "key": "SEEDSEQUENCE(SEED, SPAWN_KEY=(COHORT, K, DRIFT, J, BASE, STREAM)), CODES FROM 1, 0 FOR NULL DRIFT AND J",
+  "lr": {
+    "families": {
+      "LR_INFO": {
+        "cap": 1.0,
+        "estimator": "INFO"
+      },
+      "LR_JS": {
+        "cap": 1.0,
+        "estimator": "JS"
+      },
+      "LR_MEAN": {
+        "cap": 1.0,
+        "estimator": "MEAN"
+      },
+      "LR_MEAN_UNSHRUNK": {
+        "cap": null,
+        "estimator": "MEAN"
+      },
+      "LR_SOFT0.5": {
+        "cap": 1.0,
+        "estimator": "SOFT",
+        "multiplier": 0.5
+      },
+      "LR_SOFT1": {
+        "cap": 1.0,
+        "estimator": "SOFT",
+        "multiplier": 1.0
+      }
+    },
+    "family_score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "mixture": {
+    "arms": [
+      "INFO_MIX_W128",
+      "PREFIX_MIX_W128",
+      "FULL_MIX",
+      "HEAD_MIX_D4",
+      "HEAD_MIX_D8",
+      "TAIL_MIX_D4",
+      "TAIL_MIX_D8",
+      "HEADTAIL_BANK",
+      "INFO_TOPD8_MIX_W128"
+    ],
+    "mask_window": 128,
+    "prior": "2 log(H / 0.05) / (H K)",
+    "s2": {
+      "97": 0.0004905928961937816
+    },
+    "top_d": 8
+  },
+  "not_run": [
+    "HUBER_FULL",
+    "MULTISCALE",
+    "NUISANCE_STRATA"
+  ],
+  "numpy": "2.4.4",
+  "oracle": {
+    "access": "TRUE_DIRECTION_UP_TO_SIGN_AND_TRUE_MAGNITUDE_NO_ONSET",
+    "arms": [
+      "ORACLE_SIGNMAX_J0.0500",
+      "ORACLE_SIGNMAX_J0.2231"
+    ],
+    "comparison": "NEVER_DEPLOYABLE",
+    "null": "INDEPENDENT ISOTROPIC UNIT DIRECTION PER NULL BASE",
+    "score": "MAX_OVER_TWO_SIGNS_CALIBRATED_JOINTLY"
+  },
+  "roles": {
+    "FULL_MIX": "MIXTURE_CONTROL",
+    "HEADTAIL_BANK": "MIXTURE_CONTROL",
+    "HEAD_MIX_D4": "MIXTURE_CONTROL",
+    "HEAD_MIX_D8": "MIXTURE_CONTROL",
+    "INFO_MIX_W128": "MIXTURE_CONTROL",
+    "INFO_TOPD8_MIX_W128": "MIXTURE_CONTROL",
+    "LR_INFO": "LR_FAMILY",
+    "LR_INFO_W128": "WINDOW_DIAGNOSTIC",
+    "LR_INFO_W16": "WINDOW_DIAGNOSTIC",
+    "LR_INFO_W32": "WINDOW_DIAGNOSTIC",
+    "LR_INFO_W64": "WINDOW_DIAGNOSTIC",
+    "LR_JS": "LR_FAMILY",
+    "LR_JS_W128": "WINDOW_DIAGNOSTIC",
+    "LR_JS_W16": "WINDOW_DIAGNOSTIC",
+    "LR_JS_W32": "WINDOW_DIAGNOSTIC",
+    "LR_JS_W64": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN": "LR_FAMILY",
+    "LR_MEAN_UNSHRUNK": "UNSHRUNK_WLCUSUM_STYLE_CONTROL",
+    "LR_MEAN_UNSHRUNK_W128": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_UNSHRUNK_W16": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_UNSHRUNK_W32": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_UNSHRUNK_W64": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_W128": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_W16": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_W32": "WINDOW_DIAGNOSTIC",
+    "LR_MEAN_W64": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT0.5": "LR_FAMILY",
+    "LR_SOFT0.5_W128": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT0.5_W16": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT0.5_W32": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT0.5_W64": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT1": "LR_FAMILY",
+    "LR_SOFT1_W128": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT1_W16": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT1_W32": "WINDOW_DIAGNOSTIC",
+    "LR_SOFT1_W64": "WINDOW_DIAGNOSTIC",
+    "ORACLE_SIGNMAX_J0.0500": "ORACLE",
+    "ORACLE_SIGNMAX_J0.2231": "ORACLE",
+    "PREFIX_MIX_W128": "MIXTURE_CONTROL",
+    "TAIL_MIX_D4": "MIXTURE_CONTROL",
+    "TAIL_MIX_D8": "MIXTURE_CONTROL"
+  },
+  "seed": 20261224,
+  "selection": {
+    "alpha": 0.05,
+    "cohorts": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "rule": "EQUAL_CELL_MEAN_OF_BASE_AVERAGED_CAPPED_LOSS"
+  },
+  "size_profile": "PILOT",
+  "sizes": {
+    "alt": 64,
+    "cal": 128,
+    "dev_alt": 16,
+    "dev_null": 64,
+    "hold": 256
+  },
+  "stage": "IA_M1B_GAUSSIAN_PILOT",
+  "timing": "SCORING ONLY; SIMULATION, CUTOFFS AND DIAGNOSTICS EXCLUDED"
+}

@@ -1,0 +1,39 @@
+{
+  "method": "EQUAL_DEV_CELL_MEAN_CAPPED_LOSS",
+  "dev_alpha": 0.05,
+  "dev_csv_sha256": {
+    "K20": "23cb95bb4193997bed6f425882e250d34897155de6923d2146b42617b7d85fee",
+    "K97": "73ad3977ea2d3441787372fe452cdf205fdbebbad70594cf86df9cb46caea0d4"
+  },
+  "families_selected": [
+    "LR_JS"
+  ],
+  "ranking": [
+    {
+      "family": "LR_JS",
+      "mean_capped_loss_days": 108.8730468750,
+      "n_cells": 16
+    },
+    {
+      "family": "LR_MEAN",
+      "mean_capped_loss_days": 110.6621093750,
+      "n_cells": 16
+    },
+    {
+      "family": "LR_INFO",
+      "mean_capped_loss_days": 113.3242187500,
+      "n_cells": 16
+    },
+    {
+      "family": "LR_SOFT0.5",
+      "mean_capped_loss_days": 114.3378906250,
+      "n_cells": 16
+    },
+    {
+      "family": "LR_SOFT1",
+      "mean_capped_loss_days": 116.5019531250,
+      "n_cells": 16
+    }
+  ],
+  "frozen_utc": "2026-12-24T21:45:56Z"
+}

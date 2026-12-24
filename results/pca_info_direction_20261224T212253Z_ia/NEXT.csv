@@ -1,7 +1,7 @@
 work,status,criterion
 M1A,TESTED,Kernel and causal clock checks passed
 M1B_K20,COMPLETE,Exact Gaussian pilot with attained risk and paired alternatives
-M1B_K97,IN_PROGRESS,Complete second width and combine independent DEV scores
-M2,IN_PROGRESS,Synthetic factor runner in development and candidate to be frozen on DEV
+M1B_K97,COMPLETE,Second width audited and combined DEV ranking frozen
+M2,IN_PROGRESS,Test synthetic factor transfer with frozen LR_JS finalist
 M3,SKIPPED,No authorized bounded native value reader available on IA
-M4,IN_PROGRESS,K20 and historical decision context recorded
+M4,IN_PROGRESS,Both Gaussian widths and historical decision context recorded

@@ -10,13 +10,15 @@ The M1A and M1B suites passed 63 tests covering same-day exclusion, clock and st
 
 The K=20 job exited 0 after 130.31 wall seconds. At the stronger unknown sparse shift and nominal 0.05 the LR-JS bank gave 121/128 useful hits and 68.83 days capped loss, compared with INFO's 119/128 and 91.72 days. The respective CLEAN risks were 15/256 and 16/256. K=20 `HOLD.csv` SHA-256 is `e61908a6b850e670404272891dc5347249eeb42979084e23358aa05ff5316194`, `OUTCOMES.csv` is `b41a1fe181d6d709407a5e27517bc6ea6f40995ca1d796da8022fc20e2815e94`, and `DIAGNOSTICS.csv` is `3d90f7af9477fad8d8b55f019f5515557df04a8caa4df76e0ac62c53e1232962`. [Campaign report](../../results/pca_info_direction_20261224T212253Z_ia/REPORT.md).
 
+The K=97 job exited 0 after 431.60 wall seconds. At the stronger unknown sparse shift and nominal 0.05, LR-JS yielded 102.63 days of capped loss and 12/256 CLEAN alarms, versus 117.86 days and 11/256 for FULL. At J=0.05 it recorded three useful hits on 128 signed paths, versus 96 for the privileged oracle. K=97 `HOLD.csv` SHA-256 is `f82313f55a9ccff6ddea5cc6569db8b06477411d7cc1161f83e14b69d2118117`, `OUTCOMES.csv` is `52417864d0fe327330fd8dd3b1ca0aca76d1f4b315e478a8677ddd435f1df550`, and `DIAGNOSTICS.csv` is `678a2b959697ce4a7fa74fef71aa9325b81bd5588656987fcad4a2144b9a66e3`. The fixed DEV criterion selected LR-JS at 108.873 days over 16 equally weighted cells. [Selection receipt](../../results/pca_info_direction_20261224T212253Z_ia/M2_SELECTION.json).
+
 ## Errors and Dead Ends
 
 D2 and standard D3 loaders materialize the full panel, and the authenticated D3 read-only fixture mount was absent. The transfer design uses the synthetic factor-spectrum fallback. The access check used source and mount metadata.
 
 ## Current State
 
-The predictive kernel, exact Gaussian runner and first width are ready. K=97 is computing while Claude prepares the transfer runner. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.
+The predictive kernel, exact Gaussian runner and both widths are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The transfer runner passed nine additional tests and started all three synthetic backgrounds in separate CPU-bound services. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.
 
 ## Vigilance Points
 
@@ -24,4 +26,4 @@ The Gaussian conditional likelihood identity assumes known geometry and iid obse
 
 ## Recommendations
 
-Select the transfer family using only the two widths' DEV capped loss. Compare matched clocks and attained-risk profiles in the transfer.
+Use the frozen LR-JS family in the transfer. Report fixed-subspace Gaussian information, conditional reference quantities for the stresses and attained risk for every calibration profile.
