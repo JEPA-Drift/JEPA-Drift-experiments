@@ -1,0 +1,38 @@
+{
+  "alphas": [
+    0.01,
+    0.025,
+    0.05,
+    0.075
+  ],
+  "batch": 64,
+  "cost": "STATISTICS_AND_DIAGNOSTICS_CALLS_ONLY",
+  "first_scored_day": 65,
+  "fit_id": 0,
+  "j_targets": {
+    "STRONG": 0.2231435513142,
+    "WEAK": 0.0471553397356
+  },
+  "length": 375,
+  "n_alt": 256,
+  "n_cal": 512,
+  "n_hold": 1024,
+  "namespace": 20261224184902,
+  "onset": 126,
+  "profiles": [
+    "CLEAN_ONLY",
+    "COMPOSITE",
+    "NUISANCE_KNOWN"
+  ],
+  "rho0s": [
+    0.4
+  ],
+  "seed": 0,
+  "stage": "IA_R1B_PILOT",
+  "strata": [
+    "CLEAN",
+    "SCALE_AXIS_X2",
+    "OFFSET_PLUS_0_12",
+    "OFFSET_MINUS_0_12"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "added_cases": {
+    "OFFSET_MINUS_0_12_DAY126": [
+      "OFFSET",
+      -0.12,
+      126
+    ],
+    "OFFSET_PLUS_0_12_DAY126": [
+      "OFFSET",
+      0.12,
+      126
+    ],
+    "SCALE_X1_5_DAY1": [
+      "SCALE",
+      1.5,
+      1
+    ],
+    "SCALE_X1_5_DAY126": [
+      "SCALE",
+      1.5,
+      126
+    ],
+    "SCALE_X2_DAY1": [
+      "SCALE",
+      2.0,
+      1
+    ]
+  },
+  "alphas": [
+    0.025,
+    0.05,
+    0.075
+  ],
+  "cal_strata": [
+    "CLEAN",
+    "SCALE_AXIS_X2",
+    "OFFSET_PLUS_0_12",
+    "OFFSET_MINUS_0_12"
+  ],
+  "first_scored_day": 65,
+  "fit_id": 1,
+  "j": "WEAK",
+  "length": 375,
+  "n_alt": 64,
+  "n_cal": 128,
+  "n_hold": 256,
+  "namespace": 20261224184903,
+  "offset_unit": "FIT_SD_OF_AXIS_2",
+  "onset": 126,
+  "profiles": [
+    "CLEAN_ONLY",
+    "COMPOSITE"
+  ],
+  "rho0": 0.4,
+  "rho1": {
+    "MINUS": 0.13813029886088976,
+    "PLUS": 0.6132828489609325
+  },
+  "seed": 0,
+  "stage": "IA_R2S_STRESS"
+}

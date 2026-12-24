@@ -1,0 +1,59 @@
+{
+  "alphas": [
+    0.025,
+    0.05,
+    0.075
+  ],
+  "arms": {
+    "DEP_PRODUCT32_PCA": "DEPENDENCE",
+    "DEP_PRODUCT32_ZCA": "DEPENDENCE",
+    "LOC_INFO_PCA_EWMA": "LOCATION",
+    "LOC_INFO_PCA_FIXED": "LOCATION"
+  },
+  "bank_window": 32,
+  "batch": 32,
+  "cost_gamma": 504,
+  "first_scored_day": 65,
+  "fit_days": 4096,
+  "j": 0.0471553397356,
+  "length": 375,
+  "mask_window": 128,
+  "member_phi": [
+    0.4,
+    0.2
+  ],
+  "n_alt": 64,
+  "n_cal": 256,
+  "n_hold": 256,
+  "namespace": 20261224184904,
+  "nuisance_margin": "LAST",
+  "onset": 126,
+  "prior": "2*ln(250/.05)/(250*width)",
+  "scale_range": [
+    0.5,
+    2.0
+  ],
+  "stage": "IA_P1_PILOT",
+  "strata": [
+    "CLEAN",
+    "SCALE_X2"
+  ],
+  "worlds": [
+    [
+      "GAUSSIAN",
+      8
+    ],
+    [
+      "GAUSSIAN",
+      20
+    ],
+    [
+      "GAUSSIAN",
+      32
+    ],
+    [
+      "GARCH_T7",
+      20
+    ]
+  ]
+}
