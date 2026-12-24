@@ -50,6 +50,19 @@ The transfer uses LR-JS as the single finalist. The selection was frozen from th
 
 The figures show attained risk against capped loss, paired differences against INFO and PREFIX, and the offline trade-off between direction retention and increment gain. The risk figure shows pointwise intervals on each axis. [Risk and loss](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_risk_loss.pdf), [paired loss contrasts](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_paired_loss.pdf), [direction learning](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_direction_gain.pdf).
 
+## M2 scale stress on the fitted factor spectrum
+
+At nominal 0.05, CLEAN-only calibration allowed the scale step to trigger false alarms on 244/256 GARCH-t7 epochs and 185/256 block-bootstrap epochs for the full-frame LR-JS arm. FULL-MIX triggered on all 256 null epochs in both stress worlds. The clipped Huber mixture still triggered on 242/256 and 227/256. These are null epochs for a location detector. Composite calibration reduced attained worst-stratum risk substantially and also removed most useful detection of the weak shifts. [GARCH-t7 risk](transfer_garch_t7/RISK.csv), [bootstrap risk](transfer_block_boot_t7/RISK.csv).
+
+| LR-JS full PCA, nominal 0.05 | CLEAN-only alarms, clean / scale ×2 | Composite alarms, clean / scale ×2 | Scale ×2 residual ALT hits, CLEAN-only → composite | Composite capped loss, days |
+|---|---:|---:|---:|---:|
+| GARCH-t7 | 10/256, 244/256 | 0/256, 11/256 | 108/128 → 4/128 | 123.85 |
+| Whole-vector bootstrap | 9/256, 185/256 | 0/256, 9/256 | 39/128 → 0/128 | 125.00 |
+
+With composite cutoffs, every arm and projection missed the useful window for both targets in the bootstrap. Every arm and projection also missed the useful window on the clean GARCH-t7 alternatives. In scaled GARCH-t7, the full-frame LR-JS arm recalled 3/128 market shifts and 4/128 residual shifts. At day 190 for the weak residual target, fitted-score squared direction error rose from 0.124 to 1.020 under the scale step in GARCH-t7 and from 0.176 to 1.026 in the bootstrap. The post-scale covariance would reduce the Gaussian reference J from 0.05 to 0.0125 with the same raw shift. This reference sets the shift for both stress generators. [GARCH-t7 power](transfer_garch_t7/POWER.csv), [bootstrap power](transfer_block_boot_t7/POWER.csv), [GARCH-t7 alignment](transfer_garch_t7/ALIGNMENT.csv), [bootstrap alignment](transfer_block_boot_t7/ALIGNMENT.csv).
+
+Each background uses one independent 4,096-day FIT draw, Ledoit–Wolf whitening, 128 CAL and 256 HOLD bases, and 64 ALT bases per target with paired signs. The bootstrap draws circular blocks of 16 complete vectors from one centered synthetic donor independent of FIT. Inference for that background is conditional on the donor and FIT. GARCH-t7 innovations have independent latent coordinate volatility processes. The nuisance doubles the centered returns from day 126 before the fixed raw shift is added. The composite cutoff is the larger of the two per-stratum CAL cutoffs. The Huber mixture clips fitted scores and applies fixed FIT moments before the same full mixture scan. [GARCH-t7 design](transfer_garch_t7/DESIGN.json), [bootstrap design](transfer_block_boot_t7/DESIGN.json).
+
 ## Prior evidence and decision context
 
 | Question | Existing evidence | Reading for this campaign |

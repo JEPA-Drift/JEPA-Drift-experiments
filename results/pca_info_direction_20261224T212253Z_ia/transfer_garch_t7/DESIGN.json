@@ -1,0 +1,158 @@
+{
+  "alignment": {
+    "day": 190,
+    "use": "OFFLINE_ONLY",
+    "window": 64
+  },
+  "background": {
+    "BLOCK_BOOT_T7": "WHOLE-VECTOR CIRCULAR BLOCKS OF ONE CENTRED COMMON-VOLATILITY GARCH-T7 DONOR, INDEPENDENT OF FIT; BASES INDEPENDENT CONDITIONAL ON THE DONOR; NO NATIVE REPLICATION",
+    "GARCH_T7": "INDEPENDENT GARCH(1,1)-T7 PER LATENT COORDINATE",
+    "GAUSSIAN": "IID",
+    "block_days": 16,
+    "donor_days": 4096,
+    "garch_alpha": 0.05,
+    "garch_beta": 0.93,
+    "nu": 7
+  },
+  "backgrounds": [
+    "GARCH_T7"
+  ],
+  "calibration": {
+    "CLEAN": "CLEAN CAL CUTOFF",
+    "COMPOSITE": "MAXIMUM OF PER-STRATUM CAL CUTOFFS",
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_PATH_MAXIMA",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "clock": {
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "background": [
+      "GAUSSIAN",
+      "GARCH_T7",
+      "BLOCK_BOOT_T7"
+    ],
+    "namespace": 19762,
+    "role": [
+      "FRAME",
+      "TARGET",
+      "FIT",
+      "DONOR",
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "shared": [
+      "FRAME",
+      "TARGET"
+    ]
+  },
+  "dimension": 97,
+  "evidence": {
+    "gamma": 7500.0,
+    "role": "FIXED_EVIDENCE_BUDGET_NOT_ATTAINED_RISK"
+  },
+  "families": {
+    "LR_JS": {
+      "cap": 1.0,
+      "estimator": "JS"
+    }
+  },
+  "fit": {
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT DRAW OF EACH BACKGROUND",
+    "updates": false
+  },
+  "geometries": {
+    "FULL_PCA": "ALL FITTED AXES",
+    "RESIDUAL_PCA": "ALL FITTED AXES EXCEPT PC1"
+  },
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(BACKGROUND, ROLE, BASE)), CODES FROM 1, 0 FOR SHARED STREAMS",
+  "native": {
+    "D2": "LOADER MATERIALIZES A THROUGH-2025 PANEL",
+    "D3": "AUTHENTICATED /vi2-fixture READ-ONLY MOUNT ABSENT",
+    "status": "NOT_RUN"
+  },
+  "not_run": [
+    "PRIOR_ONLY_EWMA_SCALE",
+    "TWO_SIGN_ORACLE",
+    "NATIVE_DATA"
+  ],
+  "numpy": "2.4.4",
+  "population": {
+    "amplitude": 3.0,
+    "decay": 10.0,
+    "floor": 0.3,
+    "market_eigenvalue": 30.0,
+    "market_eigenvector": "1 / SQRT(N)",
+    "mean": 0.0,
+    "residual_eigenvalues": "FLOOR + AMPLITUDE * EXP(-k / DECAY), k = 0..N-2",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "scores": {
+    "huber": "CLIPPED FITTED SCORES, FIXED FIT MEAN AND SD, FULL MIXTURE SCAN",
+    "huber_c": 1.345,
+    "mask_window": 128,
+    "mixtures": [
+      "INFO_MIX_W128",
+      "PREFIX_MIX_W128",
+      "FULL_MIX",
+      "HUBER_FULL_MIX"
+    ],
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seed": 20261225,
+  "selection": "FAMILY SUPPLIED BY THE CALLER FROM M1 DEV; NOT CHECKED HERE",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_M2_FACTOR_TRANSFER",
+  "strata": {
+    "names": [
+      "CLEAN",
+      "SCALE_X2"
+    ],
+    "scale_factor": 2.0,
+    "shift": "ADDED AFTER SCALING",
+    "start": 126
+  },
+  "targets": {
+    "j": {
+      "BLOCK_BOOT_T7": [
+        0.05
+      ],
+      "GARCH_T7": [
+        0.05
+      ],
+      "GAUSSIAN": [
+        0.05,
+        0.2231435513
+      ]
+    },
+    "kind": "LOCATION_ONLY",
+    "pairing": "BASES SHARED ACROSS TARGETS, J AND STRATA",
+    "regimes": [
+      "MARKET",
+      "RESIDUAL"
+    ],
+    "residual_support": 8,
+    "signs": "PLUS AND MINUS SHARE THE BASE"
+  }
+}

@@ -2,6 +2,7 @@ work,status,criterion
 M1A,TESTED,Kernel and causal clock checks passed
 M1B_K20,COMPLETE,Exact Gaussian pilot with attained risk and paired alternatives
 M1B_K97,COMPLETE,Second width audited and combined DEV ranking frozen
-M2,IN_PROGRESS,Test synthetic factor transfer with frozen LR_JS finalist
+M2_STRESS,COMPLETE,Composite calibration lowered scale-step null alarm rates with little weak-shift recall
+M2_GAUSSIAN,IN_PROGRESS,Full versus market-removed PCA and exact retained information
 M3,SKIPPED,No authorized bounded native value reader available on IA
-M4,IN_PROGRESS,Gaussian figures rendered and transfer synthesis pending
+M4,IN_PROGRESS,Gaussian pilot figures and stress synthesis published

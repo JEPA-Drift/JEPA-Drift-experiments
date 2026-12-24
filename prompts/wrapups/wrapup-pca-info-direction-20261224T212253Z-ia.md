@@ -12,6 +12,8 @@ The K=20 job exited 0 after 130.31 wall seconds. At the stronger unknown sparse 
 
 The K=97 job exited 0 after 431.60 wall seconds. At the stronger unknown sparse shift and nominal 0.05, LR-JS yielded 102.63 days of capped loss and 12/256 CLEAN alarms, versus 117.86 days and 11/256 for FULL. At J=0.05 it recorded three useful hits on 128 signed paths, versus 96 for the privileged oracle. K=97 `HOLD.csv` SHA-256 is `f82313f55a9ccff6ddea5cc6569db8b06477411d7cc1161f83e14b69d2118117`, `OUTCOMES.csv` is `52417864d0fe327330fd8dd3b1ca0aca76d1f4b315e478a8677ddd435f1df550`, and `DIAGNOSTICS.csv` is `678a2b959697ce4a7fa74fef71aa9325b81bd5588656987fcad4a2144b9a66e3`. The fixed DEV criterion selected LR-JS at 108.873 days over 16 equally weighted cells. [Selection receipt](../../results/pca_info_direction_20261224T212253Z_ia/M2_SELECTION.json).
 
+The factor transfer stress jobs exited 0 after 705.55 wall seconds for GARCH-t7 and 700.19 for block bootstrap. CLEAN-only LR-JS scale-step risk went from 244/256 to 11/256 under composite calibration in GARCH-t7 and from 185/256 to 9/256 in the bootstrap. The weak residual scale-cell recall under the composite cutoff was 4/128 and 0/128. GARCH `RISK.csv` and `POWER.csv` SHA-256s are `34ddcbbae160537aef6f8c20849d40e4c695c14d3aeafdac500b7ea53d764928` and `2b4783e521eaad839ae6b37b54babe562127ccafca515f3d4cac07bc1d3f5aab`. Bootstrap hashes for those files are `ef7836900685f969f649819c2aca2204990cc7f6b859ecc220f403aa66430842` and `e2d11a839790458b88901bb31a883b2a3ef0703b2b909a3dab59f3694fcfa8f6`. [Stress results](../../results/pca_info_direction_20261224T212253Z_ia/REPORT.md#m2-scale-stress-on-the-fitted-factor-spectrum).
+
 ## Errors and Dead Ends
 
 D2 and standard D3 loaders materialize the full panel, and the authenticated D3 read-only fixture mount was absent. The transfer design uses the synthetic factor-spectrum fallback. The access check used source and mount metadata.
@@ -20,7 +22,7 @@ The figure diff declared 268 lines for a 274-line source hunk. The first applica
 
 ## Current State
 
-The predictive kernel, exact Gaussian runner and both widths are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The transfer runner passed nine additional tests and started all three synthetic backgrounds in separate CPU-bound services. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.
+The predictive kernel, both exact Gaussian pilot widths and the two stress backgrounds are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The Gaussian factor transfer remains in progress. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.
 
 ## Vigilance Points
 
