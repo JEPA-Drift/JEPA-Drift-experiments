@@ -48,6 +48,8 @@ For the stronger unknown sparse shift at day 190 with a 64-day window, LR-JS ret
 
 The transfer uses LR-JS as the single finalist. The selection was frozen from the base-averaged DEV loss, with equal weight on all 16 cells across both widths, two KL values and four support families. LR-JS averaged 108.87 days, followed by capped full mean at 110.66. The selection compares the jointly calibrated window banks at a nominal DEV level of 0.05. The reported HOLD and ALT operating points use separate frozen CAL cutoffs. The pilot omitted Huber and multiscale controls. [Selection receipt](M2_SELECTION.json), [K=20 DEV](gaussian_k20/DEV.csv), [K=97 DEV](gaussian_k97/DEV.csv).
 
+The figures show attained risk against capped loss, paired differences against INFO and PREFIX, and the offline trade-off between direction retention and increment gain. The risk figure shows pointwise intervals on each axis. [Risk and loss](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_risk_loss.pdf), [paired loss contrasts](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_paired_loss.pdf), [direction learning](../../figures/pca_info_direction_20261224T212253Z_ia/m1/m1_direction_gain.pdf).
+
 ## Prior evidence and decision context
 
 | Question | Existing evidence | Reading for this campaign |

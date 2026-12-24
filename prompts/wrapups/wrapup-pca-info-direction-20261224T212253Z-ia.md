@@ -16,6 +16,8 @@ The K=97 job exited 0 after 431.60 wall seconds. At the stronger unknown sparse 
 
 D2 and standard D3 loaders materialize the full panel, and the authenticated D3 read-only fixture mount was absent. The transfer design uses the synthetic factor-spectrum fallback. The access check used source and mount metadata.
 
+The figure diff declared 268 lines for a 274-line source hunk. The first application truncated the hunk and raised an indentation error at test collection. The complete Claude-authored patch was reapplied with `git apply --recount`. The four focused suites then passed 75 tests, Pyflakes and the whitespace check. All three Gaussian figures rendered to PNG and PDF and were inspected visually.
+
 ## Current State
 
 The predictive kernel, exact Gaussian runner and both widths are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The transfer runner passed nine additional tests and started all three synthetic backgrounds in separate CPU-bound services. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.

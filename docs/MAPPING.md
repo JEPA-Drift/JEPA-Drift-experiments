@@ -361,3 +361,9 @@ The [producer](../experiments/pca_ia_l4_direction_transfer.py) exports [F6 aggre
 The [inventory script](../tools/ops/pca_audit_d1_inventory.py) supplies the aggregate rows in
 [EXPOSURE.csv](../results/pca_audit_next_20261220T215208Z/EXPOSURE.csv). Read
 `complete_observations`, `disjoint_epoch_375` and `candidate_epoch_375` by role.
+
+## Predictable adaptive direction on IA
+
+The Gaussian runner exports separate width-20 and width-97 bundles. Join `HOLD.csv` and `OUTCOMES.csv` on width, arm and nominal alpha. `OUTCOMES.csv` supplies the useful count, mean capped loss and conditional useful-hit delay for each drift and J. `PAIRED.csv` reports base-averaged signed differences against INFO and PREFIX. `DIAGNOSTICS.csv` gives direction error, projected information and expected increment by window and anchor day. `COST.csv` gives timing by scoring suite. The transfer family was selected from the two `DEV.csv` tables using the documented equal-cell rule. [Gaussian runner](../experiments/pca_info_direction_run.py), [K=20 bundle](../results/pca_info_direction_20261224T212253Z_ia/gaussian_k20/), [K=97 bundle](../results/pca_info_direction_20261224T212253Z_ia/gaussian_k97/), [DEV selection](../results/pca_info_direction_20261224T212253Z_ia/M2_SELECTION.json).
+
+The figure script reads the published aggregate CSVs. The M1 figures select `SPARSE_UNKNOWN`, J = 0.2231435513 and LR-JS against the reference mixtures. The direction plot additionally uses the unshrunk control at window 64. [Figure script](../experiments/pca_info_direction_figures.py), [Gaussian figures](../figures/pca_info_direction_20261224T212253Z_ia/m1/).
