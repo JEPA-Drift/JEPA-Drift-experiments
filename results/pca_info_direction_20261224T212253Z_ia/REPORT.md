@@ -8,6 +8,26 @@ In the identity-covariance model with post-change mean θ, the full daily KL is 
 
 Page accumulation resets at zero. The epoch threshold is fitted to maxima over the scored days in an independent CAL cohort. A different conditional distribution or a fitted whitening frame changes the likelihood interpretation. The window-limited CUSUM literature motivates updating from past observations. This pilot calibrates a finite epoch, using a distinct clock and banks of estimators. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646).
 
+## M1 Gaussian pilot at K=20
+
+At J=0.22314 and nominal 0.05, LR-JS reduced the mean capped loss for unknown sparse shifts from 91.72 to 68.83 days relative to historical INFO. The paired loss difference was −22.89 days with an exploratory 95% interval [−27.09, −18.70]. HOLD alarms were 15/256 and 16/256, respectively. At nominal 0.025 the losses were 76.54 and 99.68 days, with 5/256 and 6/256 HOLD alarms. Each pair of risk estimates describes two operating points. [K=20 power](gaussian_k20/OUTCOMES.csv), [paired contrasts](gaussian_k20/PAIRED.csv), [HOLD risk](gaussian_k20/HOLD.csv).
+
+| Unknown sparse, K=20, J=0.22314, nominal 0.05 | HOLD alarms | Useful hits / 128 | Capped loss, days | Useful-hit delay, days |
+|---|---:|---:|---:|---:|
+| LR-JS bank | 15/256 | 121 | 68.83 | 65.58 |
+| Unshrunk LR bank | 23/256 | 116 | 72.57 | 67.15 |
+| INFO-MIX-W128 | 16/256 | 119 | 91.72 | 89.20 |
+| PREFIX-MIX-W128 | 21/256 | 121 | 82.19 | 79.71 |
+| FULL-MIX | 23/256 | 125 | 77.67 | 76.54 |
+| Head/tail bank | 24/256 | 112 | 92.24 | 87.56 |
+| Direction-and-magnitude oracle | 8/256 | 124 | 33.60 | 30.65 |
+
+At J=0.05, LR-JS recalled 21/128 unknown sparse shifts against 5/128 for INFO, with losses of 116.18 and 124.37 days. In the corresponding weak HEAD and TAIL cells, the head/tail bank recalled 30/128 and 39/128 at 24/256 HOLD alarms. Fixed head and tail masks receive partial or full support overlap by design when tested on their matching family. Their joint maximum pays one calibration cutoff for the four fixed masks. The oracle uses the true direction up to sign and the true magnitude. Its two signs share one cutoff. [K=20 power](gaussian_k20/OUTCOMES.csv), [cutoffs](gaussian_k20/CUTOFFS.csv), [HOLD risk](gaussian_k20/HOLD.csv).
+
+In the stronger unknown sparse cell with a 64-day window, LR-JS and unshrunk LR both retained about 0.596 of projected directional information on day 190. The expected increment was 0.122 nats/day for LR-JS and 0.066 for unshrunk LR. The difference comes from amplitude shrinkage. On day 126, when the estimate still uses the pre-break history, the respective gains were −0.009 and −0.151 nats/day. The diagnostics use the true shift offline. [Direction diagnostics](gaussian_k20/DIAGNOSTICS.csv).
+
+Each width uses 128 CAL and 256 HOLD epochs, and 64 independent ALT bases per drift and J with two signed shifts on the same background. The cohorts are disjoint by seed. Warm-up days 1–64 enter the estimates, the first score is day 65, and the change starts day 126 without an onset reset. First hits on days 126–250 are useful. The loss is day minus 125 for useful hits and 125 for early, late and missed first hits. Paired intervals use averages over the two signs within each base. The four-window LR-JS bank took 0.75 ms per ALT path in the K=20 run. INFO-MIX-W128 took 16.74 ms per path with the existing all-starts scan. These are implementation timings for the scored suites. [Design](gaussian_k20/DESIGN.json), [cost](gaussian_k20/COST.csv).
+
 ## Prior evidence and decision context
 
 | Question | Existing evidence | Reading for this campaign |
