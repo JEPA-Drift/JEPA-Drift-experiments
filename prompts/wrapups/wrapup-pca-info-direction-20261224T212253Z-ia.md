@@ -2,7 +2,7 @@
 
 ## Context
 
-Exploratory location-drift campaign rooted at `3a568cef014506f3442946332246044df16fa27e` on `explore/pca-info-direction-20261224T212253Z-ia`. Claude Code 2.1.358 declared effective model `claude-opus-5-6` on all three started missions. The exposed tools were Read, Grep and Glob in read-only code snapshots. Codex integrated and tested the M1A and M1B patches.
+Exploratory location-drift campaign rooted at `3a568cef014506f3442946332246044df16fa27e` on `explore/pca-info-direction-20261224T212253Z-ia`. Claude Code 2.1.358 declared effective model `claude-opus-5-6` on all four source missions. The exposed tools were Read, Grep and Glob in read-only code snapshots. Claude authored the four patches and their tests. Codex integrated and ran them with the shared pinned Python 3.12.9 environment, single-threaded BLAS and bounded parallel CPU services.
 
 ## Validated Results
 
@@ -14,15 +14,17 @@ The K=97 job exited 0 after 431.60 wall seconds. At the stronger unknown sparse 
 
 The factor transfer stress jobs exited 0 after 705.55 wall seconds for GARCH-t7 and 700.19 for block bootstrap. CLEAN-only LR-JS scale-step risk went from 244/256 to 11/256 under composite calibration in GARCH-t7 and from 185/256 to 9/256 in the bootstrap. The weak residual scale-cell recall under the composite cutoff was 4/128 and 0/128. GARCH `RISK.csv` and `POWER.csv` SHA-256s are `34ddcbbae160537aef6f8c20849d40e4c695c14d3aeafdac500b7ea53d764928` and `2b4783e521eaad839ae6b37b54babe562127ccafca515f3d4cac07bc1d3f5aab`. Bootstrap hashes for those files are `ef7836900685f969f649819c2aca2204990cc7f6b859ecc220f403aa66430842` and `e2d11a839790458b88901bb31a883b2a3ef0703b2b909a3dab59f3694fcfa8f6`. [Stress results](../../results/pca_info_direction_20261224T212253Z_ia/REPORT.md#m2-scale-stress-on-the-fitted-factor-spectrum).
 
+The Gaussian factor job exited 0 after 963.08 wall seconds. Removing fitted PC1 retained 99.97% of residual-shift KL and 2.58% of market-shift KL. In the stronger residual cell with CLEAN calibration at nominal 0.05, full-frame LR-JS had 62/128 useful hits and 107.28 days of capped loss, versus 20/128 and 122.72 for FULL-MIX. Each had 10/256 CLEAN HOLD alarms. `RISK.csv` SHA-256 is `2d75e81a775980e4499a3f111559ec6653b7df8897775d881ae51d0f0c9e7a0b`, `POWER.csv` is `c843978078423a5d327fc4e6ddf161a25b24cc1dd77be0591032fa52e439f909`, and `GEOMETRY.csv` is `ecb001697559cb5f5566c1036a270b267a502eed8802fb517102a37b375e7e51`. [Gaussian transfer](../../results/pca_info_direction_20261224T212253Z_ia/REPORT.md#m2-factor-geometry-and-clean-transfer).
+
 ## Errors and Dead Ends
 
 D2 and standard D3 loaders materialize the full panel, and the authenticated D3 read-only fixture mount was absent. The transfer design uses the synthetic factor-spectrum fallback. The access check used source and mount metadata.
 
-The figure diff declared 268 lines for a 274-line source hunk. The first application truncated the hunk and raised an indentation error at test collection. The complete Claude-authored patch was reapplied with `git apply --recount`. The four focused suites then passed 75 tests, Pyflakes and the whitespace check. All three Gaussian figures rendered to PNG and PDF and were inspected visually.
+The figure diff declared 268 lines for a 274-line source hunk. The first application truncated the hunk and raised an indentation error at test collection. The complete Claude-authored patch was reapplied with `git apply --recount`. The four focused suites then passed 75 tests, Pyflakes and the whitespace check. Five figures rendered to PNG and PDF and were inspected visually. The Gaussian transfer power table records the clean composite cells at the 125-day cap. The operational state records zero mission timeouts and zero rate-limit responses.
 
 ## Current State
 
-The predictive kernel, both exact Gaussian pilot widths and the two stress backgrounds are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The Gaussian factor transfer remains in progress. The native queue probe started a fresh owner turn and received a durable ACK. An independent campaign-scoped hard stop is armed for 2026-12-25 05:14 UTC, with admissions ending at 04:59 UTC.
+Both exact Gaussian widths, all three synthetic transfer backgrounds, the decision table and the figures are complete. Codex froze the transfer family from DEV tables before reviewing the second width's HOLD and ALT. The native queue probe started a fresh owner turn and received a durable ACK. The independent hard stop and the cutoff were configured for 2026-12-25 05:14 and 04:59 UTC. The owner closes early after confirming the final remote HEAD and issuing the terminal ACK and STOP receipts in the local campaign state.
 
 ## Vigilance Points
 
@@ -30,4 +32,4 @@ The Gaussian conditional likelihood identity assumes known geometry and iid obse
 
 ## Recommendations
 
-Use the frozen LR-JS family in the transfer. Report fixed-subspace Gaussian information, conditional reference quantities for the stresses and attained risk for every calibration profile.
+Monitor PC1 separately when market location matters. Report risk under the intended variance regime before interpreting first-hit gain. Preserve the observed limits for weak shifts and native exposure in any article comparison.
