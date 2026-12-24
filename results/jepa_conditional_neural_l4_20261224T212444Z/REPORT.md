@@ -1,6 +1,6 @@
 # L4 conditional neural exploration
 
-Status **IN PROGRESS** on `explore/jepa-conditional-neural-20261224T212444Z-l4`, from `e83584b3263cd0ec2d0b51574e395b9a510fe285`.
+Status **COMPLETE** on `explore/jepa-conditional-neural-20261224T212444Z-l4`, from `e83584b3263cd0ec2d0b51574e395b9a510fe285`.
 
 ## Runtime and first training smoke
 
@@ -74,6 +74,31 @@ The paired p=32 cell retained the signal coordinates and outcome draws of strong
 
 At nominal 0.05 and 32,768 pairs, the refined arm came within 2.15 capped days of the flip oracle and within 3.61 days using the weighted residual. Its DEV sign agreement with the known generating function was 98.32%. DIRECT at `d=8` attained 78.93% sign agreement, 95.31% useful flip recall, and 4.88% HOLD risk. JEPA at `d=8` attained 52.03% sign agreement and 3.12% useful recall at 4.88% risk. On the weighted residual readout, JEPA and SHUFFLED each reached 3.91% recall at 3.12% HOLD risk. The refined optimizer returned a finite unconverged iterate at 512 pairs, where its fitted plane had maximal error and its HOLD QML gain was −0.26248. It converged at the three larger sizes. The same strong world underlies both widths.
 
+The sample-efficiency figure shows the two widths at the four nested TRAIN sizes, with capped loss and observed HOLD risk on separate axes. [PNG](C2B_SAMPLE_EFFICIENCY.png) · [PDF](C2B_SAMPLE_EFFICIENCY.pdf)
+
+## C2A additional strong nonlinear worlds
+
+World 1 kept the strong two-axis law and drew new axes, cohorts and the corresponding world-keyed training seed. The run covered 32,768 TRAIN pairs at `d=2/4/8` and completed in 50.63 seconds. At nominal 0.05 the oracle and refined arm both had 2.34% HOLD risk and 100% useful flip recall, with capped losses of 28.24 and 28.09 days. DIRECT at `d=8` reached 43.88 capped days, 100% recall, and 1.95% risk. JEPA at `d=2` reached 64.86 days, 92.97% recall, and 3.71% risk, while SHUFFLED at the same dimension had 123.25 days, 4.69% recall, and 8.01% risk. The corresponding JEPA at `d=2` in strong world 0 reached 124.42 capped days and 1.56% recall. This spread indicates sensitivity to the joint draw of axes, cohorts, and initialization. [FAIR aggregates](C2A_STRONG_P8_WORLD1.csv)
+
+World 2 used the same design with fresh streams and completed in 60.23 seconds. At nominal 0.05, refined and oracle flip losses were 26.45 and 26.43 days at identical 5.47% HOLD risk. DIRECT at `d=4` reached 43.39 days and 98.44% recall at 3.52% risk. JEPA at `d=8` reached 66.95 days and 90.63% recall at 5.86% risk, while the paired SHUFFLED arm reached 116.14 days and 20.31% recall at 3.71% risk. JEPA at `d=2` reached 89.09 days and 70.31% recall at 3.91% risk. Latent dimension therefore changed the result across worlds. [FAIR aggregates](C2A_STRONG_P8_WORLD2.csv)
+
+## C2C four-axis sign product
+
+The new p=8 strong world used four orthonormal hidden projections with the same conditional KL as C2A. Rotating Gaussian context to these directions gives four independent signs. Every moment through degree two with the sign product vanishes because at least two signs remain unpaired. The balanced product and independent rows preserve the outcome-only trajectory law through the flip. The degree-four comparator fits ridge regression on 330 normalized Hermite products, without hidden axes. The degree-four projection contains about 16.4% of the population variance of the sign product.
+
+Across two TRAIN counts and `d=4/8`, all six cells and 336 policies passed. The run took 143.20 seconds, including 108.67 seconds for the comparator cells and 34.33 seconds for the neural cells. At 32,768 TRAIN pairs, the degree-four ridge fit took 1.89 seconds. [FAIR aggregates](C2C_STRONG_P8_WORLD0.csv)
+
+| Arm at 32,768 TRAIN pairs | Flip HOLD risk | Flip useful recall | Flip capped days | Residual HOLD risk | Residual useful recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Oracle | 4.30% | 100.00% | 26.35 | 4.10% | 100.00% |
+| Direct MLP, d=4 | 3.32% | 36.72% | 108.84 | 5.08% | 24.22% |
+| Degree-four Hermite ridge | 4.49% | 12.50% | 118.46 | 2.34% | 11.72% |
+| Moment product | 6.05% | 1.56% | 124.54 | 2.93% | 1.56% |
+| Quadratic JEPA, d=4 | 5.27% | 0.00% | 125.00 | 4.88% | 0.00% |
+| Quadratic JEPA, d=8 | 4.30% | 0.00% | 125.00 | 5.47% | 0.78% |
+
+These are nominal alpha 0.05 readings. At 8,192 pairs, the Hermite comparator obtained 16.41% flip recall at 6.64% HOLD risk, while both DIRECT dimensions had zero recall. At 32,768 pairs, DIRECT at `d=4` had a HOLD QML gain of 0.00551 and the Hermite arm gained 0.00209. The quadratic JEPA remained near the shuffled and frozen controls. The large oracle gap persisted at the tested sizes.
+
 ## G3 physical-scale preconditioning
 
 The new factor screen used a fresh synthetic Gaussian world, 600 FIT rows, 128 CAL bases, 256 HOLD bases, and 64 ALT bases with paired signs. The physical scale on the last coordinate doubled at day 126 after rotation. The sparse and diffuse cells shared 0.510826 nats of joint Gaussian KL. The RMS and MAD arms estimated each physical scale using the preceding 32 rows, used FIT for warm-up and a lower bound, then applied the residual projection fitted on transformed FIT rows. The raw arm scores physical-coordinate correlations. The CPU run took 23.69 seconds. [FAIR aggregates](G3_PRECONDITION.csv)
@@ -87,3 +112,11 @@ The new factor screen used a fresh synthetic Gaussian world, 600 FIT rows, 128 C
 | Privileged nuisance undo | 5.86% | 5.86% | 67.97% | 67.97% |
 
 At the same nominal level, the CLEAN-only residual cutoff reached 100% risk on SCALE. With composite CAL, the RMS arm lowered SCALE risk to 2.34% and obtained 112.73 capped days on diffuse CLEAN. Sparse CLEAN and SCALE recalls for this arm were 10.16% and 14.06%. The nuisance-undo diagnostic knows the scaled coordinate, magnitude and onset. A fixed positive diagonal scale applied to a whole window about its centring reference preserves its correlations. A within-window scale change can alter them. These results concern the chosen physical frame and nuisance process.
+
+## Closeout and NEXT
+
+The campaign completed the strong and weak two-axis screens, the paired context-width study, the strong four-axis screen, and G3. The four-axis screen stayed at p=8. The wider two-axis screen stopped at p=32. The exploratory comparisons use common nominal calibration and observed HOLD risks. The refined comparator comes close to the oracle in the strong two-axis worlds with 32,768 TRAIN pairs. The quadratic JEPA sometimes learned the two-axis signal, with lower recall or higher capped loss than the tested direct MLPs at the reported operating points. Its learned target retained the product in several cells even when its context forecast was weak.
+
+The focused suite passed 100 tests. Pyflakes passed on the changed Python files. The tests emitted one pandas round-trip precision deprecation warning and two G3 warnings from subtracting pre-start score sentinels. Both figure formats rendered from the public CSVs, and an overwrite attempt preserved their original bytes.
+
+A follow-up can hold axes and all evaluation cohorts fixed while varying model initialization, then vary axes under the same seed schedule. This would separate two sources of the world-to-world JEPA spread. A four-axis follow-up can use a fitted smooth four-index comparator to measure how much of the remaining gap comes from the fixed degree-four approximation.
