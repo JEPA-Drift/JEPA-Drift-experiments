@@ -25,12 +25,12 @@ DEFINITIONS = dict(
 
 def correlation(theta, x):
     """Forecast r for contexts of shape (..., p) from the packed amplitude and two weight vectors."""
-    return theta[0] * np.tanh(x @ theta[1:].reshape(2, C.WIDTH).T).prod(-1)
+    return theta[0] * np.tanh(x @ theta[1:].reshape(2, -1).T).prod(-1)
 
 
 def objective(theta, x, y):
     """Mean Gaussian QML and its analytic gradient."""
-    factors = np.tanh(x @ theta[1:].reshape(2, C.WIDTH).T)
+    factors = np.tanh(x @ theta[1:].reshape(2, -1).T)
     guide, p = factors.prod(-1), y.prod(-1)
     r = theta[0] * guide
     slack = 1 - r * r
@@ -42,7 +42,7 @@ def objective(theta, x, y):
 def spectral_start(x, y):
     """Packed start from the extreme eigenvectors of the TRAIN product moment."""
     p = y.prod(-1)
-    vectors = np.linalg.eigh((x * p[:, None]).T @ x / len(x) - p.mean() * np.eye(C.WIDTH))[1]
+    vectors = np.linalg.eigh((x * p[:, None]).T @ x / len(x) - p.mean() * np.eye(x.shape[1]))[1]
     top, bottom = vectors[:, -1], vectors[:, 0]
     weights = START_SLOPE * np.stack([top + bottom, top - bottom]) / math.sqrt(2)
     guide = np.tanh(x @ weights.T).prod(-1)
@@ -53,23 +53,23 @@ def spectral_start(x, y):
 def fit_matched(x, y):
     """Fit on TRAIN rows only; returns the bounded predictor, internal weights and a coefficient-free record."""
     begin = time.perf_counter()
-    if x.shape != (len(y), C.WIDTH) or y.shape != (len(x), 2) or not (np.isfinite(x).all() and np.isfinite(y).all()):
+    if x.ndim != 2 or x.shape[1] < 2 or y.shape != (len(x), 2) or not (np.isfinite(x).all() and np.isfinite(y).all()):
         raise ValueError('the matched fit needs finite paired TRAIN contexts and outcomes')
     start = spectral_start(x, y)
     initial = objective(start, x, y)[0]
     if not math.isfinite(initial):
         raise ValueError('the spectral start is not finite')
-    limit = np.array([C.R_MAX, *[WEIGHT_LIMIT] * (2 * C.WIDTH)])
+    limit = np.array([C.R_MAX, *[WEIGHT_LIMIT] * (len(start) - 1)])
     result = minimize(objective, start, args=(x, y), jac=True, method='L-BFGS-B', bounds=list(zip(-limit, limit)),
                       options=dict(maxiter=MAX_ITERATIONS, ftol=1e-10, gtol=1e-6))
     usable = bool(np.isfinite(result.x).all() and float(result.fun) <= initial)
     theta = np.clip(result.x, -limit, limit) if usable else start
     converged = usable and bool(result.success)
     status = 'CONVERGED' if converged else 'UNCONVERGED_FINITE_ITERATE' if usable else 'SPECTRAL_START_FALLBACK'
-    record = dict(rows=len(x), objective='MEAN_TRAIN_GAUSSIAN_QML', parameter_count=PARAMETER_COUNT, status=status,
+    record = dict(rows=len(x), objective='MEAN_TRAIN_GAUSSIAN_QML', parameter_count=len(start), status=status,
                   converged=converged, iterations=int(result.nit), evaluations=int(result.nfev),
                   at_bound=int((np.abs(theta) >= limit).sum()), start_objective=initial,
                   final_objective=float(result.fun) if usable else initial)
-    weights = {name: value[1:].reshape(2, C.WIDTH) for name, value in (('start', start), ('fitted', theta))}
+    weights = {name: value[1:].reshape(2, -1) for name, value in (('start', start), ('fitted', theta))}
     record['fit_seconds'] = time.perf_counter() - begin
     return (lambda query, _=None: correlation(theta, query)), weights, record

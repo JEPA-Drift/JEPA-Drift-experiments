@@ -170,3 +170,119 @@ def test_export_is_aggregate_only_and_matched_fit_reads_train_prefixes(data, mon
     assert 'directions' not in generator
     readouts = {row['readout'] for row in rows if row['table'] == 'POLICY' and row['arm'] == N.M.ARM}
     assert readouts == set(C.READOUTS)
+
+
+def test_wide_world_embeds_p8_and_nests_nuisance(data):
+    wide, truth = N.cohorts(NS, COUNTS, RHO, AXES, 32)
+    small, _ = N.cohorts(NS, dict(COUNTS, train=(128,), cal=20), RHO, AXES, 32)
+    for role, (x, y) in data[0].items():
+        assert wide[role][0].shape == (*x.shape[:-1], 32)
+        np.testing.assert_array_equal(wide[role][0][..., :C.WIDTH], x)
+        np.testing.assert_array_equal(wide[role][1], y)
+        np.testing.assert_array_equal(truth[role], data[1][role])
+    for part in range(2):
+        np.testing.assert_array_equal(small['TRAIN'][part], wide['TRAIN'][part][:, :128])
+        np.testing.assert_array_equal(small['CAL'][part], wide['CAL'][part][:20])
+    np.testing.assert_array_equal(wide['ALT'][0], wide['TWIN'][0])
+    full = N.nuisance(NS, 'TRAIN', 0, 32768, 24)
+    for size in (512, 2048, 8192):
+        np.testing.assert_array_equal(N.nuisance(NS, 'TRAIN', 0, size, 24), full[:size])
+    np.testing.assert_array_equal(wide['TRAIN'][0][0, :, C.WIDTH:], full[:256])
+    assert N.world_key(999, context_dim=32) == f'{NS}-p32' and N.world_key(999, context_dim=8) == NS
+
+
+def test_nuisance_streams_are_independent():
+    keys = [(role, base) for role in C.ROLES[1:] for base in range(2)]
+    blocks = [N.nuisance(NS, role, base, 64, 24) for role, base in keys]
+    blocks += [N.nuisance(name, 'TRAIN', 0, 64, 24) for name in (N.world_key(998), N.world_key(999, 'weak'))]
+    blocks += [C.stream(NS, role, base, purpose).standard_normal((64, 24))
+               for role, base in keys for purpose in C.PURPOSES[1:]]
+    blocks.append(C.stream(NS, 'GENERATOR', 0, 'DIRECTIONS').standard_normal((64, 24)))
+    values = np.concatenate(blocks)
+    assert len(np.unique(values)) == values.size
+    n = 8192
+    extra = N.nuisance(NS, 'TRAIN', 0, n + 1, 24)
+    others = np.concatenate([*C.draw(NS, 'TRAIN', 0, n), extra[1:], N.nuisance(NS, 'DEV', 0, n, 24),
+                             N.nuisance(NS, 'TRAIN', 1, n, 24)], 1)
+    cross = np.corrcoef(extra[:-1], others, rowvar=False)[:24, 24:]
+    assert np.abs(cross).max() < 6 / math.sqrt(n)
+    np.testing.assert_allclose(np.cov(extra, rowvar=False), np.eye(24), atol=.1)
+
+
+def test_moment_product_equals_c1_at_p8(data):
+    x, y = (v[0] for v in data[0]['TRAIN'])
+    models, record = N.fit_moment_product(x, y)
+    expected, reference = C.fit_moments(x, y)
+    query = data[0]['HOLD'][0]
+    np.testing.assert_array_equal(models['MOMENT_PRODUCT'](query), expected['MOMENT_PRODUCT'](query))
+    assert record['amplitudes']['MOMENT_PRODUCT'] == reference['amplitudes']['MOMENT_PRODUCT']
+    for key in ('direction_rows', 'amplitude_rows', 'eigenvalues', 'eigenvectors'):
+        assert record[key] == reference[key]
+
+
+def test_wide_comparators_end_to_end(tmp_path):
+    saved, argv = {}, [*ARGV, str(tmp_path / 'out.csv'), '--comparators-only', '--context-dim']
+
+    def saver(path, rows):
+        saved.update(rows=rows)
+    with pytest.raises(SystemExit):
+        N.main([*argv, '64'], saver=saver)
+    assert not saved and N.main([*argv, '32'], saver=saver) == 0
+    rows = saved['rows']
+    assert {row['context_dim'] for row in rows} == {32} and {row['namespace'] for row in rows} == {f'{NS}-p32'}
+    assert {row['arm'] for row in rows} == {'', 'ORACLE_C1', 'STATIC', 'MARGINAL_ONLY', 'MOMENT_PRODUCT', N.M.ARM}
+    cells = [row for row in rows if row['table'] == 'CELL']
+    assert len(cells) == 2 and all('[' not in row['value'] for row in cells)
+    for row in cells:
+        value = json.loads(row['value'])
+        assert value['matched']['parameter_count'] == 65 and value['moments']['parameter_count'] == {'MOMENT_PRODUCT': 65}
+        for part in (value['moments'], value['matched']):
+            assert 0 <= part['recovery']['subspace_error'] <= 1
+    forecasts = [row for row in rows if row['table'] == 'FORECAST']
+    assert all(math.isfinite(row[key]) for row in forecasts for key in ('dev_product_mse', 'dev_true_r_mse'))
+    assert forecasts[0]['arm'] == 'ORACLE_C1' and forecasts[0]['dev_true_r_mse'] == 0
+    design = {row['item']: json.loads(row['value']) for row in rows if row['table'] == 'DESIGN'}
+    assert design['context']['dim'] == 32 and design['context']['nuisance_width'] == 24
+    assert design['context']['stream_namespace'] == NS and design['world_key']['namespace'] == f'{NS}-p32'
+    assert 'scoped out' in design['comparators'] and 'directions' not in design['generator']
+
+    def context_free(items):
+        return [{k: v for k, v in row.items() if v is not None and k not in ('namespace', 'context_dim')}
+                for row in items if row['arm'] in ('ORACLE_C1', 'STATIC', 'MARGINAL_ONLY')]
+    assert context_free(rows) == context_free(N.run(999, 'strong', COUNTS, [.05, .025]))
+
+
+def test_wide_fitter_receives_only_observed_train_and_dev():
+    calls = []
+
+    def fitter(*arrays, **settings):
+        calls.append((arrays, settings))
+        return dict(FAKE=lambda c: .2 * np.sign(c[..., 0])), {}
+    rows = N.run(999, 'strong', COUNTS, [.05], (2, 4, 8), dict(width=16), fitter, 32)
+    observed, _ = N.cohorts(NS, COUNTS, RHO, AXES, 32)
+    sizes = [size for size in COUNTS['train'] for _ in range(3)]
+    assert [settings['latent_dim'] for _, settings in calls] == [2, 4, 8] * 2
+    for size, (arrays, settings) in zip(sizes, calls):
+        assert set(settings) == {'latent_dim', 'seed', 'width'} and settings['width'] == 16
+        expected = [*(v[0, :size] for v in observed['TRAIN']), *(v[0] for v in observed['DEV'])]
+        assert len(arrays) == len(expected)
+        for got, want in zip(arrays, expected):
+            np.testing.assert_array_equal(got, want)
+    fake = [row for row in rows if row['table'] == 'FORECAST' and row['arm'] == 'FAKE']
+    assert len(fake) == 6 and all(0 <= row['dev_true_sign_agreement'] <= 1 for row in fake)
+
+
+def test_recovery_reports_maximal_error_for_rank_deficient_pairs():
+    axes = np.pad(AXES, ((0, 0), (0, 24)))
+    collapsed = (np.stack([axes[0], -3 * axes[0]]), np.stack([axes[0], 0 * axes[1]]), 0 * axes)
+    for estimated in collapsed:
+        assert N.recovery(estimated, axes)['subspace_error'] == 1
+    exact = N.recovery(np.stack([5 * axes[1], -.1 * axes[0]]), axes)
+    assert exact['subspace_error'] < 1e-6 and exact['worst_axis_cosine'] == pytest.approx(1)
+    outside = N.recovery(np.eye(32)[-2:], axes)
+    assert outside['subspace_error'] == pytest.approx(1) and outside['worst_axis_cosine'] == 0
+
+
+def test_context_dim_defaults_to_p8_and_is_not_the_network_width():
+    parsed = N.parser().parse_args([*ARGV, 'x', '--width', '64'])
+    assert (parsed.context_dim, parsed.width) == (8, 64)

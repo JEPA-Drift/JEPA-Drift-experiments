@@ -8,17 +8,18 @@ from experiments import conditional_l4_matched as M
 from experiments import conditional_l4_neural as N
 
 
-def synthetic(n, rho, seed=0):
+def synthetic(n, rho, seed=0, width=C.WIDTH):
     """Contexts, outcomes, true correlations and axes of one deterministic product law."""
     rng = np.random.default_rng(seed)
-    axes = np.linalg.qr(rng.standard_normal((C.WIDTH, 2)))[0].T
-    x, e = rng.standard_normal((n, C.WIDTH)), rng.standard_normal((n, 2))
+    axes = np.linalg.qr(rng.standard_normal((width, 2)))[0].T
+    x, e = rng.standard_normal((n, width)), rng.standard_normal((n, 2))
     r = C.null_correlation(x, 'nonlinear', rho, axes)
     return x, np.stack([e[:, 0], r * e[:, 0] + np.sqrt(1 - r * r) * e[:, 1]], -1), r, axes
 
 
-def test_gradient_matches_central_differences():
-    x, y, _, _ = synthetic(256, .6)
+@pytest.mark.parametrize('width', (8, 32))
+def test_gradient_matches_central_differences(width):
+    x, y, _, _ = synthetic(256, .6, width=width)
     theta = M.spectral_start(x, y)
     numeric = [(M.objective(theta + step, x, y)[0] - M.objective(theta - step, x, y)[0]) / 2e-6
                for step in 1e-6 * np.eye(len(theta))]
@@ -36,6 +37,13 @@ def test_recovery_of_a_known_product_law(rho):
     assert (np.sign(forecast) == np.sign(r)).mean() > .9
     gain, oracle = (C.qml(y, 0 * r) - C.qml(y, v) for v in (forecast, r))
     assert gain.mean() > .5 * oracle.mean()
+
+
+def test_wide_fit_infers_the_context_width():
+    x, y, _, axes = synthetic(8192, .6, width=32)
+    _, weights, record = M.fit_matched(x, y)
+    assert weights['fitted'].shape == (2, 32) and record['parameter_count'] == 65
+    assert N.recovery(weights['fitted'], axes)['subspace_error'] < .5
 
 
 def test_forecasts_are_finite_bounded_and_shape_preserving():

@@ -57,6 +57,23 @@ The entries show capped days and observed HOLD risk for the flip CUSUM at nomina
 
 The refined fit reached 34.91 capped days and 98.44% useful recall with 2,048 pairs. Its fitted-plane error was 0.067, versus 0.392 at spectral initialization. With 512 pairs, its DEV QML was 1.01939 and its HOLD QML gain was −0.01438, despite 70.31% useful flip recall. At 32,768 pairs, `d=8` JEPA improved on SHUFFLED by 7.13 capped days at the same observed HOLD hit count, with recalls of 20.31% and 3.91%. Its HOLD QML gain was 0.00266 per observation, compared with 0.03109 for DIRECT. Context participation was 7.93 and target product readout R² was 0.9998. The `d=8` random frozen control reached 120.69 days and 10.94% recall at 4.10% HOLD risk. Those contrasts describe this one world and these common nominal thresholds.
 
+## C2A weak nonlinear pilot
+
+The weak law used J = 0.0471553397356, a fresh world and cohorts, and the same counts, architecture and four calibration levels as the strong pilot. All six cells completed in 45.86 seconds. With 32,768 TRAIN pairs and nominal 0.05, flip capped loss was 66.46 days for the oracle, 73.95 for the refined product, 81.53 for the historical product moment, and 98.62 for DIRECT at `d=2`. Their HOLD risks were respectively 5.86%, 5.47%, 7.81%, and 6.45%. The refined arm and oracle had nearly identical weighted-residual capped loss, 85.70 and 85.71 days, at 4.88% and 3.52% HOLD risk. For the quadratic JEPA, useful flip recall at `d=2` and `d=4` was 1.56% and 0% at 4.30% and 1.56% risk. The attained risks differ across arms and the weak and strong worlds have independent draws. [FAIR aggregates](C2A_WEAK_P8_WORLD0.csv)
+
+## C2B sample efficiency with 24 nuisance coordinates
+
+The paired p=32 cell retained the signal coordinates and outcome draws of strong world 0 and added 24 independent Gaussian coordinates. The fitted arms had access to all 32 coordinates. The historical ridge bank applies to p=8. The 16 cells at p=32 took 60.97 seconds, with all 696 policy rows checked. Oracle, static, and marginal-only policies agreed exactly across widths on the repeated cells. [FAIR aggregates](C2B_STRONG_P32_WORLD0.csv)
+
+| TRAIN pairs | Refined flip capped days | Refined HOLD risk | Refined plane error | DIRECT d=8 capped days | JEPA d=8 capped days |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 124.84 | 4.88% | 1.000 | 124.52 | 125.00 |
+| 2,048 | 95.09 | 6.64% | 0.591 | 124.98 | 124.20 |
+| 8,192 | 36.19 | 5.08% | 0.094 | 111.37 | 124.66 |
+| 32,768 | 32.61 | 4.30% | 0.028 | 61.64 | 123.98 |
+
+At nominal 0.05 and 32,768 pairs, the refined arm came within 2.15 capped days of the flip oracle and within 3.61 days using the weighted residual. Its DEV sign agreement with the known generating function was 98.32%. DIRECT at `d=8` attained 78.93% sign agreement, 95.31% useful flip recall, and 4.88% HOLD risk. JEPA at `d=8` attained 52.03% sign agreement and 3.12% useful recall at 4.88% risk. On the weighted residual readout, JEPA and SHUFFLED each reached 3.91% recall at 3.12% HOLD risk. The refined optimizer returned a finite unconverged iterate at 512 pairs, where its fitted plane had maximal error and its HOLD QML gain was −0.26248. It converged at the three larger sizes. The same strong world underlies both widths.
+
 ## G3 physical-scale preconditioning
 
 The new factor screen used a fresh synthetic Gaussian world, 600 FIT rows, 128 CAL bases, 256 HOLD bases, and 64 ALT bases with paired signs. The physical scale on the last coordinate doubled at day 126 after rotation. The sparse and diffuse cells shared 0.510826 nats of joint Gaussian KL. The RMS and MAD arms estimated each physical scale using the preceding 32 rows, used FIT for warm-up and a lower bound, then applied the residual projection fitted on transformed FIT rows. The raw arm scores physical-coordinate correlations. The CPU run took 23.69 seconds. [FAIR aggregates](G3_PRECONDITION.csv)
