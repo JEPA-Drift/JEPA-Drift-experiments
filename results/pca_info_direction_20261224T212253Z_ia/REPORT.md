@@ -1,0 +1,23 @@
+# Information concentration and predictable adaptive direction
+
+Status `EXPLORATORY_NOT_CONFIRMATORY`. The campaign studies mean changes in monitored observations. The first experiment uses a known iid Gaussian null. Transfer to a fitted covariance model measures finite-epoch risk and first-hit delay for working scores.
+
+## Information and the score
+
+In the identity-covariance model with post-change mean θ, the full daily KL is J = ‖θ‖²/2. For an estimate a measurable before the observation, the increment is a′Y − ‖a‖²/2. The Gaussian moment-generating function gives conditional expectation one for its exponential under the null. Its post-change conditional mean is J − ‖a−θ‖²/2. An estimate can point in a useful direction and still lose evidence through its magnitude error. The squared cosine with θ measures J retained by projection onto that unit direction when the estimate is nonzero. Its value describes a different quantity from the realized increment.
+
+Page accumulation resets at zero. The epoch threshold is fitted to maxima over the scored days in an independent CAL cohort. A different conditional distribution or a fitted whitening frame changes the likelihood interpretation. The window-limited CUSUM literature motivates updating from past observations. This pilot calibrates a finite epoch, using a distinct clock and banks of estimators. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646).
+
+## Prior evidence and decision context
+
+| Question | Existing evidence | Reading for this campaign |
+|---|---|---|
+| Information conservation | Stream 32 Gaussian estimated an INFO−FULL F2 RMST difference of −1.009 days at comparable attained FPR on its frozen N239 fit. The preregistered HEAD comparison passed its geometry gate. [Gaussian audit](../../prompts/AUDIT-stream-32-full-gaussian-20261122.md) | Joint Gaussian KL and a projected subspace's KL are population quantities. The dimension-adjusted speed proxy is a design criterion and needs a separate finite-epoch measurement. |
+| Dimension cost | The same Gaussian study reported −4.679 days against PREFIX on F2. The Student-t7 full study reported 28 qualified and 59 inconclusive HOLD cells with zero confirmatory contrasts. [Gaussian audit](../../prompts/AUDIT-stream-32-full-gaussian-20261122.md), [t7 wrapup](../../prompts/wrapups/wrapup-32-t7.md) | Tail behavior, score geometry, the epoch clock and attained risk condition comparisons. |
+| Unknown support | F3's 97-dimensional bootstrap gave 34/96 useful HEAD shifts for HEAD4 and 45/96 useful TAIL shifts for TAIL4. FULL had zero in those targets. Worst HOLD counts were 1/192, 3/192 and 6/192 respectively. [F3](../pca_robust_next_8h/REPORT.md#f3-financial-support-and-dimension) | Each matching mask had privileged knowledge of the family. Compare causal direction estimation with a head/tail bank calibrated jointly, alongside the individual masks. |
+| Nuisance | F6's standardized-direction mixture reduced loss versus the raw-direction mixture under a scale switch, with source-dependent comparisons against the fixed bank. F15-R's EWMA contrast missed both continuation gates. The IA-R1/R2/P1 follow-up retained direct Kendall as a dependence reference and found no stable multivariate improvement. [F6](../pca_robust_next_8h/REPORT.md#f6-l4-past-direction-under-a-scale-switch), [F15-R](../pca_audit_claude_only_20261220T224825Z/REPORT.md), [IA robust sensors](../pca_robust_sensors_20261224T184854Z_ia/REPORT.md) | The present outcome is location. Dependence results motivate a scale stress and explicit null-stratum risk. |
+| Native risk | Reduced D6 HOLD risk was 9.15% for INFO, 31.30% for PREFIX and 89.90% for FULL under its transported cutoffs. The released decision was `NULL_FAILED_NO_GAIN_CLAIM`. The separate D1 inventory recorded one disjoint 375-session HOLD epoch. [D6 wrapup](../../prompts/wrapups/wrapup-32-d6.md), [D1 exposure inventory](../pca_audit_next_20261220T215208Z/EXPOSURE.csv) | Report simulated HOLD risk by stratum. A native alarm count measures exposure and burden when the true change history is unknown. |
+
+## Source gate
+
+The D2 and ordinary D3 loaders materialize the full panel, and the D2 build contract extends through June 2025. The existing bounded D3 value reader requires an authenticated read-only VI.2 fixture mount. The mount was absent on IA. The campaign therefore selected the synthetic factor-spectrum fallback for transfer. The historical comparison uses published reports and aggregates. The access decision used loader source and mount metadata only. [D2 loader](../../jepadrift/data_loader/articleB.py), [D3 bounded reader](../../experiments/pca_info_online_native.py).
