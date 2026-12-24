@@ -41,3 +41,32 @@ World 0 used 8,192 and 32,768 nested TRAIN pairs, independent DEV 4,096, CAL 256
 The table uses nominal alpha 0.05. At that setting the refined arm left 0.29 capped day against the flip oracle and 0.62 day with the weighted residual readout. Its flip gap was 3.73 days at alpha 0.025 and 8.35 days at alpha 0.01, with lower attained HOLD risk in both cases. The fitted-plane error, measured by the sine of the largest principal angle, fell from 0.130 for the historical product moment to 0.012 for the refined fit at 32,768 pairs. At alpha 0.05, flip TWIN useful alarm rates were 1.56% for the oracle and 0.78% for the refined arm.
 
 At 32,768 pairs and `d=4`, the JEPA target representation retained the product (DEV target readout R² 0.999), and the context latent participation ratio was 3.92 out of 4. The context forecast gained 0.00039 QML per HOLD observation against zero correlation, versus 0.02981 for DIRECT at `d=4`. Under the flip CUSUM its conditional delay was 76.63 days among 8 useful hits out of 128. DIRECT at `d=2` averaged 47.58 days among 125 useful hits. The near-cap losses of the frozen controls persisted across both readouts. At 8,192 pairs, JEPA and SHUFFLED both selected epoch 1 in both latent dimensions. At 32,768 pairs and `d=4` both used 22 update epochs, with selected epochs 12 and 1, respectively.
+
+## C2B sample efficiency at p=8
+
+The world 0 cohorts are shared with C2A. TRAIN prefixes of 512, 2,048, 8,192 and 32,768 complete the learning curves for dimensions 2, 4 and 8 across the three CSVs. The two new jobs took 10.67 and 29.80 seconds. Repeated oracle policies and repeated fitted comparator policies matched exactly. [Small TRAIN prefixes](C2B_STRONG_P8_SMALL_WORLD0.csv) · [Large TRAIN prefixes, d=8](C2B_STRONG_P8_D8_WORLD0.csv)
+
+The entries show capped days and observed HOLD risk for the flip CUSUM at nominal 0.05. Neural rows use `d=8`.
+
+| TRAIN pairs | Moment refined | Moment product | Direct MLP | Quadratic JEPA | Shuffled |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 87.82 / 4.69% | 113.34 / 7.62% | 125.00 / 5.08% | 124.45 / 3.12% | 124.48 / 2.93% |
+| 2,048 | 34.91 / 5.27% | 63.11 / 5.66% | 107.15 / 3.71% | 121.95 / 4.30% | 121.78 / 4.49% |
+| 8,192 | 30.77 / 5.27% | 47.21 / 5.86% | 63.33 / 4.10% | 119.94 / 5.86% | 122.31 / 6.45% |
+| 32,768 | 30.75 / 4.30% | 41.09 / 4.88% | 51.16 / 2.73% | 115.76 / 3.32% | 122.89 / 3.32% |
+
+The refined fit reached 34.91 capped days and 98.44% useful recall with 2,048 pairs. Its fitted-plane error was 0.067, versus 0.392 at spectral initialization. With 512 pairs, its DEV QML was 1.01939 and its HOLD QML gain was −0.01438, despite 70.31% useful flip recall. At 32,768 pairs, `d=8` JEPA improved on SHUFFLED by 7.13 capped days at the same observed HOLD hit count, with recalls of 20.31% and 3.91%. Its HOLD QML gain was 0.00266 per observation, compared with 0.03109 for DIRECT. Context participation was 7.93 and target product readout R² was 0.9998. The `d=8` random frozen control reached 120.69 days and 10.94% recall at 4.10% HOLD risk. Those contrasts describe this one world and these common nominal thresholds.
+
+## G3 physical-scale preconditioning
+
+The new factor screen used a fresh synthetic Gaussian world, 600 FIT rows, 128 CAL bases, 256 HOLD bases, and 64 ALT bases with paired signs. The physical scale on the last coordinate doubled at day 126 after rotation. The sparse and diffuse cells shared 0.510826 nats of joint Gaussian KL. The RMS and MAD arms estimated each physical scale using the preceding 32 rows, used FIT for warm-up and a lower bound, then applied the residual projection fitted on transformed FIT rows. The raw arm scores physical-coordinate correlations. The CPU run took 23.69 seconds. [FAIR aggregates](G3_PRECONDITION.csv)
+
+| Composite CAL at nominal 0.05 | CLEAN HOLD risk | SCALE HOLD risk | Diffuse CLEAN recall | Diffuse SCALE recall |
+| --- | ---: | ---: | ---: | ---: |
+| FIT residual correlation | 0.00% | 10.16% | 0.00% | 25.00% |
+| Physical raw correlation | 2.73% | 2.73% | 6.25% | 6.25% |
+| Predictable RMS before projection | 0.78% | 2.34% | 25.78% | 28.12% |
+| Predictable MAD before projection | 4.30% | 7.03% | 14.06% | 17.97% |
+| Privileged nuisance undo | 5.86% | 5.86% | 67.97% | 67.97% |
+
+At the same nominal level, the CLEAN-only residual cutoff reached 100% risk on SCALE. With composite CAL, the RMS arm lowered SCALE risk to 2.34% and obtained 112.73 capped days on diffuse CLEAN. Sparse CLEAN and SCALE recalls for this arm were 10.16% and 14.06%. The nuisance-undo diagnostic knows the scaled coordinate, magnitude and onset. A fixed positive diagonal scale applied to a whole window about its centring reference preserves its correlations. A within-window scale change can alter them. These results concern the chosen physical frame and nuisance process.
