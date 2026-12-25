@@ -89,6 +89,24 @@ The p32 pilot draws four orthonormal hidden directions. Auxiliary PRETRAIN and A
 
 These are nominal 0.05 flip policies. At 2,048 pairs the paired loss contrast is −35.58 days across 128 ALT bases, with mean HOLD risk higher by 1.76 percentage points across 512 HOLD bases. Under the residual monitor at that size, pooled and raw quadratic probes take 77.44 and 122.30 days, at 3.32% and 3.52% observed risk. The pooled plane has offline largest principal-angle sine 0.327 and minimum held-out-axis reconstruction R² 0.904. PCA, random projections, and the pooled linear probe have zero useful flip recall at 2,048 pairs. The pooled quadratic probe uses 15 coefficients including its intercept. The raw quadratic probe uses 561. This pilot establishes an analytical comparison for the neural transfer arms.
 
+### Neural transfer on two fresh worlds
+
+The four pretrained arms share the same 8,192 auxiliary contexts, five pairs per context, four-dimensional encoder, initialization within world, batch order and 3,200 updates each. The model seeds are 1973020784 in world 0 and 1246251255 in world 1. Auxiliary DEV selects pretraining epochs by deployed auxiliary QML. Target probe fitting begins after the representations are frozen and uses only the declared target TRAIN prefix and target DEV selection. The target-only MLP takes 200, 800 and 3,200 updates at the three budgets with its own target DEV checkpoint. The two full runs took 160 seconds and completed 104 forecasts, 832 policies and 5,940 paired comparisons. World 0 analytical and oracle forecast and policy metrics match the T1A pilot. [World 0](T1B_P32_WORLD0_A8192.csv), [world 1](T1B_P32_WORLD1_A8192.csv), [pilot figure PDF](T1_TRANSFER_P32_WORLD0.pdf), [PNG](T1_TRANSFER_P32_WORLD0.png)
+
+| Arm and probe at target TRAIN 2,048 | World 0 HOLD QML gain | World 0 flip risk / recall / loss | World 1 HOLD QML gain | World 1 flip risk / recall / loss |
+| --- | ---: | ---: | ---: | ---: |
+| Pooled plane, quadratic | 0.01330 | 5.86% / 76.56% / 84.82 d | 0.01204 | 5.66% / 80.47% / 79.91 d |
+| Raw context, quadratic | 0.00186 | 4.10% / 10.16% / 120.40 d | 0.00189 | 5.27% / 7.81% / 122.92 d |
+| Multitask direct QML, quadratic | −0.00045 | 4.30% / 0.00% / 125.00 d | −0.00051 | 6.64% / 0.78% / 124.62 d |
+| Fixed multitask product, quadratic | −0.00045 | 4.49% / 0.00% / 125.00 d | −0.00013 | 5.27% / 1.56% / 124.54 d |
+| Learned multitask JEPA, quadratic | −0.00046 | 5.27% / 0.00% / 125.00 d | −0.00013 | 7.23% / 1.56% / 124.05 d |
+| Shuffled multitask JEPA, quadratic | −0.00044 | 3.91% / 0.00% / 125.00 d | −0.00012 | 5.27% / 1.56% / 124.10 d |
+| Target-only MLP | −0.00879 | 3.52% / 2.34% / 123.16 d | −0.00852 | 5.86% / 2.34% / 123.45 d |
+
+These are nominal 0.05 flip policies. The pooled quadratic probe improves on raw-context ridge at 512 and 2,048 pairs in both worlds. At 128 pairs the two worlds differ materially. Under the residual monitor at 2,048 pairs, the pooled quadratic probe takes 77.44 and 82.62 days at 3.32% and 3.91% observed risk. The paired learned-JEPA contrast against the pooled quadratic probe in world 0 is +40.18 capped flip days at 2,048 pairs. Both worlds put the four neural representations near baseline at all three target budgets. At 2,048 pairs all of their linear probes also have negative HOLD QML gain.
+
+Auxiliary DEV forecasting gains for multitask direct QML are 0.00107 and 0.00336. The learned JEPA's gains are −0.00048 and −0.00106, with effective auxiliary forecast ranks of 2.22 and 2.65. The observed pooled-plane benefit supports transfer with a structural prior in these worlds. The tested neural pretraining arms show no transfer gain on these cohorts.
+
 ## Decisions
 
 [Mission status and decisions](NEXT.md)

@@ -28,6 +28,7 @@ PENALTIES, AUX_PENALTY = (100., 10., 1., .1, .01), .01
 COUNTS = dict(aux=8192, aux_dev=4096, train=(128, 512, 2048), dev=4096, cal=256, hold=512, alt=128)
 SMOKE = dict(aux=1024, aux_dev=256, train=(128,), dev=256, cal=100, hold=8, alt=8)
 REFERENCE, BINARY = 'RAW_CONTEXT', ('HOLD_ALARM', 'ALT_USEFUL', 'TWIN_USEFUL')
+TARGET_PROBE, FAILURES = 'DIRECT', (ArithmeticError, ValueError)
 ROLE_ACCESS = dict(
     GENERATOR='axes: simulation, oracle and offline recovery only',
     MODEL='random projection and follow-on fitter seed',
@@ -61,6 +62,15 @@ class Representation(NamedTuple):
     seconds: float
     metadata: dict
     basis: object = None
+
+
+class Extension(NamedTuple):
+    """Opt-in target-only fitters(train, dev, dim, seed), contrast references, failure records and design items."""
+
+    target_fitters: dict = {}
+    references: tuple = (REFERENCE,)
+    record_failures: bool = False
+    design: dict = {}
 
 
 def world_key(world, width, smoke=False):
@@ -253,16 +263,33 @@ def evaluate(arm, representation, observed, sizes, alphas):
     return rows, paths
 
 
-def contrasts(arm, representation, paths, reference):
-    """Paired arm-minus-reference rows at matched TRAIN size, probe, readout and nominal alpha."""
-    rows = []
+def evaluate_target(arm, fitter, observed, size, alphas, seed):
+    """Fit one target-only forecaster on a TRAIN prefix with DEV selection and score the shared cohorts."""
+    begin, (x, y), (dev_x, dev_y) = time.perf_counter(), observed['TRAIN'], observed['DEV']
+    model = fitter((x[0, :size], y[0, :size]), (dev_x[0], dev_y[0]), dim=DIM, seed=seed)
+    forecasts = {role: embed(model, observed[role][0]) for role in ('DEV', *EVALUATED)}
+    if any(r.shape[-1] != 1 or np.abs(r).max() > C.R_MAX for r in forecasts.values()):
+        raise ValueError('a target-only forecaster must return one bounded correlation per context')
+    cell, paths = score({role: r[..., 0] for role, r in forecasts.items()}, observed, alphas)
+    identity = dict(arm=arm, layer=model.layer, access=model.access, train_size=size, probe=TARGET_PROBE,
+                    representation_parameters=model.parameters)
+    rows = [dict(identity, probe_fit_seconds=model.seconds, cell_seconds=time.perf_counter() - begin, **row)
+            for row in cell]
+    rows.append(dict(identity, table='DIAGNOSTIC', representation_macs=model.macs,
+                     representation_seconds=model.seconds, value=dumps(model.metadata)))
+    return rows, {(size, TARGET_PROBE): paths}, model
+
+
+def contrasts(arm, representation, paths, reference, name=REFERENCE, reference_probe=None):
+    """Paired arm-minus-reference rows at matched size, readout and alpha, and matched probe unless one is named."""
+    rows, extra = [], {} if reference_probe is None else dict(reference_probe=reference_probe)
     for (size, probe), cell in paths.items():
         for (readout, alpha), metrics in cell.items():
             for metric, values in metrics.items():
-                base = reference[size, probe][readout, alpha][metric]
+                base = reference[size, reference_probe or probe][readout, alpha][metric]
                 rows.append(dict(table='CONTRAST', arm=arm, layer=representation.layer, access=representation.access,
-                                 reference=REFERENCE, train_size=size, probe=probe, readout=readout, alpha=alpha,
-                                 metric=metric, **paired_contrast(values, base, binary=metric in BINARY)))
+                                 reference=name, train_size=size, probe=probe, readout=readout, alpha=alpha,
+                                 metric=metric, **extra, **paired_contrast(values, base, binary=metric in BINARY)))
     return rows
 
 
@@ -295,7 +322,7 @@ def dumps(value):
     return json.dumps(value, sort_keys=True, allow_nan=False, default=str)
 
 
-def run(world, width, counts, alphas, smoke=False, fitter=None):
+def run(world, width, counts, alphas, smoke=False, fitter=None, extension=Extension()):
     """Evaluate one world; fitter(pretrain, aux_dev, dim, seed) may add named frozen Representations."""
     start, namespace = time.perf_counter(), world_key(world, width, smoke)
     aux, observed, privileged = simulate(namespace, width, counts)
@@ -303,27 +330,53 @@ def run(world, width, counts, alphas, smoke=False, fitter=None):
     checks = C.law_checks('nonlinear', STRENGTH, RHO, axes[list(HELD_OUT)])
     simulation = time.perf_counter() - start
     arms = analytic_representations(aux['PRETRAIN'], namespace)
+    seed = int(stream(namespace, 'MODEL', 0, 'FITTER_SEED').integers(2 ** 31))
     if fitter is not None:
-        seed = int(stream(namespace, 'MODEL', 0, 'FITTER_SEED').integers(2 ** 31))
         extra = fitter(aux['PRETRAIN'], aux['AUX_DEV'], dim=DIM, seed=seed)
         if set(extra) & {*arms, 'ORACLE'}:
             raise ValueError('a follow-on arm reuses an existing name')
         arms.update(extra)
+    if set(extension.target_fitters) & {*arms, 'ORACLE'}:
+        raise ValueError('a target-only arm reuses an existing name')
     oracle, _ = score(privileged['null_r'], observed, alphas)
     rows = [dict(row, arm='ORACLE', layer='', access='PRIVILEGED_TRUE_AXES_AND_RHO', train_size=0) for row in oracle]
-    reference = None
+    kept, failures = {}, []
+
+    def failed(arm, error, size=None):
+        if not extension.record_failures:
+            raise error
+        detail = dict(error=type(error).__name__, message=str(error))
+        failures.append(dict(table='FAILURE', arm=arm, train_size=size, value=dumps(detail)))
     for arm, representation in arms.items():
-        cells, paths = evaluate(arm, representation, observed, sizes, alphas)
+        try:
+            if isinstance(representation, Exception):
+                raise representation
+            cells, paths = evaluate(arm, representation, observed, sizes, alphas)
+            for name, reference in kept.items():
+                cells += contrasts(arm, representation, paths, reference, name)
+            cells.append(dict(
+                table='DIAGNOSTIC', arm=arm, layer=representation.layer, access=representation.access,
+                representation_parameters=representation.parameters, representation_macs=representation.macs,
+                representation_seconds=representation.seconds, value=dumps(representation.metadata),
+                **diagnose(representation, aux, observed, axes)))
+        except FAILURES as error:
+            failed(arm, error)
+            continue
         rows += cells
-        if arm == REFERENCE:
-            reference = paths
-        else:
-            rows += contrasts(arm, representation, paths, reference)
-        rows.append(dict(
-            table='DIAGNOSTIC', arm=arm, layer=representation.layer, access=representation.access,
-            representation_parameters=representation.parameters, representation_macs=representation.macs,
-            representation_seconds=representation.seconds, value=dumps(representation.metadata),
-            **diagnose(representation, aux, observed, axes)))
+        if arm in extension.references:
+            kept[arm] = paths
+    for arm, fit in extension.target_fitters.items():
+        for size in sizes:
+            try:
+                cells, paths, model = evaluate_target(arm, fit, observed, size, alphas, seed)
+                for name, reference in kept.items():
+                    for probe in PROBES:
+                        cells += contrasts(arm, model, paths, reference, name, probe)
+            except FAILURES as error:
+                failed(arm, error, size)
+                continue
+            rows += cells
+    rows += failures
     design = dict(
         counts=counts, alphas=alphas, penalties=dict(target=PENALTIES, auxiliary=AUX_PENALTY),
         generator=dict(rho=RHO, strength=STRENGTH, one_based_tasks=[[i + 1, j + 1] for i, j in EDGES],
@@ -332,6 +385,9 @@ def run(world, width, counts, alphas, smoke=False, fitter=None):
         role_access=ROLE_ACCESS, definitions=DEFINITIONS, status=LABEL,
         seconds=dict(simulation=simulation, total=time.perf_counter() - start),
         versions=dict(python=sys.version.split()[0], numpy=np.__version__))
+    design.update(extension.design)
+    if extension.record_failures:
+        design['failures'] = len(failures)
     rows += [dict(table='DESIGN', arm='', item=item, value=dumps(value)) for item, value in design.items()]
     return [dict(namespace=namespace, world=world, context_dim=width, **row) for row in rows]
 
@@ -348,22 +404,26 @@ def parser():
     return p
 
 
-def main(argv=None, saver=None, fitter=None):
-    """Run one world and save one new CSV of aggregate rows."""
-    p = parser()
-    a = p.parse_args(argv)
+def execute(p, a, saver=None, fitter=None, extension=Extension()):
+    """Check parsed arguments, run one world and save one new CSV without overwriting."""
     if a.world < 0 or os.path.exists(a.output):
         p.error('need world >= 0 and an output path that does not exist')
     if saver is None:
         from experiments.audit_c10dr_run import repo_saver
         saver = repo_saver()
     counts = dict(SMOKE) if a.smoke else dict(COUNTS, aux=a.aux)
-    rows = run(a.world, a.context_dim, counts, sorted(set(a.alpha), reverse=True), a.smoke, fitter)
+    rows = run(a.world, a.context_dim, counts, sorted(set(a.alpha), reverse=True), a.smoke, fitter, extension)
     if os.path.exists(a.output):
         raise FileExistsError(a.output)
     fields = dict.fromkeys(k for row in rows for k in row)
     saver(a.output, [{k: row.get(k) for k in fields} for row in rows])
     return 0
+
+
+def main(argv=None, saver=None, fitter=None):
+    """Run one world and save one new CSV of aggregate rows."""
+    p = parser()
+    return execute(p, p.parse_args(argv), saver, fitter)
 
 
 if __name__ == '__main__':
