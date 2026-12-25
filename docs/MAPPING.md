@@ -312,4 +312,4 @@ The exploratory R0–R5 report identifies the clocks, evaluation roles, source p
 
 | Quantity | Producer and aggregate reading |
 | --- | --- |
-| Linear MTAB representation diagnostics | E0 reports fit status, matched update budget, selected epoch and PRE_DEV and NORM embedding rank by arm. Objective losses are scale-specific. [Producer](../experiments/masked_night_run.py) · [Linear aggregate](../results/masked_night_l4_20261225T023500Z/E0_LINEAR.csv) |
+| Paired MTAB representation diagnostics | E0 reports fit status, matched update budget, selected epoch and PRE_DEV and NORM embedding rank by arm. Objective losses are scale-specific. [Producer](../experiments/masked_night_run.py) · [Linear aggregate](../results/masked_night_l4_20261225T023500Z/E0_LINEAR.csv) · [Nonlinear aggregate](../results/masked_night_l4_20261225T023500Z/E0_NONLINEAR.csv) |
