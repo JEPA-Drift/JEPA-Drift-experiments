@@ -2,7 +2,7 @@
 
 ## Context
 
-The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the attained-risk figures from the verified R0 and Y2 aggregates.
+The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the paired offline local-score diagnostic.
 
 ## Validated Results
 
@@ -23,6 +23,7 @@ The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jep
 - At nominal alpha 0.05, JEPA, reconstruction, RAW and the known-endpoint diagnostic respectively had 8/256, 10/256, 11/256 and 7/256 CLEAN HOLD alarms. On the private target they had 1/64, 1/64, 2/64 and 49/64 useful alarms, respectively. Their shared-nuisance alarm counts in that window were 3/64, 14/64, 21/64 and 1/64. JEPA minus RAW had a private-target capped-loss contrast of +1.41 ticks with conditional Wald 95% interval [-2.67, 5.49] and a nuisance flag-rate contrast of -28.13 percentage points [-40.05, -16.20]. These contrasts use 64 paired paths and design effect 1.
 
 - V0 rendered 312 location, 312 covariance and 588 conditional rows from the four verified R0 and Y2 tables. Its corrected ingestion rejects nonintegral event counts and denominators before computing exact binomial intervals. The eight rerendered files match the first valid render byte for byte. The plotted-points CSV SHA-256 is `3a65d60696cff22b44e105386db9bb0826582f5fd765b5599e9c7e172db8cc23`. Thirty-eight focused tests passed. [Points](../../figures/masked_night_l4_20261225T023500Z/points.csv) · [Metadata](../../figures/masked_night_l4_20261225T023500Z/metadata.json)
+- I0 produced 15 complete rows per cell, with 8,192 independent DIAG bases, shared null label and fold digests, and explicit `deff=1` for the IID analytic terms. Full Fisher estimates were 0.038825 and 0.047430, with analytic SEMs 0.000557 and 0.000566. The normalized explained-score proxies were 0.190 and 0.185 for JEPA, 0.592 and 0.532 for reconstruction and 0.730 and 0.817 for RAW. The common setup SHA-256 is `f4241fd4feaf596cf1465ca4600a7329b281dabd8b6267858c05ea4c15f332b4`. The CSV digests are `85c97bb5628a50b4ec547f89fb4f67f2e630510f80627368cdcec108d89ddc45` and `7ec54cd14a97c25f74deaa2f6a1f7a49030efb8418219510107657211375972a`, respectively. Ten focused tests passed including the CPU CLI. [Linear aggregate](../../results/masked_night_l4_20261225T023500Z/I0_LINEAR.csv) · [Nonlinear aggregate](../../results/masked_night_l4_20261225T023500Z/I0_NONLINEAR.csv)
 
 ## Errors and Dead Ends
 
@@ -30,7 +31,7 @@ Claude's first CUDA repair admission hit its five-hour limit. The durable 05:01 
 
 ## Current State
 
-The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163`, the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d`, the paired Y2 screen through `bb6d429f19b7fdeff7bc46197808eeeba12e42a0`, S0 through `97c9c862d8eb24485f0be289df1963752a0a93af` and the evidence matrix through `12e4cdb77f64ad9c5b43b73b020f9c4c5626af4c`. The S0 and Y2 evaluator suite passed 43 tests, including the S0 CPU CLI. The 10:01 UTC wake restored exact-model capacity, and V0-R1 completed before I0 admission. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, SciPy 1.17.1, and Matplotlib 3.11.2. The admission cutoff remains 10:20:13 UTC and the independent stop remains 10:35:13 UTC.
+The prior published checkpoints cover paired E0, R0 and Y2, S0, the evidence matrix and V0 through `4d984672f6ed2eb985010d88c8aa1de7e0523cba`. Both I0 cells passed their aggregate checks. The independent A1 mask-geometry lot was admitted at 10:18:08 UTC, before the 10:20:13 UTC admission cutoff. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, SciPy 1.17.1, and Matplotlib 3.11.2. The independent stop remains 10:35:13 UTC.
 
 ## Vigilance Points
 
