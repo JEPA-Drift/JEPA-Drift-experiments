@@ -58,13 +58,29 @@ The D1 runner passed 19 targeted tests. The K20 pilot completed at 05:17:54 UTC.
 | `PATIENCE.csv` | `384e137fcdf678ab72947e4dc6de1d111674d80e2ebbea5ab28ee2f28c5bce24` |
 | `PROFILE.csv` | `7f4336af25c8aa057f92368c184b1fb1c470e4af94696814247a4c469b34a0ca` |
 
+## D1 K97 pilot
+
+K97 completed at 05:24:25 UTC after a 354.98-second projection passed the 900-second gate. The measured source and score time was 257.85 seconds. At nominal 5% under RAW_FIXED, ocd gave 1/128 useful hits with 9/256 scaled HOLD alarms, raw LR-JS gave 3/128 with 14/256, and physical RMS LR-JS gave 28/128 with 4/256. The ocd-minus-RMS capped loss was +11.31 days [4.55, 18.08]. The one useful ocd hit cannot support a comparison of conditional useful delays. [Report](../../results/pca_night_day_20261225T025421Z_ia/OCD_REPORT.md)
+
+| K97 output | SHA-256 |
+| --- | --- |
+| `CALIBRATION.csv` | `97649aaafaee60ba6450dd285868cb676d6762fe1bb9d85c39147febe66bad6b` |
+| `COST.csv` | `a15ff7acc6cb2100a01849df08192c2cc9b10f1952c1ae236ddf4b26f6459f52` |
+| `DESIGN.json` | `577f892db6de977e3bb5d6896dad3dde10df4f5b932cabcb84df3f871d1ca88a` |
+| `HOLD.csv` | `63c0888560d37a8db7996f534881f92b61d17ab542dc6903d32d9273b5d910a2` |
+| `NORM.csv` | `29ebba0b5417b77683e87895cf77e743147943ce93cdf1301eedd4c562fe54a0` |
+| `OUTCOMES.csv` | `486bda4619838fc70cc705c0c414c1516ccc68bd684d613af4aa80f89b0d7806` |
+| `PAIRED.csv` | `68163971e1998a8242cd75f6ca19bfc34710c6383addfc96475f99bc4dba652f` |
+| `PATIENCE.csv` | `da56413ec8cf42e67b9fe601b6e0b06a095009157d824f52330c6c6b606162a0` |
+| `PROFILE.csv` | `4e7dd94ba1d514472509e8e32c5f358e1e81197550e91e70824e3cd0cbd4fef0` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, the D0 source kernel, and the D1 K20 pilot are complete. The D1 K97 computation and the independent P3 source lot are active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, and D1 at K20 and K97 are complete. The P3 empirical pilot and the independent I0 source lot are active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
