@@ -381,13 +381,32 @@ F2 returned a complete verified `claude-opus-5-6` diff. Eleven F2 tests passed w
 | `OUTCOMES.csv` | `e8dc58063ff42321bfc73431a92696304a887de5e74e1ba52db6740899de10dc` |
 | `PAIRED.csv` | `109d22eaed4a8bd3b5166c62cd9e23a7047f825d1abea092968c630f0f0305dd` |
 
+## P5 synthetic donor transport
+
+P5 returned a complete verified `claude-opus-5-6` diff. Eleven P5 cases passed within 21 scoped tests. The frozen K20 worker finished at 14:55:32 UTC. The audit reproduced the donor and FIT byte digests, verified 12 CAL cutoffs and 48 HOLD and ALT rows, and reconciled 60 paired estimates and 24 conditional lag expectations. For latent squared returns, lag-one correlation was 0.0913 with 16-day blocks and −0.0013 with iid rows. In the scaled stratum at nominal 5%, the paired RMS capped-loss change was −7.80 days with blocks and −29.40 with iid rows. The block-minus-iid change in the RMS effect was +21.61 days [18.21, 25.00]. Static-to-dynamic HOLD counts were 17 to 9 and 24 to 19 out of 512, respectively. Inference is conditional on one donor, one FIT draw and the cutoffs. [Report](../../results/pca_night_day_20261225T025421Z_ia/DONOR_TRANSPORT_REPORT.md)
+
+| P5 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_donor_transport.py` | `6bd71b4a8623c6e3eb5973a4c8688f1ece87e7e135c601e4c167c4146e1f2055` |
+| `tests/test_ia_day_donor_transport.py` | `50f25ee98bd39fc247e5bc5e9d982aa6dc1130ec3868de372985a26ebf9c2f7f` |
+| `CALIBRATION.csv` | `e038942180832c7fafa36480984fde4dfe3d90fa6fb99426eec4065a53fbcbb0` |
+| `COST.csv` | `3d2cb27153f04386fce4c6c1ec76b54dbc602d9c87208e4b64919cb3cb62f7a2` |
+| `CROSS_SECTION.csv` | `23e96ce3b7c1f5bd5c57fa10c9f2b63857b2d5dbfa5a4917fa861e397fd4c2f9` |
+| `DESIGN.json` | `e58748ffe7ca35381f7a1f9c844a10fe008ec224963df5229df5dece7d6ccd6f` |
+| `HOLD.csv` | `4bdbde340aaa4f83882ec14c43e2a57c731819f1755ec7031e7eb19f5995faed` |
+| `OUTCOMES.csv` | `ca904410d545b0451bf2409850abe058ebffeeefc6ff2bef7f8eb4bc186f7885` |
+| `PAIRED.csv` | `3bbb24d9741f8dd47eac54f04901b8d5eea0b58d417270ca58176effff664b29` |
+| `RESAMPLING.csv` | `4b4657bf9cf69a3e532856baf61f44145592fb5eadac79cb887194333e06b5b8` |
+| `SOURCES.csv` | `de3ba8e262e6dff2176b9b6bd920f64a85a6970be96eba04fb7fd9d1ef11ba51` |
+| `SQUARE_DEPENDENCE.csv` | `4a3882b0dc2e15fc5d37a54527b7af8b51235854e45d80a2c3e0d8fae3668e11` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1 and F2 are complete. Z1 started on finite-shift angular information. P5 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2 and P5 are complete. Z1-R1 returned and awaits review of its large-shift quadrature correction. P6 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

@@ -1,0 +1,249 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "arm": "DYNAMIC_G0",
+      "geometry": "G0",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "STATIC_G0": {
+      "arm": "STATIC_G0",
+      "geometry": "G0",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE COMPOSITE CUTOFF PER RULE AND ARM",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": {
+    "between_rules": "CIRCULAR_BLOCK_MINUS_IID_ROWS",
+    "reading": "BOTH RULES HAVE THE SAME ROW LAW GIVEN THE DONOR; CUTOFFS AND ATTAINED RISKS DIFFER",
+    "within_rule": "DYNAMIC_G0_MINUS_STATIC_G0"
+  },
+  "data": {
+    "dataset": null,
+    "garch": [
+      0.05,
+      0.93
+    ],
+    "law": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+    "noise": "WHOLE ROWS OF ONE SYNTHETIC DONOR",
+    "order": "RESAMPLED ROWS FIRST, THEN D, THEN THE SHIFT",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "diagnostics": {
+    "lags": [
+      1,
+      4,
+      8,
+      15,
+      16,
+      32
+    ],
+    "quantiles": [
+      0.05,
+      0.25,
+      0.5,
+      0.75,
+      0.95
+    ],
+    "rows": "ALL CLEAN CAL BASES",
+    "square_dependence": "CENTRED AND SCALED BY DONOR MOMENTS, SO ITS EXPECTATION GIVEN THE DONOR IS EXACT",
+    "use": "DESCRIPTIVE; SELECTS NOTHING"
+  },
+  "donor": {
+    "center": "OWN COLUMN MEANS",
+    "days": 4096,
+    "draws": 1,
+    "inputs": "ITS OWN SEED ONLY; NO FIT, CAL, HOLD, ALT OR NATIVE ROW",
+    "name": "SYNTHETIC_COORDINATE_GARCH_T7",
+    "namespace": 17486,
+    "scale": "NOT RESCALED",
+    "seed": 20270103,
+    "sha256": "d505d99708cc759493ea4fdb16312038c8d2a58fe6810c0080ecbc5090699201",
+    "width": 20
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": 1,
+    "inputs": "A SEPARATE DRAW OF THE DECLARED GARCH-T7 LAW; NEVER THE DONOR; COMMON TO BOTH RULES",
+    "nuisance": null,
+    "role": "FIT",
+    "scale": "FIT COLUMN SD, FROZEN",
+    "seed": 20270102,
+    "sha256": "bb283d7b86cd0bc8fdd47edbf899b643c4bdd073278983fe221751aac0ad341b"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "j": {
+    "covariance": "POPULATION SIGMA, NOT THE DONOR COVARIANCE OR D SIGMA D",
+    "meaning": "GAUSSIAN_REFERENCE_ONLY",
+    "use": "SETS THE RAW SHIFT ONLY; NO DONOR OR GARCH PATH KL IS COMPUTED"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "EQUAL_J",
+    "OTHER_NUISANCES",
+    "G1_ARMS",
+    "OTHER_BLOCK_LENGTHS",
+    "MORE_DONORS",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "resampling": {
+    "block_lengths": {
+      "CIRCULAR_BLOCK": 16,
+      "IID_ROWS": 1
+    },
+    "blocks_per_path": {
+      "CIRCULAR_BLOCK": 24,
+      "IID_ROWS": 375
+    },
+    "frozen": "DECLARED CONSTANTS, NEVER CHOSEN FROM CAL, HOLD OR ALT",
+    "pairing": "RULES SHARE SUPPORTS, TARGETS AND ONE INDEX STREAM PER BASE; ROWS ARE NOT MATCHED BY DAY",
+    "unit": "WHOLE K-VECTOR OF ONE DONOR DAY; CIRCULAR BLOCKS, LAST BLOCK TRUNCATED"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 20270102,
+  "size_profile": "CUSTOM",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DAY_P5_DONOR_TRANSPORT",
+  "status": "EXPLORATORY_PILOT",
+  "symmetry": "NOT CLAIMED; THE DONOR ROW LAW AND THE CALIBRATION ARE EMPIRICAL",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "design_effect": 1.0,
+    "excluded": "BETWEEN-DONOR, BETWEEN-FIT AND CUTOFF VARIABILITY",
+    "hold": "WILSON 95 PER STRATUM",
+    "inference": "CONDITIONAL_ON_ONE_DONOR_ONE_FIT_AND_CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE GIVEN THE DONOR, AFTER AVERAGING BOTH SIGNS"
+  }
+}

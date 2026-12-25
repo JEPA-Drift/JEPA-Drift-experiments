@@ -443,3 +443,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day transform order and equivariance (F2)
 
 `FRAMES.csv` traces FIT units and shrinkage. `EXACT_IDENTITIES.csv` and `EMPIRICAL_GAPS.csv` give score path checks on independent DEV_ALT bases. `CALIBRATION.csv` and `HOLD.csv` trace the composite cutoffs and observed risk by stratum. `OUTCOMES.csv` and `PAIRED.csv` trace the common generator KL within each stratum, first-hit counts and frame-minus-original contrasts. [Runner](../experiments/ia_day_equivariance.py) [Report](../results/pca_night_day_20261225T025421Z_ia/EQUIVARIANCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f2_equivariance_k20/)
+
+## IA night and day synthetic donor transport (P5)
+
+`SOURCES.csv` identifies the independent synthetic donor and common FIT draw. `CROSS_SECTION.csv` and `SQUARE_DEPENDENCE.csv` record marginal quantiles and conditional lag diagnostics. `CALIBRATION.csv`, `HOLD.csv` and `OUTCOMES.csv` trace the strict composite cutoffs, stratum risks and first hits. `PAIRED.csv` gives within-rule RMS effects. `RESAMPLING.csv` traces block-minus-iid contrasts and changes in the RMS effect on the same donor. [Runner](../experiments/ia_day_donor_transport.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DONOR_TRANSPORT_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p5_donor_transport_k20/)
