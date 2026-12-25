@@ -1,0 +1,190 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": [
+    "STATIC_G0",
+    "DYNAMIC_G0"
+  ],
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "label": "EMPIRICAL COMPOSITE MAXIMUM, NO BETA LAW CLAIMED",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL AND ITS DISPERSION IS NAN"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "control": {
+    "composite": "NO_ORDER_STATISTIC_BETA_LAW",
+    "law": "BETA(N + 1 - K, K)",
+    "namespace": 17200,
+    "scope": "IID CONTINUOUS SCALAR SCORES ONLY; NOT A REFERENCE LAW FOR THE COMPOSITE DETECTOR CUTOFFS",
+    "scores": "IID N(0, 1), TWO INDEPENDENT STRATA"
+  },
+  "cross": {
+    "cells": "EVERY FIT DRAW X EVERY CAL PANEL",
+    "contrasts": [
+      "CAL_AT_FIXED_FIT",
+      "FIT_AT_COMMON_CAL"
+    ],
+    "hold": "ONE HOLD PANEL FOR EVERY CELL, ARM AND STRATUM",
+    "panel": "CAL BASES PANEL * N_CAL .. (PANEL + 1) * N_CAL - 1"
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": 4,
+    "key": "FIT ROLE, CHILD = FIT DRAW; POPULATION AND FRAME FIXED",
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "ALT",
+    "K97",
+    "GARCH",
+    "OTHER_NUISANCES",
+    "SEVERAL_FRAMES",
+    "SEVERAL_HOLD_PANELS",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seconds_limit": 900.0,
+  "seed": 2026123110,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_cal": 512,
+    "n_control": 2000,
+    "n_fit": 4,
+    "n_hold": 4096,
+    "n_panel": 8
+  },
+  "stage": "IA_DAY_C0_CALIBRATION_VARIATION",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "components": "MOMENT ESTIMATES FROM FEW DRAWS, NOT TRUNCATED AT ZERO, WITHOUT INTERVALS",
+    "hold": "WILSON 95, POINTWISE_PER_STRATUM_AND_CELL_NOT_SIMULTANEOUS; NO INTERVAL FOR THE LARGEST STRATUM RISK",
+    "reuse": "HOLD ERROR IS SHARED BY CELLS: IT ENTERS RISK LEVELS AND, IN PART, RISK DISPERSION",
+    "scope": "ONE POPULATION AND FRAME, ONE HOLD PANEL; DISPERSION OVER DRAWS, NOT REPRODUCIBILITY",
+    "unit": "INDEPENDENT KEYED BASE; STRATA, ARMS, FITS AND PANELS NEVER MULTIPLY N"
+  }
+}
