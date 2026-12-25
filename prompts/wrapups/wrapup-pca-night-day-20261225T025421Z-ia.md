@@ -116,13 +116,32 @@ The runner passed 13 targeted tests and the pilot completed at 05:42:48 UTC. At 
 | `INFORMATION.csv` | `6b780fd80046e0098db7b358f75e9018e5eb34c8a7b56c21b4f1688cd6e94b2f` |
 | `OUTCOMES.csv` | `89c6ae164652745eb576aad4ba02d5e805a41b25610b66cf8a254e1a1d664154` |
 
+## P4 Gaussian, Student and GARCH transport
+
+P4 passed 10 targeted tests and the pilot completed at 05:51:11 UTC. At nominal 5% in RAW_FIXED, the static-to-RMS capped-loss effects were −15.31 days in Gaussian, −9.30 in iid t7, and −1.95 in GARCH-t7, whose interval spanned zero. The GARCH-minus-iid change in the paired RMS effect was +7.35 days [2.12, 12.59]. That contrast changes both volatility dynamics and marginal tails. The t7 results use Gaussian covariance-reference J. [Report](../../results/pca_night_day_20261225T025421Z_ia/TAIL_REPORT.md)
+
+| P4 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_tail_transport.py` | `c9ffffaa08638357739ecf34839c20223ac04ada219b6b95060eab986c902472` |
+| `tests/test_ia_day_tail_transport.py` | `d6ab1f34b510bcc7520f3a2d42af38d816bc9bc428b7e53047434e001df9d948` |
+| `ATTENUATION.csv` | `e8f71496f1d0b12edd553efed8d1d4d24111cc02677c9f311e0cdcf5985387d8` |
+| `CALIBRATION.csv` | `f966de0ead5f7e14e40ab83f3678023322ec926d4f4c84ad0cee8963e638e650` |
+| `COST.csv` | `dcf5b2d159fd114b5862f0d0c92537f84014b8065b4a96bf560a5a46b0085c59` |
+| `DESIGN.json` | `5bf6ee27ab53a2b96761d1e0ff7f064b13a4b71690138702b734c3fc0bc63e18` |
+| `HOLD.csv` | `0260dd6a33a922407ff45f4be7464a688bedb9c983d6feaa34ac03607783ae24` |
+| `MAPS.csv` | `422406ac4f45ee299f159e5c4ee5a8cd02298c707d0e81edb7a74b4220db6e14` |
+| `OUTCOMES.csv` | `50ea9c382f72d20b6e4418e0f25eacd9e36d5e3277be6415941aa5bcf10bfbf7` |
+| `PAIRED.csv` | `b80381566f6c518695bc0326d14fe47aebf04dad85c18784253a9c17d099fc89` |
+| `SOURCES.csv` | `0ca49cacda4adce6aae131f316dc14c8fb3daa9c3881e3358e92e8e26257e90a` |
+| `TRANSPORT.csv` | `3450e41f92198c44ba916ccd5a0777ffdabd3e587378ac46f16b6b68f17aa590` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, the P3 nuisance pilot, I0, and the I1 access ladder are complete. The P4 source mission is active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, and the P4 tail pilot are complete. D2 is the active source mission. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
@@ -130,4 +149,4 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 
 ## Recommendations
 
-Carry the fixed-G0 RMS comparison into P4 with separate evidence for heavy tails and volatility dependence. Retain the source-faithful ocd comparator for D2 spectrum and support tests. Prior concentration and mismatch are distinct I2 questions. Continue to report paired endpoints at attained risks by nuisance stratum.
+Scope RMS transport to the tested passing worlds and retain the GARCH result. Use the source-faithful ocd comparator for D2 spectrum and support tests. The joint market/residual calibration and prior concentration or mismatch remain distinct questions. Continue to report paired endpoints at attained risks by nuisance stratum.

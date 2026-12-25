@@ -1,0 +1,226 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "arm": "DYNAMIC_G0",
+      "geometry": "G0",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "STATIC_G0": {
+      "arm": "STATIC_G0",
+      "geometry": "G0",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE COMPOSITE CUTOFF PER WORLD AND ARM",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_EQUAL_J",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "GAUSSIAN_EQUAL_J",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": {
+    "between_worlds": {
+      "TAILS": "IID_T7 MINUS GAUSSIAN",
+      "VOLATILITY_DYNAMICS_AND_MARGINAL_TAILS": "GARCH_T7 MINUS IID_T7"
+    },
+    "reading": "GARCH CHANGES SERIAL DEPENDENCE AND MARGINAL TAILS TOGETHER; NOT A PURE DEPENDENCE EFFECT",
+    "within_world": "DYNAMIC_G0_MINUS_STATIC_G0"
+  },
+  "data": {
+    "coupling": "WORLDS SHARE SUPPORTS AND TARGETS; THE T7 WORLDS ALSO SHARE INNOVATIONS, FIT INCLUDED",
+    "covariance": "ONE SIGMA FOR ALL WORLDS; UNCONDITIONAL UNDER GARCH",
+    "dataset": null,
+    "garch_alpha": 0.05,
+    "garch_beta": 0.93,
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE",
+      "IID_T7": "IID T7 TIMES SQRT(5 / 7) PER LATENT COORDINATE"
+    },
+    "nu": 7,
+    "order": "LATENT PATHS FIRST, THEN D, THEN THE SHIFT; NEITHER ENTERS THE VOLATILITY RECURSION",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY",
+    "tails": "SET ON LATENT COORDINATES; RAW COORDINATES ARE THEIR LINEAR MIXTURES"
+  },
+  "diagnostics": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "bases": 16,
+    "days": [
+      126,
+      142,
+      158,
+      190,
+      250
+    ],
+    "subset": "FIRST ALT BASES, BOTH SIGNS"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": "ONE CLEAN FIT PER WORLD, INDEPENDENT OF EVERY MONITORED BASE",
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "j": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT SHIFT, RESCALED PER BASE TO J UNDER THE TRUE D SIGMA D",
+    "RAW_FIXED": "SHIFT SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS IN ATTENUATION",
+    "covariance": {
+      "GAUSSIAN_EQUAL_J": "D_SIGMA_D",
+      "RAW_FIXED": "SIGMA"
+    },
+    "meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL",
+      "IID_T7": "GAUSSIAN_REFERENCE_ONLY"
+    },
+    "student": "NO STUDENT OR GARCH PATH KL IS COMPUTED"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K20",
+    "WEAK_J",
+    "CLEAN_TARGET",
+    "OTHER_NUISANCES",
+    "G1_ARMS",
+    "BOOTSTRAP",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 20261231,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_P4_TAIL_TRANSPORT",
+  "status": "EXPLORATORY_PILOT",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "design_effect": 1.0,
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FIT PER WORLD AND THE CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  }
+}

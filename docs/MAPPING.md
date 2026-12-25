@@ -387,3 +387,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day finite-prior access ladder (I1)
 
 `INFORMATION.csv` gives both terms of the finite-prior identity and their joint Monte-Carlo standard error by cell and horizon. `CALIBRATION.csv` records separate CAL thresholds for each arm and exposure. `OUTCOMES.csv` gives fixed-look power or online first-hit outcomes and the corresponding observed HOLD risk. `CONTRASTS.csv` gives differences across finite-model cells. [Runner](../experiments/ia_day_information_run.py) [Report](../results/pca_night_day_20261225T025421Z_ia/INFORMATION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/i1_finite_prior/)
+
+## IA night and day tail transport (P4)
+
+`SOURCES.csv` describes latent variance, tails, and volatility dependence by background. `HOLD.csv` and `OUTCOMES.csv` record separate null strata and ALT endpoints. `PAIRED.csv` gives fixed-G0 RMS contrasts within each background and `TRANSPORT.csv` their paired change across backgrounds. `ATTENUATION.csv` distinguishes exact Gaussian KL from the Gaussian covariance reference used under Student and GARCH. [Runner](../experiments/ia_day_tail_transport.py) [Report](../results/pca_night_day_20261225T025421Z_ia/TAIL_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p4_tail_transport/)
