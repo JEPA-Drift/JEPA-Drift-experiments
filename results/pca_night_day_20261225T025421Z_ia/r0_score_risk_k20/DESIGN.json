@@ -1,0 +1,220 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": [
+    "STATIC_G0",
+    "DYNAMIC_G0"
+  ],
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "reading": "ONE DIRECTION PER WINDOW, NEVER THE BANK MAXIMUM",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": "NONE; NO CUTOFF, CHOICE OR FIT USES HOLD OR ALT",
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "blocks": {
+      "DAY_126": [
+        126,
+        126
+      ],
+      "DAY_142": [
+        142,
+        142
+      ],
+      "DAY_158": [
+        158,
+        158
+      ],
+      "DAY_190": [
+        190,
+        190
+      ],
+      "DAY_250": [
+        250,
+        250
+      ],
+      "LATE": [
+        251,
+        375
+      ],
+      "PRE_ONSET": [
+        65,
+        125
+      ],
+      "USEFUL": [
+        126,
+        250
+      ]
+    },
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": "ONE CLEAN FIT PER BACKGROUND, INDEPENDENT OF EVERY MONITORED BASE",
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "geometries": {
+    "FITTED_PLUG_IN": "FROZEN_FIT_CENTER_SCALE_AND_MAP",
+    "KNOWN_GEOMETRY": "PRIVILEGED_POPULATION_CENTER_SCALE_AND_MAP"
+  },
+  "increment": {
+    "gaussian": "Y IS N(MU_T, C_T) GIVEN THE PAST; ITS UNCONDITIONAL LAW AFTER RMS IS NOT GAUSSIAN",
+    "identity": "KNOWN STATIC CLEAN GAUSSIAN CASE: E1 = J - |A - THETA|^2 / 2 WITH |THETA|^2 = 2 J",
+    "log_mgf": "A'MU_T + A'(C_T - I)A / 2 = CENTER TERM + COVARIANCE TERM + SHIFT TERM; GAUSSIAN CELLS ONLY",
+    "mean": "MU_T IS THE MAPPED MEAN AFTER DIVISION BY THE PAST DIVISORS R_T, NOT THE RAW MEAN",
+    "null_correction": "CENTER TERM + COVARIANCE TERM; ON ALT DAYS THE PAST STILL CONTAINS THE SHIFT",
+    "past": "STRICTLY EARLIER ROWS PLUS THE TRUE SCALES AND SHIFT OF THE BASE; VOLATILITY STATE UNDER GARCH",
+    "score": "A'Y - |A|^2 / 2, A WORKING SCORE AND NOT AN EXACT LIKELIHOOD",
+    "student": "CONDITIONAL MEAN AND VARIANCE ONLY; NO FINITE EXPONENTIAL MOMENT",
+    "working_j": "HALF THE SQUARED MAPPED SHIFT; EQUAL TO EXACT_J ONLY IF C_T = I"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "laws": [
+    {
+      "background": "GAUSSIAN",
+      "cell": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "conditional_law": "GAUSSIAN_GIVEN_THE_PAST",
+      "stratum": "CLEAN"
+    },
+    {
+      "background": "GAUSSIAN",
+      "cell": "K20_STRONG_QUARTER_X2_RAW",
+      "conditional_law": "GAUSSIAN_GIVEN_THE_PAST",
+      "stratum": "QUARTER_X2"
+    },
+    {
+      "background": "GARCH_T7",
+      "cell": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "conditional_law": "T7_MIXTURE_GIVEN_THE_PAST_AND_PRIVILEGED_VOLATILITY",
+      "stratum": "CLEAN"
+    }
+  ],
+  "namespace": 17473,
+  "normalizer": {
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "CALIBRATION",
+    "DETECTION",
+    "WEAK_J",
+    "EQUAL_J",
+    "G1_ARMS",
+    "OTHER_NUISANCES",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "roles": {
+    "alternative": "ALT",
+    "null": "HOLD",
+    "pairing": "GEOMETRIES, ARMS AND WINDOWS SHARE BASES",
+    "probe": "DEV_NULL"
+  },
+  "seconds_limit": 900.0,
+  "seed": 2026122531,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DAY_R0_CONDITIONAL_SCORE_MOMENTS",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "interval": "NORMAL 95 OVER BASES",
+    "log_mgf": "A MEAN OF CONDITIONAL LOG MGFS, NOT THE LOG MGF OF A SUMMED OR MAXIMIZED SCORE",
+    "scope": "CONDITIONAL ON ONE FRAME AND ONE FIT PER BACKGROUND; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING DAYS OF A BLOCK AND BOTH SIGNS"
+  },
+  "width": 20
+}
