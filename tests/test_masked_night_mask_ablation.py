@@ -1,12 +1,18 @@
 """Focused A1 checks; run `python -m pytest` from the repository root."""
+import contextlib
 import dataclasses
+import hashlib
+import io
+import json
 
 import numpy as np
+import pandas as pd
 import pytest
 import torch
 
 from experiments import masked_night_data as d0
 from experiments import masked_night_mask_ablation as a1
+from experiments import masked_night_monitor_run as r0
 from experiments import masked_night_run as e0
 from experiments import masked_night_tokens as m0
 from experiments import masked_night_train as j1
@@ -101,7 +107,7 @@ def test_smoke_comparison_is_matched_end_to_end(ablation):
         assert whole["updates"] == whole["budget_updates"] == (0 if arm == a1.MASKED_RIDGE else 8)
         assert whole["state_sha256"] != random["state_sha256"]
     learned = table["initial_encoder_sha256"].dropna()
-    assert len(learned) == 4 and learned.nunique() == 1
+    assert len(learned) == 6 and learned.nunique() == 1
 
 
 def test_whole_group_arms_reproduce_e0(ablation):
@@ -109,9 +115,11 @@ def test_whole_group_arms_reproduce_e0(ablation):
     world = d0.make_world(SEED, WORLD)
     rows = {role: d0.sample_rows(world, role, n)
             for role, n in ((d0.PRETRAIN, 64), (d0.PRE_DEV, 32))}
-    jepa = e0._learned(a1.JEPA, rows, e0.SMOKE, torch.device("cpu"))[1]
+    jepa, shuffled = (e0._learned(arm, rows, e0.SMOKE, torch.device("cpu"))[1]
+                      for arm in (a1.JEPA, a1.SHUFFLED_JEPA))
     ridge = e0._linear(a1.MASKED_RIDGE, rows[d0.PRETRAIN])[0]
-    for arm, fields in ((a1.JEPA, jepa), (a1.MASKED_RIDGE, ridge)):
+    for arm, fields in (
+            (a1.JEPA, jepa), (a1.SHUFFLED_JEPA, shuffled), (a1.MASKED_RIDGE, ridge)):
         assert table.loc[(m0.WHOLE_GROUPS, arm), "state_sha256"] == fields["state_sha256"]
 
 
@@ -122,3 +130,108 @@ def test_bad_cells_and_interrupts_raise(monkeypatch):
     monkeypatch.setattr(e0, "_learned", lambda *args: (None, fields, None))
     with pytest.raises(KeyboardInterrupt):
         a1.run_ablation(d0.LINEAR_SHARED, e0.SMOKE, device="cpu")
+
+
+def _main(root, device="cpu", heldout="heldout.csv"):
+    return a1.main(["--cell", d0.LINEAR_SHARED, "--device", device, "--smoke",
+                    "--output", str(root / "a1.csv"), "--heldout", str(root / heldout),
+                    "--checkpoint-dir", str(root / "private")])
+
+
+@pytest.fixture(scope="module")
+def smoke(tmp_path_factory):
+    root, events, printed = tmp_path_factory.mktemp("a1"), [], io.StringIO()
+
+    def logged(function, label=None):
+        def call(*args, **options):
+            events.append(label or args[1])
+            return function(*args, **options)
+        return call
+
+    with pytest.MonkeyPatch.context() as patch, contextlib.redirect_stdout(printed):
+        patch.setattr(d0, "_draw_source", logged(d0._draw_source))
+        for module, name in ((e0, "fit_arm"), (e0, "fit_pca"), (e0, "fit_raw"),
+                             (a1, "fit_masked_ridge")):
+            patch.setattr(module, name, logged(getattr(module, name), "FIT"))
+        patch.setattr(a1, "run_heldout", logged(a1.run_heldout, "HELDOUT"))
+        assert _main(root) == 0
+    tables = [pd.read_csv(root / name, float_precision="round_trip")
+              for name in ("a1.csv", "heldout.csv")]
+    return root, events, printed.getvalue(), *tables
+
+
+def test_cli_writes_both_tables_and_private_checkpoints(smoke):
+    root, _, printed, table, heldout = smoke
+    private = root / "private"
+    assert list(zip(table["mode"], table["arm"])) == [(m, a) for m in a1.MODES for a in a1.ARMS]
+    assert set(table["role"]) == {d0.PRE_DEV} and list(heldout) == list(a1.HELDOUT_COLUMNS)
+    manifest = json.loads((private / e0.MANIFEST).read_text())
+    for name, key in (("a1.csv", "output_sha256"), ("heldout.csv", "heldout_sha256")):
+        digest = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        assert manifest[key] == digest and f"csv_sha256={digest}" in printed
+    assert private.stat().st_mode & 0o777 == 0o700 and len(list(private.rglob("*.pt"))) == 7
+    states = table.set_index(["mode", "arm"])["state_sha256"]
+    for mode in a1.MODES:
+        for arm in (a1.JEPA, a1.RECONSTRUCTION, a1.SHUFFLED_JEPA):
+            identity = e0.load_private_arm(private / mode, arm)[0]
+            assert identity["mode"] == identity["recipe"]["mask"]["mode"] == mode
+            assert identity["digests"]["checkpoint"] == states[mode, arm]
+
+
+def test_heldout_rows_and_contrasts_are_complete(smoke):
+    heldout, key = smoke[-1], ["bank", "target_kind", "kl_alt_null", "stratum"]
+    arms, contrasts = (heldout[heldout["record"] == name] for name in (r0.ARM, r0.CONTRAST))
+    assert (len(arms), len(contrasts)) == (264, 416) and r0.PRIMARY.alphas == (0.01, 0.025, 0.05)
+    assert set(heldout["status"]) == {j1.COMPLETE} and (contrasts["deff"] == 1.0).all()
+    assert set(arms.loc[arms["mode"] == a1.MASK_FREE, "arm"]) == {
+        a1.RAW, a1.PCA, a1.FROZEN_RANDOM}
+    names = ["mode", "arm", "reference_mode", "reference_arm"]
+    pairs = contrasts[names].drop_duplicates().itertuples(index=False, name=None)
+    assert list(pairs) == [(*left, *right) for left, right in a1.PAIRS]
+    hold, alt = (arms[arms["role"] == role] for role in (d0.HOLD, d0.ALT))
+    assert (hold["hold_risk"] == hold["n_alarm"] / r0.SMOKE.n_hold).all()
+    counts = alt[["n_useful", "n_prealarm", "n_late", "n_no_alarm"]].sum(axis=1)
+    assert (counts == r0.SMOKE.n_alt).all()
+    recall = alt.set_index(["mode", "arm", *key])["useful_recall"]
+    for row in contrasts[contrasts["metric"] == r0.USEFUL].itertuples():
+        cell = tuple(getattr(row, name) for name in key)
+        expected = (recall[(row.mode, row.arm, *cell)]
+                    - recall[(row.reference_mode, row.reference_arm, *cell)])
+        assert row.delta == pytest.approx(expected)
+
+
+def test_modes_share_the_r0_cohorts(smoke):
+    heldout = smoke[-1]
+    norm, cohorts = r0._draw(d0.make_world(SEED, WORLD), r0.SMOKE)
+    expected = [a1.array_sha256(paths) for paths in cohorts.values()]
+    assert set(heldout["norm_sha256"]) == {a1.array_sha256(norm)}
+    for mode in (*a1.MODES, a1.MASK_FREE):
+        rows = heldout[(heldout["mode"] == mode) & (heldout["record"] == r0.ARM)]
+        assert rows["rows_sha256"].drop_duplicates().tolist() == expected
+
+
+def test_no_heldout_draw_or_refit_crosses_the_freeze(smoke):
+    events = smoke[1]
+    start = events.index("HELDOUT")
+    assert set(events[:start]) == {"FIT", d0.PRETRAIN, d0.PRE_DEV}
+    assert events[:start].count("FIT") == 11
+    assert set(events[start + 1:]) == {d0.NORM, d0.CAL, d0.HOLD, d0.ALT}
+
+
+@pytest.mark.parametrize("name", ["a1.csv", "heldout.csv", "private"])
+def test_existing_outputs_are_refused(name, tmp_path, monkeypatch):
+    (tmp_path / name).write_bytes(b"kept")
+    monkeypatch.setattr(a1, "run_ablation", lambda *args, **options: pytest.fail("fitted"))
+    with pytest.raises(FileExistsError):
+        _main(tmp_path)
+    assert [path.name for path in tmp_path.iterdir()] == [name]
+    assert (tmp_path / name).read_bytes() == b"kept"
+
+
+def test_missing_cuda_and_shared_paths_are_refused(tmp_path, monkeypatch):
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with pytest.raises(RuntimeError, match="CUDA"):
+        _main(tmp_path, device="cuda")
+    with pytest.raises(SystemExit):
+        _main(tmp_path, heldout="a1.csv")
+    assert not list(tmp_path.iterdir())

@@ -332,15 +332,15 @@ def _contrast(metric, pair):
     return fields
 
 
-def _contrast_rows(screens, sets, alphas):
-    """JEPA minus each reference on shared bases, with the attained HOLD risk of both."""
+def _contrast_rows(screens, sets, alphas, *, pairs=tuple((JEPA, arm) for arm in REFERENCES)):
+    """First minus second arm of each pair on shared bases, with the attained HOLD risk of both."""
     cohorts = [cohort for cohort in sets if cohort != CAL_COHORT]
-    for arm, bank, alpha, cohort, stratum in product(
-            REFERENCES, BANKS, alphas, cohorts, STRATA):
+    for (arm, reference), bank, alpha, cohort, stratum in product(
+            pairs, BANKS, alphas, cohorts, STRATA):
         role, key = cohort[0], (cohort, stratum)
-        monitors = [screens[name].monitor(bank, alpha) for name in (JEPA, arm)]
-        row = {"record": CONTRAST, "arm": JEPA, "reference_arm": arm, "status": PAIR_UNUSABLE,
-               **_locate(bank, alpha, cohort, stratum, sets),
+        monitors = [screens[name].monitor(bank, alpha) for name in (arm, reference)]
+        row = {"record": CONTRAST, "arm": arm, "reference_arm": reference,
+               "status": PAIR_UNUSABLE, **_locate(bank, alpha, cohort, stratum, sets),
                **_hold_fields(monitors[0], stratum)}
         for name, value in _hold_fields(monitors[1], stratum).items():
             row[f"reference_{name}"] = value
