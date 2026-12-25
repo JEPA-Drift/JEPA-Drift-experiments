@@ -31,13 +31,22 @@ P2 source hashes are `6c1a6bbd15b80df544f01b0695232c4a45ec758d3b38b450fcec869953
 | `PAST_RMS.csv` | `a915d5da4a9bbac337d21c682f421259396080da8536407f52a47bcabaa25474` |
 | `TARGET.csv` | `5036412c435141fed4930667766a1406d1dd46bdb912e0eaa11954961fd383c1` |
 
+## D0 source qualification
+
+D0 implements Chen, Wang and Samworth's Algorithm 1 with the practical sparse threshold from Section 4.1. Seven tests passed, including hand-computed scores, a tail reset at zero, and equality against an independent suffix-sum reference on short streams. The scorer exports diagonal, dense off-diagonal and sparse off-diagonal components, and requires a fixed family beta. The empirical finite-epoch calibration and timing profile are pending in D1. [Primary source](https://academic.oup.com/jrsssb/article/84/1/234/7056123)
+
+| D0 file | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_ocd.py` | `0a2354ffb09f3dfffb86b60904c01a3a9444a52b249788aed53f7a763340a10f` |
+| `tests/test_ia_day_ocd.py` | `a31068809315075ee70ea261a5e8616945c99291bab9e15a09fa382d386502c8` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs.
 
 ## Current State
 
-P0, P1 and the P2 aggregate pilot are complete. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The owner is waiting for Claude capacity with the 05:03 and 07:53 UTC wakeups armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, and the D0 source kernel are complete. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
@@ -45,4 +54,4 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 
 ## Recommendations
 
-Admit the independent published ocd kernel D0 when capacity returns. Retain the fixed-G0 RMS comparison for P3 with fresh support and timing cohorts. Transport decisions require separate evidence under heavy tails and dependence. Continue to report paired endpoints at attained risks by nuisance stratum.
+Profile and calibrate the published ocd kernel in D1. Retain the fixed-G0 RMS comparison for P3 with fresh support and timing cohorts. Transport decisions require separate evidence under heavy tails and dependence. Continue to report paired endpoints at attained risks by nuisance stratum.
