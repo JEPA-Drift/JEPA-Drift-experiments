@@ -1,0 +1,114 @@
+{
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "known_onset": "STRICT CUTOFF OF CAL STATISTICS, ONE PER HORIZON",
+    "scanned_onset": "STRICT CUTOFF OF CAL PATH MAXIMA OVER DAYS 65..375",
+    "unattainable": "INFINITE CUTOFF, NO ALARM; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": {
+    "K20_WEAK": {
+      "j": 0.05,
+      "width": 20
+    },
+    "K97_STRONG": {
+      "j": 0.2231435513142,
+      "width": 97
+    },
+    "K97_WEAK": {
+      "j": 0.05,
+      "width": 97
+    }
+  },
+  "clock": {
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "data": {
+    "alt": "ONE PRIOR INDEX PER BASE",
+    "noise": "KNOWN_WHITENED_IID_N(0,I)",
+    "null": "DUMMY ORACLE INDEX FROM THE SAME PRIOR, INDEPENDENT OF THE NOISE",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "horizons": [
+    1,
+    17,
+    33,
+    65,
+    125
+  ],
+  "identities": {
+    "estimated": "N J = KL(P_MIX^N || P0^N) + I(INDEX; Y_1:N), PAIRED STANDARD ERROR OF THE SUM",
+    "plug_in": "E[A'Y - |A|^2 / 2 | PAST] = J - |A - THETA|^2 / 2, KNOWN NULL ONLY; PRIOR ART, NOT ESTIMATED"
+  },
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM, BASE)), CODES FROM 1, J ABSENT",
+  "ladder": {
+    "KNOWN_ONSET_KNOWN_DIRECTION": {
+      "access": "ORACLE: KNOWN ONSET, NULL GEOMETRY AND THE REALIZED SHIFT",
+      "direction": "REALIZED",
+      "endpoint": "REJECTION AT THAT LOOK",
+      "exposure": "ONE LOOK, ON DAY 125 + HORIZON",
+      "onset": "KNOWN",
+      "reading": "ORACLE; ITS GAP IS NOT ATTRIBUTED TO LEARNABLE INFORMATION"
+    },
+    "KNOWN_ONSET_PRIOR_MIXTURE": {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "direction": "PRIOR",
+      "endpoint": "REJECTION AT THAT LOOK",
+      "exposure": "ONE LOOK, ON DAY 125 + HORIZON",
+      "onset": "KNOWN",
+      "reading": "EMPIRICAL REFERENCE TO THE BEST AVERAGE POWER UNDER THIS PRIOR; NOT A CONFIDENCE BOUND"
+    },
+    "SCANNED_ONSET_KNOWN_DIRECTION_PAGE": {
+      "access": "ORACLE: NULL GEOMETRY AND THE REALIZED SHIFT, A PRIOR DUMMY UNDER THE NULL; NEVER THE ONSET",
+      "direction": "REALIZED",
+      "endpoint": "FIRST ALARM ON DAYS 126..250",
+      "exposure": "EVERY DAY 65..375",
+      "onset": "SCANNED",
+      "reading": "DIRECTION ORACLE; NOT DEPLOYABLE"
+    },
+    "SCANNED_ONSET_PRIOR_MIXTURE": {
+      "access": "NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE ONSET, REALIZED INDEX OR SHIFT",
+      "direction": "PRIOR",
+      "endpoint": "FIRST ALARM ON DAYS 126..250",
+      "exposure": "EVERY DAY 65..375",
+      "onset": "SCANNED",
+      "reading": "BOUNDED SCAN OF ONSETS FROM DAY 65, AT MOST 125 DAYS BACK"
+    }
+  },
+  "lookback": 125,
+  "namespace": 1227967556,
+  "numpy": "2.4.4",
+  "prior": {
+    "antipodal": "NOT REQUIRED; NO NEGATIVES ARE ADDED TO ALT",
+    "namespace": 1227903058,
+    "seed": 20261229,
+    "size": 64,
+    "weights": "UNIFORM"
+  },
+  "roles": [
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "seed": 20261230,
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_I1_INFORMATION_LADDER",
+  "status": "EXPLORATORY",
+  "streams": [
+    "NOISE",
+    "INDEX"
+  ],
+  "uncertainty": "ONE ALT BASE IS ONE UNIT; INTERVALS ARE CONDITIONAL ON THE PRIOR AND THE CAL CUTOFFS"
+}

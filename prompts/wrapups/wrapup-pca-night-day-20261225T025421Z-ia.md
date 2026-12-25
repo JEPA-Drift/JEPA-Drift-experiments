@@ -101,13 +101,28 @@ The P3 pilot completed at 05:26:16 UTC after 11 targeted tests passed. At nomina
 | `PAST_RMS.csv` | `e1713432ba71f4d31217832543fa7fb82c758212777fdbc5c2b8106970c3c7d2` |
 | `TARGET.csv` | `bc2a163ba0bbafd0b005be705d3b96064905d6f05b7ea3d5c60ba95f22fdeaf7` |
 
+## I1 access ladder pilot
+
+The runner passed 13 targeted tests and the pilot completed at 05:42:48 UTC. At n = 125, K97 weak estimated 3.01 nats of mixture KL and 3.52 nats of index information, against nJ = 6.25. Its fixed-look mixture detected 42/64 at nominal 5% and its bounded scan detected 31/64 in the useful window, with 10 and 15 HOLD alarms out of 256 under their distinct exposures. The sample identity residual was at most 1.78 × 10⁻¹⁴. Fourteen of 15 pointwise intervals contained nJ. All 15 were consistent under a secondary simultaneous Gaussian audit using the exact sampling variance. [Report](../../results/pca_night_day_20261225T025421Z_ia/INFORMATION_REPORT.md)
+
+| I1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_information_run.py` | `a040e5c64d53de901057f629143c01ce757c1a506e8c0ce58c36fa18f421881e` |
+| `tests/test_ia_day_information_run.py` | `44d26fc582da802ed1de0267e71feb2968b76c2d2d2b709b10a0587b97d97450` |
+| `CALIBRATION.csv` | `346943c3f280d0059ae44c95e9214f56a3f46c0f657c07e19e3697e3b34f3b34` |
+| `CONTRASTS.csv` | `3877d0c3eb0972b25ad28e8ac208964dc02beb1d1263e7594cfe330721b3139c` |
+| `COST.csv` | `787f8272f0bf70127c5164f90a00b7b5c79adcdd8c353185c18b77d145f03922` |
+| `DESIGN.json` | `fe359ccc94b7b8a970c0b5ba28b770ed837da0001f0af4c41c8f230df027250e` |
+| `INFORMATION.csv` | `6b780fd80046e0098db7b358f75e9018e5eb34c8a7b56c21b4f1688cd6e94b2f` |
+| `OUTCOMES.csv` | `89c6ae164652745eb576aad4ba02d5e805a41b25610b66cf8a254e1a1d664154` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, the P3 nuisance pilot, and the I0 kernel are complete. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, the P3 nuisance pilot, I0, and the I1 access ladder are complete. The P4 source mission is active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
@@ -115,4 +130,4 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 
 ## Recommendations
 
-Use the finite prior kernel for the I1 access ladder. Carry the fixed-G0 RMS comparison into P4 with separate evidence for heavy tails and volatility dependence. Retain the source-faithful ocd comparator for D2 spectrum and support tests. Continue to report paired endpoints at attained risks by nuisance stratum.
+Carry the fixed-G0 RMS comparison into P4 with separate evidence for heavy tails and volatility dependence. Retain the source-faithful ocd comparator for D2 spectrum and support tests. Prior concentration and mismatch are distinct I2 questions. Continue to report paired endpoints at attained risks by nuisance stratum.

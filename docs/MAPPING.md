@@ -383,3 +383,7 @@ The D1 runner records the independent component scales in `NORM.csv` and strict 
 ## IA night and day nuisance transport pilot (P3)
 
 The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv` and `HOLD_PAIRED.csv` for attained risk and paired alert differences by stratum. `OUTCOMES.csv` and `PAIRED.csv` give endpoints and the fixed-geometry RMS contrast. `CELL_CONTRASTS.csv` labels single-field and compound comparisons with the fresh anchor. The generator-only `OVERLAP.csv` and `DAILY_J.csv` give physical support energy, timing, and exact Gaussian information. [Runner](../experiments/ia_day_nuisance.py) [Report](../results/pca_night_day_20261225T025421Z_ia/NUISANCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p3_gaussian_k97/)
+
+## IA night and day finite-prior access ladder (I1)
+
+`INFORMATION.csv` gives both terms of the finite-prior identity and their joint Monte-Carlo standard error by cell and horizon. `CALIBRATION.csv` records separate CAL thresholds for each arm and exposure. `OUTCOMES.csv` gives fixed-look power or online first-hit outcomes and the corresponding observed HOLD risk. `CONTRASTS.csv` gives differences across finite-model cells. [Runner](../experiments/ia_day_information_run.py) [Report](../results/pca_night_day_20261225T025421Z_ia/INFORMATION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/i1_finite_prior/)
