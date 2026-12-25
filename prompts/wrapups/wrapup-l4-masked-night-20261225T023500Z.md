@@ -2,7 +2,7 @@
 
 ## Context
 
-The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint completes the paired conditional-drift screen on the frozen E0 representations.
+The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the fixed private-endpoint counterexample after the paired conditional-drift screen.
 
 ## Validated Results
 
@@ -19,6 +19,8 @@ The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jep
 - At the same nominal level and target, the privileged Bernoulli oracle produced 14/256 HOLD alarms and 24/64 useful ALT alarms. The X-only arm produced 11/256 HOLD alarms and 2/64 useful-window alarms. Its exact score identity puts both alarms in the corresponding null twins as well.
 - The Y2 nonlinear L4 run emitted 8,256 aggregate rows with the same setup, training and development label digests, status counts and exact X-only gate as the linear cell. The independent audit Bernoulli KL estimates were 0.005063 and 0.020255. CSV SHA-256 is `969501b886062ed5e6e2a67f6a82c181fb675998c6aad4561c6860b8d2154635`. [Nonlinear aggregate](../../results/masked_night_l4_20261225T023500Z/Y2_NONLINEAR.csv)
 - At nominal alpha 0.05, Bernoulli KL target 0.02 and an 8,192-row logistic head, nonlinear `FIXED_SHARED` JEPA and RAW had 13/256 and 21/256 HOLD alarms and 0/64 and 1/64 useful ALT alarms. With `JOINT` width-32 heads they had 7/256 and 20/256 HOLD alarms and again 0/64 and 1/64 useful ALT alarms. Each paired capped-loss difference was +0.97 ticks with paired SEM 0.97 over 64 paths and design effect 1. The nonlinear oracle had 15/256 HOLD alarms and 25/64 useful ALT alarms. The X-only arm had 8/256 HOLD alarms and its 2/64 useful-window alarms also occurred in their null twins.
+- S0 used the same null ALT draws for a private-coordinate shift and a shared-factor nuisance with observed Gaussian KL 0.22314 in each mechanism. The private target had shared-factor KL zero. The shared nuisance kept the endpoint exactly equal to its null twin. All 24 ARM and 18 CONTRAST rows were complete on L4. CSV SHA-256 is `94d5fe050c1f5b2cd0559b43ec9c3f737598c109f780afa10d6e150e7556505e`. Setup SHA-256 is `172994962eeb56ace810b45508fde4e2ea49a27c25f03fe8e906dd0ce989c1a4`. [Producer](../../experiments/masked_night_counterexamples.py) · [Aggregate](../../results/masked_night_l4_20261225T023500Z/S0_LINEAR.csv)
+- At nominal alpha 0.05, JEPA, reconstruction, RAW and the known-endpoint diagnostic respectively had 8/256, 10/256, 11/256 and 7/256 CLEAN HOLD alarms. On the private target they had 1/64, 1/64, 2/64 and 49/64 useful alarms, respectively. Their shared-nuisance alarm counts in that window were 3/64, 14/64, 21/64 and 1/64. JEPA minus RAW had a private-target capped-loss contrast of +1.41 ticks with conditional Wald 95% interval [-2.67, 5.49] and a nuisance flag-rate contrast of -28.13 percentage points [-40.05, -16.20]. These contrasts use 64 paired paths and design effect 1.
 
 ## Errors and Dead Ends
 
@@ -26,12 +28,12 @@ Claude's first CUDA repair admission hit its five-hour limit. The durable 05:01 
 
 ## Current State
 
-The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163` and the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d`. Linear Y2 was published at `b95422a4bdd690c6eb99efc1d0d6404d5e9f8d12`. The Y2 kernel and runner passed 43 focused tests including the CPU CLI. The CUDA smoke and both primary cells passed the state, CAL, HOLD, ALT and pairing checks. S0-R1 is ongoing. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
+The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163`, the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d` and paired Y2 through `bb6d429f19b7fdeff7bc46197808eeeba12e42a0`. The S0 and Y2 evaluator suite passed 43 tests, including the S0 CPU CLI. The S0 primary aggregate passed the state, CAL, HOLD, ALT and pairing checks. V0 source work is ongoing. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
 
 ## Vigilance Points
 
-The paired primary cells share source draws under an invertible coordinate transform. The R0 intervals and Y2 standard errors are conditional on fitted representations and CAL boundaries. The quoted contrasts share nominal calibration levels and have the attained HOLD counts shown above. Unequal observed HOLD counts limit the comparison. The Y2 simulation supplies labels at the current tick. Checkpoints remain private and the published CSVs contain aggregate rows.
+The paired primary cells share source draws under an invertible coordinate transform. The R0 and S0 intervals and Y2 standard errors are conditional on fitted representations and CAL boundaries. The quoted contrasts share nominal calibration levels and have the attained HOLD counts shown above. Unequal observed HOLD counts limit the comparison. The Y2 simulation supplies labels at the current tick. The S0 diagnostic knows the endpoint coordinate. The S0 nuisance counts include alarms that might also occur on the corresponding null twin. Checkpoints remain private and the published CSVs contain aggregate rows.
 
 ## Recommendations
 
-Use the fixed-shared and joint contrasts alongside the privileged oracle, X-only and attained HOLD risk in the combined figures. Qualify the S0 private-endpoint and shared-nuisance counterexample independently.
+Use the fixed-shared and joint contrasts alongside the privileged oracle, X-only and attained HOLD risk in the combined figures. Include the S0 private-target and shared-nuisance results in the evidence summary with their separate endpoints.
