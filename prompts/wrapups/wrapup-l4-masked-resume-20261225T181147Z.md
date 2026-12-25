@@ -10,6 +10,7 @@ Continuation of campaign `l4-masked-night-20261225T023500Z` under a new research
 - No numerical A1 result exists yet.
 - The common-dimension readout of published R0 and I0 aggregates is in `results/masked_night_l4_resume_20261225T181147Z/COMMON_DIMENSION.md`; its 112 quoted values match the source tables. Under private scale the shuffled control matches or exceeds EMA-JEPA (JEPA minus shuffled capped loss +4.95 and +5.25 ticks), a negative result for attributing the advantage over reconstruction to predictive structure.
 - The A1 runner from effective `claude-opus-5-6` (patch SHA-256 `39553d14d1632f261a4be5a221e5a608b640399dd3453f8e14e6ce2336543573`) is applied unchanged: shuffled arm, command line, private checkpoints and a held-out R0 screen of both mask modes. The only change to an existing module is an optional `pairs` argument of the R0 contrast builder, default behaviour unchanged. 349 masked-night tests and Pyflakes passed; a CUDA smoke on the smoke world completed all arms.
+- GPU job `a1-gpu` ran both cells from 18:53:32 to 19:01:04 UTC with return code 0. Whole-group fits reproduce the E0 state digests and whole-group and mask-free rows equal the published R0 rows. 172 values quoted in `A1.md` match the tables. Negative: observed-group masks give JEPA no advantage over random columns, the shuffled control moves as much, and no JEPA or shuffled fit has positive PRE_DEV skill.
 
 ## Errors and Dead Ends
 
@@ -17,7 +18,7 @@ The recovered delivery had no command-line runner or export and omitted the shuf
 
 ## Current State
 
-The Claude owner transport was qualified at 18:40:26 UTC by an adapter-delivered turn and durable ACK. The A1 runner is integrated. The two primary cells are submitted as one GPU job.
+The Claude owner transport was qualified at 18:40:26 UTC by an adapter-delivered turn and durable ACK. A1 is complete and published with its report.
 
 ## Vigilance Points
 
@@ -25,4 +26,4 @@ The mask comparison selects each neural fit on PRE_DEV masks of its own mode, so
 
 ## Recommendations
 
-Read the mask comparison against the shuffled control and attained HOLD risk at all three levels. Check that the whole-group arms reproduce the E0 state digests. No mask selection from HOLD or ALT.
+Test why the predictor has negative skill (identity-biased predictor, same data and budget, against the shuffled control) before any other representation change. Confirm any positive effect on an unused world. No mask selection from HOLD or ALT.
