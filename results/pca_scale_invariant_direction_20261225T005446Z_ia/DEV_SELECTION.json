@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_BEFORE_FINAL_GAUSSIAN_ADMISSION",
+  "rule": "Lowest equal-cell DEV capped loss across both widths, both J levels and all three scenarios among non-anchor candidates",
+  "selected": ["SPATIAL_JS_GAUSS"],
+  "stress_comparators": ["RAW_LR_JS"],
+  "coordinate_scale_controls": ["RAW_RMS_JS", "PHYSICAL_RMS_JS"],
+  "joint_angular_candidate": "SPATIAL_JS_GAUSS",
+  "selection_inputs": {
+    "s2_dev/DEV.csv": "21d1bb25b75d8e2de997784e4d05ef0bda26dcecd2232420bbe9198da329c258",
+    "s2_dev/SHORTLIST.csv": "5b7d42937122cd82a008e25173707a028fa10c6d792c223332ee148d0b3dd262"
+  },
+  "selection_center": "FIT_CENTER",
+  "selection_anchor": "RAW_LR_JS",
+  "winner_mean_capped_loss_days": 114.1015625,
+  "anchor_mean_capped_loss_days": 118.52473958333333,
+  "runner_up": "SPATIAL_SIGN_BET",
+  "runner_up_mean_capped_loss_days": 114.88541666666667,
+  "interpretation": "Exploratory ranking. The selected candidate advances to new cohorts. The RMS controls specify the coordinate-stress comparison independently of their DEV ranks."
+}

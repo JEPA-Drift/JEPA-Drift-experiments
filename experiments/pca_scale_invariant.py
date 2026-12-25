@@ -80,4 +80,3 @@ def local_information_ratio(K):
     """Spatial to raw squared local drift, (2 / K) (Gamma((K + 1) / 2) / Gamma(K / 2))^2, for N(delta, I_K) rows."""
     K = _position(K, "K")
     return 2.0 / K * exp(2.0 * (lgamma(0.5 * (K + 1)) - lgamma(0.5 * K)))
-

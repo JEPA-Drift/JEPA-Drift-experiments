@@ -1,0 +1,189 @@
+{
+  "arms": {
+    "RAW_LR_JS": {
+      "cap": 1.0,
+      "estimator": "JS"
+    },
+    "RAW_LR_MEAN": {
+      "cap": 1.0,
+      "estimator": "MEAN"
+    },
+    "RAW_RMS_JS": "RAW_LR_JS KERNEL ON ROWS DIVIDED BY THEIR PREDICTABLE RMS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "spatial": [
+      "SPATIAL_JS_GAUSS",
+      "SPATIAL_MEAN_GAUSS",
+      "SPATIAL_JS_SYM",
+      "SPATIAL_SIGN_BET"
+    ],
+    "spatial_direction": "EARLIER SPATIAL ROWS ONLY, NO RADIAL CAP",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "centers_scored": [
+    "FIT_CENTER"
+  ],
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "CAL",
+      "HOLD",
+      "ALT",
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "stream": [
+      "NOISE",
+      "DIRECTION"
+    ]
+  },
+  "coordinates": {
+    "EXACT_CENTER": "TRUE ZERO MEAN, DIAGNOSTIC ONLY",
+    "FIT_CENTER": "FIT COLUMN MEANS, WORKING MODE",
+    "whitening": "SAME FIT LEDOIT-WOLF MAP IN BOTH CENTER MODES, ALL K AXES, SO THEY DIFFER BY THE CENTER ONLY"
+  },
+  "data": {
+    "FACTOR": "M2 FACTOR SPECTRUM, FRAME SEED DRAWN IN THIS NAMESPACE",
+    "IDENTITY": "COVARIANCE I",
+    "dataset": null,
+    "mean": 0.0,
+    "noise": "IID_GAUSSIAN",
+    "pairing": "POPULATIONS SHARE LATENT DRAWS, SO THEY ARE NOT INDEPENDENT REPLICATES",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimensions": [
+    20,
+    97
+  ],
+  "fit": {
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT DRAW",
+    "updates": false
+  },
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM, BASE)), ROLE AND STREAM CODES FROM 1",
+  "local_information": {
+    "meaning": "LOCAL SPATIAL-TO-RAW FISHER RATIO FOR N(DELTA, I) ROWS ABOUT THE POPULATION CENTER; NEITHER A FITTED-FRAME KL NOR A DETECTION OUTCOME",
+    "ratio": {
+      "20": 0.9753200413088531,
+      "97": 0.9948587140057353
+    }
+  },
+  "mode": "angular-dev",
+  "namespace": 21319,
+  "normalization": {
+    "access": "NO TRUTH, CHANGE CLOCK OR CURRENT RADIUS IN ANY PREDICTOR",
+    "rms": {
+      "initial": "FIT MEAN OF ||Y||^2 / K ABOUT THE FIT CENTER, THE SAME IN BOTH CENTER MODES",
+      "mean_square_floor": 1e-06,
+      "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+      "window": 32
+    },
+    "spatial": "SQRT(K) Y / ||Y||, WITH ZERO ROWS KEPT AT ZERO"
+  },
+  "not_run": [
+    "HEAVY_TAIL_STRESS",
+    "COORDINATE_SCALE",
+    "CHANNEL_BANK",
+    "COVARIANCE_DIRECTION"
+  ],
+  "numpy": "2.4.4",
+  "populations": [
+    "FACTOR"
+  ],
+  "scale": {
+    "factor": 2.0,
+    "start": 126,
+    "strata": [
+      "CLEAN",
+      "SCALE_X2"
+    ]
+  },
+  "scenarios": {
+    "CLEAN": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "CLEAN",
+      "shift_gain": 1.0
+    },
+    "RAW_FIXED": {
+      "exact_j": [
+        0.0125,
+        0.05578588782855
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 1.0
+    },
+    "SNR_FIXED": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 2.0
+    }
+  },
+  "seed": 20261226,
+  "selection": {
+    "alpha": 0.05,
+    "anchors": [
+      "RAW_LR_JS",
+      "RAW_LR_MEAN"
+    ],
+    "candidates": [
+      "RAW_RMS_JS",
+      "SPATIAL_JS_GAUSS",
+      "SPATIAL_MEAN_GAUSS",
+      "SPATIAL_JS_SYM",
+      "SPATIAL_SIGN_BET"
+    ],
+    "center": "FIT_CENTER",
+    "cohorts": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "cutoff": "MAXIMUM OF PER-STRATUM DEV_NULL CUTOFFS",
+    "fit": "SAME FROZEN FIT MAP AS AN ANGULAR RUN WITH THIS SEED AND NAMESPACE",
+    "mode": "angular-dev",
+    "role": "RANKS ARMS FOR A LATER STRESS STAGE ONLY; FINAL CUTOFFS COME FROM CAL AND RISKS FROM HOLD",
+    "run_here": true,
+    "score": "EQUAL-CELL MEAN OF PER-BASE CAPPED LOSS OVER K, J AND SCENARIO",
+    "ties": "DECLARED CANDIDATE ORDER"
+  },
+  "shift": {
+    "definition": "0.5 d' SIGMA^-1 d WITH THE POPULATION COVARIANCE",
+    "j": [
+      0.05,
+      0.2231435513142
+    ],
+    "signs": "PLUS AND MINUS SHARE THE BASE AND ARE AVERAGED BEFORE INTERVALS",
+    "support": 8,
+    "target": "RANDOM RESIDUAL EIGENVECTORS, NEVER THE FIRST, EQUAL LOADINGS, RANDOM SIGNS"
+  },
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_dev_alt": 32,
+    "n_dev_null": 128
+  },
+  "stage": "IA_C3_ANGULAR_DEV",
+  "timing": "PER KERNEL, POOLED OVER SCORED CENTER MODES, WITH ONE SPATIAL_BANK SUITE FOR THE FOUR SPATIAL ARMS; SIMULATION, WHITENING AND OFFLINE DIAGNOSTICS EXCLUDED"
+}

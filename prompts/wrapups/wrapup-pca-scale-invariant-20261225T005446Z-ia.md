@@ -32,19 +32,29 @@ The K=97 worker returned successfully and passed the same aggregate audit. The f
 
 C2's angular kernel and focused tests were authored by Claude Code 2.1.358 with effective model `claude-opus-5-6`. Including C2, 83 targeted tests passed. They cover predictable state, positive common-scale path identities at the exact center, failure under center error, zero and extreme angular norms, and conditional symmetry with a skewed counterexample. The reviewed diff SHA-256 is `004f4c8e692c32874b1cc444ad7ae11c27f781cf52aa250786aac104b38996b2`.
 
+C3, from the same declared model, added the Gaussian angular runner and a DEV-only mode. All 95 targeted tests passed. DEV selected SPATIAL_JS_GAUSS, with 114.10 days of capped loss versus 118.52 for raw LR-JS on the equally weighted cells. The selection preceded final Gaussian admissions. The reviewed C3 diff SHA-256 is `993564c2d4e109f51f199f157b47687a7b29463dec3f5717560b1d079e369779`.
+
+| DEV artifact | SHA-256 |
+|---|---|
+| DESIGN.json | `7a8d0d3bb9c91d3a3dafeb5914ea8dd205fb60d606491dcb78277a0851f6f765` |
+| DEV.csv | `21d1bb25b75d8e2de997784e4d05ef0bda26dcecd2232420bbe9198da329c258` |
+| SHORTLIST.csv | `5b7d42937122cd82a008e25173707a028fa10c6d792c223332ee148d0b3dd262` |
+| FIT.csv | `84ccb7f8265a68bc4be693cfc3006d716726199dcb7ef54e3ddca07244e09e17` |
+| COST.csv | `acfd1691f67a399af27331e94903220638ee1f8509195bf232293cafc45aa678` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. C1 is integrated and acknowledged. K=20 was published at `2d4fcb2bc126e93f032288acc48c559a62cad0a2` and remotely verified at 01:08:04 UTC. K=97 was published at `387d3d189882c2b595140e4a596313fef7885d4e` and remotely verified at 01:10:20 UTC. C2 is integrated and was acknowledged at 01:11:52 UTC. C3 began from the tested code snapshot. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was published at `5275d95c99b5992081798d4ee31891427ec28a7f` and remotely verified at 01:12:59 UTC. The final Gaussian angular runs were admitted after the DEV selection. C3 was acknowledged at 01:40:50 UTC. The C4 delivery is ready for review. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
 The composite threshold produced differing risks across strata. The theoretical Neyman–Pearson power refers to a known-onset, known-signed-direction Gaussian experiment. The Page oracle has access to a true scale path and direction up to sign. Pilot risks condition on FIT and CAL. The populations within a width share latent draws.
 
-C2's delivered diff contains one trailing blank line in its kernel. The published file preserves the reviewed diff. C3 can remove the formatting artifact as part of its next Claude-authored patch.
+C3 removed the trailing blank line flagged in C2. The angular results use fitted working scores and independent finite-epoch calibration. The offline raw-projection Gaussian KL describes the direction of a fitted vector and does not measure the KL of its angular statistic.
 
 ## Recommendations
 
