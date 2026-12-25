@@ -455,3 +455,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day RMS mean self-attenuation (P6)
 
 `NORMALIZER.csv` traces the fixed-center squared-divisor decomposition and `ATTENUATION.csv` records the corresponding size of the whitened shift. `CALIBRATION.csv` and `HOLD.csv` trace the matched RMS null cutoffs and risks. `OUTCOMES.csv`, `PAIRED.csv` and `EPISODE_CONTRASTS.csv` trace first hits, detection by offset and capped-loss contrasts by stratum and duration. [Runner](../experiments/ia_day_attenuation.py) [Report](../results/pca_night_day_20261225T025421Z_ia/SELF_ATTENUATION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p6_self_attenuation_k20/)
+
+## IA night and day aggregate figures (W0)
+
+The figures use nominal alpha 0.05. `p2_risk_loss` joins each P2 capped-loss row to its matching HOLD risk from `OUTCOMES.csv` and `HOLD.csv`. The static G0 and G1 markers coincide in CLEAN and nearly coincide in the scaled stratum. `p2_paired_effects` uses `PAIRED.csv` for capped-loss contrasts and the matching HOLD rows for risk differences. `b1_target_families` uses `LOC.csv`, `SHAPE.csv` and `HOLD.csv` for the two target panels and their shared risk panel. [Renderer](../experiments/ia_day_figures.py) [P2 aggregate tables](../results/pca_night_day_20261225T025421Z_ia/p2_gaussian_k97/) [B1 aggregate tables](../results/pca_night_day_20261225T025421Z_ia/b1_readout_factorial_k20/) [PNG and PDF figures](../figures/pca_night_day_20261225T025421Z_ia/w0/)

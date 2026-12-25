@@ -429,13 +429,28 @@ P6 returned a complete verified `claude-opus-5-6` diff. Eight P6 and 23 related 
 | `OUTCOMES.csv` | `73ff2794641b110489b5a3810e9cd1c10d5b94ddac685fc59d60814f6b0d72dd` |
 | `PAIRED.csv` | `8471a849af52b80eeae4475f3b1a65a68b07eddaf32273bb82a3f73cb15d5879` |
 
+## W0 aggregate figures
+
+W0 returned a complete verified `claude-opus-5-6` diff. Sixteen W0 cases passed within 19 plotting tests. The frozen render of six verified P2 and B1 aggregate inputs completed at 15:15:08 UTC. All three PNG figures were visually reviewed and all PDFs have one page. Strata, target families, arm contrasts, denominators, axes and pointwise intervals are labelled. The P2 static markers overlap exactly in CLEAN and nearly in the scaled panel. The paired panel provides the corresponding geometry contrasts. The inputs remained byte-identical after rendering. [Mapping](../../docs/MAPPING.md) [Figures](../../figures/pca_night_day_20261225T025421Z_ia/w0/)
+
+| W0 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_figures.py` | `5aff0a7d4b7fe356402189888a231f11bf38938280abc99396e421f40d2edab3` |
+| `tests/test_ia_day_figures.py` | `27152c5e3631930befa9c690bd559373576a0f101e35f28f13af429b830028bf` |
+| `b1_target_families.pdf` | `9b98d15dab795a79faff71be83fc80a49f54c87212abbb55c7f8a5d9f2a3e286` |
+| `b1_target_families.png` | `cc06f14a11b3775e2a8b2b00022965ce04c276da4bad0c43dadc7b832593ae15` |
+| `p2_paired_effects.pdf` | `8f291f18a1ab9fa407791a6db52431c4e86ee1aa5e2c1a451e69e21bce8230fb` |
+| `p2_paired_effects.png` | `c460c0a8bdc97f52d855f1b958269612aee39c2bccd9d7bc4bdbc9f912ff528c` |
+| `p2_risk_loss.pdf` | `4bc9e3038e61b2cf04d976e17e2b0855414afa2d499dd8c29bd2bc7d347dcadb` |
+| `p2_risk_loss.png` | `caed246146e6ba26d7744f2a723a1869ba9a6b3e6dbf54d0e953ae000cdd243f` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2, P5, Z1 and P6 are complete. W0 started on aggregate figures. C0 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2, P5, Z1, P6 and W0 are complete. C0 started on separate FIT and CAL variability. P7 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
