@@ -40,6 +40,27 @@ The 32,768 auxiliary prefix retains the two historical worlds and every target c
 
 Across those four cells, the quadratic probe on matched forecasts reduces paired loss against the pooled plane quadratic by 41.03, 47.75, 39.46 and 44.38 days, respectively. The pooled baseline risks are 4.69%, 4.30%, 3.91% and 3.91%. The larger historical prefix reduces the worst individual matched edge plane error from 0.190 and 0.267 to 0.036 and 0.033. Pooled quadratic auxiliary head gains stay below 0.016 in all six cells. T2A shows that learning the available auxiliary tasks can support transfer under the known two-index form. Graph composition adds a stronger form-known reference, and its risk remains a finite-cohort quantity even where loss approaches the oracle.
 
+## T2B matched neural bottleneck
+
+The four A8192 cells use worlds 0 and 1, two initialization keys and one shared batch-order key. The 32-to-4 linear bottleneck and common quadratic-feature GELU head train for 40 epochs, 1,280 updates per fit. Auxiliary DEV selects one checkpoint before the independent test and target cohorts open. DIRECT and fixed MSE train 773 parameters with a trainable plane and 645 with a frozen plane. JEPA adds a stopped-target reconstruction branch and decoder, giving 1,160 or 1,032 trainable parameters and 803 deployed forecast parameters. Context regularization is off. Linear and quadratic target probes fit 5 and 15 parameters on z4 and 6 and 21 on the five bounded forecasts. Counts match within each probe input. The 36 fits completed without failure in 151.48 seconds of aggregate runner time. [World 0 init 0](T2B_P32_WORLD0_INIT0_A8192.csv) · [World 0 init 1](T2B_P32_WORLD0_INIT1_A8192.csv) · [World 1 init 0](T2B_P32_WORLD1_INIT0_A8192.csv) · [World 1 init 1](T2B_P32_WORLD1_INIT1_A8192.csv)
+
+The table gives mean independent auxiliary gain and target flip policies across the four world–initialization cells at target TRAIN 2,048 and nominal 0.05. Every frozen-plane z4 policy equals the pooled plane anchor on the evaluated metrics.
+
+| Auxiliary start and objective | AUX_TEST QML gain | z4 quadratic, risk / recall / loss | Forecast quadratic, risk / recall / loss |
+| --- | ---: | --- | --- |
+| Random, DIRECT QML | 0.01499 | 4.30% / 45.90% / 99.91 d | 5.03% / 22.85% / 114.02 d |
+| Random, fixed MSE | 0.00589 | 5.03% / 55.86% / 96.24 d | 5.22% / 27.54% / 112.37 d |
+| Random, JEPA | −0.00035 | 4.88% / 29.30% / 112.18 d | 5.62% / 16.41% / 118.80 d |
+| Pooled, DIRECT QML | 0.02365 | 5.62% / 85.55% / 75.53 d | 4.10% / 61.33% / 94.77 d |
+| Pooled, fixed MSE | 0.00648 | 5.76% / 83.98% / 78.26 d | 4.98% / 51.17% / 100.07 d |
+| Pooled, JEPA | 0.00294 | 5.66% / 80.27% / 80.38 d | 5.76% / 49.02% / 100.14 d |
+| Pooled frozen, DIRECT QML | 0.02095 | 5.76% / 78.52% / 82.37 d | 5.13% / 49.80% / 101.70 d |
+| Pooled frozen, fixed MSE | 0.00677 | 5.76% / 78.52% / 82.37 d | 5.71% / 37.11% / 107.97 d |
+| Pooled frozen, JEPA | 0.00680 | 5.76% / 78.52% / 82.37 d | 5.03% / 42.38% / 105.30 d |
+| Untouched random | — | 4.54% / 0.59% / 124.84 d | — |
+
+Warm-start DIRECT gains are 0.02295–0.02435 on AUX_TEST. Its z4 probe lowers paired flip loss against the pooled plane by 5.35–7.98 days in all four fits, with pooled risk 5.86% and 5.66% in the two worlds and mean DIRECT risks 6.05% and 5.18%. It also takes 4.85 fewer days on average than equal-start JEPA with the same z4 probe. The warm-start DIRECT forecast probe takes 94.77 days, trailing the matched auxiliary forecast probe at 50.61 and 53.18 days. Warm-start JEPA independent gain stays below 0.009 in all four trainable-plane fits. The persistent DIRECT auxiliary gain and its z4 transfer justify one fixed A32768 diagnostic at world 0 and initialization 0, on the four predetermined warm/frozen arms. This diagnostic uses the same epoch schedule and does not expand the objective grid.
+
 ## BAF source decision
 
 **B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)
