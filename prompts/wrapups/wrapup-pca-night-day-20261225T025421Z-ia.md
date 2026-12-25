@@ -172,13 +172,33 @@ C1 passed five targeted tests under the frozen candidate from effective model `c
 | `OUTCOMES.csv` | `e01f209eeba47a6003ddb402c959e7b9a7b7bc467c104320782a833637854d60` |
 | `PAIRED.csv` | `ad1ab9032f326f3ce34194239c007d016aeb54189b89e0315571d30cd7bbcc1c` |
 
+## C2 factor rank and eigengap
+
+C2 returned a complete diff under effective `claude-opus-5-6` and passed 12 targeted tests. The frozen K20 pilot completed at 09:24:30 UTC. FIT chose ranks 1 and 3 on the separated designs and rank 3 on both weak designs. The leading block retained 99.03% of market J in separated rank 3 and 79.98% in weak rank 3. At nominal 5%, balancing the same joint bank increased market capped loss by 3.70 to 7.63 days across four designs. The residual loss fell in three designs with pointwise intervals below zero. Reported risks differ across arms. [Report](../../results/pca_night_day_20261225T025421Z_ia/FACTOR_RANK_REPORT.md)
+
+| C2 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_factor_rank.py` | `2ae7c2ae8224e007c755aa8098063f19157ac25088861581844ee98f70b0d9d1` |
+| `tests/test_ia_day_factor_rank.py` | `51c5d60d2a5c841bc25882808c452064efae9d1af18c87423ae5449f7ef0ff4d` |
+| `CALIBRATION.csv` | `7fc6756b2c0c3fdf6a50fb82f19ec0e96abac35d6b450bd958e680fa7ef9bd3e` |
+| `COST.csv` | `fafffb3a814ae643234d62eb0a138503102f879516d02991fe16a177cbf17993` |
+| `CROSSINGS.csv` | `424c1b7b35b99912d8ba025c2ef34f87000daadf605a6d8bbe2b98620abd12f0` |
+| `DESIGN.json` | `dd2308d109749e7f54b513260eee00f4a5423068c552af4989aa4856ebf3f659` |
+| `GEOMETRY.csv` | `6d5c720526cb630b869437000ba8389d42e54c9626cde2f1e1aa58213ecd55cc` |
+| `HOLD.csv` | `81e22d701a91b886266c361f75a640d1beda7901b0fefa1a5ceb788832444a31` |
+| `INTERACTION.csv` | `ec0b74f446eea2abe1d72269eb88ba6eb616462e453a0d393591089dbfbadad6` |
+| `NORM.csv` | `1d7ba300f8baebe366b1e438a9879c09fb54790cb6329ebdee85ad6982496053` |
+| `OUTCOMES.csv` | `85abe2f425c4abb16ca14e5af60830f6308d8435750b41e65733d9c59ccd272f` |
+| `PAIRED.csv` | `8b42e4d69d485c2fa736dbeb9bb09d8e4680457feb4492ce48d6fc59866bca91` |
+| `SELECTION.csv` | `cd5e0640cc5db1672a028800c166d82aaad4e196111476391a377da1bc0aa0aa` |
+
 ## Errors and Dead Ends
 
-The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
+The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. B0 passed its delivered tests. Review found that replacing raw input values can carry their previous digest and defeat exact cohort pairing. Its patch was held for an Opus correction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2 K20 pilot, and the C1 K97 pilot are complete. B0 is the active source mission. C2 and Q0 are eligible. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, and the D2, C1 and C2 pilots are complete. Q0 is the active source mission and the B0 provenance correction is queued. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

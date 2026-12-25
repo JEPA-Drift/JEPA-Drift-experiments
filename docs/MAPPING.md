@@ -399,3 +399,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day joint market and residual calibration (C1)
 
 `NORM.csv` traces independent member balancing and `CALIBRATION.csv` traces the common joint cutoff by arm and nominal level. `HOLD.csv` and `OUTCOMES.csv` give per-stratum risks and target-specific recall and capped loss. `PAIRED.csv` gives the same-member raw-bank contrast, `CROSSINGS.csv` attributes first joint alarms, and `FRAME.csv` records clean FIT market alignment and target information shares. [Runner](../experiments/ia_day_joint.py) [Report](../results/pca_night_day_20261225T025421Z_ia/JOINT_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/c1_joint_k97/)
+
+## IA night and day factor rank and eigengap (C2)
+
+`SELECTION.csv` records FIT-only split rank and eigenvalue ratios, and `GEOMETRY.csv` records marginal block information shares in fitted and population frames. `NORM.csv` and `CALIBRATION.csv` record independent scales and per-arm thresholds. `HOLD.csv`, `OUTCOMES.csv`, `PAIRED.csv` and `INTERACTION.csv` trace risks, endpoints, within-design contrasts and between-design changes on shared latent bases. `CROSSINGS.csv` records first-alarm attribution. [Runner](../experiments/ia_day_factor_rank.py) [Report](../results/pca_night_day_20261225T025421Z_ia/FACTOR_RANK_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/c2_factor_rank_k20/)
