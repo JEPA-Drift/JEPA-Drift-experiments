@@ -18,13 +18,25 @@ All 63 targeted tests passed. The K=20 process returned successfully. The aggreg
 | OUTCOMES.csv | `ea2f230ce090f571b8ae9f224befdf1c7c39f21bff671756822ce21ce88e4807` |
 | DESIGN.json | `61ae93efb5b62bb0a865b251539477221179d19e340c090f35ec5b503a7a071a` |
 
+The K=97 worker returned successfully and passed the same aggregate audit. The factor FIT-center raw LR-JS composite cutoff was 4.70 times the clean cutoff and reduced scaled null alarms from 256/256 to 13/256. At weak J, its scaled useful hits were 4/128 under RAW_FIXED and 6/128 under SNR_FIXED. The privileged bank returned 16/128 and 78/128. The theoretical reference CSV was byte-identical across widths.
+
+| K=97 artifact | SHA-256 |
+|---|---|
+| CALIBRATION.csv | `5e3b2ec2661c8d6b6bed8a3b5771e304b1e01b9321975dedd567143ad822e6d9` |
+| COST.csv | `c4e36dcf20b98e559655708e3a18d769596be127e13e1858e73c61773f36529e` |
+| FIT.csv | `ba36ff10f18a510ccf3748bfc6ccc753219c24a0ae7c56e42a0dfd3bd348d583` |
+| HOLD.csv | `f07e3d0cb6a43bae9b7849b805887900d9c28d3f097401dac79fa36013b80402` |
+| NP_REFERENCE.csv | `de7c7555f1e67205a7823ab85ece65ae3042274543f228933b21dd138434bfd3` |
+| OUTCOMES.csv | `06f3efcb4b30a299b6a73fa3a8d183461c4bd537a8786ef396b5ad70bb95b5dd` |
+| DESIGN.json | `9a8c5bbc27e9617471f4fe3865b4293a5491558f20f1728d563756966627c1bf` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. C1 is integrated and acknowledged. K=97 is a separate worker and C2 is an independent Claude kernel mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. C1 is integrated and acknowledged. K=20 was published at `2d4fcb2bc126e93f032288acc48c559a62cad0a2` and remotely verified at 01:08:04 UTC. Both S1 workers have returned. The C2 kernel delivery is awaiting review. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
@@ -32,4 +44,4 @@ The composite threshold produced differing risks across strata. The theoretical 
 
 ## Recommendations
 
-Compare K=97 at the same operating points, then measure whether causal spatial normalization stabilizes the cutoff while retaining power at equal Gaussian information.
+Measure whether causal spatial normalization stabilizes the cutoff while retaining power at equal Gaussian information. Keep exact and FIT center comparisons paired.

@@ -1,0 +1,163 @@
+{
+  "arms": {
+    "RAW_LR_JS": {
+      "cap": 1.0,
+      "estimator": "JS"
+    },
+    "RAW_LR_MEAN": {
+      "cap": 1.0,
+      "estimator": "MEAN"
+    },
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "CLEAN": "CLEAN CAL CUTOFF",
+    "COMPOSITE": "MAXIMUM OF PER-STRATUM CAL CUTOFFS",
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_EPOCH_MAXIMA",
+    "sharing": "ONE CUTOFF PER ARM, CENTER MODE, K AND POPULATION FOR EVERY J AND SCENARIO",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "stream": [
+      "NOISE",
+      "DIRECTION"
+    ]
+  },
+  "coordinates": {
+    "EXACT_CENTER": "TRUE ZERO MEAN, DIAGNOSTIC ONLY",
+    "FIT_CENTER": "FIT COLUMN MEANS, WORKING MODE",
+    "whitening": "SAME FIT LEDOIT-WOLF MAP IN BOTH CENTER MODES, ALL K AXES, SO THEY DIFFER BY THE CENTER ONLY"
+  },
+  "data": {
+    "FACTOR": "M2 FACTOR SPECTRUM, FRAME SEED DRAWN IN THIS NAMESPACE",
+    "IDENTITY": "COVARIANCE I",
+    "dataset": null,
+    "mean": 0.0,
+    "noise": "IID_GAUSSIAN",
+    "pairing": "POPULATIONS SHARE LATENT DRAWS, SO THEY ARE NOT INDEPENDENT REPLICATES",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimensions": [
+    97
+  ],
+  "fit": {
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT DRAW",
+    "updates": false
+  },
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM, BASE)), ROLE AND STREAM CODES FROM 1",
+  "namespace": 21315,
+  "not_run": [
+    "ANGULAR_KERNELS",
+    "HEAVY_TAIL_STRESS",
+    "COVARIANCE_DIRECTION",
+    "ACTUAL_INCREMENT_DIAGNOSTICS"
+  ],
+  "np_reference": "THEORETICAL POWER ON 125 POST-ONSET ROWS; NOT A PAGE ARM AND NOT A MEASURED RISK",
+  "numpy": "2.4.4",
+  "oracle": {
+    "access": "TRUE CENTER, COVARIANCE, SCALE PATH AND DIRECTION UP TO SIGN; NO ONSET RESET",
+    "amplitudes": [
+      0.31622776601683794,
+      0.15811388300841897,
+      0.6680472308365629,
+      0.33402361541828146
+    ],
+    "arm": "ORACLE_LR_BANK_SIGNMAX",
+    "bank": "ONE FIXED BANK FOR EVERY J AND SCENARIO: SQRT(2 J) AND SQRT(2 J) / SCALE FACTOR",
+    "null": "INDEPENDENT RANDOM DIRECTION PER NULL BASE; STRATA COINCIDE ONCE THE KNOWN SCALE IS DIVIDED OUT",
+    "score": "MAX_OVER_SIGNS_AND_AMPLITUDES_CALIBRATED_JOINTLY"
+  },
+  "populations": [
+    "IDENTITY",
+    "FACTOR"
+  ],
+  "scale": {
+    "factor": 2.0,
+    "start": 126,
+    "strata": [
+      "CLEAN",
+      "SCALE_X2"
+    ]
+  },
+  "scenarios": {
+    "CLEAN": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "CLEAN",
+      "shift_gain": 1.0
+    },
+    "RAW_FIXED": {
+      "exact_j": [
+        0.0125,
+        0.05578588782855
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 1.0
+    },
+    "SNR_FIXED": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 2.0
+    }
+  },
+  "seed": 20261226,
+  "shift": {
+    "definition": "0.5 d' SIGMA^-1 d WITH THE POPULATION COVARIANCE",
+    "j": [
+      0.05,
+      0.2231435513142
+    ],
+    "signs": "PLUS AND MINUS SHARE THE BASE AND ARE AVERAGED BEFORE INTERVALS",
+    "support": 8,
+    "target": "RANDOM RESIDUAL EIGENVECTORS, NEVER THE FIRST, EQUAL LOADINGS, RANDOM SIGNS"
+  },
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_C1_GAUSSIAN_SCALE_CONTROL",
+  "timing": "KERNELS ONLY, BOTH CENTER MODES POOLED; SIMULATION AND WHITENING EXCLUDED",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES, ZERO WIDTH WHEN ALL BASES AGREE",
+    "hold": "WILSON 95",
+    "worst_stratum": "PLUG-IN MAXIMUM OF THE TWO STRATUM RISKS"
+  }
+}

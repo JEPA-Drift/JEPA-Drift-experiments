@@ -23,6 +23,19 @@ The two scaled alternatives share the same noise, cutoffs and null risks. The we
 
 The two populations share latent draws within a width. Each uses one 4,096-day FIT draw, 128 CAL and 256 HOLD epochs, and 64 ALT bases with paired shift signs. FIT and exact-center runs share the same frozen Ledoit–Wolf map. The oracle instead uses population geometry, the known scale path and the true direction up to sign, with a predeclared bank of four amplitudes and both signs. The Page state starts on day 65 and runs through the scale step. [Design](s1_k20/DESIGN.json), [FIT diagnostics](s1_k20/FIT.csv), [kernel timings](s1_k20/COST.csv)
 
+## S1 · K=97 Gaussian controls
+
+At nominal .05, the factor FIT-center raw LR-JS clean-only cutoff gave 11/256 clean null alarms and 256/256 scaled null alarms. The composite cutoff was 4.70 times as large, with 0/256 and 13/256 alarms. Under the scaled null, 4/256 had a first hit by day 250 and none had a pre-onset first hit. The epoch risk estimate was 5.08%, with a pointwise Wilson interval [2.99%, 8.49%]. In the identity setup, the composite cutoff was 5.01 times as large and yielded the same epoch counts, with 6/256 scaled null hits by day 250. [K=97 CAL](s1_k97/CALIBRATION.csv), [K=97 HOLD](s1_k97/HOLD.csv)
+
+| Factor K=97, nominal .05, composite cutoff | Nominal J | CLEAN hits / 128 | RAW_FIXED hits / 128 | SNR_FIXED hits / 128 | Capped loss, CLEAN / RAW_FIXED / SNR_FIXED |
+|---|---:|---:|---:|---:|---:|
+| FIT-center raw LR-JS | .05 | 0 | 4 | 6 | 125.00 / 123.95 / 123.00 |
+| FIT-center raw LR-JS | .22314 | 0 | 7 | 77 | 125.00 / 122.77 / 102.81 |
+| Known-direction and known-scale Page bank | .05 | 78 | 16 | 78 | 91.22 / 117.30 / 91.22 |
+| Known-direction and known-scale Page bank | .22314 | 128 | 89 | 128 | 29.27 / 86.61 / 29.27 |
+
+The weak factor raw bank had 6/128 useful hits with J preserved under scale at K=97, compared with 27/128 at K=20. The privileged bank had 78/128 and 82/128, respectively. These width comparisons describe the attained risks at each width. The realized FIT center error, measured in the clean population Gaussian KL metric, was .01139 at K=97 and .00352 at K=20. This gives a scale for interpreting imperfect centering in the angular pilot. [K=97 first-hit outcomes](s1_k97/OUTCOMES.csv), [K=97 FIT diagnostics](s1_k97/FIT.csv), [K=97 design](s1_k97/DESIGN.json), [K=97 kernel timings](s1_k97/COST.csv)
+
 ## Angular information and predictable evidence
 
 For Y ∼ N(θ,Iₖ), the score for θ at zero is Y. The directional observation U = Y/‖Y‖ has score E[Y | U] = E[χₖ] U at zero, since direction and radius are independent there. E[UU′] = Iₖ/K, giving the local angular-to-raw KL ratio `(E[χₖ])²/K = 2 Γ((K+1)/2)²/(K Γ(K/2)²)`, approximately .975320 at K=20 and .994859 at K=97. This is a local expansion at zero. A finite Gaussian location shift has its own angular distribution. [Feng and Sun, 2015](https://arxiv.org/abs/1506.08312)
