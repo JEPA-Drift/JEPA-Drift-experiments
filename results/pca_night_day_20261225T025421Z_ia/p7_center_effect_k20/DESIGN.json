@@ -1,0 +1,201 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "POPULATION_CENTER": {
+      "access": "READS_THE_POPULATION_MEAN",
+      "deployable": false,
+      "reference": "TRUE_MEAN_OVER_THE_RMS_STATE_ABOUT_M0"
+    },
+    "POST_RMS_FIT_CENTER": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "deployable": true,
+      "reference": "M0_THEN_FIT_MEAN_C1_OF_RMS_NORMALIZED_ROWS"
+    },
+    "PRE_RMS_FIT_CENTER": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "deployable": true,
+      "reference": "FIT_MEAN_M0_OF_RAW_ROWS"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE COMPOSITE CUTOFF PER FIT LENGTH, ARM AND ALPHA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "edges": {
+    "POST_MINUS_POPULATION": "POST_RMS_FIT_CENTER MINUS POPULATION_CENTER",
+    "POST_MINUS_PRE": "POST_RMS_FIT_CENTER MINUS PRE_RMS_FIT_CENTER",
+    "PRE_MINUS_POPULATION": "PRE_RMS_FIT_CENTER MINUS POPULATION_CENTER"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": [
+      512,
+      4096
+    ],
+    "draws": 1,
+    "nesting": "THE SHORT FIT IS THE PREFIX OF THE LONG ONE",
+    "nuisance": null,
+    "post_rms_center": "C1 = FIT MEAN OF V / R, SUBTRACTED AFTER THE DIVISION, BEFORE G0",
+    "scale": "FIT COLUMN SD, FROZEN",
+    "updates": false
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "EQUAL_J",
+    "G1_MAP",
+    "OTHER_NUISANCES",
+    "SHRINKAGE_SWEEP",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "operator": {
+    "arm": "DYNAMIC_G0",
+    "map": "G0 OF THE STATIC CANONICAL FIT ROWS V; IT DOES NOT CARRY C1",
+    "mean_square_floor": 1e-06,
+    "shared": "D0, RMS STATE, MAP AND BANK ARE THE SAME IN EVERY ARM OF ONE FIT LENGTH",
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "reading": {
+    "length": "A LENGTH CONTRAST MOVES M0, D0, G0, C1 AND THE RMS START TOGETHER, NOT THE CENTRE ALONE",
+    "population": "KNOWN MEAN, FITTED D0 AND G0, RMS STATE STILL ABOUT M0; OFFLINE DIAGNOSTIC ONLY",
+    "unit_rms_center_error_j": "GAUSSIAN KL OF THE REFERENCE ERROR UNDER SIGMA WHEN EVERY DIVISOR IS ONE"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 2026123107,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DAY_P7_NORMALIZED_CENTER",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE NESTED FIT DRAW AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "INDEPENDENT KEYED BASE; SIGNS ARE AVERAGED; FIT LENGTHS, ARMS AND STRATA SHARE BASES"
+  }
+}
