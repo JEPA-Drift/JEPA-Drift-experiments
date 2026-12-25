@@ -403,3 +403,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day factor rank and eigengap (C2)
 
 `SELECTION.csv` records FIT-only split rank and eigenvalue ratios, and `GEOMETRY.csv` records marginal block information shares in fitted and population frames. `NORM.csv` and `CALIBRATION.csv` record independent scales and per-arm thresholds. `HOLD.csv`, `OUTCOMES.csv`, `PAIRED.csv` and `INTERACTION.csv` trace risks, endpoints, within-design contrasts and between-design changes on shared latent bases. `CROSSINGS.csv` records first-alarm attribution. [Runner](../experiments/ia_day_factor_rank.py) [Report](../results/pca_night_day_20261225T025421Z_ia/FACTOR_RANK_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/c2_factor_rank_k20/)
+
+## IA night and day fresh operating matrix (Q0)
+
+`DEV.csv` and `SELECTION.csv` trace finalist screening and the frozen arm list. `DEV_NORM.csv`, `NORM.csv`, `DESIGN.json` and `CALIBRATION.csv` record separate stage roles, normalization and CAL operating points. `HOLD.csv` and `HOLD_PAIRED.csv` give independent stratum risks and paired alarm counts. `OUTCOMES.csv` and `PAIRED.csv` give recall, capped loss and contrasts over the fresh ALT base pairs. [Runner](../experiments/ia_day_finalists.py) [Report](../results/pca_night_day_20261225T025421Z_ia/FINALISTS_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/q0_finalists_k97/)

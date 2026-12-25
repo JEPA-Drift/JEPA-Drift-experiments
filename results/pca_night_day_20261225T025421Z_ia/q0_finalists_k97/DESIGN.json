@@ -1,0 +1,257 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "FULL_MIX": {
+      "arm": "FULL_MIX",
+      "nominated_by": "D2",
+      "role": "NOMINEE"
+    },
+    "JOINT_RAW_NORM_BALANCED": {
+      "arm": "JOINT_RAW_NORM_BALANCED",
+      "nominated_by": "C1",
+      "role": "NOMINEE"
+    },
+    "PHYSICAL_RMS_LR_JS": {
+      "arm": "PHYSICAL_RMS_LR_JS",
+      "nominated_by": "P4",
+      "role": "NOMINEE"
+    },
+    "RAW_LR_JS": {
+      "arm": "RAW_LR_JS",
+      "nominated_by": "NONE",
+      "role": "FROZEN_REFERENCE"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "curve": "THREE CAL POINTS WITH HOLD RISK PER STRATUM; NO INTERPOLATION AND NO RISK MATCHING ON HOLD",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER BACKGROUND, ARM AND ALPHA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 97,
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "j": {
+    "meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL"
+    },
+    "raw_fixed": 0.2231435513142,
+    "rule": "SHIFT SET TO J UNDER SIGMA; J UNDER D SIGMA D IS REPORTED"
+  },
+  "key": "STAGE SEED = SEEDSEQUENCE([SEED, STAGE_NAMESPACE, STAGE]); IT REPLACES SEED IN THE P0 KEY OF EVERY ROLE",
+  "matrix": [
+    {
+      "background": "GAUSSIAN",
+      "stratum": "CLEAN",
+      "target": "MARKET"
+    },
+    {
+      "background": "GAUSSIAN",
+      "stratum": "QUARTER_X2",
+      "target": "MARKET"
+    },
+    {
+      "background": "GAUSSIAN",
+      "stratum": "CLEAN",
+      "target": "SPARSE_RESIDUAL"
+    },
+    {
+      "background": "GAUSSIAN",
+      "stratum": "QUARTER_X2",
+      "target": "SPARSE_RESIDUAL"
+    },
+    {
+      "background": "GARCH_T7",
+      "stratum": "CLEAN",
+      "target": "SPARSE_RESIDUAL"
+    },
+    {
+      "background": "GARCH_T7",
+      "stratum": "QUARTER_X2",
+      "target": "SPARSE_RESIDUAL"
+    }
+  ],
+  "namespace": 17473,
+  "nomination_caveat": "D2 NOMINATED FULL_MIX AT K20 AND WEAK J; HERE IT IS TESTED AT STRONG J",
+  "not_run": [
+    "WEAK_J",
+    "MARKET_UNDER_GARCH",
+    "IID_T7",
+    "OTHER_NUISANCES",
+    "K239",
+    "SEVERAL_FITS",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "role_roots": {
+    "DEV": {
+      "DEV_ALT": "72828647323290808084195805814374472644",
+      "DEV_NULL": "5857408188289336171438467783046591054",
+      "FIT": "288307966198114355619005807492560308046",
+      "NORM": "132053533422584592625620731251199927450"
+    },
+    "EVALUATION": {
+      "ALT": "142461047360075153961311095081255725618",
+      "CAL": "231956221912338318425592738131437770873",
+      "FIT": "311848612631105445292757870079537849474",
+      "HOLD": "253254623944395641930654836939256010449",
+      "NORM": "260614290231357387960169930625554426193"
+    }
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "scores": {
+    "FULL_MIX": "GAUSSIAN MIXTURE OVER EVERY G0 AXIS; NO INFORMATION MASK",
+    "JOINT_RAW_NORM_BALANCED": "MAX OF PC1 AND RESIDUAL PAGE PATHS, EACH DIVIDED BY ITS NORM SCALE; ONE JOINT CUTOFF",
+    "PHYSICAL_RMS_LR_JS": "LR_JS PAGE BANK AFTER CAUSAL PHYSICAL RMS AND THE SAME STATIC G0 MAP",
+    "RAW_LR_JS": "LR_JS PAGE BANK ON STATIC G0 ROWS"
+  },
+  "seconds_limit": 1200.0,
+  "seed": 2026123001,
+  "selection": {
+    "alpha": 0.05,
+    "claims": {
+      "FULL_MIX": [
+        "GAUSSIAN/SPARSE_RESIDUAL/CLEAN",
+        "GAUSSIAN/SPARSE_RESIDUAL/QUARTER_X2"
+      ],
+      "JOINT_RAW_NORM_BALANCED": [
+        "GAUSSIAN/MARKET/CLEAN",
+        "GAUSSIAN/MARKET/QUARTER_X2"
+      ],
+      "PHYSICAL_RMS_LR_JS": [
+        "GARCH_T7/SPARSE_RESIDUAL/CLEAN",
+        "GARCH_T7/SPARSE_RESIDUAL/QUARTER_X2"
+      ]
+    },
+    "reading": "A POINT-ESTIMATE SCREEN, NOT A TEST; WITHOUT A FINALIST THE EVALUATION IS NOT DRAWN",
+    "rule": "DEV CAPPED LOSS MINUS REFERENCE, AVERAGED OVER CLAIMED CELLS, IS < 0 WITH ATTAINABLE CUTOFFS"
+  },
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 512,
+    "n_dev_alt": 32,
+    "n_dev_null": 128,
+    "n_hold": 1024,
+    "n_norm": 128
+  },
+  "stage": "IA_DAY_Q0_FINALISTS",
+  "stage_namespace": 20784,
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM, POINTWISE",
+    "paired": "FINALIST MINUS REFERENCE ON SHARED BASES AT A COMMON NOMINAL ALPHA; NO MULTIPLICITY CORRECTION",
+    "scope": "CONDITIONAL ON ONE EVALUATION FRAME, ONE FIT PER BACKGROUND, THE NORM SCALES AND THE CUTOFFS"
+  }
+}
