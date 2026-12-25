@@ -3,8 +3,8 @@ S1_GAUSSIAN_K20,COMPLETE,Paired scale controls with clean and composite CAL and 
 S1_GAUSSIAN_K97,COMPLETE,Width transfer of the same frozen pilot design
 S2_KERNEL,COMPLETE,Positive-scale identity and conditional symmetry checks passed
 S2_DEV,COMPLETE,Selected SPATIAL_JS_GAUSS before final Gaussian runs
-S2_GAUSSIAN,RUNNING,Independent CAL HOLD and paired ALT at widths 20 and 97
-S2_STRESS,PENDING,GARCH-t7 and whole-vector synthetic bootstrap with shared scale alternatives
-S3_JOINT,PENDING,Always-available market and residual channels with joint CAL risk
+S2_GAUSSIAN,COMPLETE,Independent CAL HOLD and paired ALT at widths 20 and 97
+S2_STRESS,RUNNING,GARCH-t7 and whole-vector synthetic bootstrap plus one physical-coordinate stress
+S3_JOINT,RUNNING,Always-available market and residual channels with joint CAL risk
 S4_MULTISCALE,CONDITIONAL,Proceed only if the pilots identify an unresolved sparse-versus-dense comparison
 NATIVE,SKIPPED,No authorized bounded native fixture on IA

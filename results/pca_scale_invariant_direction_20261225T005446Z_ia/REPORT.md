@@ -56,6 +56,23 @@ A mean-zero skewed two-point distribution in the tests gives expected sign facto
 
 At nominal .05, the factor FIT-center DEV ranking averaged capped loss equally across 12 cells covering both widths, both J values and all three scenarios. The spatial Gaussian JS bank ranked first at 114.10 days, followed by the spatial sign bank at 114.89 and spatial symmetry bank at 114.96. Raw LR-JS averaged 118.52 days as the unranked anchor. The single top-ranked candidate advances with raw LR-JS to the stress comparison. The coordinate-scale contrast additionally uses the prespecified RMS controls. DEV uses 128 null and 32 alternative bases per width. The selection was frozen before admission of the final Gaussian runs. [DEV inputs](s2_dev/DEV.csv), [ranking](s2_dev/SHORTLIST.csv), [selection receipt](DEV_SELECTION.json)
 
+### S2 Gaussian results
+
+All 320 exact-center comparisons across both widths, both populations, both shift intensities, four spatial arms and their individual windows and bank had zero observed Page-path gap in the common-scale controls. Every corresponding FIT-center row exceeded the numerical tolerance. Each row summarizes the largest gap across its paths and days. The two exact-center identities were CLEAN versus SNR_FIXED and clean half-shift versus RAW_FIXED. [K=20 path checks](s2_k20/CENTER_IDENTITIES.csv), [K=97 path checks](s2_k97/CENTER_IDENTITIES.csv)
+
+| Factor FIT center, nominal .05, composite cutoff | K | Cutoff factor over clean-only | HOLD alarms clean / scaled, each / 256 | Strong-J useful hits CLEAN / RAW_FIXED / SNR_FIXED, each / 128 | Strong-J capped loss in the same order, days |
+|---|---:|---:|---:|---:|---:|
+| Raw LR-JS | 20 | 4.845 | 0 / 7 | 3 / 20 / 124 | 124.55 / 118.48 / 68.98 |
+| Predictable RMS LR-JS | 20 | 1.411 | 3 / 8 | 105 / 8 / 114 | 90.97 / 121.62 / 70.01 |
+| Spatial Gaussian JS | 20 | 1.011 | 13 / 11 | 120 / 14 / 120 | 72.70 / 120.45 / 72.87 |
+| Raw LR-JS | 97 | 4.975 | 0 / 6 | 0 / 5 / 69 | 125.00 / 124.30 / 104.53 |
+| Predictable RMS LR-JS | 97 | 1.561 | 1 / 7 | 29 / 6 / 43 | 119.25 / 120.03 / 108.30 |
+| Spatial Gaussian JS | 97 | 1.000 | 8 / 6 | 64 / 1 / 60 | 106.99 / 124.84 / 107.86 |
+
+At strong J, spatial Gaussian JS improved clean recall under composite calibration at both widths. Under SNR_FIXED it preserved approximately its own clean recall. The raw bank matched or exceeded its scaled SNR_FIXED recall at the displayed operating points. At weak K=97 the spatial Gaussian bank returned 3, 0 and 1 useful hits in scenario order. The sign bank returned 11, 3 and 9 with 12/256 clean and 10/256 scaled HOLD alarms. The attained risks differ, and the DEV choice remains frozen. [K=20 HOLD](s2_k20/HOLD.csv), [K=20 outcomes](s2_k20/OUTCOMES.csv), [K=97 HOLD](s2_k97/HOLD.csv), [K=97 outcomes](s2_k97/OUTCOMES.csv), [K=97 calibration](s2_k97/CALIBRATION.csv)
+
+In the strong identity clean cell at K=97 with the exact center and a 64-day window, raw JS and the unshrunk mean had squared cosines .228 and .232 at day 190, corresponding to projected Gaussian J of .0509 and .0518. Their relative norm errors averaged −.504 and +.500. The corresponding sample mean increments over days 190–375 were .0387 and −.1814. Spatial Gaussian JS gave projected Gaussian J .0513 and mean working increment .0385. Here projected J rates a linear direction in the raw Gaussian model. The ideal angular local Fisher ratio at K=97 is .994859 before any direction estimate. [K=20 offline diagnostics](s2_k20/DIAGNOSTICS.csv), [K=97 offline diagnostics](s2_k97/DIAGNOSTICS.csv), [K=97 design](s2_k97/DESIGN.json)
+
 ## Prior work and scope
 
 Window-limited CUSUM predates these comparisons, including a James–Stein version for Gaussian means. Spatial-sign CUSUM also has direct precedent. Spatial signs with self-normalization have been studied for high-dimensional changepoint inference. Multiscale online procedures already address sparse and dense Gaussian changes. The campaign comparisons concern shared finite-epoch calibration under controlled scale and information, causal angular location scores, and joint availability of a market and residual channel. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646), [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661), [Zhang and Li, 2013](https://doi.org/10.1080/10485252.2012.726992), [Jiang, Wang and Shao, 2023](https://doi.org/10.1016/j.jmva.2022.105114), [Chen, Wang and Samworth, 2022](https://doi.org/10.1111/rssb.12447)

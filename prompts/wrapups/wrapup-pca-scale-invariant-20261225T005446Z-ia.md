@@ -42,13 +42,27 @@ C3, from the same declared model, added the Gaussian angular runner and a DEV-on
 | FIT.csv | `84ccb7f8265a68bc4be693cfc3006d716726199dcb7ef54e3ddca07244e09e17` |
 | COST.csv | `acfd1691f67a399af27331e94903220638ee1f8509195bf232293cafc45aa678` |
 
+S2 finished at both widths. Exact-center path gaps were zero in all audited comparisons, and all FIT-center gaps exceeded the diagnostic tolerance. For factor K=97, the raw and spatial JS cutoff factors were 4.975 and 1.000, respectively. Strong CLEAN and SNR_FIXED yielded 64/128 and 60/128 useful hits for the spatial bank. Weak CLEAN and SNR_FIXED yielded 3/128 and 1/128. S2 aggregate audits checked cutoff sharing, CAL maxima, nested HOLD endpoints, projected J bounds and first-hit counts. C4 source and tests were authored by `claude-opus-5-6`. Including C4, 111 focused tests passed. The C4 diff SHA-256 is `602c4b1882e949992a29e3d7fe5555457e4b73c2a4ed9209ff42f03e010fc8e4`.
+
+| S2 artifact | K=20 SHA-256 | K=97 SHA-256 |
+|---|---|---|
+| CALIBRATION.csv | `12db23794f5f919e5ed558f581156b3f457ada983942360a9799b2faff19add1` | `996f5feb4439accd65677e16197d004d77b5ff04e09ca6a651868f0dd39ce392` |
+| CENTER_IDENTITIES.csv | `c298da147d679baedf6239b21152310a89413dba7cdedf9713fe798dcf10974b` | `83b90c6cef43ee3307870d531cc1797f35994bef3166728843763bf14249aee9` |
+| COST.csv | `109a096a1229abfd4589fe539db4e89655cd96a2c91c198e666073ca9c5d2845` | `75c281c29c66e71e7216a475db9660dbea461bef3a4804f5776c17a9270d17cc` |
+| DIAGNOSTICS.csv | `2a27d6538eda5f6ab1637561e7dfa9cd79d2b1d82b3d58ae721a756db5f5773d` | `d804ff7b02e1c28a3c7bb56ae4ffad9e93756b3edf947789158e80f02b9f3a5b` |
+| FIT.csv | `a1ed550782005e7af2a3e1143794bb79aba91b0c4438a0e5e828e59f8ab0a516` | `92224319a051dd3398707aa0c5bd4a571209e39139834cd912c67953e41e672f` |
+| HOLD.csv | `ed630c42353b32b028b755245af3d3cec17f290f105447cb1fc98b2b4a0578d9` | `8e2907cddace29b55f0be50c2f651d33f802fd491900d682c77607b83e5b56c8` |
+| NP_REFERENCE.csv | `de7c7555f1e67205a7823ab85ece65ae3042274543f228933b21dd138434bfd3` | `de7c7555f1e67205a7823ab85ece65ae3042274543f228933b21dd138434bfd3` |
+| OUTCOMES.csv | `d7fac977ad2bea00699dcd4cd29eaf0574f10b333df8f60862cf3a68602432bc` | `b0895f3afe2c15956ccb42bb40252d9fc9198ff58819f2c2af25594a4229179c` |
+| DESIGN.json | `734c8d24dc5ff8849cf7721bc62febbdcb5b5eccaec38083163822bc79200862` | `abf76aeaff841daca8f449226f83b1e7a0b304f06bc9b6954eeb2d465f8e6964` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was published at `5275d95c99b5992081798d4ee31891427ec28a7f` and remotely verified at 01:12:59 UTC. The final Gaussian angular runs were admitted after the DEV selection. C3 was acknowledged at 01:40:50 UTC. The C4 delivery is ready for review. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was remotely verified at 01:12:59 UTC. The DEV selection and C3 runner at `91bc21491d2b43451dd421c763c281f2a3ac1ae7` were remotely verified at 01:41:49 UTC. The C4 joint runs were admitted for both widths and acknowledged at 01:43:14 UTC. C5 is the active single Claude transfer mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
