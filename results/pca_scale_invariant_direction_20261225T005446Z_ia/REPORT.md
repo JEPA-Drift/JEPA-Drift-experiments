@@ -73,6 +73,26 @@ At strong J, spatial Gaussian JS improved clean recall under composite calibrati
 
 In the strong identity clean cell at K=97 with the exact center and a 64-day window, raw JS and the unshrunk mean had squared cosines .228 and .232 at day 190, corresponding to projected Gaussian J of .0509 and .0518. Their relative norm errors averaged −.504 and +.500. The corresponding sample mean increments over days 190–375 were .0387 and −.1814. Spatial Gaussian JS gave projected Gaussian J .0513 and mean working increment .0385. Here projected J rates a linear direction in the raw Gaussian model. The ideal angular local Fisher ratio at K=97 is .994859 before any direction estimate. [K=20 offline diagnostics](s2_k20/DIAGNOSTICS.csv), [K=97 offline diagnostics](s2_k97/DIAGNOSTICS.csv), [K=97 design](s2_k97/DESIGN.json)
 
+## S3 · Market and residual channels with joint calibration
+
+Each joint bank scores PC1 and the full residual on every path. CAL fits one strict cutoff to the maximum over channels and days. The angular bank normalizes the full whitened vector before splitting, so its scalar PC1 input keeps its angular magnitude. The raw scalar PC1 member uses a fixed two-sided Page design with amplitude √(2·.05). The angular member estimates its scalar direction from past rows. All four shift families have equal total population Gaussian J at each intensity and scenario. [K=20 design](s3_k20/DESIGN.json), [K=97 design](s3_k97/DESIGN.json)
+
+| Factor K=97, strong clean shift, nominal .05, clean-only cutoff | Full raw JS | Joint raw | Full spatial JS | Joint spatial JS |
+|---|---:|---:|---:|---:|
+| Market useful hits / 128 | 69 | 128 | 72 | 128 |
+| Sparse residual useful hits / 128 | 67 | 60 | 71 | 66 |
+| Diffuse residual useful hits / 128 | 71 | 62 | 74 | 63 |
+| Mixed useful hits / 128 | 70 | 127 | 73 | 120 |
+| Clean HOLD epoch alarms / 256 | 4 | 6 | 4 | 5 |
+
+At K=97, joint raw minus full raw capped loss was −62.78 days on the strong clean market target (paired pointwise 95% interval [−68.45, −57.12]) and −42.10 on the mixed target [−47.43, −36.77]. The differences were +2.29 days for sparse residual [−0.56, 5.14] and +2.62 for diffuse residual [−0.46, 5.71]. At weak J, joint raw and joint angular detected 78 and 57 of the market shifts and 11 and 7 of the sparse residual shifts. These comparisons describe common nominal calibration with different attained risks. On K=20 the strong market paired loss differences were −31.53 days for raw and −29.50 for angular, with 14 and 24 clean HOLD alarms for full and joint raw and 22 and 28 for full and joint angular. [K=97 first hits](s3_k97/OUTCOMES.csv), [K=97 paired comparisons](s3_k97/PAIRED.csv), [K=20 paired comparisons](s3_k20/PAIRED.csv), [K=20 HOLD](s3_k20/HOLD.csv)
+
+The K=97 composite cutoff gave joint angular 5/256 HOLD alarms in each stratum, and joint raw 0/256 clean and 11/256 scaled. At strong market J, joint angular returned 128, 66, 128 useful hits for CLEAN, RAW_FIXED, SNR_FIXED. Joint raw returned 1, 19, 128. For strong sparse residual the corresponding counts were 66, 7, 60 and 0, 12, 76. The joint angular bank retains clean recall under composite calibration, with no uniform advantage across scaled targets. [K=97 HOLD](s3_k97/HOLD.csv), [K=97 first hits](s3_k97/OUTCOMES.csv)
+
+In raw fitted geometry at K=97, PC1 preserves 99.998% of the market shift KL and the residual preserves 99.972% of sparse residual KL. The residual also preserves 2.266% of market KL. The fractions can overlap because the population covariance in the fitted frame is non-diagonal. In the ideal population-whitened geometry the full angular local Fisher ratio is .994859. Its channel shares follow the target's energy in each coordinate block. The tables keep these information quantities and the descriptive mixture-cost proxy I(A)/M(d,γ) separate from the Page outcomes. [K=20 geometry](s3_k20/GEOMETRY.csv), [K=97 geometry](s3_k97/GEOMETRY.csv), [local Fisher table](s3_k97/LOCAL_FISHER.csv)
+
+For strong clean K=97 shifts, PC1 generated all 128 useful joint angular market alarms and 113 of the 120 mixed alarms. The residual generated all 66 useful sparse residual alarms. At K=20 one useful mixed joint angular alarm crossed both channels on the same day. Channel attribution records the triggering scores and has no status as a classification of the underlying shift. [K=20 attribution](s3_k20/ATTRIBUTION.csv), [K=97 attribution](s3_k97/ATTRIBUTION.csv)
+
 ## Prior work and scope
 
 Window-limited CUSUM predates these comparisons, including a James–Stein version for Gaussian means. Spatial-sign CUSUM also has direct precedent. Spatial signs with self-normalization have been studied for high-dimensional changepoint inference. Multiscale online procedures already address sparse and dense Gaussian changes. The campaign comparisons concern shared finite-epoch calibration under controlled scale and information, causal angular location scores, and joint availability of a market and residual channel. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646), [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661), [Zhang and Li, 2013](https://doi.org/10.1080/10485252.2012.726992), [Jiang, Wang and Shao, 2023](https://doi.org/10.1016/j.jmva.2022.105114), [Chen, Wang and Samworth, 2022](https://doi.org/10.1111/rssb.12447)

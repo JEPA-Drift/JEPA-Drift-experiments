@@ -56,13 +56,28 @@ S2 finished at both widths. Exact-center path gaps were zero in all audited comp
 | OUTCOMES.csv | `d7fac977ad2bea00699dcd4cd29eaf0574f10b333df8f60862cf3a68602432bc` | `b0895f3afe2c15956ccb42bb40252d9fc9198ff58819f2c2af25594a4229179c` |
 | DESIGN.json | `734c8d24dc5ff8849cf7721bc62febbdcb5b5eccaec38083163822bc79200862` | `abf76aeaff841daca8f449226f83b1e7a0b304f06bc9b6954eeb2d465f8e6964` |
 
+S3 finished at both widths. The aggregate audit checked cutoff sharing, CAL maxima, nested HOLD endpoints, full projection KL and agreement between attribution and alarm counts. Strong clean market recall at K=97 was 128/128 for both joint arms, versus 69/128 and 72/128 for the full raw and spatial arms. The corresponding sparse residual counts were 60 and 66 versus 67 and 71. All risk and geometry tables condition on the respective FITs.
+
+| S3 artifact | K=20 SHA-256 | K=97 SHA-256 |
+|---|---|---|
+| ATTRIBUTION.csv | `f206833562471da376288a3b246ede6008db57c08ef58d0f848447624a9512fc` | `7b1f91c7f223006f2b0e2624042a0f2fda07e967ac0bca2ad67d3794d75ef8b6` |
+| CALIBRATION.csv | `d429137ae2002f76e6b50ee7dfa47ac2e2a37e906ebc4fb138b7faac1ac1a643` | `da5dd7b60b5be8d7cd6fc44de58177dfddec27bfa61f3726be93911a37f9db05` |
+| COST.csv | `715950018c5aec9c38f209b126a183be2659ec3e9a62dc419f1a3af9fc684498` | `cff3123d0c2b4efd2b7955904f19bd4b7c46b586acd4b569c1fc47a03eaa02b7` |
+| FIT.csv | `a09d9754d5f4b7bbf2a07a7ee6639da5e9bd50b23504bcdd083ea76a84aeaa1b` | `e92a8ec3f59c5f06748359c515a01a77e5f0a26d7d2a017837e17144ff8c2fdc` |
+| GEOMETRY.csv | `2110edf3e1ceb4113bc4c783160193d8f933ffeffb19328e5fcd51e63ca54e05` | `ec193aa730b5b099cea8ef0796f615d5fe9c0ed648e3a3bcd41de10398923bc2` |
+| HOLD.csv | `4b61762b109cb0e6bc12dada6376358f1df585d7ce254d490ebe04adb83ddd62` | `b92777a2099325744898fae3a01fdc2706cc0f744f8b9a61e0038a5ed40b905a` |
+| LOCAL_FISHER.csv | `39fe513d4604802370e86f47ede57e37490b07d84276d7c7ed5c614574cf8406` | `a1a14cb96424bb5ba14ff2d8dc4d9bacdc29eae9354eaaf9028947e7d591ed89` |
+| OUTCOMES.csv | `fff2939bc2437ab1d466e81b44ba18e89c98a1e652191c2c9e1c148275a9f4e4` | `f4af4098b10ad15f9cb6f97d228f4e89aa42f9d18ce540f970549f32223abd51` |
+| PAIRED.csv | `575831fbef4ae9b846b8753b4431da27bbf4e5c6d5b0ddab0bf5beb5b442d68c` | `e648a69e33d358f6ea1e6eaeb61ad32dbaa607da6a536fe5e6129dcb29e9b78a` |
+| DESIGN.json | `aa5c87deeca051f37db6413352a569eb3d297445f199c18a9d20db30109aab31` | `6a728be45802114a07a785251c57fd21f3691b3ea901a73c4846a6178c528604` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was remotely verified at 01:12:59 UTC. The DEV selection and C3 runner at `91bc21491d2b43451dd421c763c281f2a3ac1ae7` were remotely verified at 01:41:49 UTC. The C4 joint runs were admitted for both widths and acknowledged at 01:43:14 UTC. C5 is the active single Claude transfer mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was remotely verified at 01:12:59 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Both final Gaussian angular widths and C4 source at `cba9e5445e9815b722ca27221a61cd5a65efc240` were remotely verified at 01:45:04 UTC. C5 is the active single Claude transfer mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 

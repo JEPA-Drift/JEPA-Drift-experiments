@@ -5,6 +5,6 @@ S2_KERNEL,COMPLETE,Positive-scale identity and conditional symmetry checks passe
 S2_DEV,COMPLETE,Selected SPATIAL_JS_GAUSS before final Gaussian runs
 S2_GAUSSIAN,COMPLETE,Independent CAL HOLD and paired ALT at widths 20 and 97
 S2_STRESS,RUNNING,GARCH-t7 and whole-vector synthetic bootstrap plus one physical-coordinate stress
-S3_JOINT,RUNNING,Always-available market and residual channels with joint CAL risk
-S4_MULTISCALE,CONDITIONAL,Proceed only if the pilots identify an unresolved sparse-versus-dense comparison
+S3_JOINT,COMPLETE,Market and residual channels available under one CAL cutoff at both widths
+S4_MULTISCALE,PLANNED,One K97 sparse-versus-dense comparison motivated by weak residual recall
 NATIVE,SKIPPED,No authorized bounded native fixture on IA

@@ -1,0 +1,216 @@
+{
+  "angular": {
+    "caveat": "SPATIAL_SIGN_BET BETS ON THE SIGN OF EACH CHANNEL PROJECTION, SO ITS PC1 BET DROPS THE MAGNITUDE",
+    "kind": "SPATIAL_JS_GAUSS",
+    "kind_source": "CLI",
+    "pc1": "FIRST ANGULAR COORDINATE WITH ITS MAGNITUDE, DIRECTION FROM EARLIER ANGULAR ROWS ONLY",
+    "rows": "SQRT(K) Y / ||Y|| OF THE FULL FITTED VECTOR, SPLIT AFTERWARDS"
+  },
+  "arms": {
+    "FULL_ANGULAR": {
+      "observes": "FULL_VECTOR",
+      "role": "FULL_VECTOR_REFERENCE"
+    },
+    "FULL_RAW_LR_JS": {
+      "observes": "FULL_VECTOR",
+      "role": "FULL_VECTOR_REFERENCE"
+    },
+    "JOINT_ANGULAR": {
+      "observes": "FULL_VECTOR",
+      "role": "DEPLOYABLE_JOINT"
+    },
+    "JOINT_RAW": {
+      "observes": "FULL_VECTOR",
+      "role": "DEPLOYABLE_JOINT"
+    },
+    "PC1_ANGULAR": {
+      "observes": "PC1_AXIS_AND_FULL_RADIUS",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC"
+    },
+    "PC1_ONLY": {
+      "observes": "PC1_AXIS",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC"
+    },
+    "RESIDUAL_ANGULAR": {
+      "observes": "RESIDUAL_AXES_AND_FULL_RADIUS",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC"
+    },
+    "RESIDUAL_RAW_LR_JS": {
+      "observes": "RESIDUAL_AXES",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "CLEAN": "CLEAN CAL CUTOFF",
+    "COMPOSITE": "MAXIMUM OF PER-STRATUM CAL CUTOFFS, CLEAN-SCALE MODE ONLY",
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_EPOCH_MAXIMA",
+    "sharing": "ONE CUTOFF PER ARM AND K FOR EVERY TARGET, J AND SCENARIO",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "channels": {
+    "attribution": "CHANNELS STRICTLY ABOVE THE JOINT CUTOFF ON ITS FIRST-HIT DAY; A MONITOR OUTPUT, NOT A DRIFT-FAMILY LABEL",
+    "channel_counts": "FIRST HITS OF EACH CHANNEL PATH AT THE JOINT CUTOFF, NOT AT A CUTOFF OF ITS OWN",
+    "joint": "ONE CAL CUTOFF ON THE MAXIMUM OF BOTH CHANNEL PATHS; NO FAMILY LABEL OR SUPPORT ACCESS",
+    "joints": {
+      "JOINT_ANGULAR": [
+        "PC1_ANGULAR",
+        "RESIDUAL_ANGULAR"
+      ],
+      "JOINT_RAW": [
+        "PC1_ONLY",
+        "RESIDUAL_RAW_LR_JS"
+      ]
+    },
+    "pc1": {
+      "amplitude": 0.31622776601683794,
+      "rule": "SQRT(2 J) OF THE WEAKEST DECLARED J; MATCHES THE MARKET SHIFT OF THAT CELL, NEVER TUNED",
+      "signs": "BOTH"
+    },
+    "residual": "LR_JS KERNEL ON EVERY FITTED AXIS EXCEPT THE FIRST",
+    "weights": [
+      1.0,
+      1.0
+    ],
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "CAL",
+      "HOLD",
+      "ALT",
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "stream": [
+      "NOISE",
+      "DIRECTION",
+      "DIFFUSE_SIGNS"
+    ]
+  },
+  "data": {
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM, FRESH FRAME",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimensions": [
+    20
+  ],
+  "fit": {
+    "center": "FIT COLUMN MEANS",
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT DRAW OF EACH WIDTH",
+    "updates": false
+  },
+  "geometry": {
+    "gamma": 7500.0,
+    "local_fisher": "N(DELTA, I) ROWS ABOUT THE TRUE CENTER AS DELTA -> 0; THE RADIUS IS INDEPENDENT OF THE ANGLE, SO ANY COORDINATE BLOCK OF THE FULL ANGULAR ROW KEEPS THE FULL RATIO TIMES ITS SHARE OF ||DELTA||^2; NO FITTED-FRAME, FINITE-J OR DETECTION CLAIM",
+    "projected_kl": "0.5 (A d)' (A SIGMA A')^-1 (A d) OF THE RAW FITTED ROWS IN A; PC1 AND RESIDUAL SHARES OVERLAP BECAUSE A SIGMA A' IS NOT DIAGONAL",
+    "proxy": "I(A) / M(d, GAMMA), THE DESCRIPTIVE H6/H7 MIXTURE-COST RATIO; NOT A BOUND ON ANY PAGE BANK HERE"
+  },
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM, BASE)), ROLE AND STREAM CODES FROM 1",
+  "mode": "clean-scale",
+  "namespace": 4404298,
+  "not_run": [
+    "NATIVE_DATA",
+    "HEAVY_TAIL_STRESS",
+    "SUBSPACE_MASKS"
+  ],
+  "numpy": "2.4.4",
+  "prior_namespaces": [
+    19762,
+    21315,
+    21319
+  ],
+  "scale": {
+    "factor": 2.0,
+    "run_here": true,
+    "start": 126
+  },
+  "scenarios": {
+    "CLEAN": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "CLEAN",
+      "shift_gain": 1.0
+    },
+    "RAW_FIXED": {
+      "exact_j": [
+        0.0125,
+        0.05578588782855
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 1.0
+    },
+    "SNR_FIXED": {
+      "exact_j": [
+        0.05,
+        0.2231435513142
+      ],
+      "null_stratum": "SCALE_X2",
+      "shift_gain": 2.0
+    }
+  },
+  "seed": 20261226,
+  "selection": "NONE ON HOLD OR ALT; THE ANGULAR KIND IS FIXED BY THE CALLER",
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_C4_JOINT_CHANNELS",
+  "strata": [
+    "CLEAN",
+    "SCALE_X2"
+  ],
+  "targets": {
+    "DIFFUSE_RESIDUAL": "ALL RESIDUAL EIGENVECTORS, EQUAL LOADINGS, RANDOM SIGNS",
+    "MARKET": "FIRST POPULATION EIGENVECTOR",
+    "MIXED_SPARSE": "HALF OF J ON MARKET, HALF ON THE SPARSE RESIDUAL TARGET OF THE SAME BASE",
+    "SPARSE_RESIDUAL": "8 RANDOM RESIDUAL EIGENVECTORS, EQUAL LOADINGS, RANDOM SIGNS",
+    "definition": "0.5 d' SIGMA^-1 d WITH POPULATION SIGMA, EQUAL ACROSS TARGETS",
+    "j": [
+      0.05,
+      0.2231435513142
+    ],
+    "names": [
+      "MARKET",
+      "SPARSE_RESIDUAL",
+      "DIFFUSE_RESIDUAL",
+      "MIXED_SPARSE"
+    ],
+    "pairing": "NOISE, BASES AND SIGN PAIRS ARE SHARED BY TARGETS, J AND SCENARIOS; SIGNS ARE AVERAGED FIRST"
+  },
+  "timing": "PER KERNEL; JOINTS COST THEIR TWO CHANNELS; SIMULATION, WHITENING AND NORMALIZATION EXCLUDED",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95",
+    "worst_stratum": "PLUG-IN MAXIMUM"
+  }
+}
