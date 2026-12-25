@@ -1,0 +1,38 @@
+# L4 parity transfer and masked tabular prediction
+
+This exploratory campaign starts from the published commit `84be658dc0f9889cfbef4fbdbd11bb995fdbdd40`. T2 uses the two published T1 worlds as mechanism diagnostics. The parent results remain the references for single-task readouts, objective sensitivity, the four-index family and the historical neural transfer screen. [Parent report](../jepa_predictive_signal_l4_20261224T235326Z/REPORT.md)
+
+The campaign reuses the read-only L4 environment with Python 3.12.9, NumPy 2.4.4 and Torch 2.6.0+cu124. This is an exploratory runtime exception. Code authorship requires an effective `claude-opus-5-6` receipt and a code-only snapshot restricted to Read, Grep and Glob. [Execution status](STATUS.md)
+
+## T2 transfer controls
+
+In each auxiliary task, the conditional mean of the observed product is \(\rho s_i s_j\). Rotating to the hidden orthonormal basis, independence and sign symmetry retain only the two cross terms with expectation \(E|G_i|E|G_j|=2/\pi\). Thus \(H_{ij}=E[Y_{i1}Y_{i2}(CC^\top-I)]=(2\rho/\pi)(a_i a_j^\top+a_j a_i^\top)\). The sum of \(H_{ij}H_{ij}^\top\) weights the four axes by degrees \((3,3,2,2)\), identifying their plane in the population. The marginal law of \(C\) is the same for every orientation. The graph identity \(h_{34}=h_{13}h_{14}=h_{23}h_{24}\) gives a form-known comparator based on predicted auxiliary correlations.
+
+Auxiliary QML gain is measured against a zero correlation forecast, using independent auxiliary test pairs. The population oracle gain per pair at the declared strength is 0.0528875 nats. The conditional KL for the on-path correlation flip is 0.2231435513142 nats. For target monitoring, the common clock has 375 days, first scoring day 65, onset day 126 and useful first hits on days 126–250 inclusive. Early, late and absent first hits cost 125 days. Thresholds use CAL. HOLD shows attained risk and ALT supplies paired first-hit loss. The common nominal level leaves population risk comparisons unresolved.
+
+T2A fits a quadratic head per edge in the pooled moment plane and a two-index matched head per edge. Each matched head is fitted in the pooled plane and in the full context on PRETRAIN. AUX_DEV selects its space by QML and selects the pooled quadratic penalty. The independent AUX_TEST has 4,096 contexts. The zero-target-label graph arm divides the mean of the two product paths by an amplitude fitted from auxiliary PRETRAIN outcomes. Its matched reference with label access fits one no-intercept scale on target TRAIN. Both arms use target CAL for the monitoring cutoff. The replay of the four T1 anchor representations supplies paired base contrasts directly. All 96 corresponding nominal 0.05 policies matched the published risk, recall, loss and cutoff exactly across worlds 0 and 1.
+
+At 8,192 auxiliary contexts, matched edges gained 0.03691 and 0.03911 nats on AUX_TEST in worlds 0 and 1. Their minimum edge gains were 0.03068 and 0.03542, with effective forecast ranks 4.98 and 4.79. The pooled quadratic heads gained 0.01472 and 0.01354 on average. The table gives nominal 0.05 flip policies at target TRAIN 2,048, except for the zero-label and oracle rows. [World 0 aggregate](T2A_P32_WORLD0_A8192.csv) · [World 1 aggregate](T2A_P32_WORLD1_A8192.csv)
+
+| Target arm | World 0 HOLD risk / recall / loss | World 1 HOLD risk / recall / loss |
+| --- | --- | --- |
+| Oracle | 5.47% / 99.22% / 27.93 d | 4.10% / 99.22% / 27.64 d |
+| Raw context quadratic | 4.10% / 10.16% / 120.40 d | 5.27% / 7.81% / 122.92 d |
+| Pooled plane quadratic | 5.86% / 76.56% / 84.82 d | 5.66% / 80.47% / 79.91 d |
+| Target-only matched product | 3.13% / 4.69% / 123.30 d | 4.30% / 0.00% / 125.00 d |
+| Pooled five-forecast quadratic | 7.42% / 6.25% / 121.42 d | 4.30% / 34.38% / 110.13 d |
+| Matched five-forecast quadratic | 3.91% / 96.88% / 50.61 d | 1.76% / 96.88% / 53.18 d |
+| Matched graph, one TRAIN scale | 7.23% / 97.66% / 36.46 d | 2.34% / 100% / 39.27 d |
+| Matched graph, zero target labels | 7.23% / 97.66% / 36.66 d | 2.15% / 100% / 39.39 d |
+
+At 2,048 labels the quadratic probe on the five matched forecasts reduced paired flip loss against the pooled plane quadratic by 34.21 and 26.73 days over 128 common ALT bases per world. At 128 labels its losses were 121.64 and 66.58 days, compared with 124.10 and 117.11 days for the pooled plane. The low-label gain varied by world. Under the residual monitor at 2,048 labels the matched forecast probe takes 51.11 and 48.77 days, at 5.27% and 3.71% risk. The zero-target-label graph arm takes 40.16 and 40.20 days at 5.47% and 3.13% risk. The auxiliary heads and graph composition use known product structure and edges, respectively.
+
+## BAF source decision
+
+**B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)
+
+## Positioning
+
+Tripuraneni et al. motivate a task-diverse shared subspace control, with the linear meta-learning result tied to its linear model. Gaussian multi-index work motivates the Hermite moment and the separation between finding support and learning the link. Results on SGD dynamics depend on the target and training assumptions of the cited work. [Task diversity](https://papers.nips.cc/paper/2020/hash/59587bffec1c7846f3e34230141556ae-Abstract.html) · [Linear representations](https://proceedings.mlr.press/v139/tripuraneni21a.html) · [Leap complexity](https://proceedings.mlr.press/v195/abbe23a.html) · [Gaussian multi-index gradient flow](https://doi.org/10.1002/cpa.70006) · [Generative leap](https://arxiv.org/abs/2506.05500)
+
+T1 and T2 predict noisy auxiliary outcome products. T-JEPA predicts masked feature representations from visible tabular features. VIME motivates a reconstruction control for such masked inputs. Conditional-change detection motivates monitoring the change in the outcome law given fixed covariates, with the sequential operating point measured for each working score. [T-JEPA](https://arxiv.org/abs/2410.05016) · [VIME](https://proceedings.neurips.cc/paper/2020/hash/7d97667a3e056acab9aaf653807b4a03-Abstract.html) · [Conditional distribution changes](https://papers.neurips.cc/paper_files/paper/2022/hash/eb189151ced0ff808abafd16a51fec92-Abstract-Conference.html)

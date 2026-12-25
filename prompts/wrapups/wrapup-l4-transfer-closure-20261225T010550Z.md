@@ -1,0 +1,29 @@
+# L4 transfer closure wrap-up
+
+## Context
+
+New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995fdbdd40`. Host UTC T0 was 2026-12-25 01:06:05. The campaign separates auxiliary learning from target transfer, checks a small matched neural intervention, and scopes the masked tabular question to an authorized BAF FIT source. The earlier single-task and four-index screens remain closed.
+
+## Validated Results
+
+- T2A source arrived from effective `claude-opus-5-6`, with scoped Read, Grep and Glob and an empty MCP server list. The code and two adjacent modules passed 22 targeted tests, Pyflakes and a real CSV smoke run.
+- T2A world 0 A8192 completed 48 forecasts, 96 policies and 1,134 paired contrasts. Its 48 T1 anchor policy rows agree exactly on risk, recall, loss and cutoff. The matched auxiliary mean gain is 0.03691 on AUX_TEST. At target TRAIN 2,048 the five-forecast quadratic probe gives 50.61 capped flip days at 3.91% observed HOLD risk. The form-known composition with zero target training labels gives 36.66 days at 7.23%. The world 0 aggregate SHA-256 is `0c84e9e095c90155ab128de2c4e283fad2f6a22bbe48313583fdb4394fa58bd1`.
+- T2A world 1 A8192 has the same row counts and exact agreement on 48 anchor policies. The matched independent auxiliary mean gain is 0.03911. The five-forecast quadratic probe gives 53.18 capped flip days at 1.76% observed HOLD risk and the zero-label graph forecast gives 39.39 days at 2.15%. Its aggregate SHA-256 is `277ee7411aa1293ae642d1269b433469a349ec873c94b7a0417d648cb1ad7967`.
+
+## Errors and Dead Ends
+
+- B0 and B1 are blocked by source availability. The tracked BAF Base Parquet has one row group spanning months 0–7. Its footer was inspected without reading rows. The published FIT preprocessing spans months 0–2. A scoped local search found no qualified FIT-only source.
+
+## Current State
+
+- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A source and both first-screen aggregates have durable ACKs. The A32768 prefixes, fresh analytical worlds 101 and 102, and T2B source are in flight. All activity uses the campaign-private supervisor.
+- The read-only exploratory environment has Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124 and one NVIDIA L4. The admission cutoff is 08:51:05 UTC and the independent deadline is 09:06:05 UTC.
+
+## Vigilance Points
+
+- T1 worlds 0 and 1 are historical mechanism contexts. The held-out AUX_TEST supplies diagnostics after fitting. Common nominal alpha and paired first-hit loss need the attained HOLD risk beside them.
+- The graph composition uses known edges and learned correlations. It uses CAL for operating thresholds even in the zero-target-training-label arm.
+
+## Recommendations
+
+- Consume the larger analytical prefix and the independent world IDs 101 and 102. Complete the independent G3 nuisance screen when the Claude slot is available.

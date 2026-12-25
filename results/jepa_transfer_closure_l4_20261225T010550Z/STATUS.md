@@ -1,0 +1,15 @@
+# Campaign execution status
+
+| Item | Status |
+| --- | --- |
+| Exploratory branch | `explore/jepa-transfer-closure-20261225T010550Z-l4` |
+| Published parent | `84be658dc0f9889cfbef4fbdbd11bb995fdbdd40` |
+| Host UTC admission | 2026-12-25 01:06:05 UTC |
+| Admission cutoff and independent deadline | 2026-12-25 08:51:05 and 09:06:05 UTC |
+| Native queue | Synthetic durable event delivered in a new owner turn and ACKed |
+| Codex at initial inspection | 45% of five-hour window and 76% of weekly window used |
+| Claude at initial admission | API admitted the request for `claude-opus-5-6`; utilization unavailable |
+| CUDA smoke | NVIDIA L4, Torch 2.6.0+cu124, read-only exploratory environment |
+| BAF | B0/B1 blocked after metadata-only source inspection |
+| T2A A8192 | Worlds 0 and 1 verified and ACKed, 192 policies and 2,268 paired contrasts |
+| Work admitted after the first screen | T2A A32768 on worlds 0 and 1, A8192 on fresh 101 and 102, and T2B source |
