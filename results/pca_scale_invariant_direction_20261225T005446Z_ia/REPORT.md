@@ -1,0 +1,42 @@
+# Location monitoring under scale nuisance
+
+Status `EXPLORATORY_NOT_CONFIRMATORY`. The target is a change in the mean of the monitored observations, a change in P(X). The historical dependence comparisons retain direct Kendall as their reference. Independent synthetic cohorts from the new campaign support any new empirical comparisons. [Previous location-monitoring report](../pca_info_direction_20261224T212253Z_ia/REPORT.md)
+
+## Gaussian information and scale
+
+Let ε have covariance Σ and let the clean Gaussian shift δ have daily information J = δ′Σ⁻¹δ/2. Under RAW_FIXED the raw shift stays δ while noise becomes 2ε. The variance becomes 4Σ and J falls by a factor of four. Under SNR_FIXED both δ and ε double, preserving J. Both alternatives use the same calibration and HOLD nulls. The SNR_FIXED contrast measures performance when the shift changes along with the noise scale.
+
+At exact size α under the corresponding simple Gaussian null, the fixed-horizon Neyman–Pearson power with known onset, signed shift and covariance is Φ(√(2·125·J) − Φ⁻¹(1−α)). At α = .05 it is approximately .971 for J = .05 and .549 for J = .0125. This also bounds the probability of a useful first hit by day 250 for any rule whose probability of that event under the simple null is at most α. The null likelihood ratio is constant in the pre-onset data. An empirical HOLD risk has sampling error. The bound concerns event probability in the simple Gaussian model and gives no Page delay or stress-generator bound.
+
+## S1 · K=20 Gaussian controls
+
+At nominal .05, the factor FIT-center raw LR-JS bank alarmed in 16/256 clean null epochs and 256/256 scaled null epochs under its clean-only cutoff. Including both CAL strata multiplied the cutoff by 4.74 and changed these counts to 0/256 and 18/256. On the scaled null, 9/256 had a first hit by day 250 and none had a pre-onset first hit. The epoch risk estimate was 7.03%, with a pointwise Wilson interval [4.49%, 10.84%]. The identity setup gave 12/256 and 256/256 under the clean-only cutoff, and 0/256 and 18/256 under the composite cutoff, with inflation of 4.54. The strong contrast between clean and scaled nulls motivates interpreting the power results at their measured operating points. [K=20 CAL](s1_k20/CALIBRATION.csv), [K=20 HOLD](s1_k20/HOLD.csv)
+
+| Factor K=20, nominal .05, composite cutoff | Nominal J | CLEAN hits / 128 | RAW_FIXED hits / 128 | SNR_FIXED hits / 128 | Capped loss, CLEAN / RAW_FIXED / SNR_FIXED |
+|---|---:|---:|---:|---:|---:|
+| FIT-center raw LR-JS | .05 | 0 | 9 | 27 | 125.00 / 121.80 / 115.69 |
+| FIT-center raw LR-JS | .22314 | 3 | 30 | 127 | 124.53 / 114.93 / 57.09 |
+| Known-direction and known-scale Page bank | .05 | 82 | 12 | 82 | 91.06 / 120.08 / 91.06 |
+| Known-direction and known-scale Page bank | .22314 | 128 | 92 | 128 | 31.13 / 85.33 / 31.13 |
+
+The two scaled alternatives share the same noise, cutoffs and null risks. The weak known-scale bank loses 70 useful hits when post-change J falls from .05 to .0125. Its clean and SNR_FIXED paths agree after dividing by the known scale. The raw bank still loses substantial weak-shift recall relative to the privileged bank at equal J on the scaled paths, with different HOLD risks and access. The composite cutoff gives the raw bank very little clean recall even at the stronger shift. [First-hit outcomes](s1_k20/OUTCOMES.csv), [theoretical NP reference](s1_k20/NP_REFERENCE.csv)
+
+The two populations share latent draws within a width. Each uses one 4,096-day FIT draw, 128 CAL and 256 HOLD epochs, and 64 ALT bases with paired shift signs. FIT and exact-center runs share the same frozen Ledoit–Wolf map. The oracle instead uses population geometry, the known scale path and the true direction up to sign, with a predeclared bank of four amplitudes and both signs. The Page state starts on day 65 and runs through the scale step. [Design](s1_k20/DESIGN.json), [FIT diagnostics](s1_k20/FIT.csv), [kernel timings](s1_k20/COST.csv)
+
+## Angular information and predictable evidence
+
+For Y ∼ N(θ,Iₖ), the score for θ at zero is Y. The directional observation U = Y/‖Y‖ has score E[Y | U] = E[χₖ] U at zero, since direction and radius are independent there. E[UU′] = Iₖ/K, giving the local angular-to-raw KL ratio `(E[χₖ])²/K = 2 Γ((K+1)/2)²/(K Γ(K/2)²)`, approximately .975320 at K=20 and .994859 at K=97. This is a local expansion at zero. A finite Gaussian location shift has its own angular distribution. [Feng and Sun, 2015](https://arxiv.org/abs/1506.08312)
+
+The angular transform commutes with positive common scale at the correct center. Under RAW_FIXED it maps the scaled alternative to the same angular path as a clean half-shift, while under SNR_FIXED it gives the clean full-shift path. When the transform subtracts an estimated center, the fixed centering error remains unscaled, so these path identities generally fail. Distinct coordinate scales also generally change the angle.
+
+Under the known-center isotropic Gaussian null, Z = √K U has even projection moments bounded by the corresponding centered Gaussian moments and vanishing odd moments. For a predictable direction a this gives `E[exp(a′Z − ‖a‖²/2) | past] ≤ 1`. Under conditional central symmetry about the specified center, `1 + tanh(a′Z)` has conditional mean one because the tanh term is odd. Fitting the center, using a skewed conditional null or conditioning on the history of the bootstrap can invalidate the symmetry premise. The Page maximum over starting points uses empirical epoch calibration. A preweighted finite average of fixed-start test martingales has a separate crossing guarantee under its own assumptions. E-detector ARL guarantees concern a different endpoint. [Ramdas et al., 2023](https://doi.org/10.1214/23-STS894), [Shin et al., 2024](https://nejsds.nestat.org/journal/NEJSDS/article/59/text)
+
+In the original raw identity Gaussian score the expected post-change increment is `J − ‖a−θ‖²/2`. Positive-part James–Stein shrinkage multiplies the window mean by a nonnegative scalar. It preserves the cosine whenever the result is nonzero and can reduce amplitude error. The raw Gaussian increment identity applies to that likelihood score. [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661)
+
+## Prior work and scope
+
+Window-limited CUSUM predates these comparisons, including a James–Stein version for Gaussian means. Spatial-sign CUSUM also has direct precedent. Spatial signs with self-normalization have been studied for high-dimensional changepoint inference. Multiscale online procedures already address sparse and dense Gaussian changes. The campaign comparisons concern shared finite-epoch calibration under controlled scale and information, causal angular location scores, and joint availability of a market and residual channel. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646), [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661), [Zhang and Li, 2013](https://doi.org/10.1080/10485252.2012.726992), [Jiang, Wang and Shao, 2023](https://doi.org/10.1016/j.jmva.2022.105114), [Chen, Wang and Samworth, 2022](https://doi.org/10.1111/rssb.12447)
+
+## Source gate
+
+The VI.2 fixture path was absent at the single metadata check. The authorized fallback uses synthetic sources. Historical results appear only as aggregate comparisons.
