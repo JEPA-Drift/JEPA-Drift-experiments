@@ -307,3 +307,9 @@ The exploratory R0–R5 report identifies the clocks, evaluation roles, source p
 | T2A auxiliary and target transfer | `DIAGNOSTIC` rows give independent edge gains and plane errors. `POLICY` and `CONTRAST` give attained risks and paired first-hit results by world, PRETRAIN prefix, target budget and readout. [Producer](../experiments/conditional_l4_transfer_t2a.py) · [Six cell aggregates](../results/jepa_transfer_closure_l4_20261225T010550Z/REPORT.md#t2-transfer-controls) |
 | T2B objective and readout intervention | Join each `DIAGNOSTIC` forecast with `POLICY` and `CONTRAST` by world, initialization, objective, start and probe input. [Producer](../experiments/conditional_l4_transfer_t2b.py) · [Five cell aggregates](../results/jepa_transfer_closure_l4_20261225T010550Z/REPORT.md#t2b-matched-neural-bottleneck) |
 | G3 scale nuisance and state diagnostic | `RISK` gives HOLD by stratum, `ALT` gives recall and capped loss, and `PAIRED` gives base-level contrasts aggregated over signs. The Student-t7 file reports Gaussian reference KL. [Producer](../experiments/conditional_l4_predictive_g3.py) · [Gaussian aggregate](../results/jepa_transfer_closure_l4_20261225T010550Z/G3_RANDOM_PHYSICAL_NUISANCE.csv) · [GARCH-t7 aggregate](../results/jepa_transfer_closure_l4_20261225T010550Z/G3_RANDOM_PHYSICAL_NUISANCE_GARCH_T7.csv) |
+
+## L4 masked-feature representation screen
+
+| Quantity | Producer and aggregate reading |
+| --- | --- |
+| Linear MTAB representation diagnostics | E0 reports fit status, matched update budget, selected epoch and PRE_DEV and NORM embedding rank by arm. Objective losses are scale-specific. [Producer](../experiments/masked_night_run.py) · [Linear aggregate](../results/masked_night_l4_20261225T023500Z/E0_LINEAR.csv) |
