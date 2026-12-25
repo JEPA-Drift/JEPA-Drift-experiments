@@ -2,7 +2,7 @@
 
 This exploratory synthetic campaign starts from `444ff902a50e4432da835b004c68652e07ea682f`. The parent two-index matched estimator approached its oracle. Its quadratic JEPA trailed DIRECT and reached 125 capped days on the strong four-index screen at nominal 0.05 for the reported dimensions. [Parent report](../jepa_conditional_neural_l4_20261224T212444Z/REPORT.md)
 
-Claude Code reported `claude-opus-5-6` for the N1 source mission. Numerical work uses the isolated historical runtime with Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124, CUDA 12.4, and an NVIDIA L4. This is the campaign-specific exploratory runtime exception.
+Claude Code reported `claude-opus-5-6` for all nine source missions. Numerical work uses the isolated historical runtime with Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124, CUDA 12.4, and an NVIDIA L4. This is the campaign-specific exploratory runtime exception.
 
 ## N1 readout intervention
 
@@ -106,6 +106,23 @@ The four pretrained arms share the same 8,192 auxiliary contexts, five pairs per
 These are nominal 0.05 flip policies. The pooled quadratic probe improves on raw-context ridge at 512 and 2,048 pairs in both worlds. At 128 pairs the two worlds differ materially. Under the residual monitor at 2,048 pairs, the pooled quadratic probe takes 77.44 and 82.62 days at 3.32% and 3.91% observed risk. The paired learned-JEPA contrast against the pooled quadratic probe in world 0 is +40.18 capped flip days at 2,048 pairs. Both worlds put the four neural representations near baseline at all three target budgets. At 2,048 pairs all of their linear probes also have negative HOLD QML gain.
 
 Auxiliary DEV forecasting gains for multitask direct QML are 0.00107 and 0.00336. The learned JEPA's gains are −0.00048 and −0.00106, with effective auxiliary forecast ranks of 2.22 and 2.65. The observed pooled-plane benefit supports transfer with a structural prior in these worlds. The tested neural pretraining arms show no transfer gain on these cohorts.
+
+## G3 physical nuisance timing
+
+The final CPU screen uses a fresh 20-coordinate Gaussian factor world and a 1.5× scale on the last physical coordinate after mixing. Three strata share latent bases and use clean data or nuisance onset at day 1 or 126. The covariance target changes at day 126 in the same latent coordinates as in the parent protocol. Sparse and diffuse targets each carry 0.510826 nats of Gaussian KL. FIT uses 600 clean rows. The CAL threshold is the maximum of the three strict stratum boundaries from 128 CAL bases per stratum. HOLD has 256 bases per stratum, and each target family uses 64 ALT bases with two signs per base. The runner took 19.43 seconds and saved 48 risk rows, 96 target policies and 240 paired contrasts. [G3 nuisance aggregates](G3_PHYSICAL_NUISANCE.csv)
+
+| Arm at nominal 0.05 | CLEAN HOLD risk / diffuse recall / loss | Day-1 HOLD risk / diffuse recall / loss | Day-126 HOLD risk / diffuse recall / loss |
+| --- | ---: | ---: | ---: |
+| Frozen residual reference | 0.00% / 0.00% / 125.00 d | 9.77% / 33.59% / 107.10 d | 7.03% / 35.94% / 106.75 d |
+| Physical raw correlation | 3.91% / 5.47% / 122.81 d | 4.30% / 4.69% / 123.32 d | 4.30% / 5.47% / 122.80 d |
+| Causal RMS before projection | 3.13% / 54.69% / 98.53 d | 3.13% / 54.69% / 98.52 d | 3.13% / 52.34% / 100.68 d |
+| Causal RMS after projection | 0.00% / 2.34% / 124.33 d | 9.77% / 35.16% / 107.41 d | 7.03% / 38.28% / 106.57 d |
+
+RMS-before uses the previous 32 physical rows and fits its projection on transformed FIT. RMS-after uses the frozen residual map and its own residual-coordinate RMS. With diffuse ALT the paired loss for RMS-after minus RMS-before is 25.80 days on CLEAN, 8.89 for nuisance from day 1 and 5.89 from day 126, averaging the two signs within each base. The sparse recall for RMS-before is 26.56%, 25.78% and 26.56%. The risks and loss comparisons describe this single factor world and its three declared strata.
+
+## Verification
+
+The final focused synthetic suite passed 68 tests. Two adjacent parent tests warn when subtracting pre-start score sentinels. Pyflakes passed on the changed Python files. The figure refused an overwrite and retained both original hashes. The campaign completed its admitted numerical cells and obtained all results before a quota wake-up was needed.
 
 ## Decisions
 
