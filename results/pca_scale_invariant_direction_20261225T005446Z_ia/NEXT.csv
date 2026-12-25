@@ -4,7 +4,9 @@ S1_GAUSSIAN_K97,COMPLETE,Width transfer of the same frozen pilot design
 S2_KERNEL,COMPLETE,Positive-scale identity and conditional symmetry checks passed
 S2_DEV,COMPLETE,Selected SPATIAL_JS_GAUSS before final Gaussian runs
 S2_GAUSSIAN,COMPLETE,Independent CAL HOLD and paired ALT at widths 20 and 97
-S2_STRESS,RUNNING,GARCH-t7 and whole-vector synthetic bootstrap plus one physical-coordinate stress
+S2_STRESS,RUNNING,GARCH-t7 and whole-vector synthetic bootstrap global-scale pilot
+S2_COORDINATE,COMPLETE,Initial Gaussian pilot with one physical-coordinate scale step
+S2_COORDINATE_FRESH,RUNNING,One fresh FIT and larger CAL HOLD and ALT for the physical-coordinate contrast
 S3_JOINT,COMPLETE,Market and residual channels available under one CAL cutoff at both widths
-S4_MULTISCALE,PLANNED,One K97 sparse-versus-dense comparison motivated by weak residual recall
+S4_MULTISCALE,RUNNING,One K97 sparse-versus-dense comparison motivated by weak residual recall
 NATIVE,SKIPPED,No authorized bounded native fixture on IA

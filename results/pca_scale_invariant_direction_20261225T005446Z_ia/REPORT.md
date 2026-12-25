@@ -73,6 +73,19 @@ At strong J, spatial Gaussian JS improved clean recall under composite calibrati
 
 In the strong identity clean cell at K=97 with the exact center and a 64-day window, raw JS and the unshrunk mean had squared cosines .228 and .232 at day 190, corresponding to projected Gaussian J of .0509 and .0518. Their relative norm errors averaged −.504 and +.500. The corresponding sample mean increments over days 190–375 were .0387 and −.1814. Spatial Gaussian JS gave projected Gaussian J .0513 and mean working increment .0385. Here projected J rates a linear direction in the raw Gaussian model. The ideal angular local Fisher ratio at K=97 is .994859 before any direction estimate. [K=20 offline diagnostics](s2_k20/DIAGNOSTICS.csv), [K=97 offline diagnostics](s2_k97/DIAGNOSTICS.csv), [K=97 design](s2_k97/DESIGN.json)
 
+### S2 distinct-coordinate scale
+
+Doubling the noise on the first 24 of 97 physical coordinates after factor mixing reduced the full Gaussian J of the unchanged strong raw shift from .22314 to a mean of .18718 across the 64 sparse supports, with range [.16260, .20928]. J uses the full post-step covariance DΣD. An equal-J diagnostic rescales the raw shift by 1.093 on average, with range [1.033, 1.171]. The physical RMS arm uses the 32 previous rows to estimate each coordinate's scale before whitening, with FIT initialization and a covariance map fitted to similarly normalized FIT rows. The comparison with postprojection global RMS changes both the normalization frame and the fitted map. [Exact population J](s2_coordinate/POPULATION_J.csv), [design](s2_coordinate/DESIGN.json)
+
+| Factor K=97, nominal .05, composite cutoff | Composite cutoff / clean cutoff | HOLD clean / scaled, each / 256 | Useful hits CLEAN / RAW_FIXED / equal J, each / 128 | RAW_FIXED capped loss, days |
+|---|---:|---:|---:|---:|
+| Raw LR-JS | 6.359 | 0 / 2 | 0 / 2 / 2 | 124.69 |
+| Spatial Gaussian JS | 2.726 | 0 / 3 | 3 / 0 / 0 | 125.00 |
+| Global RMS after projection | 3.176 | 0 / 7 | 1 / 3 / 3 | 123.73 |
+| Coordinate RMS before projection | 1.091 | 8 / 16 | 53 / 46 / 56 | 106.59 |
+
+On the scaled null with clean-only cutoffs, the alarm counts were 256, 122, 167 and 21 out of 256 in table order. Common-scale angular invariance therefore does not extend to this change in coordinate scales. At the composite cutoffs, physical RMS minus raw capped loss was −18.10 days [−24.35, −11.85] in RAW_FIXED, with a higher attained risk. The initial result motivated one independent replication with a fresh FIT and larger CAL, HOLD and ALT cohorts. [Calibration](s2_coordinate/CALIBRATION.csv), [HOLD](s2_coordinate/HOLD.csv), [outcomes](s2_coordinate/OUTCOMES.csv), [paired loss](s2_coordinate/PAIRED.csv)
+
 ## S3 · Market and residual channels with joint calibration
 
 Each joint bank scores PC1 and the full residual on every path. CAL fits one strict cutoff to the maximum over channels and days. The angular bank normalizes the full whitened vector before splitting, so its scalar PC1 input keeps its angular magnitude. The raw scalar PC1 member uses a fixed two-sided Page design with amplitude √(2·.05). The angular member estimates its scalar direction from past rows. All four shift families have equal total population Gaussian J at each intensity and scenario. [K=20 design](s3_k20/DESIGN.json), [K=97 design](s3_k97/DESIGN.json)

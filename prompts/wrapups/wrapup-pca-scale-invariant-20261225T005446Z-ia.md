@@ -71,13 +71,26 @@ S3 finished at both widths. The aggregate audit checked cutoff sharing, CAL maxi
 | PAIRED.csv | `575831fbef4ae9b846b8753b4431da27bbf4e5c6d5b0ddab0bf5beb5b442d68c` | `e648a69e33d358f6ea1e6eaeb61ad32dbaa607da6a536fe5e6129dcb29e9b78a` |
 | DESIGN.json | `aa5c87deeca051f37db6413352a569eb3d297445f199c18a9d20db30109aab31` | `6a728be45802114a07a785251c57fd21f3691b3ea901a73c4846a6178c528604` |
 
+C5 was authored by Claude Code `claude-opus-5-6`. Including C5, 123 focused tests passed. Its diff SHA-256 is `795deedc2754bcaca62c27a62b55176bc83da760423f954344183be218dd1da1`. In the Gaussian coordinate pilot, the achieved composite cutoff factors were 6.359 for raw, 2.726 for spatial, 3.176 for postprojection RMS and 1.091 for physical RMS. Under RAW_FIXED, physical RMS gave 46/128 useful hits with 16/256 scaled HOLD alarms, versus 2/128 useful hits and 2/256 scaled HOLD alarms for raw. Exact mean J under the post-step covariance was .18718. A single fresh coordinate replication with 256 CAL, 512 HOLD and 128 ALT bases was admitted in response.
+
+| Coordinate pilot artifact | SHA-256 |
+|---|---|
+| CALIBRATION.csv | `8a335e827a768ada184e34d96b105ff7fa6c51faff7f44c6a15d24411c0d420d` |
+| COST.csv | `52e528ac4e37ff02e8504d1e2a96206b26893c02adbf4367d0df277194cf00a0` |
+| FIT.csv | `5606eead528370469508e24ac4b9d2dabaac8e4bd2194616851040e4e4ac9df5` |
+| HOLD.csv | `f4c48c12ccdcdf252935b3689387fb27ba10f19512e151d75c9c197937974333` |
+| OUTCOMES.csv | `f134248a48a0300958407555e8a50867544a63f951cbf84fa2f96b3873cbb3b7` |
+| PAIRED.csv | `8b32cc07a8080961ea99d9b5659c1d505e4e6a6bf28015423dbd0427d69a4caa` |
+| POPULATION_J.csv | `b4dd2a4229439247e890c5c139a39773edc086646354815850f18ec04905c64e` |
+| DESIGN.json | `344c5f61118d0ebe92fc6e73c3ced6c9eb87b71e3d48bb1fdc9419c6bc2f6e6c` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. C2 was remotely verified at 01:12:59 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Both final Gaussian angular widths and C4 source at `cba9e5445e9815b722ca27221a61cd5a65efc240` were remotely verified at 01:45:04 UTC. C5 is the active single Claude transfer mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Final Gaussian angular results were remotely verified at 01:45:04 UTC. The joint experiments at `33e618c7b400cce559061bdb13166441137325e8` were remotely verified at 01:47:14 UTC. The initial coordinate pilot returned, and the GARCH-t7 and bootstrap worker and a fresh coordinate replication were admitted. C6 is the active single Claude mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
