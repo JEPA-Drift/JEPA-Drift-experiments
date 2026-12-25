@@ -1,0 +1,240 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "arm": "DYNAMIC_G0",
+      "geometry": "G0",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "DYNAMIC_G1": {
+      "arm": "DYNAMIC_G1",
+      "geometry": "G1",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "POST_COORDINATE_G0": {
+      "arm": "POST_COORDINATE_G0",
+      "geometry": "G0",
+      "normalizer": "POST_COORDINATE",
+      "role": "POST_PROJECTION_CONTROL"
+    },
+    "POST_GLOBAL_G0": {
+      "arm": "POST_GLOBAL_G0",
+      "geometry": "G0",
+      "normalizer": "POST_GLOBAL",
+      "role": "POST_PROJECTION_CONTROL"
+    },
+    "STATIC_G0": {
+      "arm": "STATIC_G0",
+      "geometry": "G0",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    },
+    "STATIC_G1": {
+      "arm": "STATIC_G1",
+      "geometry": "G1",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "pairing": "STRATA SHARE BASES, SO THEIR RISKS ARE DEPENDENT",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "strata": {
+      "CLEAN": "CLEAN_CONTROL",
+      "QUARTER_X2": "RAW_FIXED"
+    },
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_EQUAL_J",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "GAUSSIAN_EQUAL_J",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "ignored_prefix": "DAYS 1..64 ARE HISTORY AND NEVER ALARM",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "diagnostics": {
+    "bases": 16,
+    "days": [
+      126,
+      142,
+      158,
+      190,
+      250
+    ],
+    "exact_j": "GAUSSIAN KL UNDER THE TRUE D SIGMA D, COMMON TO ALL ARMS",
+    "past_rms": "DIVISORS FROM ROWS BEFORE THE DAY; THE SCALED SPLIT READS THE TRUE SUPPORT",
+    "subset": "FIRST ALT BASES, BOTH SIGNS",
+    "working_j": "HALF THE SQUARED TRANSFORMED SHIFT, NOT A KL"
+  },
+  "edges": {
+    "GEOMETRY_AT_DYNAMIC": "DYNAMIC_G1 MINUS DYNAMIC_G0",
+    "GEOMETRY_AT_STATIC": "STATIC_G1 MINUS STATIC_G0",
+    "NORMALIZER_AT_G0": "DYNAMIC_G0 MINUS STATIC_G0",
+    "NORMALIZER_AT_G1": "DYNAMIC_G1 MINUS STATIC_G1"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "center": "FROZEN FIT MEAN, NEVER UPDATED; THE TRANSFORMED FIT MEAN IS REPORTED, NOT SUBTRACTED",
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K20",
+    "WEAK_J",
+    "OTHER_NUISANCES",
+    "CENTER_CORRECTION_CONTRAST"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "scenarios": {
+    "CLEAN_CONTROL": "CLEAN",
+    "GAUSSIAN_EQUAL_J": "QUARTER_X2",
+    "RAW_FIXED": "QUARTER_X2"
+  },
+  "seed": 20261228,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_P2_RMS_GEOMETRY_PILOT",
+  "status": "EXPLORATORY_PILOT",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM",
+    "paired": "ARM MINUS REFERENCE PER BASE AT A COMMON NOMINAL ALPHA; CONDITIONAL ON ONE FIT AND THE CUTOFFS"
+  }
+}
