@@ -407,3 +407,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day fresh operating matrix (Q0)
 
 `DEV.csv` and `SELECTION.csv` trace finalist screening and the frozen arm list. `DEV_NORM.csv`, `NORM.csv`, `DESIGN.json` and `CALIBRATION.csv` record separate stage roles, normalization and CAL operating points. `HOLD.csv` and `HOLD_PAIRED.csv` give independent stratum risks and paired alarm counts. `OUTCOMES.csv` and `PAIRED.csv` give recall, capped loss and contrasts over the fresh ALT base pairs. [Runner](../experiments/ia_day_finalists.py) [Report](../results/pca_night_day_20261225T025421Z_ia/FINALISTS_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/q0_finalists_k97/)
+
+## IA night and day AR dependence and causal residualization (T0)
+
+`FITS.csv` records fitted coefficients and remaining lag-one FIT dependence. `CALIBRATION.csv` and `HOLD.csv` trace thresholds and risks by background, coefficient and arm. `OUTCOMES.csv` reports onset and later path J with its Gaussian or reference reading. `PAIRED.csv` records residualized-minus-unresidualized effects, and `DEPENDENCE.csv` records changes relative to the zero-AR source on shared bases. [Runner](../experiments/ia_day_dependence.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DEPENDENCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/t0_dependence_k20/)

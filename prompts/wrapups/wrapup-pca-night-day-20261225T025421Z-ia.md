@@ -226,13 +226,30 @@ The Q0 diff came from effective `claude-opus-5-6` and passed seven mission tests
 | `PROFILE.csv` | `53f6fec3066e7cb1295cf068a8b927728309ab412a86694e86d7877535f5e548` |
 | `SELECTION.csv` | `90100e285abac5c7f61158ddb789209453adb1a081cce609e0b74016672fd61c` |
 
+## T0 AR dependence and causal residualization
+
+T0 returned a complete diff under verified `claude-opus-5-6` and passed 18 mission tests within 28 scoped tests. The K20 run completed at 09:42:51 UTC. At nominal 5% and coefficient 0.3 the residualized arm changed innovation-target capped loss by −11.36 days under Gaussian innovations and +5.30 under GARCH-t7. HOLD alarms fell from 14 to 11/256 and from 13 to 9/256, respectively. At zero AR the two targets gave identical outcomes. The nonzero-AR observed-level target changes path J, and the GARCH-t7 J readings are Gaussian references. The comparison combines AR filtering and a separate FIT residual whitener. [Report](../../results/pca_night_day_20261225T025421Z_ia/DEPENDENCE_REPORT.md)
+
+| T0 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_dependence.py` | `d0d9243f0590ac5cb5f113c8426706ad07e95333ca18deb949351836e6e6b0a5` |
+| `tests/test_ia_day_dependence.py` | `cae6a7ed79baa64d223e8bb466ec08e466be4f29b8d5effcc5bb78ab0e75edf2` |
+| `CALIBRATION.csv` | `9da9fac6f9cdf5d8cfc5713655d1615a5a556f9cd36414fff2eece98514714d4` |
+| `COST.csv` | `16c9927fad72cfee96c0fc92669f4a13f20ce845b76206d5c1519bb3935da8fe` |
+| `DEPENDENCE.csv` | `f1e03c64d173ee592bb42eb7b7ce3d9074f8e7352fc8a3ae017b127429df0972` |
+| `DESIGN.json` | `7a5c2f6abce3831b01571a58197887bb9130e5079d216abb68b39c30ebf1d80f` |
+| `FITS.csv` | `141e307a9bbf307e4daf5532ab930deb9dde0b83bd57ca72b1022c40d8db47fa` |
+| `HOLD.csv` | `751baf3b35213a5d7f19c262eab7990aa955762713e5f0954f2562fb93cfc04a` |
+| `OUTCOMES.csv` | `1e8ca8d5d24f066117a871c0e9ed5a6c9bb7f07aac3ee192975118bc0ba4fd71` |
+| `PAIRED.csv` | `c2a07cb15568cf916217cbcbe560deaaad5972461de205743dd32bc681cc45d0` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, and the Q0 fresh operating matrix are complete. T0 is the active source mission on AR dependence. F0 and the Q0-dependent reporting and endpoint follow-ons are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, the Q0 fresh operating matrix and the T0 AR pilot are complete. F0 is the active source mission on the bounded K239 extension. Q0-dependent reporting and endpoint follow-ons are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

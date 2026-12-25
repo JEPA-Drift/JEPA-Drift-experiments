@@ -1,0 +1,163 @@
+{
+  "arms": {
+    "AR_RESIDUALIZED": "ROW MINUS COEFFICIENT TIMES THE PREVIOUS ROW, WHITENED ON FIT RESIDUALS",
+    "UNRESIDUALIZED": "FIT-WHITENED CANONICAL ROWS",
+    "first_residual": "DAY 1 SCALED BY SQRT(1 - PHI_HAT^2); NO EARLIER ROW IS USED AND NO ONSET RESETS IT"
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA",
+    "scope": "ONE CUTOFF PER BACKGROUND, COEFFICIENT AND ARM FROM SHIFT-FREE PATHS OF THAT SAME SOURCE",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL",
+    "validity": "EMPIRICAL; NO ROW SYMMETRY OR CONDITIONAL GAUSSIAN VALIDITY IS ASSUMED"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "ar_burn": 64,
+    "ar_coefficients": [
+      0.0,
+      0.1,
+      0.3
+    ],
+    "coupling": "COEFFICIENTS SHARE INNOVATIONS AND DIRECTIONS WITHIN A BACKGROUND, FIT INCLUDED",
+    "dataset": null,
+    "garch": {
+      "GARCH_T7": [
+        0.05,
+        0.93
+      ],
+      "GAUSSIAN": [
+        0.0,
+        0.0
+      ]
+    },
+    "innovations": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY",
+    "stationary": "UNIT LATENT VARIANCE FOR EVERY COEFFICIENT"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "coefficient": "ONE POOLED LAG-ONE COEFFICIENT IN FIT-WHITENED UNITS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "SCALE_NUISANCE",
+    "RMS_NORMALIZER",
+    "PER_COORDINATE_AR",
+    "NATIVE_DATA"
+  ],
+  "numpy": "2.4.4",
+  "seed": 2026122521,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_T0_AR_DEPENDENCE",
+  "status": "EXPLORATORY_PILOT",
+  "targets": {
+    "INNOVATION_MEAN_SHIFT": "SQRT(1 - PHI^2) DELTA AFTER VOLATILITY, BEFORE THE RECURSION; THE MEAN RAMPS UP",
+    "OBSERVED_MEAN_SHIFT": "DELTA AFTER THE RECURSION; RESIDUAL MEAN DELTA AT ONSET, THEN (1 - PHI) DELTA",
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "declared_j": 0.2231435513142,
+    "j_meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL"
+    },
+    "kind": "DATA_DRIFT_MEAN",
+    "path_j": {
+      "INNOVATION_MEAN_SHIFT": {
+        "0.0": [
+          0.2231435513142,
+          0.2231435513142
+        ],
+        "0.1": [
+          0.2231435513142,
+          0.2231435513142
+        ],
+        "0.3": [
+          0.2231435513142,
+          0.2231435513142
+        ]
+      },
+      "OBSERVED_MEAN_SHIFT": {
+        "0.0": [
+          0.2231435513142,
+          0.2231435513142
+        ],
+        "0.1": [
+          0.22539752658,
+          0.1825719965298
+        ],
+        "0.3": [
+          0.2452126937518681,
+          0.12015421993841537
+        ]
+      }
+    },
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95",
+    "scope": "CONDITIONAL ON ONE FIT PER WORLD AND THE CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
