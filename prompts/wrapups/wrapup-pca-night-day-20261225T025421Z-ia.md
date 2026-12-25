@@ -40,13 +40,31 @@ D0 implements Chen, Wang and Samworth's Algorithm 1 with the practical sparse th
 | `experiments/ia_day_ocd.py` | `0a2354ffb09f3dfffb86b60904c01a3a9444a52b249788aed53f7a763340a10f` |
 | `tests/test_ia_day_ocd.py` | `a31068809315075ee70ea261a5e8616945c99291bab9e15a09fa382d386502c8` |
 
+## D1 K20 qualification and pilot
+
+The D1 runner passed 19 targeted tests. The K20 pilot completed at 05:17:54 UTC. At nominal 5% under RAW_FIXED, ocd gave 4/128 useful hits with 8/256 scaled HOLD alarms, raw LR-JS gave 16/128 with 9/256, and physical RMS LR-JS gave 93/128 with 6/256. The ocd-minus-RMS capped loss was +35.65 [29.112, 42.185] days. The K20 DEV profile projected 15.09 seconds and the full runner recorded 14.78 seconds of source and score time. K97 was admitted with an independent resource gate and the same frozen design. [Pilot report](../../results/pca_night_day_20261225T025421Z_ia/OCD_REPORT.md)
+
+| D1 source or K20 output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_ocd_run.py` | `c598a35251ac039ae96b033b2db2b9c7cb1861b1de373bdbce8e48e7eb92ba3c` |
+| `tests/test_ia_day_ocd_run.py` | `59bd6c687941716c2600d0e10058a9f539443d5162d152e88d516245f56326f8` |
+| `CALIBRATION.csv` | `ff59f01256475e7da94cf56b4885d52e80fc6c172e9b70a373b746248b9cd6b2` |
+| `COST.csv` | `b057a02f5e9e859be93a4f698fe3bbf273816974f37b75c0821c664bfa751bce` |
+| `DESIGN.json` | `2ba8446c61a93f1df602192cc983f07c4bbae3f3ebb1c50727994727f9125108` |
+| `HOLD.csv` | `34893f2cc8c68d8ec7720c35ba1c5f84e646c342e4c85a98e37ccc047a989520` |
+| `NORM.csv` | `40d89f188d3472cd7acbbf6d8f17ae5ef400b74549f6919cf97580d0c90b2ea6` |
+| `OUTCOMES.csv` | `3b793761791f513b40d240cb5459643e83d08495ea7afe906b0cb99f9113e36c` |
+| `PAIRED.csv` | `c0ba89b9593ef0e37567381f9564101308546c8b95ddb0a0dca7d65c560d9c4b` |
+| `PATIENCE.csv` | `384e137fcdf678ab72947e4dc6de1d111674d80e2ebbea5ab28ee2f28c5bce24` |
+| `PROFILE.csv` | `7f4336af25c8aa057f92368c184b1fb1c470e4af94696814247a4c469b34a0ca` |
+
 ## Errors and Dead Ends
 
-The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs.
+The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, and the D0 source kernel are complete. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, the D0 source kernel, and the D1 K20 pilot are complete. The D1 K97 computation and the independent P3 source lot are active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

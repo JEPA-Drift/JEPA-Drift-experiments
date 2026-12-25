@@ -1,0 +1,228 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "OCD_BANK": {
+      "arm": "OCD_BANK",
+      "input": "STATIC_G0",
+      "role": "COMPARATOR",
+      "source": "DOI 10.1111/RSSB.12447 ALGORITHM 1"
+    },
+    "PHYSICAL_RMS_LR_JS": {
+      "arm": "PHYSICAL_RMS_LR_JS",
+      "input": "DYNAMIC_G0",
+      "role": "BRIDGE",
+      "source": "LR_JS PAGE BANK AFTER PHYSICAL RMS"
+    },
+    "RAW_LR_JS": {
+      "arm": "RAW_LR_JS",
+      "input": "STATIC_G0",
+      "role": "BRIDGE",
+      "source": "LR_JS PAGE BANK"
+    }
+  },
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "score": "EPOCH MAXIMUM OF ONE PATH PER ARM",
+    "strata": {
+      "CLEAN": "CLEAN_CONTROL",
+      "QUARTER_X2": "RAW_FIXED"
+    },
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_EQUAL_J",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "GAUSSIAN_EQUAL_J",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "evidence_start": 65,
+    "exposure": "EVERY ARM STARTS EMPTY ON DAY 65 AND IS SCORED ON DAYS 65..375",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "prefix": "DAYS 1..64 FEED EARLIER-ROW DIRECTIONS AND DIVISORS ONLY; OCD DOES NOT READ THEM",
+    "score_start": 65,
+    "scored_days": 311,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 20,
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "limits": {
+    "batch_paths": 16,
+    "memory_bytes": 67108864,
+    "rule": "ONE DEV_NULL BATCH IS TIMED AND PROJECTED BEFORE NORM",
+    "seconds": 900.0,
+    "state_bytes": 2457600
+  },
+  "namespace": 17473,
+  "not_run": [
+    "WEAK_J",
+    "OTHER_SPECTRA",
+    "SPARSE_PHYSICAL_SUPPORT",
+    "INFO_PREFIX_FULL_CONTROLS"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "ocd": {
+    "access": {
+      "beta": "LOWER BOUND ON THE MEAN-CHANGE NORM, COMMON TO A FAMILY AND FIXED BEFORE ALT; NEVER A CELL AMPLITUDE",
+      "rows": "CURRENT AND EARLIER ROWS, CENTERED AND WHITENED BY THE CALLER"
+    },
+    "beta": 0.31622776601683794,
+    "beta_rule": "SQRT(2 J) AT THE SMALLEST GRID J, IN POPULATION-WHITENED UNITS; COMMON TO EVERY SCENARIO",
+    "components": [
+      "DIAGONAL",
+      "OFF_DENSE",
+      "OFF_SPARSE"
+    ],
+    "departures": "ESTIMATED FIT CENTER AND WHITENING; THE QUARTER_X2 STRATUM IS NOT N(0, I)",
+    "scales": "PER COMPONENT, LARGEST STRATUM MEDIAN OF NORM EPOCH MAXIMA, FROZEN BEFORE CAL",
+    "score": "MAX OVER COMPONENTS OF COMPONENT / NORM SCALE, CALIBRATED JOINTLY",
+    "tail": "ITS LENGTH READS THE CURRENT ANCHOR COORDINATE, AS IN THE SOURCE; NO MEAN OR SCALE IS FITTED ONLINE"
+  },
+  "patience": {
+    "days": 5000,
+    "levels": {
+      "DIAGONAL": 16.129538427146816,
+      "OFF_DENSE": 85.73938330706144
+    },
+    "origin": "UNION BOUND DERIVED IN THIS MODULE; NOT CHECKED AGAINST THE CONSTANTS PRINTED IN THE SOURCE",
+    "rows": "N(0, I) ONLY",
+    "use": "DIAGNOSTIC TABLE ONLY; NEVER A CUTOFF AND NEVER AN EPOCH FPR"
+  },
+  "role_roots": {
+    "ALT": "297287249705050337740423703310538942311",
+    "CAL": "329452723425029560766636528449875660012",
+    "DEV_NULL": "55630703481318622214491116642937506379",
+    "FIT": "140040092660927982769393555264898540670",
+    "HOLD": "163776883237506846157548009650672149492",
+    "NORM": "336028835804452571882737794949663378754"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "scenarios": {
+    "CLEAN_CONTROL": "CLEAN",
+    "GAUSSIAN_EQUAL_J": "QUARTER_X2",
+    "RAW_FIXED": "QUARTER_X2"
+  },
+  "seed": 20261229,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256,
+    "n_norm": 64
+  },
+  "stage": "IA_DAY_D1_OCD_FINITE_EPOCH",
+  "status": "EXPLORATORY_PILOT",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FIT, THE NORM SCALES AND THE CUTOFFS"
+  }
+}

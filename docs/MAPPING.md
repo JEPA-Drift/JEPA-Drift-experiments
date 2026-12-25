@@ -375,3 +375,7 @@ The geometry figure reads the Gaussian `GEOMETRY.csv` at `stratum=CLEAN` and J =
 ## IA night and day crossed RMS pilot (P2)
 
 The K97 Gaussian runner exports binding cutoffs by arm and alpha in `CALIBRATION.csv`. `HOLD.csv` gives first-hit counts and risk by null stratum. `OUTCOMES.csv` gives useful and capped endpoints by scenario, arm, and alpha. `PAIRED.csv` gives the four factorial edge contrasts over independent bases after sign averaging. `MAPS.csv`, `TARGET.csv`, and `PAST_RMS.csv` supply FIT conditions, exact population and working J, attenuation and the past RMS diagnostics. The design and score timing stay in the same bundle. [Runner](../experiments/ia_day_precondition_run.py) [Pilot report](../results/pca_night_day_20261225T025421Z_ia/REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p2_gaussian_k97/)
+
+## IA night and day ocd comparison (D1)
+
+The D1 runner records the independent component scales in `NORM.csv` and strict epoch cutoffs in `CALIBRATION.csv`. `HOLD.csv` supplies per-stratum counts. `OUTCOMES.csv` and `PAIRED.csv` supply useful recall and capped loss for the ocd bank and both LR-JS bridges. `PROFILE.csv` and `COST.csv` give projected and measured costs. `PATIENCE.csv` holds only the separate Gaussian patience diagnostic. [Runner](../experiments/ia_day_ocd_run.py) [Report](../results/pca_night_day_20261225T025421Z_ia/OCD_REPORT.md) [K20 bundle](../results/pca_night_day_20261225T025421Z_ia/d1_gaussian_k20/)
