@@ -1,0 +1,38 @@
+{
+  "access": "KNOWN NULL WHITENING, SHIFT DIRECTION AND J; NO DATA IS READ",
+  "angular_kl": {
+    "convergence_limit": "STOPS AT THE LAST MULTIPLE; AN ERROR ABOVE TOLERANCE * MAX(1, J) THERE RAISES",
+    "error": "LARGEST_OF_NODE_DOUBLING_CHAIN_RULE_AND_MASS_DISCREPANCIES_NOT_A_RIGOROUS_BOUND",
+    "method": "GAUSS_LEGENDRE_QUADRATURE_NOT_CLOSED_FORM_NOT_LEARNED",
+    "node_multiples": [
+      2,
+      4
+    ],
+    "nodes": [
+      200,
+      200
+    ],
+    "reach": 12.0,
+    "reported": "VALUE AT THE FIRST NODE MULTIPLE THAT PASSES EVERY CHECK, SAVED AS NODE_MULTIPLE",
+    "tolerance": 1e-09
+  },
+  "dimensions": [
+    20,
+    97
+  ],
+  "local_fisher_ratio": "E[CHI_K]^2 / K; ZERO-SHIFT LIMIT OF ANGULAR OVER RAW KL, NOT A FINITE-SHIFT VALUE",
+  "model": "ONE N(THETA, I_K) ROW AGAINST N(0, I_K), THETA FIXED AND KNOWN; ONLY THE DIRECTION Y / |Y| IS KEPT",
+  "numpy": "2.4.4",
+  "raw_kl": "CLOSED FORM |THETA|^2 / 2",
+  "reading": "SINGLE_DRAW_FIXED_DISTRIBUTION_INFORMATION_NO_MONITOR_NO_DELAY",
+  "shifts": {
+    "SMALL_SHIFT_LIMIT": 0.0001,
+    "STRONG": 0.2231435513,
+    "WEAK": 0.05,
+    "ZERO": 0.0
+  },
+  "stage": "IA_DAY_Z1_ANGULAR_INFORMATION",
+  "status": "EXPLORATORY_DIAGNOSTIC",
+  "units": "NATS PER DRAW",
+  "zero_shift": "ANGULAR OVER RAW KL IS UNDEFINED AND SAVED AS NAN"
+}

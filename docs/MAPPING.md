@@ -447,3 +447,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day synthetic donor transport (P5)
 
 `SOURCES.csv` identifies the independent synthetic donor and common FIT draw. `CROSS_SECTION.csv` and `SQUARE_DEPENDENCE.csv` record marginal quantiles and conditional lag diagnostics. `CALIBRATION.csv`, `HOLD.csv` and `OUTCOMES.csv` trace the strict composite cutoffs, stratum risks and first hits. `PAIRED.csv` gives within-rule RMS effects. `RESAMPLING.csv` traces block-minus-iid contrasts and changes in the RMS effect on the same donor. [Runner](../experiments/ia_day_donor_transport.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DONOR_TRANSPORT_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p5_donor_transport_k20/)
+
+## IA night and day finite-shift angular information (Z1)
+
+`ANGULAR_INFORMATION.csv` traces the exact raw KL, numerical angular KL and conditional radial term, the local Fisher ratio and the observed numerical discrepancies. `DESIGN.json` records the fixed-shift model and bounded Gauss–Legendre refinement. [Runner](../experiments/ia_day_angular_information.py) [Report](../results/pca_night_day_20261225T025421Z_ia/ANGULAR_INFORMATION_REPORT.md) [Diagnostic bundle](../results/pca_night_day_20261225T025421Z_ia/z1_angular_information/)

@@ -400,13 +400,24 @@ P5 returned a complete verified `claude-opus-5-6` diff. Eleven P5 cases passed w
 | `SOURCES.csv` | `de3ba8e262e6dff2176b9b6bd920f64a85a6970be96eba04fb7fd9d1ef11ba51` |
 | `SQUARE_DEPENDENCE.csv` | `4a3882b0dc2e15fc5d37a54527b7af8b51235854e45d80a2c3e0d8fae3668e11` |
 
+## Z1 finite-shift angular information
+
+Z1 and Z1-R1 returned complete verified `claude-opus-5-6` diffs. The first Z1 response explicitly superseded an incomplete block. The original implementation failed the K97, J=10000 stability case. Z1-R1 retained the test and tolerance and added one bounded refinement, which resolved the case. All 51 scoped tests passed, including 37 Z1 cases. The eight-cell diagnostic finished at 15:01:05 UTC. At raw KL 0.22314 nats, the angular ratio was 96.54% at K20 and 99.26% at K97. The local Fisher ratios were 97.53% and 99.49%. The largest reported numerical discrepancy was 5.35e-14 nats, and auditing all eight cells with a 800 × 800 rule changed the angular estimates by at most 1.24e-14 nats. The diagnostic concerns one Gaussian draw with a known fixed shift and known whitening. [Report](../../results/pca_night_day_20261225T025421Z_ia/ANGULAR_INFORMATION_REPORT.md)
+
+| Z1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_angular_information.py` | `469587b13ebc292bec0c3aa9ea3afb4c7881d6cef70cc6c69b162ef01db123ef` |
+| `tests/test_ia_day_angular_information.py` | `5b3c993254c05318e234b2be21763bec02be1722fcca4fce93a8ba5037cad06e` |
+| `ANGULAR_INFORMATION.csv` | `0e8ffdf143e49529d2de82db646c99541035ddfd74184a4729cc0788287aa5bc` |
+| `DESIGN.json` | `8fa98e89f4987855fc95119a080552bc550188e6b5e4443518929aba2bbe7a7d` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2 and P5 are complete. Z1-R1 returned and awaits review of its large-shift quadrature correction. P6 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2, P5 and Z1 are complete. P6 started on mean self-attenuation. W0 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
