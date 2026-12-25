@@ -1,0 +1,141 @@
+[
+  {
+    "id": "P2_RMS_FIXED_GEOMETRY",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "PHYSICAL_RMS_AT_FIXED_G0",
+    "documentation": "REPORT.md",
+    "source": "p2_gaussian_k97/PAIRED.csv",
+    "source_sha256": "e7b0dca82c7b916ad1a48315c3a712e7bf9e764905274607966c100b4a60afc4",
+    "key": {"scenario": "RAW_FIXED", "null_stratum": "QUARTER_X2", "edge": "NORMALIZER_AT_G0", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"background": "GAUSSIAN_FACTOR", "access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "P2_GEOMETRY_STATIC",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "REFITTED_GEOMETRY_AT_STATIC_INPUT",
+    "documentation": "REPORT.md",
+    "source": "p2_gaussian_k97/PAIRED.csv",
+    "source_sha256": "e7b0dca82c7b916ad1a48315c3a712e7bf9e764905274607966c100b4a60afc4",
+    "key": {"scenario": "RAW_FIXED", "null_stratum": "QUARTER_X2", "edge": "GEOMETRY_AT_STATIC", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"background": "GAUSSIAN_FACTOR", "access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "D1_OCD_K97",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "PUBLISHED_OCD_FINITE_EPOCH",
+    "documentation": "OCD_REPORT.md",
+    "source": "d1_gaussian_k97/OUTCOMES.csv",
+    "source_sha256": "486bda4619838fc70cc705c0c414c1516ccc68bd684d613af4aa80f89b0d7806",
+    "key": {"arm": "OCD_BANK", "scenario": "RAW_FIXED", "null_stratum": "QUARTER_X2", "nominal_alpha": 0.05},
+    "metrics": ["count_useful", "n_paths", "hold_risk"],
+    "declared": {"background": "GAUSSIAN_FACTOR", "access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "I1_WEAK_INFORMATION",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "FINITE_PRIOR_INFORMATION_ESTIMATES",
+    "documentation": "INFORMATION_REPORT.md#information-after-125-post-change-observations",
+    "source": "i1_finite_prior/INFORMATION.csv",
+    "source_sha256": "6b780fd80046e0098db7b358f75e9018e5eb34c8a7b56c21b4f1688cd6e94b2f",
+    "key": {"cell": "K97_WEAK", "horizon": 125},
+    "metrics": ["n_j", "mixture_kl", "index_information", "max_sample_residual"],
+    "declared": {"background": "KNOWN_GAUSSIAN_NULL", "target": "WEAK_SIGNED_DIRECTION_PRIOR", "access": "OFFLINE_GENERATOR_DIRECTIONS_AND_WEIGHTS", "calibration": "INFORMATION_DIAGNOSTIC"}
+  },
+  {
+    "id": "I1_EXACT_IDENTITY",
+    "evidence_class": "EXACT_IDENTITY",
+    "label": "FINITE_PRIOR_KL_DECOMPOSITION",
+    "documentation": "INFORMATION_REPORT.md#information-after-125-post-change-observations"
+  },
+  {
+    "id": "P4_GARCH_TRANSPORT",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "RMS_EFFECT_CHANGE_FROM_IID_T7_TO_GARCH_T7",
+    "documentation": "TAIL_REPORT.md",
+    "source": "p4_tail_transport/TRANSPORT.csv",
+    "source_sha256": "3450e41f92198c44ba916ccd5a0777ffdabd3e587378ac46f16b6b68f17aa590",
+    "key": {"contrast": "VOLATILITY_DYNAMICS_AND_MARGINAL_TAILS", "background": "GARCH_T7", "reference_background": "IID_T7", "scenario": "RAW_FIXED", "effect": "DYNAMIC_G0_MINUS_STATIC_G0", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "P4_OPEN_MECHANISM",
+    "evidence_class": "UNRESOLVED_MECHANISM",
+    "label": "VOLATILITY_DYNAMICS_AND_MARGINAL_TAILS",
+    "documentation": "TAIL_REPORT.md"
+  },
+  {
+    "id": "Q0_MARKET_BALANCED_JOINT",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "FRESH_GAUSSIAN_MARKET_PAIRED_LOSS",
+    "documentation": "FINALISTS_REPORT.md",
+    "source": "q0_finalists_k97/PAIRED.csv",
+    "source_sha256": "9ac337a77b7854df754f481c54c79ac79fd497be359294a73571717bd34d96c2",
+    "key": {"background": "GAUSSIAN", "target": "MARKET", "stratum": "QUARTER_X2", "arm": "JOINT_RAW_NORM_BALANCED", "reference": "RAW_LR_JS", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "Q0_GARCH_RMS",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "FRESH_GARCH_RESIDUAL_PAIRED_LOSS",
+    "documentation": "FINALISTS_REPORT.md",
+    "source": "q0_finalists_k97/PAIRED.csv",
+    "source_sha256": "9ac337a77b7854df754f481c54c79ac79fd497be359294a73571717bd34d96c2",
+    "key": {"background": "GARCH_T7", "target": "SPARSE_RESIDUAL", "stratum": "QUARTER_X2", "arm": "PHYSICAL_RMS_LR_JS", "reference": "RAW_LR_JS", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "Q1_MARKET_DURATION_32",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "FIRST_HIT_WINDOWS_FOR_TRANSIENT_MARKET",
+    "documentation": "ENDPOINT_REPORT.md",
+    "source": "q1_transient_k97/OUTCOMES.csv",
+    "source_sha256": "9e19d3089338889d959fa2aee1689c8fbe17b2f6331b6221f4ee09be79953744",
+    "key": {"background": "GAUSSIAN", "target": "MARKET", "stratum": "QUARTER_X2", "duration": 32, "arm": "JOINT_RAW_NORM_BALANCED", "nominal_alpha": 0.05},
+    "metrics": ["count_useful", "n_paths", "detected_by_offset_estimate", "useful_recall_estimate"],
+    "declared": {"access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "F0_RESIDUAL_RMS_WIDTH_CONTRAST",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "RMS_EFFECT_CHANGE_ACROSS_WIDTHS",
+    "documentation": "DIMENSION_REPORT.md",
+    "source": "f0_dimension/DIMENSION_CONTRAST.csv",
+    "source_sha256": "a479c676ee7845d1b9165aecdee81ed9d12e01173478a88dc1111746b4890bbd",
+    "key": {"K": 239, "anchor_K": 97, "target": "SPARSE_RESIDUAL", "stratum": "QUARTER_X2", "arm": "FULL_RMS", "reference": "FULL_RAW", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"background": "GAUSSIAN_FACTOR", "access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "T1_GARCH_RMS_INTERACTION",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "RMS_BY_RESIDUALIZATION_MATCHED_STRATUM",
+    "documentation": "INNOVATION_REPORT.md",
+    "source": "t1_innovation_rms_k20/PAIRED.csv",
+    "source_sha256": "8597e8df031e8a608afe7e422872b433b8cb57859a62158f1d155b3dd5158e16",
+    "key": {"background": "GARCH_T7", "ar_coefficient": 0.3, "stratum": "QUARTER_X2", "calibration": "QUARTER_X2", "contrast": "RMS_BY_RESIDUALIZATION", "nominal_alpha": 0.05, "outcome": "CAPPED_LOSS"},
+    "metrics": ["estimate"],
+    "declared": {"target": "INNOVATION_MEAN_SHIFT", "access": "CANONICAL_ROWS_AND_FROZEN_FIT"}
+  },
+  {
+    "id": "F1_K239_RESIDUAL_LEADING_32",
+    "evidence_class": "SIMULATED_EXPLORATORY",
+    "label": "CLEAN_FIXED_MAP_RETENTION_AND_VARIANCE",
+    "documentation": "INFORMATION_GEOMETRY_REPORT.md",
+    "source": "f1_information_geometry/GEOMETRY.csv",
+    "source_sha256": "2b7e706a44d3a1ddf31687a9aee3fc63eb559828f259c235fbfd5b3f87077c88",
+    "key": {"K": 239, "target": "SPARSE_RESIDUAL", "stratum": "CLEAN", "map": "FITTED", "block": "LEADING_32"},
+    "metrics": ["retention_mean", "explained_variance"],
+    "declared": {"background": "GAUSSIAN_FACTOR", "calibration": "FIXED_MAP_INFORMATION_DIAGNOSTIC"}
+  },
+  {
+    "id": "IA_NATIVE_EVIDENCE",
+    "evidence_class": "NATIVE_UNAVAILABLE",
+    "label": "AUTHORIZED_NATIVE_FIXTURE_ABSENT",
+    "documentation": "EVIDENCE_REPORT.md#native-evidence"
+  }
+]

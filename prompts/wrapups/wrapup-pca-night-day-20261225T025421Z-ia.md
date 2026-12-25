@@ -314,13 +314,24 @@ F1 returned a complete diff under verified `claude-opus-5-6` and passed 14 missi
 | `GEOMETRY.csv` | `2b7e706a44d3a1ddf31687a9aee3fc63eb559828f259c235fbfd5b3f87077c88` |
 | `JOINED.csv` | `8aec3e08b699cb81887c3d8bc1ecfb3850a85eaedc62d0ea076855fe53208641` |
 
+## W1 traceable evidence export
+
+W1 and both corrections returned complete diffs under verified `claude-opus-5-6`. Two original negative-path fixtures failed during request construction. W1-R1 corrected the fixtures and updated the pandas axis argument. W1-R2 removed one inline test comment. All 19 tests passed after the final correction. The frozen manifest has 14 requests and produced 23 rows. Each of the 20 numeric values matches a unique row from one of nine hashed aggregate tables. The corrected export reproduced the original candidate byte for byte. [Report](../../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md)
+
+| W1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_evidence_export.py` | `879887c9817bc6e368d416f8c2ede3ce1ae29eb55ec02e58f1f01efc3b5a2c7c` |
+| `tests/test_ia_day_evidence_export.py` | `a88a9bd1393a8578f14718489d6f60080623fb807afc8b57242a48700fe756ee` |
+| `REQUESTS.json` | `017dddc41a477f3611e9d45f2990c4b20228c872d475073081cfc5ae138bbd3c` |
+| `EVIDENCE.csv` | `3a114f77099bac24a2523790d0c07e80916e238ee50451824eb9efb95b8dd9c0` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1 and F1 are complete. W1 is the active source mission on article evidence export. I2, B1 and Z1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1 and W1 are complete. B1 started on matched representation and readout baselines. The I2 CPU pilot returned and awaits scientific review. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

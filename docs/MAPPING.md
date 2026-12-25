@@ -427,3 +427,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day fixed-map information geometry (F1)
 
 `GEOMETRY.csv` traces explained variance, exact conditional-on-covariance Gaussian KL, marginal retention, complementary conditional shares and the historical dimension multiplier. `COVARIANCE.csv` records projected covariance spectra and off-diagonal terms. `JOINED.csv` adds these diagnostics to the intact F0 operating-point rows from the hashed source in `DESIGN.json`. [Runner](../experiments/ia_day_information_geometry.py) [Report](../results/pca_night_day_20261225T025421Z_ia/INFORMATION_GEOMETRY_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f1_information_geometry/)
+
+## IA night and day evidence export (W1)
+
+`EVIDENCE.csv` traces each numeric cell to an aggregate CSV path, SHA-256, unique row key and metric defined in `REQUESTS.json`. The export also records three evidence markers. [Exporter](../experiments/ia_day_evidence_export.py) [Report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md) [Evidence bundle](../results/pca_night_day_20261225T025421Z_ia/w1_evidence/)
