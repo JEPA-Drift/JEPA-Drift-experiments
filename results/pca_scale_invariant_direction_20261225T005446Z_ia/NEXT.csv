@@ -8,5 +8,7 @@ S2_STRESS,COMPLETE,Spatial cutoff stable under common scale with limited weak re
 S2_COORDINATE,COMPLETE,Initial Gaussian pilot with one physical-coordinate scale step
 S2_COORDINATE_FRESH,COMPLETE,Physical RMS effect repeated at similar scaled HOLD risk to raw LR-JS
 S3_JOINT,COMPLETE,Market and residual channels available under one CAL cutoff at both widths
-S4_MULTISCALE,RUNNING,One K97 sparse-versus-dense comparison motivated by weak residual recall
+S4_MULTISCALE,COMPLETE,Soft member made zero paired difference at both nominal levels
 NATIVE,SKIPPED,No authorized bounded native fixture on IA
+K239,SKIPPED,No gain broad enough across residual scenarios to justify a wider transfer
+CAMPAIGN,COMPLETE,Useful queue exhausted and early STOP issued

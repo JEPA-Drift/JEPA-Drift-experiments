@@ -1,6 +1,6 @@
 # Location monitoring under scale nuisance
 
-Status `EXPLORATORY_NOT_CONFIRMATORY`. The target is a change in the mean of the monitored observations, a change in P(X). The historical dependence comparisons retain direct Kendall as their reference. Independent synthetic cohorts from the new campaign support any new empirical comparisons. [Previous location-monitoring report](../pca_info_direction_20261224T212253Z_ia/REPORT.md)
+Status `EXPLORATORY_NOT_CONFIRMATORY`. The target is a change in the mean of the monitored observations, a change in P(X). The campaign completed the Gaussian controls, scale-stress transfers, joint channels and one multiscale benchmark. The historical dependence comparisons retain direct Kendall as their reference. The experiments use independent synthetic cohorts for calibration and evaluation, with pairing within each alternative base. [Previous location-monitoring report](../pca_info_direction_20261224T212253Z_ia/REPORT.md)
 
 ## Gaussian information and scale
 
@@ -121,10 +121,32 @@ In raw fitted geometry at K=97, PC1 preserves 99.998% of the market shift KL and
 
 For strong clean K=97 shifts, PC1 generated all 128 useful joint angular market alarms and 113 of the 120 mixed alarms. The residual generated all 66 useful sparse residual alarms. At K=20 one useful mixed joint angular alarm crossed both channels on the same day. Channel attribution records the triggering scores and has no status as a classification of the underlying shift. [K=20 attribution](s3_k20/ATTRIBUTION.csv), [K=97 attribution](s3_k97/ATTRIBUTION.csv)
 
+## S4 · One sparse and dense multiscale benchmark
+
+`MULTISCALE_WORKING` adds a soft-thresholded residual direction to the joint raw PC1 and residual JS bank. Its 16, 32, 64 and 128-day predictors use only earlier observations. One CAL threshold covers all paths in the bank. Both nominal levels gave the same thresholds as the original joint bank, with identical aggregate HOLD counts and zero paired recall and capped-loss differences in every cell. At nominal .05, both joint banks detected 12/256 weak sparse and 11/256 weak diffuse shifts, with 16/512 HOLD alarms. Full raw JS detected 13/256 and 11/256 at 8/512. At strong J the two joint banks detected 123/256 sparse and 109/256 diffuse shifts. The eight-axis population sparse shift spread to 19.79 effective axes in the fitted residual scores, with 54.19% of its fitted squared mean in the largest eight. The diffuse target gave 38.28 effective axes and 34.62%. This benchmark gives no measured gain from the added soft-threshold member in this design. [Design](s4_k97/DESIGN.json), [HOLD](s4_k97/HOLD.csv), [outcomes](s4_k97/OUTCOMES.csv), [paired comparisons](s4_k97/PAIRED.csv), [fitted sparsity](s4_k97/FITTED_SPARSITY.csv)
+
 ## Prior work and scope
 
 Window-limited CUSUM predates these comparisons, including a James–Stein version for Gaussian means. Spatial-sign CUSUM also has direct precedent. Spatial signs with self-normalization have been studied for high-dimensional changepoint inference. Multiscale online procedures already address sparse and dense Gaussian changes. The campaign comparisons concern shared finite-epoch calibration under controlled scale and information, causal angular location scores, and joint availability of a market and residual channel. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646), [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661), [Zhang and Li, 2013](https://doi.org/10.1080/10485252.2012.726992), [Jiang, Wang and Shao, 2023](https://doi.org/10.1016/j.jmva.2022.105114), [Chen, Wang and Samworth, 2022](https://doi.org/10.1111/rssb.12447)
 
+| Article question | Evidence to carry forward | Limit |
+|---|---|---|
+| Dimension and information | Keep total population J, raw fitted channel J, and the ideal angular local Fisher ratio in separate columns. | A projected Gaussian J does not measure a spatial Page statistic's finite-shift information. |
+| Estimation and realized loss | Compare norm error, squared cosine and actual mean increments. The Gaussian raw score separates amplitude and direction errors. | Those diagnostics leave weak high-dimensional residual detection difficult and yield no angular likelihood identity. |
+| Common and coordinate scale | Use RAW_FIXED and SNR_FIXED to separate physical J loss from threshold inflation. Report the physical RMS replication as one coordinate-step result. | Common-scale invariance requires the correct center. Coordinate RMS evidence covers one perturbation, and its arm also refits the whitening map. |
+| Joint channels | Retain PC1 and residual under one calibrated maximum where market and residual shifts are both of interest. | The residual-only arm estimates a restricted target. A joint crossing is an alarm attribution. |
+| Non-Gaussian transfer | Report calibration and first-hit outcomes for each synthetic stress source. | Reference J, conditional symmetry and nominal risk have different meanings. There is no empirical native risk estimate in this campaign. |
+
 ## Source gate
 
 The VI.2 fixture path was absent at the single metadata check. The authorized fallback uses synthetic sources. Historical results appear only as aggregate comparisons.
+
+## Traceability
+
+| Experiment | Executable | Primary tables |
+|---|---|---|
+| S1 Gaussian scale and information controls | [Scale runner](../../experiments/pca_scale_invariant_run.py) | [K=20 design](s1_k20/DESIGN.json), [K=97 design](s1_k97/DESIGN.json), [NP reference](s1_k97/NP_REFERENCE.csv) |
+| S2 Gaussian angular states and increments | [Angular kernel](../../experiments/pca_scale_invariant.py), [scale runner](../../experiments/pca_scale_invariant_run.py) | [DEV selection](DEV_SELECTION.json), [K=20 diagnostics](s2_k20/DIAGNOSTICS.csv), [K=97 diagnostics](s2_k97/DIAGNOSTICS.csv) |
+| S2 common-scale stress and physical RMS | [Stress runner](../../experiments/pca_scale_invariant_stress.py) | [Common-scale design](s2_heavy/DESIGN.json), [coordinate pilot design](s2_coordinate/DESIGN.json), [coordinate replication design](s2_coordinate_fresh/DESIGN.json) |
+| S3 joint market and residual decisions | [Joint-channel runner](../../experiments/pca_joint_channel_run.py) | [K=20 outcomes](s3_k20/OUTCOMES.csv), [K=97 outcomes](s3_k97/OUTCOMES.csv), [K=97 attribution](s3_k97/ATTRIBUTION.csv) |
+| S4 sparse and dense benchmark | [Multiscale runner](../../experiments/pca_multiscale_run.py) | [Design](s4_k97/DESIGN.json), [outcomes](s4_k97/OUTCOMES.csv), [fitted sparsity](s4_k97/FITTED_SPARSITY.csv) |

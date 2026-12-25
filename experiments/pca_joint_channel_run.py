@@ -46,6 +46,7 @@ ARMS = MappingProxyType({
     "JOINT_ANGULAR": (JOINT, "FULL_VECTOR")})
 JOINTS = MappingProxyType({"JOINT_RAW": ("PC1_ONLY", "RESIDUAL_RAW_LR_JS"),
                            "JOINT_ANGULAR": ("PC1_ANGULAR", "RESIDUAL_ANGULAR")})
+OPT_IN_ARMS = MappingProxyType({"MULTISCALE_WORKING": (JOINT, "FULL_VECTOR")})
 CHANNELS, ATTRIBUTIONS = ("PC1", "RESIDUAL"), ("NO_ALARM", "PC1", "RESIDUAL", "BOTH")
 CONTRASTS = (("JOINT_RAW", "FULL_RAW_LR_JS"), ("JOINT_ANGULAR", "FULL_ANGULAR"), ("JOINT_ANGULAR", "JOINT_RAW"))
 
@@ -100,9 +101,11 @@ def attribution(channels, days, records):
 
 
 def readings(paths, cuts):
-    """{(arm, reading): (records, B)}: first-hit days per arm, then attribution and channel days per joint."""
+    """{(arm, reading): (records, B)}: first-hit days per arm, then attribution and channels of fully scored joints."""
     out = {(arm, "DAY"): first_hits(path, cuts[arm]) for arm, path in paths.items()}
     for joint, arms in JOINTS.items():
+        if not paths.keys() >= set(arms):
+            continue
         out[joint, "ATTRIBUTION"] = attribution(np.stack([paths[arm] for arm in arms]), out[joint, "DAY"], cuts[joint])
         out.update({(joint, name): first_hits(paths[arm], cuts[joint]) for name, arm in zip(CHANNELS, arms)})
     return out
@@ -117,29 +120,30 @@ def cut_records(maxima):
             for record in records if record["calibration"] == "CLEAN"]
 
 
-def null_cohort(setup, kind, role, n, strata, reduce, ledger):
+def null_cohort(setup, kind, role, n, strata, reduce, ledger, scorer=score):
     """{(stratum, *reading): values, bases last} of reduce(paths); every stratum shares every base."""
     parts = {}
     for start in range(0, n, BATCH_PATHS):
         noise, _ = draws(setup, role, range(start, min(start + BATCH_PATHS, n)))
         for stratum in strata:
-            for key, values in reduce(score(setup, deliver(noise, stratum), kind, role, ledger)).items():
+            for key, values in reduce(scorer(setup, deliver(noise, stratum), kind, role, ledger)).items():
                 parts.setdefault((stratum, *key), []).append(values)
     return {key: np.concatenate(values, axis=-1) for key, values in parts.items()}
 
 
-def alt_cohort(setup, kind, n, cuts, scenarios, ledger):
+def alt_cohort(setup, kind, n, cuts, scenarios, ledger, scorer=score, names=TARGETS):
     """({(j, target, scenario, arm, reading): (records, 2 signs, n)}, {target: (n, K) loadings}) on shared bases."""
     parts, loadings = {}, {}
     for start in range(0, n, BATCH_PATHS // 2):
         bases = range(start, min(start + BATCH_PATHS // 2, n))
         noise, sparse = draws(setup, "ALT", bases)
         targets = target_loadings(setup, "ALT", bases, sparse)
+        targets = {name: targets[name] for name in names}
         for target, loading in targets.items():
             loadings.setdefault(target, []).append(loading)
         for j, (target, loading), scenario in product(J_GRID, targets.items(), scenarios):
             X = alternative(setup.population, noise, loading, j, scenario)
-            for key, values in readings(score(setup, X, kind, "ALT", ledger), cuts).items():
+            for key, values in readings(scorer(setup, X, kind, "ALT", ledger), cuts).items():
                 parts.setdefault((j, target, scenario, *key), []).append(values.reshape(-1, 2, len(bases)))
     return ({key: np.concatenate(values, axis=-1) for key, values in parts.items()},
             {target: np.concatenate(values) for target, values in loadings.items()})
@@ -147,7 +151,7 @@ def alt_cohort(setup, kind, n, cuts, scenarios, ledger):
 
 def labels(setup, arm, kind):
     """Identity columns of one arm; restricted channel monitors are target diagnostics, not deployable comparisons."""
-    role, observes = ARMS[arm]
+    role, observes = {**ARMS, **OPT_IN_ARMS}[arm]
     return dict(K=setup.width, arm=arm, score_kind=kind if "ANGULAR" in arm else "RAW", role=role,
                 deployable=role != RESTRICTED, observes=observes)
 
@@ -201,11 +205,11 @@ def outcome_rows(setup, kind, cuts, hits, risk):
     return rows
 
 
-def paired_rows(setup, kind, cuts, hits, risk):
+def paired_rows(setup, kind, cuts, hits, risk, contrasts=CONTRASTS):
     """Paired base-level differences of deployable arms with the attained worst-stratum HOLD risk of both sides."""
     worst = {(row["arm"], row["calibration"], row["nominal_alpha"]): row["worst_stratum_epoch_risk"] for row in risk}
     rows = []
-    for (j, target, scenario), (arm, other) in product(dict.fromkeys(key[:3] for key in hits), CONTRASTS):
+    for (j, target, scenario), (arm, other) in product(dict.fromkeys(key[:3] for key in hits), contrasts):
         left, right = (hits[j, target, scenario, name, "DAY"] for name in (arm, other))
         for m, record in enumerate(cuts[arm]):
             cut, reference = (record["calibration"], record["nominal_alpha"]), base_outcomes(right[m])

@@ -97,13 +97,29 @@ The fresh coordinate replication gave 76/256 useful RAW_FIXED hits for physical 
 | POPULATION_J.csv | `88a6d0211aa18109009b773e7a90ea5a972e689f561bec5bf8d5fdd3102326cb` | `5f780ff33afcbdf5c046dbd5649ad612e6c0e9f7929cb536e4b4eac515cdd3db` |
 | DESIGN.json | `c106a2a3aa91097b807e22e703d49a43c10be18edee2e3c184ae159be7f1959e` | `263366f318b838f590b82b45f0e7e27b306d4e2277cb86529cb531035275b940` |
 
+C6 used Claude Code `claude-opus-5-6`, with diff SHA-256 `e376300707c2ece1ba5cabee9406aa2f04e87750c43d1f689a3abbf2f766a616`. All 128 focused campaign tests passed. The S4 K=97 multiscale addition gave identical cutoffs, HOLD counts and paired results to the two-channel raw bank at both tested nominal levels. The aggregate audit checked cutoff sharing, nesting of HOLD horizons, first-hit counts and exact population J. No extension of the estimator grid was admitted.
+
+| S4 artifact | SHA-256 |
+|---|---|
+| CALIBRATION.csv | `1b6e81532328730b2e94df5ebc0af33df31287f6678660d739c37f034fa1515d` |
+| COST.csv | `73e694db7bb5d21b6f8f1a4ae8c82f625e65166a1232201f73c1eb42063e0afa` |
+| FIT.csv | `faeb91bcff4f9750a0a8513f1f4775220c37c7b29cab43816ac983cca0282222` |
+| FITTED_SPARSITY.csv | `82c2a8690284125de1613339a260e6c5381dd148fe6c036a0420c8148665e251` |
+| GEOMETRY.csv | `6ecc9660bb993a2776b12258b2e62a90a17324fda847fb552c2c5b526cb20aa8` |
+| HOLD.csv | `83d63ea94d245de1d29a6a2ae43c501f3310f61bd2b19245f1ce6ab0cb36ec50` |
+| OUTCOMES.csv | `cc84319c3c4c1e4c377703b95c4d14a89429c0a1731eaae9a10d1adc682a058d` |
+| PAIRED.csv | `a6a8ddaf4eedbb24420bfb224a2b141d5817f158ee9246b4eee85595fef9ae31` |
+| DESIGN.json | `abf5b654d7df8672c81540b3695cea89d6df71b4b2ba5c1ba69e4bef3415fa4e` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
+One S4 service submission omitted its executable and was rejected before launch. The corrected command created the only S4 worker. A turn interruption delayed integration of C3 and C4, and the owner reconciled their existing terminal receipts when the session resumed. No job was repeated after a callback.
+
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Final Gaussian angular results were remotely verified at 01:45:04 UTC. Joint experiments were remotely verified at 01:47:14 UTC. Both C5 stress workers and the fresh coordinate replication returned successfully. C6 is the active single Claude mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Final Gaussian angular results were remotely verified at 01:45:04 UTC. Joint results were remotely verified at 01:47:14 UTC. Global stress and coordinate replication were remotely verified at 01:53:33 UTC. The S4 worker returned successfully before STOP. Early STOP was issued at 01:56:03 UTC, then the owner verified zero active campaign units and canceled the independent 08:45 UTC timer and deadline wake. Final publication, S4 ACK and closure verification are recorded separately in local atomic receipts. The pinned Python was 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
@@ -113,4 +129,4 @@ C3 removed the trailing blank line flagged in C2. The angular results use fitted
 
 ## Recommendations
 
-Measure whether causal spatial normalization stabilizes the cutoff while retaining power at equal Gaussian information. Keep exact and FIT center comparisons paired.
+Carry the physical RMS replication forward as a specific coordinate-step result. Retain the joint PC1 and residual design when market shifts matter, with the observed residual penalty reported alongside it. Keep the angular result scoped to common scaling and its centering assumptions. The multiscale null result closes this sparse-member comparison.

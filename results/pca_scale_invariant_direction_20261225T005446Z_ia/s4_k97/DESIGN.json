@@ -1,0 +1,100 @@
+{
+  "arms": {
+    "FULL_RAW_LR_JS": [
+      "FULL_RAW_LR_JS"
+    ],
+    "JOINT_RAW": [
+      "PC1_ONLY",
+      "RESIDUAL_RAW_LR_JS"
+    ],
+    "MULTISCALE_WORKING": [
+      "PC1_ONLY",
+      "RESIDUAL_RAW_LR_JS",
+      "RESIDUAL_SOFT"
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_EPOCH_MAXIMA",
+    "sharing": "ONE CUTOFF PER ARM ON THE MAXIMUM OF ITS MEMBERS FOR EVERY TARGET AND J",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "data": {
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM, FRESH FRAME",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 97,
+  "fit": {
+    "center": "FIT COLUMN MEANS",
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT DRAW",
+    "updates": false
+  },
+  "key": "C4 KEYS: SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM, BASE))",
+  "label": "WORKING SPARSE/DENSE BENCHMARK, NOT AN IMPLEMENTATION OF OCD",
+  "namespace": 21325,
+  "numpy": "2.4.4",
+  "prior_namespaces": [
+    19762,
+    21315,
+    21319,
+    4404298,
+    21332
+  ],
+  "seed": 20261226,
+  "selection": "NONE; EVERY ARM AND CELL IS REPORTED",
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "soft": {
+    "axes": "RESIDUAL",
+    "cap": 1.0,
+    "estimator": "SOFT",
+    "multiplier": 1.0
+  },
+  "stage": "IA_C6_SPARSE_DENSE_CHECK",
+  "targets": {
+    "caveat": "SPARSE IN POPULATION EIGENVECTORS; FITTED_SPARSITY SHOWS THE SPREAD OVER THE THRESHOLDED AXES",
+    "definition": "0.5 d' SIGMA^-1 d WITH POPULATION SIGMA, EQUAL ACROSS TARGETS",
+    "j": [
+      0.05,
+      0.2231435513142
+    ],
+    "names": [
+      "SPARSE_RESIDUAL",
+      "DIFFUSE_RESIDUAL"
+    ],
+    "pairing": "NOISE, BASES AND SIGN PAIRS ARE SHARED BY TARGETS AND J; SIGNS ARE AVERAGED FIRST"
+  },
+  "timing": "PER KERNEL; SIMULATION AND WHITENING EXCLUDED",
+  "uncertainty": {
+    "alt": "POINTWISE NORMAL 95 OVER BASES",
+    "hold": "POINTWISE WILSON 95"
+  },
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ]
+}
