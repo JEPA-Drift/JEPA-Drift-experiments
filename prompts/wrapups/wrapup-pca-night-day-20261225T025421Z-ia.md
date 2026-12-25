@@ -192,13 +192,26 @@ C2 returned a complete diff under effective `claude-opus-5-6` and passed 12 targ
 | `PAIRED.csv` | `8b42e4d69d485c2fa736dbeb9bb09d8e4680457feb4492ce48d6fc59866bca91` |
 | `SELECTION.csv` | `cd5e0640cc5db1672a028800c166d82aaad4e196111476391a377da1bc0aa0aa` |
 
+## B0 frozen-representation bridge
+
+B0 and B0-R1 were delivered under effective `claude-opus-5-6`. The bridge compares identity, PCA, seeded random projection and imported frozen latent panels with one causal LR-JS scorer and per-representation strict CAL epoch thresholds. Cohort pairing checks source and access, ordered input paths, FIT, CAL and clocks, with a retained-dimension policy. Raw panel digests are computed from the current input values. The supported latent import factory verifies the original cohort digests and availability bounds. Its caller supplies the upstream encoder and causality contract.
+
+The authored regression failed at the digest comparison on original B0, then passed with B0-R1. All 19 targeted tests passed, including 12 for the bridge and seven for the shared design. Tests used synthetic fixtures. The result qualifies the CPU interface.
+
+| B0 source or patch | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_representation_bridge.py` | `54825b891b69afe4ed01b40f50577bd376946e35cfc606ac44a3c8f84c284673` |
+| `tests/test_ia_day_representation_bridge.py` | `fb4f5dd5c8219f65a16164c2cc4cc73a1b4f28defd852304a63d4a4e3b767d38` |
+| Original B0 diff | `1ac6ec42c4b7e6adea381a3edac999cf7134485b759f0dc52f86d739852a9198` |
+| Incremental B0-R1 diff | `dcb57b0320253034690f774c752e948698c02edc5958655b54808ca47809619f` |
+
 ## Errors and Dead Ends
 
-The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. B0 passed its delivered tests. Review found that replacing raw input values can carry their previous digest and defeat exact cohort pairing. Its patch was held for an Opus correction.
+The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, and the D2, C1 and C2 pilots are complete. Q0 is the active source mission and the B0 provenance correction is queued. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, and the corrected B0 bridge are complete. Q0 is the active fresh operating-matrix CPU job and T0 is the active source mission on AR dependence. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
