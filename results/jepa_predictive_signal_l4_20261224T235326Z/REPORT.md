@@ -28,6 +28,21 @@ Predictor latent ridge and the nonlinear encoder probe recover signal that the h
 
 The JEPA nonlinear probe's HOLD QML gain ranges from −0.00254 to 0.02514. The same checkpoint's predictor decoder reaches −0.10969 in world 1, initialization 0. Across the eight cells the learned target reconstructs the product at mean HOLD R² 0.80032, and its prediction has mean latent HOLD R² −0.01666. Under this law the product's population forecast R² ceiling is about 0.08359. The oracle's empirical HOLD product R² is 0.08282. These diagnostics distinguish target reconstruction, latent prediction and the deployed forecast.
 
+At 32,768 TRAIN pairs, the same intervention completed another 116 forecasts and 928 policies in 220 seconds of runner time. CAL, HOLD, ALT and TWIN stayed fixed and the oracle's policy rows matched exactly. The table uses the same nominal 0.05 flip policies and averaging as above. [All seeds and readouts at 32,768 pairs](N1_STRONG_P8_T32768.csv)
+
+| Arm and forecast readout | DEV QML gain | HOLD QML gain | Flip HOLD risk | Flip useful recall | Flip capped days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Matched two-index product | 0.05192 | 0.05143 | 3.32% | 99.61% | 29.42 |
+| DIRECT trained head | 0.02980 | 0.02962 | 3.81% | 98.05% | 47.93 |
+| JEPA encoder ridge | 0.00336 | 0.00297 | 4.15% | 15.04% | 116.65 |
+| JEPA predictor latent ridge | 0.01936 | 0.01923 | 3.37% | 61.82% | 78.62 |
+| JEPA predictor decoder | 0.01859 | 0.01818 | 3.20% | 59.77% | 79.43 |
+| JEPA encoder nonlinear probe | 0.01887 | 0.01949 | 3.44% | 67.77% | 75.40 |
+| Random encoder nonlinear probe | 0.00125 | 0.00101 | 4.81% | 10.55% | 120.92 |
+| Shuffled encoder nonlinear probe | 0.00072 | 0.00026 | 5.05% | 5.76% | 123.09 |
+
+Predictor latent ridge improves all eight cells' HOLD QML relative to their encoder ridge. Its flip capped loss ranges from 36.08 to 121.20 days. On the residual monitor the two ridge readouts each have mean HOLD risk 3.81%, with capped losses 80.96 and 114.62 days. The risk means describe these cohorts. Mean JEPA product reconstruction R² rises to 0.93435. Mean latent prediction R² is 0.01407. The same-checkpoint comparisons use common cohorts and the published N1 rows contain cell-level means.
+
 ## Decisions
 
 [Mission status and decisions](NEXT.md)
