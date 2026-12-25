@@ -395,3 +395,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day weak support and geometry (D2)
 
 `WORLDS.csv` describes the frozen spectra and how FIT axes spread population PCs. `SUPPORT.csv` records the size and concentration of the shifts in four coordinate frames and their exact retained J. `NORM.csv` and `CALIBRATION.csv` give the ocd component scales and epoch thresholds. `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` give the attained risks, endpoints and comparisons at fixed target or fixed arm. [Runner](../experiments/ia_day_support_comparison.py) [Report](../results/pca_night_day_20261225T025421Z_ia/GEOMETRY_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/d2_support_geometry/)
+
+## IA night and day joint market and residual calibration (C1)
+
+`NORM.csv` traces independent member balancing and `CALIBRATION.csv` traces the common joint cutoff by arm and nominal level. `HOLD.csv` and `OUTCOMES.csv` give per-stratum risks and target-specific recall and capped loss. `PAIRED.csv` gives the same-member raw-bank contrast, `CROSSINGS.csv` attributes first joint alarms, and `FRAME.csv` records clean FIT market alignment and target information shares. [Runner](../experiments/ia_day_joint.py) [Report](../results/pca_night_day_20261225T025421Z_ia/JOINT_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/c1_joint_k97/)

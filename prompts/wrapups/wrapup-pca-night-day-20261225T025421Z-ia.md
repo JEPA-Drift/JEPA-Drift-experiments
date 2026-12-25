@@ -154,13 +154,31 @@ D2 passed 17 targeted tests and the K20 pilot completed at 06:03:31 UTC. Full Ga
 | `SUPPORT.csv` | `67789a1d6ce800321950841714acc4af38f7ad0a4029be8913ec26b8a1c6130f` |
 | `WORLDS.csv` | `e951e20aa256ff926d0c23b29fcbb5f940842d321f7f1e3627b30309c2e4d3a7` |
 
+## C1 joint market and residual calibration
+
+C1 passed five targeted tests under the frozen candidate from effective model `claude-opus-5-6`. The K97 pilot completed at 06:10:03 UTC. At nominal 5%, NORM balancing of the same raw joint members raised useful market alarms from 0 to 128 and from 2 to 127 out of 128 in CLEAN and QUARTER_X2. Sparse residual counts were 0 to 0 and 5 to 4. HOLD alarms were 0 to 0 and 2 to 6 out of 256. Joint RMS improved observed residual recall and had 21/256 scaled HOLD alarms. The report retains the realized Gaussian J under scaling for both targets and the per-arm achieved risks. [Report](../../results/pca_night_day_20261225T025421Z_ia/JOINT_REPORT.md)
+
+| C1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_joint.py` | `262e5cdc7f46cf3775112a14a3445cc797caaaf80be8e92000fa1505e8c37bea` |
+| `tests/test_ia_day_joint.py` | `8438c07cde90410259c10b4d08efcf46af82ed7af206c924f15faca7b4051543` |
+| `CALIBRATION.csv` | `6cf3c0d035a325d6ad2a6b9c089a9ea9077ae823174e67d88f3af404c09de6af` |
+| `COST.csv` | `f0bc7f4f586e123b5c55acd9432207380d1cb911e19cfbf3510866343e10b73c` |
+| `CROSSINGS.csv` | `ea9a5856f7c7950ce9ebc79596f2eef81a32a40027ab426e057484b7b2f76b43` |
+| `DESIGN.json` | `30ad3a04b7593102820c3483218a075d13e00412da2b712c03b5b8d0cfea7b9f` |
+| `FRAME.csv` | `50c5aa3c95beb9f602548c30e3f8fb0543f8b5df6ce9968e7c1180aeb2245895` |
+| `HOLD.csv` | `739d046be0f10f14b4c01830c2c9cbf9ad06e3f56705a73e7ae7a0583f17fdbe` |
+| `NORM.csv` | `13796f9e49d2e35a514def6256519b3c5d490d5e060a3111e0d78dc2073d2dae` |
+| `OUTCOMES.csv` | `e01f209eeba47a6003ddb402c959e7b9a7b7bc467c104320782a833637854d60` |
+| `PAIRED.csv` | `ad1ab9032f326f3ce34194239c007d016aeb54189b89e0315571d30cd7bbcc1c` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, and the D2 K20 pilot are complete. C1 is the active source mission. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2 K20 pilot, and the C1 K97 pilot are complete. B0 is the active source mission. C2 and Q0 are eligible. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

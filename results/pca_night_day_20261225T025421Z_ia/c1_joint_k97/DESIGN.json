@@ -1,0 +1,274 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "FULL_RAW": {
+      "arm": "FULL_RAW",
+      "block": "FULL",
+      "input": "RAW",
+      "role": "FULL_VECTOR_REFERENCE",
+      "scales": "UNIT"
+    },
+    "FULL_RMS": {
+      "arm": "FULL_RMS",
+      "block": "FULL",
+      "input": "RMS",
+      "role": "FULL_VECTOR_REFERENCE",
+      "scales": "UNIT"
+    },
+    "FULL_SPATIAL": {
+      "arm": "FULL_SPATIAL",
+      "block": "FULL",
+      "input": "SPATIAL",
+      "role": "FULL_VECTOR_REFERENCE",
+      "scales": "UNIT"
+    },
+    "JOINT_RAW": {
+      "arm": "JOINT_RAW",
+      "block": "JOINT",
+      "input": "RAW",
+      "role": "DEPLOYABLE_JOINT",
+      "scales": "UNIT"
+    },
+    "JOINT_RAW_NORM_BALANCED": {
+      "arm": "JOINT_RAW_NORM_BALANCED",
+      "block": "JOINT",
+      "input": "RAW",
+      "role": "DEPLOYABLE_JOINT",
+      "scales": "NORM"
+    },
+    "JOINT_RMS": {
+      "arm": "JOINT_RMS",
+      "block": "JOINT",
+      "input": "RMS",
+      "role": "DEPLOYABLE_JOINT",
+      "scales": "UNIT"
+    },
+    "JOINT_SPATIAL": {
+      "arm": "JOINT_SPATIAL",
+      "block": "JOINT",
+      "input": "SPATIAL",
+      "role": "DEPLOYABLE_JOINT",
+      "scales": "UNIT"
+    },
+    "MARKET_RAW": {
+      "arm": "MARKET_RAW",
+      "block": "MARKET",
+      "input": "RAW",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    },
+    "MARKET_RMS": {
+      "arm": "MARKET_RMS",
+      "block": "MARKET",
+      "input": "RMS",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    },
+    "MARKET_SPATIAL": {
+      "arm": "MARKET_SPATIAL",
+      "block": "MARKET",
+      "input": "SPATIAL",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    },
+    "RESIDUAL_RAW": {
+      "arm": "RESIDUAL_RAW",
+      "block": "RESIDUAL",
+      "input": "RAW",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    },
+    "RESIDUAL_RMS": {
+      "arm": "RESIDUAL_RMS",
+      "block": "RESIDUAL",
+      "input": "RMS",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    },
+    "RESIDUAL_SPATIAL": {
+      "arm": "RESIDUAL_SPATIAL",
+      "block": "RESIDUAL",
+      "input": "SPATIAL",
+      "role": "RESTRICTED_TARGET_DIAGNOSTIC",
+      "scales": "UNIT"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    "JOINT_RAW MINUS FULL_RAW",
+    "JOINT_RAW MINUS MARKET_RAW",
+    "JOINT_RAW MINUS RESIDUAL_RAW",
+    "JOINT_SPATIAL MINUS FULL_SPATIAL",
+    "JOINT_SPATIAL MINUS MARKET_SPATIAL",
+    "JOINT_SPATIAL MINUS RESIDUAL_SPATIAL",
+    "JOINT_RMS MINUS FULL_RMS",
+    "JOINT_RMS MINUS MARKET_RMS",
+    "JOINT_RMS MINUS RESIDUAL_RMS",
+    "JOINT_RAW_NORM_BALANCED MINUS JOINT_RAW"
+  ],
+  "crossing": "MEMBERS ABOVE THE JOINT CUTOFF ON ITS FIRST ALARM DAY; NOT IDENTIFICATION OF THE DRIFT TYPE",
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "joint_calibration": "ONE STRICT CUTOFF PER ARM AND ALPHA ON THE JOINT PATH MAXIMUM; NO STANDALONE CUTOFF",
+  "joints": {
+    "JOINT_RAW": [
+      "MARKET_RAW",
+      "RESIDUAL_RAW"
+    ],
+    "JOINT_RAW_NORM_BALANCED": [
+      "MARKET_RAW",
+      "RESIDUAL_RAW"
+    ],
+    "JOINT_RMS": [
+      "MARKET_RMS",
+      "RESIDUAL_RMS"
+    ],
+    "JOINT_SPATIAL": [
+      "MARKET_SPATIAL",
+      "RESIDUAL_SPATIAL"
+    ]
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "market_target": "FIRST POPULATION EIGENVECTOR; J UNDER SIGMA, NOISE, SCALES AND SIGNS AS THE RESIDUAL",
+  "members": {
+    "FULL": "LR_JS PAGE MAXIMUM OVER WINDOWS ON ALL FITTED AXES",
+    "MARKET": "TWO-SIGN PAGE PAIR ON THE FIRST AXIS AT FIXED AMPLITUDE 0.316228, NOT THE CELL SHIFT",
+    "RESIDUAL": "SAME KERNEL WITHOUT THE FIRST AXIS",
+    "RMS": "RAW KERNELS ON W (V / D): CAUSAL COORDINATE RMS BEFORE THE STATIC G0 MAP, SO AXES TILT WITH D",
+    "SPATIAL": "SPATIAL_JS_GAUSS ON SQRT(K) Y / ||Y||; EVERY BLOCK, MARKET INCLUDED, READS THE FULL RADIUS"
+  },
+  "namespace": 17473,
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "risk": "HOLD RISK IS PER NULL STRATUM AND COMMON TO BOTH TARGETS",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "scales": {
+    "UNIT": "MEMBER SCALES FIXED AT ONE",
+    "alpha": 0.05,
+    "designated": "JOINT_RAW",
+    "role": "NORM",
+    "rule": "EACH MEMBER DIVIDED BY ITS LARGEST STRATUM NORM CUTOFF; FIXED BEFORE CAL, NEVER RETUNED"
+  },
+  "seed": 2026122901,
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256,
+    "n_norm": 128
+  },
+  "stage": "IA_DAY_C1_JOINT_BANK",
+  "status": "EXPLORATORY",
+  "strata": [
+    "CLEAN",
+    "QUARTER_X2"
+  ],
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "targets": [
+    "MARKET",
+    "SPARSE_RESIDUAL"
+  ],
+  "uncertainty": "HOLD WILSON 95; ALT NORMAL 95 OVER BASES; CONDITIONAL ON ONE FIT, SCALES AND CUTOFFS"
+}
