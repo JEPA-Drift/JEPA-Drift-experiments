@@ -27,6 +27,19 @@ At 8,192 auxiliary contexts, matched edges gained 0.03691 and 0.03911 nats on AU
 
 At 2,048 labels the quadratic probe on the five matched forecasts reduced paired flip loss against the pooled plane quadratic by 34.21 and 26.73 days over 128 common ALT bases per world. At 128 labels its losses were 121.64 and 66.58 days, compared with 124.10 and 117.11 days for the pooled plane. The low-label gain varied by world. Under the residual monitor at 2,048 labels the matched forecast probe takes 51.11 and 48.77 days, at 5.27% and 3.71% risk. The zero-target-label graph arm takes 40.16 and 40.20 days at 5.47% and 3.13% risk. The auxiliary heads and graph composition use known product structure and edges, respectively.
 
+### Analytical follow-up
+
+The 32,768 auxiliary prefix retains the two historical worlds and every target cohort. Its oracle, raw context, random and target-only matched anchor metrics are identical across prefixes in 64 policies. The 8,192 auxiliary runs on worlds 101 and 102 supply independent realizations of the same law. All four follow-up cells carry the same target budgets and 4,096 independent AUX_TEST contexts. The first-hit entries are for nominal 0.05 flip policies. [World 0 A32768](T2A_P32_WORLD0_A32768.csv) · [World 1 A32768](T2A_P32_WORLD1_A32768.csv) · [World 101 A8192](T2A_P32_WORLD101_A8192.csv) · [World 102 A8192](T2A_P32_WORLD102_A8192.csv)
+
+| World / auxiliary contexts | Matched AUX_TEST gain | Matched forecast quadratic at 2,048 labels, HOLD risk / recall / loss | Matched graph, zero target labels, HOLD risk / recall / loss |
+| --- | ---: | --- | --- |
+| 0 / 32,768 | 0.05124 | 4.30% / 98.44% / 35.75 d | 5.47% / 100% / 27.19 d |
+| 1 / 32,768 | 0.05032 | 3.52% / 98.44% / 30.90 d | 2.93% / 99.22% / 30.76 d |
+| 101 / 8,192 | 0.03543 | 4.69% / 96.88% / 47.67 d | 3.13% / 98.44% / 40.08 d |
+| 102 / 8,192 | 0.03765 | 2.73% / 96.88% / 48.85 d | 3.13% / 100% / 40.66 d |
+
+Across those four cells, the quadratic probe on matched forecasts reduces paired loss against the pooled plane quadratic by 41.03, 47.75, 39.46 and 44.38 days, respectively. The pooled baseline risks are 4.69%, 4.30%, 3.91% and 3.91%. The larger historical prefix reduces the worst individual matched edge plane error from 0.190 and 0.267 to 0.036 and 0.033. Pooled quadratic auxiliary head gains stay below 0.016 in all six cells. T2A shows that learning the available auxiliary tasks can support transfer under the known two-index form. Graph composition adds a stronger form-known reference, and its risk remains a finite-cohort quantity even where loss approaches the oracle.
+
 ## BAF source decision
 
 **B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)

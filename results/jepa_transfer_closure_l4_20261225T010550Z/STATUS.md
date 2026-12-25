@@ -12,4 +12,5 @@
 | CUDA smoke | NVIDIA L4, Torch 2.6.0+cu124, read-only exploratory environment |
 | BAF | B0/B1 blocked after metadata-only source inspection |
 | T2A A8192 | Worlds 0 and 1 verified and ACKed, 192 policies and 2,268 paired contrasts |
-| Work admitted after the first screen | T2A A32768 on worlds 0 and 1, A8192 on fresh 101 and 102, and T2B source |
+| T2A follow-up | Worlds 0 and 1 at A32768 and fresh worlds 101 and 102 at A8192 verified and ACKed, 384 policies and 4,536 paired contrasts |
+| Active work | T2B A8192 on 2 worlds × 2 initializations, plus G3 source |

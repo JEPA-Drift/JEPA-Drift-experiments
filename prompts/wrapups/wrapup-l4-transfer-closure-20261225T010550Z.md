@@ -9,6 +9,8 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 - T2A source arrived from effective `claude-opus-5-6`, with scoped Read, Grep and Glob and an empty MCP server list. The code and two adjacent modules passed 22 targeted tests, Pyflakes and a real CSV smoke run.
 - T2A world 0 A8192 completed 48 forecasts, 96 policies and 1,134 paired contrasts. Its 48 T1 anchor policy rows agree exactly on risk, recall, loss and cutoff. The matched auxiliary mean gain is 0.03691 on AUX_TEST. At target TRAIN 2,048 the five-forecast quadratic probe gives 50.61 capped flip days at 3.91% observed HOLD risk. The form-known composition with zero target training labels gives 36.66 days at 7.23%. The world 0 aggregate SHA-256 is `0c84e9e095c90155ab128de2c4e283fad2f6a22bbe48313583fdb4394fa58bd1`.
 - T2A world 1 A8192 has the same row counts and exact agreement on 48 anchor policies. The matched independent auxiliary mean gain is 0.03911. The five-forecast quadratic probe gives 53.18 capped flip days at 1.76% observed HOLD risk and the zero-label graph forecast gives 39.39 days at 2.15%. Its aggregate SHA-256 is `277ee7411aa1293ae642d1269b433469a349ec873c94b7a0417d648cb1ad7967`.
+- T2A A32768 world 0 and world 1 have independent auxiliary matched gains 0.05124 and 0.05032. Zero-target-label graph loss and risk are 27.19 days and 5.47%, and 30.76 days and 2.93%. Aggregate hashes are `f1c9364588b47c77b34152b93f284a5f18b259f90113178cc8eba7b6e4c517c0` and `ff9dcea31b821e361ca409f6d7e20dbafb69b491e9e43060cde58a69357a82bb`.
+- T2A A8192 fresh worlds 101 and 102 have auxiliary matched QML gains 0.03543 and 0.03765. Their graph losses are 40.08 and 40.66 days at 3.13% risk each. Aggregate hashes are `079affe16e1bd7c14c454aaa570b9dc2bec40eacf6241a193c67d79a913a9db4` and `1b90b5f6b6c8b54ec2a6620e331305622cd045aa5b1f83554fe094063e524a1f`.
 
 ## Errors and Dead Ends
 
@@ -16,7 +18,7 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Current State
 
-- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A source and both first-screen aggregates have durable ACKs. The A32768 prefixes, fresh analytical worlds 101 and 102, and T2B source are in flight. All activity uses the campaign-private supervisor.
+- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A source and both numerical batches have durable ACKs. T2B source and its style-only correction also have ACKs. The correction preserves the executable AST. The four first-screen T2B cells and G3 source are in flight. All activity uses the campaign-private supervisor.
 - The read-only exploratory environment has Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124 and one NVIDIA L4. The admission cutoff is 08:51:05 UTC and the independent deadline is 09:06:05 UTC.
 
 ## Vigilance Points
@@ -26,4 +28,4 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Recommendations
 
-- Consume the larger analytical prefix and the independent world IDs 101 and 102. Complete the independent G3 nuisance screen when the Claude slot is available.
+- Compare the T2B objectives within each initialization and probe input. Complete the independent G3 nuisance screen.
