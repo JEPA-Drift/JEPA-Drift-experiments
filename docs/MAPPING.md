@@ -391,3 +391,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day tail transport (P4)
 
 `SOURCES.csv` describes latent variance, tails, and volatility dependence by background. `HOLD.csv` and `OUTCOMES.csv` record separate null strata and ALT endpoints. `PAIRED.csv` gives fixed-G0 RMS contrasts within each background and `TRANSPORT.csv` their paired change across backgrounds. `ATTENUATION.csv` distinguishes exact Gaussian KL from the Gaussian covariance reference used under Student and GARCH. [Runner](../experiments/ia_day_tail_transport.py) [Report](../results/pca_night_day_20261225T025421Z_ia/TAIL_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p4_tail_transport/)
+
+## IA night and day weak support and geometry (D2)
+
+`WORLDS.csv` describes the frozen spectra and how FIT axes spread population PCs. `SUPPORT.csv` records the size and concentration of the shifts in four coordinate frames and their exact retained J. `NORM.csv` and `CALIBRATION.csv` give the ocd component scales and epoch thresholds. `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` give the attained risks, endpoints and comparisons at fixed target or fixed arm. [Runner](../experiments/ia_day_support_comparison.py) [Report](../results/pca_night_day_20261225T025421Z_ia/GEOMETRY_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/d2_support_geometry/)

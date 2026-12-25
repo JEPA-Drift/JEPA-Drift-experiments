@@ -135,13 +135,32 @@ P4 passed 10 targeted tests and the pilot completed at 05:51:11 UTC. At nominal 
 | `SOURCES.csv` | `0ca49cacda4adce6aae131f316dc14c8fb3daa9c3881e3358e92e8e26257e90a` |
 | `TRANSPORT.csv` | `3450e41f92198c44ba916ccd5a0777ffdabd3e587378ac46f16b6b68f17aa590` |
 
+## D2 weak support and fitted geometry
+
+D2 passed 17 targeted tests and the K20 pilot completed at 06:03:31 UTC. Full Gaussian J remained 0.05 across all cells and frames. The mean effective FIT-PCA support of a population residual PC increased from 2.06 under the separated factor spectrum to 7.14 with near-degenerate residual eigenvalues. The full mixture had the most useful hits in all six cells, with no clear capped-loss difference from raw LR-JS in the paired pointwise intervals. Changing ocd axes in the separated PC-sparse cell reduced useful hits from 9/128 to 2/128 and HOLD alarms from 15/256 to 6/256. [Report](../../results/pca_night_day_20261225T025421Z_ia/GEOMETRY_REPORT.md)
+
+| D2 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_support_comparison.py` | `afabeaa8f02a55249bf95be335e3df7fd66f21ff4b7d6a78751e85128f985076` |
+| `tests/test_ia_day_support_comparison.py` | `040d1ce8a7499c0b62c2cb49b1fe5631769c4fbcab788c9567258eb5f50559a5` |
+| `CALIBRATION.csv` | `3ea48fbf920c8cd14d58879b4c33b2339544236e7aadd94e65c2d2ba9b557554` |
+| `COST.csv` | `1a62bf5bd5b1b59720c339cf0fd70bb3793939f30bb4a23fd1aa3a006519d874` |
+| `DESIGN.json` | `e7120878190d9daf810056f9a3dfcb34749ffc10922319dc64ed1f620c2370a6` |
+| `HOLD.csv` | `846d2df202dc4a37793e051d1b615bc6933e846d06e7aec425d8c986c8bb1d2f` |
+| `NORM.csv` | `6f293d29cd628059c64af0caead31d2a3bb50f9cfa658ccaf5f144de95264383` |
+| `OUTCOMES.csv` | `a5a6d1cb7953599671484dd1df445fa39258dd681cc8bcbdf12f8586c065d06e` |
+| `PAIRED.csv` | `3e5e3ef442649256afc9d00f4c65a0142130643fbd5e6e514095abce3ccc3b11` |
+| `PROFILE.csv` | `779b89297e1f51185099c32ead2bd40d7fb74e82349c2bfd27a9e419adc278ac` |
+| `SUPPORT.csv` | `67789a1d6ce800321950841714acc4af38f7ad0a4029be8913ec26b8a1c6130f` |
+| `WORLDS.csv` | `e951e20aa256ff926d0c23b29fcbb5f940842d321f7f1e3627b30309c2e4d3a7` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, and the P4 tail pilot are complete. D2 is the active source mission. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, and the D2 K20 pilot are complete. C1 is the active source mission. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
@@ -149,4 +168,4 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 
 ## Recommendations
 
-Scope RMS transport to the tested passing worlds and retain the GARCH result. Use the source-faithful ocd comparator for D2 spectrum and support tests. The joint market/residual calibration and prior concentration or mismatch remain distinct questions. Continue to report paired endpoints at attained risks by nuisance stratum.
+Scope RMS transport to the tested passing worlds and retain the GARCH result. Keep the full-mixture baseline and ocd when moving to later geometry studies. The joint market/residual calibration and prior concentration or mismatch remain distinct questions. Continue to report paired endpoints at attained risks by nuisance stratum.

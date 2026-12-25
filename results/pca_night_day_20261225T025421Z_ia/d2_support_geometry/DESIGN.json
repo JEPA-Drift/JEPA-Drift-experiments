@@ -1,0 +1,153 @@
+{
+  "access": {
+    "methods": "CANONICAL ROWS AND THE FROZEN CLEAN FIT, THE SAME FOR EVERY ARM; OCD ALSO GETS THE FAMILY BOUND",
+    "offline": "WORLDS AND SUPPORT TABLES READ GENERATOR TRUTH AND ENTER NO SCORE OR CUTOFF",
+    "prefix": "DAYS 1..64 FEED JS DIRECTIONS, RMS DIVISORS AND MASKS; FULL_MIX AND OCD DO NOT READ THEM"
+  },
+  "arms": {
+    "FULL_MIX": {
+      "axes": "ROTATION_INVARIANT",
+      "role": "MIXTURE_CONTROL"
+    },
+    "INFO_MIX_W128": {
+      "axes": "FIT_PCA_AXES",
+      "role": "MIXTURE_CONTROL"
+    },
+    "OCD_BANK": {
+      "axes": "FIT_PCA_AXES",
+      "role": "COMPARATOR"
+    },
+    "OCD_BANK_SYMMETRIC_AXES": {
+      "axes": "FIT_SYMMETRIC_AXES",
+      "role": "COMPARATOR_AXES_CONTROL"
+    },
+    "PHYSICAL_RMS_LR_JS": {
+      "axes": "RAW_DIVISORS_THEN_INVARIANT",
+      "role": "BRIDGE"
+    },
+    "PREFIX_MIX_W128": {
+      "axes": "FIT_PCA_AXES",
+      "role": "MIXTURE_CONTROL"
+    },
+    "RAW_LR_JS": {
+      "axes": "ROTATION_INVARIANT",
+      "role": "BRIDGE"
+    },
+    "SPATIAL_JS_GAUSS": {
+      "axes": "ROTATION_INVARIANT",
+      "role": "FROZEN_REFERENCE"
+    }
+  },
+  "calibration": "STRICT CUTOFF OF CLEAN CAL EPOCH MAXIMA PER WORLD AND ARM; UNATTAINABLE RANKS NEVER ALARM",
+  "cells": [
+    [
+      "IDENTITY",
+      "PHYSICAL_SPARSE"
+    ],
+    [
+      "IDENTITY",
+      "DIFFUSE"
+    ],
+    [
+      "FACTOR",
+      "PHYSICAL_SPARSE"
+    ],
+    [
+      "FACTOR",
+      "PC_SPARSE"
+    ],
+    [
+      "NEAR_DEGENERATE",
+      "PC_SPARSE"
+    ],
+    [
+      "NEAR_DEGENERATE",
+      "DIFFUSE"
+    ]
+  ],
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "scored_days": 311,
+    "useful_last": 250
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "null": "CLEAN ONLY, NO SCALE STRATUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 20,
+  "interventions": {
+    "analysis_rotation": "OCD ON SYMMETRIC MINUS PCA AXES: THE DATA ARE UNCHANGED",
+    "sparsity_frame": "FACTOR: PC_SPARSE MINUS PHYSICAL_SPARSE; POPULATION AND NOISE ARE UNCHANGED",
+    "spectrum": "FACTOR AGAINST NEAR_DEGENERATE: THE EIGENVECTORS AND LOADINGS ARE UNCHANGED"
+  },
+  "namespace": 17458,
+  "not_run": [
+    "K97",
+    "STRONG_J",
+    "SCALE_NUISANCE",
+    "GARCH",
+    "OTHER_CELLS",
+    "SEVERAL_FITS"
+  ],
+  "numpy": "2.4.4",
+  "ocd": {
+    "beta": 0.31622776601683794,
+    "beta_caveat": "EVERY CELL HAS THAT J, SO THE BOUND EQUALS THE TRUE WHITENED NORM, WHICH MAY FAVOR OCD",
+    "beta_rule": "D1 FAMILY BOUND SQRT(2 J) AT THE SMALLEST GRID J, FIXED BEFORE ALT",
+    "components": [
+      "DIAGONAL",
+      "OFF_DENSE",
+      "OFF_SPARSE"
+    ],
+    "scales": "D1 NORM RULE PER WORLD AND AXES, FROZEN BEFORE CAL"
+  },
+  "role_roots": {
+    "ALT": "42312763811427427964043000136043877332",
+    "CAL": "140278963555006115385961540988463553473",
+    "DEV_NULL": "238638532046538886051108665754064468160",
+    "FIT": "153823691886812865985414306655416442092",
+    "HOLD": "252391680365576156581670248880660502234",
+    "NORM": "65004658847350636498145377354783109523"
+  },
+  "seconds_limit": 900.0,
+  "seed": 20261229,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256,
+    "n_norm": 64
+  },
+  "stage": "IA_DAY_D2_SUPPORT_GEOMETRY",
+  "status": "EXPLORATORY_PILOT",
+  "targets": {
+    "DIFFUSE": "ISOTROPIC IN WHITENED COORDINATES, PC1 INCLUDED",
+    "PC_SPARSE": "THE SAME VECTOR IS READ IN WHITENED RAW-POPULATION PC COORDINATES",
+    "PHYSICAL_SPARSE": "THE VECTOR IS READ IN RAW COORDINATES",
+    "active": 5,
+    "axes": "FROM 2..K IN BOTH SPARSE FRAMES, EQUAL MAGNITUDES, RANDOM SIGNS",
+    "full_j": 0.05,
+    "rule": "EACH RAW SHIFT IS RESCALED TO 0.5 D' SIGMA^-1 D = J WITH THE POPULATION SIGMA"
+  },
+  "timing": "THE NORM OCD_BANK SUITE POOLS BOTH OCD AXES; ALT SIMULATION IS NOT TIMED",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT PER WORLD, THE NORM SCALES AND THE CUTOFFS"
+  },
+  "worlds": {
+    "FACTOR": "M2 SPECTRUM: 30, THEN 0.3 + 3 EXP(-K / 10)",
+    "IDENTITY": "COVARIANCE I, SO RAW COORDINATES ARE INDEPENDENT; FIT PCA AXES MAY ROTATE THEM, SEE WORLDS",
+    "NEAR_DEGENERATE": "FACTOR EIGENVECTORS AND PC1; RESIDUAL VALUES LINEAR WITHIN 1 +/- SPREAD OF THEIR MEAN",
+    "frame": "ONE FRAME-ROLE DRAW, SHARED BY FACTOR AND NEAR_DEGENERATE",
+    "pairing": "WORLDS SHARE LATENT DRAWS, SO THEY ARE NOT INDEPENDENT REPLICATES",
+    "residual_spread": 0.01
+  }
+}
