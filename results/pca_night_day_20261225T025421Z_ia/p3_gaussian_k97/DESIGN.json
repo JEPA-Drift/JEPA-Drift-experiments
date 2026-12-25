@@ -1,0 +1,255 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "arm": "DYNAMIC_G0",
+      "geometry": "G0",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "STATIC_G0": {
+      "arm": "STATIC_G0",
+      "geometry": "G0",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE COMPOSITE CUTOFF PER CELL AND ARM, NOT ONE OVER ALL CELLS",
+    "strata": [
+      "CLEAN",
+      "NUISANCE"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_ONE_X2_RANDOM_DAY_RAW",
+      "nuisance": {
+        "day": "RANDOM",
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "ONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_ALL_X1.5_DAY1_RAW",
+      "nuisance": {
+        "day": 1,
+        "factor": 1.5,
+        "shape": "STEP",
+        "support": "ALL"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X0.5_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 0.5,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": {
+    "anchor": "QUARTER_X2",
+    "cells": {
+      "ALL_X1.5_DAY1": {
+        "changed_fields": [
+          "support",
+          "factor",
+          "day"
+        ],
+        "kind": "JOINT_STRESS"
+      },
+      "ONE_X2_RANDOM_DAY": {
+        "changed_fields": [
+          "support",
+          "day"
+        ],
+        "kind": "JOINT_STRESS"
+      },
+      "QUARTER_X0.5": {
+        "changed_fields": [
+          "factor"
+        ],
+        "kind": "SINGLE_FIELD"
+      }
+    },
+    "reading": "RAW SHIFTS MATCH ACROSS CELLS; J, CUTOFFS AND ATTAINED RISKS DO NOT",
+    "within_cell": "DYNAMIC_G0_MINUS_STATIC_G0"
+  },
+  "daily_j": "0.5 DELTA' (D_T SIGMA D_T)^-1 DELTA ON EACH TARGET DAY T, FROM THE TRUE SCALE OF THAT DAY",
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "diagnostics": {
+    "bases": 16,
+    "days": [
+      126,
+      142,
+      158,
+      190,
+      250
+    ],
+    "subset": "FIRST ALT BASES, BOTH SIGNS"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K20",
+    "WEAK_J",
+    "EQUAL_J",
+    "RAMP",
+    "G1_ARMS",
+    "CLEAN_ALT",
+    "FULL_GRID"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "overlap": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "canonical_unit": "DELTA / D0 IN FIT STANDARD DEVIATIONS",
+    "measure": "SHARE OF SQUARED TARGET NORM ON THE SCALED PHYSICAL COORDINATES",
+    "missing": "NAN: NO SUPPORT OR NO TARGET",
+    "raw_unit": "DELTA IN RAW RETURN UNITS",
+    "zero": "SUPPORT AND TARGET EXIST WITHOUT COMMON ENERGY"
+  },
+  "private": "FIRST_HITS ONLY ON REQUEST, UNDER local/; AGGREGATE TABLES ARE THE RESULT",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 20261230,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_P3_RANDOM_NUISANCE_PILOT",
+  "status": "EXPLORATORY_PILOT",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "design_effect": 1.0,
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FIT AND THE CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE; SIGNS ARE AVERAGED; ARMS, STRATA AND CELLS SHARE BASES"
+  }
+}

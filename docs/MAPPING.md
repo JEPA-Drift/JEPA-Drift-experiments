@@ -379,3 +379,7 @@ The K97 Gaussian runner exports binding cutoffs by arm and alpha in `CALIBRATION
 ## IA night and day ocd comparison (D1)
 
 The D1 runner records the independent component scales in `NORM.csv` and strict epoch cutoffs in `CALIBRATION.csv`. `HOLD.csv` supplies per-stratum counts. `OUTCOMES.csv` and `PAIRED.csv` supply useful recall and capped loss for the ocd bank and both LR-JS bridges. `PROFILE.csv` and `COST.csv` give projected and measured costs. `PATIENCE.csv` holds only the separate Gaussian patience diagnostic. [Runner](../experiments/ia_day_ocd_run.py) [Report](../results/pca_night_day_20261225T025421Z_ia/OCD_REPORT.md) [K20 bundle](../results/pca_night_day_20261225T025421Z_ia/d1_gaussian_k20/) [K97 bundle](../results/pca_night_day_20261225T025421Z_ia/d1_gaussian_k97/)
+
+## IA night and day nuisance transport pilot (P3)
+
+The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv` and `HOLD_PAIRED.csv` for attained risk and paired alert differences by stratum. `OUTCOMES.csv` and `PAIRED.csv` give endpoints and the fixed-geometry RMS contrast. `CELL_CONTRASTS.csv` labels single-field and compound comparisons with the fresh anchor. The generator-only `OVERLAP.csv` and `DAILY_J.csv` give physical support energy, timing, and exact Gaussian information. [Runner](../experiments/ia_day_nuisance.py) [Report](../results/pca_night_day_20261225T025421Z_ia/NUISANCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p3_gaussian_k97/)

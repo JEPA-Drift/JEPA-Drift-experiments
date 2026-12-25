@@ -74,13 +74,40 @@ K97 completed at 05:24:25 UTC after a 354.98-second projection passed the 900-se
 | `PATIENCE.csv` | `da56413ec8cf42e67b9fe601b6e0b06a095009157d824f52330c6c6b606162a0` |
 | `PROFILE.csv` | `4e7dd94ba1d514472509e8e32c5f358e1e81197550e91e70824e3cd0cbd4fef0` |
 
+## P3 pilot and I0 kernel
+
+The P3 pilot completed at 05:26:16 UTC after 11 targeted tests passed. At nominal 5%, fixed-G0 RMS changed capped loss by −10.59 days in the quarter x2 anchor, −6.31 days with one coordinate doubled at a hidden time, +1.21 days in the all-coordinate x1.5 day-1 stress, and −23.41 days in the quarter x0.5 cell. The future heavy-tail comparison should retain the nuisance and CLEAN risks independently. The 15,360 path-level first hits are private. I0's finite-prior known-onset mixture kernel passed six tests. It uses a prior independent of evaluation randomness and separate direction-known and energy controls. [P3 report](../../results/pca_night_day_20261225T025421Z_ia/NUISANCE_REPORT.md)
+
+| P3 or I0 source | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_nuisance.py` | `5d6d2dc32098f5f992243f5ba7de43fc3c77c520a5843b8a0da02fa7bd543ff3` |
+| `tests/test_ia_day_nuisance.py` | `0d9dc176a034238af2e994f808ab45220d5cd8a7beb9dec158efbf1dd9c57cbf` |
+| `experiments/ia_day_prior_lr.py` | `126e270f4f900e54bfac82a8d08f0ab950467a270410f901baf051afe30eed34` |
+| `tests/test_ia_day_prior_lr.py` | `47cb4ce98e44d28fe3c15d9368b8f0a80cc884904bf89cc8cf1f7f19b3560bac` |
+
+| P3 output | SHA-256 |
+| --- | --- |
+| `CALIBRATION.csv` | `952c1836035403c87120538990d090b3176dc6a4c6bee0a13b9961dff5e7defc` |
+| `CELL_CONTRASTS.csv` | `aa177e47b464b44597d4eef23ec8dfae0734b44ca36bdd17035e5935014268e0` |
+| `COST.csv` | `00a38de7b8094a04012cf6f049a0a4f64db07d7436c42cf14ada6036e0937784` |
+| `DAILY_J.csv` | `1531c9010b57f976fdfd17caeb9eb000430d8ec6c1874dcb553eb390b98591c1` |
+| `DESIGN.json` | `8f4928051a012798fc51fb57ca1152b6806c74a630fc42b502bf9f58c875ebb0` |
+| `HOLD.csv` | `aef615376f1081ca18a3e659e741800cee71d13542bd4ed238e5482bc3d199b8` |
+| `HOLD_PAIRED.csv` | `70323d0bd491af930fb648450f0e01d09858fea98472640595775dc79ad1bf0e` |
+| `MAPS.csv` | `53fbd42093721591fa82d99751482514cc2293ab5839750c3c8582e6bbb47177` |
+| `OUTCOMES.csv` | `7d2565a3e78f16c404497785640e6ca1fa0b59493dd9829c0f9c366e90407f37` |
+| `OVERLAP.csv` | `5c7a6a005370ed36c1cd850d2bda0fe4bf031eab4faa57a39670ba7df8c1ef29` |
+| `PAIRED.csv` | `e264ace0d4066bb17086dd813acceb04a72c4d49969ec175b66a0a625edf1f4c` |
+| `PAST_RMS.csv` | `e1713432ba71f4d31217832543fa7fb82c758212777fdbc5c2b8106970c3c7d2` |
+| `TARGET.csv` | `bc2a163ba0bbafd0b005be705d3b96064905d6f05b7ea3d5c60ba95f22fdeaf7` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, and D1 at K20 and K97 are complete. The P3 empirical pilot and the independent I0 source lot are active. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, the P3 nuisance pilot, and the I0 kernel are complete. The timed idle callback was consumed by the same owner and acknowledged at 02:59:07 UTC. The 05:03 wake was acknowledged at 05:03:56 UTC and Claude accepted D0 under the verified model. The synthetic runtime profile was kept local for budgeting. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The campaign continues on its dedicated exploratory branch. The morning report at 07:40 UTC and the 07:53 UTC wake remain armed. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
@@ -88,4 +115,4 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 
 ## Recommendations
 
-Profile and calibrate the published ocd kernel in D1. Retain the fixed-G0 RMS comparison for P3 with fresh support and timing cohorts. Transport decisions require separate evidence under heavy tails and dependence. Continue to report paired endpoints at attained risks by nuisance stratum.
+Use the finite prior kernel for the I1 access ladder. Carry the fixed-G0 RMS comparison into P4 with separate evidence for heavy tails and volatility dependence. Retain the source-faithful ocd comparator for D2 spectrum and support tests. Continue to report paired endpoints at attained risks by nuisance stratum.
