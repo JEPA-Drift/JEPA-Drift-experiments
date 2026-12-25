@@ -1,0 +1,220 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DYNAMIC_G0",
+      "deployable": true,
+      "variance_state": "PAST_RMS_OF_OBSERVED_ROWS"
+    },
+    "ORACLE_VARIANCE_G0": {
+      "access": "READS_THE_INJECTED_SHIFT_FOR_THE_VARIANCE_STATE",
+      "arm": "ORACLE_VARIANCE_G0",
+      "deployable": false,
+      "variance_state": "PAST_RMS_OF_ROWS_WITHOUT_THE_SHIFT"
+    },
+    "STATIC_G0": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "STATIC_G0",
+      "deployable": true,
+      "variance_state": "NONE"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER ARM AND ALPHA FOR EVERY EPISODE",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "offset_reset": false,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "diagnostics": {
+    "attenuation": "||G0 (SHIFT / DIVISOR)|| / ||G0 SHIFT|| ON SHIFTED DAYS; A SIZE, NOT A KL",
+    "cohort": "ALL ALT BASES, OFFLINE",
+    "days": [
+      126,
+      142,
+      158,
+      174,
+      190,
+      222,
+      250
+    ],
+    "views": "PLUS, MINUS, THEIR HALF SUM AND HALF DIFFERENCE"
+  },
+  "edges": {
+    "RMS_MINUS_STATIC": "DYNAMIC_G0 MINUS STATIC_G0",
+    "SELF_ATTENUATION": "DYNAMIC_G0 MINUS ORACLE_VARIANCE_G0",
+    "VARIANCE_ONLY_MINUS_STATIC": "ORACLE_VARIANCE_G0 MINUS STATIC_G0"
+  },
+  "endpoints": {
+    "by_offset": "FIRST HIT ON DAYS 126..125 + DURATION; UNDEFINED FOR PERSISTENT SHIFTS",
+    "capped_loss": "DAY - 125 ON DAYS 126..250, ELSE 125, FOR EVERY EPISODE; NOT A LORDEN DELAY",
+    "delay": "GIVEN A USEFUL FIRST HIT ONLY; SELECTION-DEPENDENT"
+  },
+  "episodes": {
+    "after_offset": "SHIFT REMOVED, NUISANCE SCALE KEPT, RMS, DIRECTION AND PAGE STATES CARRIED TO DAY 375",
+    "durations": {
+      "EPISODE_32": 32,
+      "EPISODE_64": 64,
+      "PERSISTENT": 250
+    },
+    "pairing": "EPISODES, SIGNS, ARMS AND STRATA SHARE NOISE, SUPPORTS AND SHIFTS",
+    "unit": "SAME RAW SHIFT PER BASE IN EVERY ARM, EPISODE AND STRATUM"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "center": "FROZEN FIT MEAN; THE ORACLE DROPS THE SHIFT FROM ITS STATE ONLY, NEVER FROM ITS ROWS",
+    "mean_square_floor": 1e-06,
+    "split": "OBSERVED STATE - ORACLE STATE = MEAN(SHIFT^2) + 2 MEAN(NOISE SHIFT), NOISE ABOUT THE FIT MEAN",
+    "state": "STRICTLY EARLIER ROWS, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "EQUAL_J",
+    "G1_ARMS",
+    "OTHER_DURATIONS",
+    "OTHER_NUISANCES",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 2026123106,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DAY_P6_SELF_ATTENUATION",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION"
+  }
+}

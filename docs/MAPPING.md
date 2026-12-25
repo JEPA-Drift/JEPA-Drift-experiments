@@ -451,3 +451,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day finite-shift angular information (Z1)
 
 `ANGULAR_INFORMATION.csv` traces the exact raw KL, numerical angular KL and conditional radial term, the local Fisher ratio and the observed numerical discrepancies. `DESIGN.json` records the fixed-shift model and bounded Gauss–Legendre refinement. [Runner](../experiments/ia_day_angular_information.py) [Report](../results/pca_night_day_20261225T025421Z_ia/ANGULAR_INFORMATION_REPORT.md) [Diagnostic bundle](../results/pca_night_day_20261225T025421Z_ia/z1_angular_information/)
+
+## IA night and day RMS mean self-attenuation (P6)
+
+`NORMALIZER.csv` traces the fixed-center squared-divisor decomposition and `ATTENUATION.csv` records the corresponding size of the whitened shift. `CALIBRATION.csv` and `HOLD.csv` trace the matched RMS null cutoffs and risks. `OUTCOMES.csv`, `PAIRED.csv` and `EPISODE_CONTRASTS.csv` trace first hits, detection by offset and capped-loss contrasts by stratum and duration. [Runner](../experiments/ia_day_attenuation.py) [Report](../results/pca_night_day_20261225T025421Z_ia/SELF_ATTENUATION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/p6_self_attenuation_k20/)

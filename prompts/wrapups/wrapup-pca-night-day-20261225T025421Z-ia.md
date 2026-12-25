@@ -411,13 +411,31 @@ Z1 and Z1-R1 returned complete verified `claude-opus-5-6` diffs. The first Z1 re
 | `ANGULAR_INFORMATION.csv` | `0e8ffdf143e49529d2de82db646c99541035ddfd74184a4729cc0788287aa5bc` |
 | `DESIGN.json` | `8fa98e89f4987855fc95119a080552bc550188e6b5e4443518929aba2bbe7a7d` |
 
+## P6 RMS mean self-attenuation
+
+P6 returned a complete verified `claude-opus-5-6` diff. Eight P6 and 23 related tests passed. The frozen K20 worker finished at 15:07:27 UTC. The audit verified nine cutoffs, 72 HOLD and ALT rows, 288 paired means, 336 state decompositions and 26 attenuation rows. Observable and privileged variance-only RMS shared identical CAL cutoffs and HOLD first-hit counts at each alpha. At nominal 5% in the scaled stratum, observable minus privileged capped loss was +2.33 days for the persistent shift, +1.15 for 32 days and +2.60 for 64 days, with 51 HOLD alarms per 1,024 in both arms. Observable RMS still reduced the persistent loss versus static G0 by 35.91 days, with 51 versus 62 HOLD alarms. The squared-shift term remained in the rolling state immediately after episode end. [Report](../../results/pca_night_day_20261225T025421Z_ia/SELF_ATTENUATION_REPORT.md)
+
+| P6 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_attenuation.py` | `64d9f0e34349ca6438e20289f768b8e0455dd1aaf51bd280eb841713a24db6e9` |
+| `tests/test_ia_day_attenuation.py` | `44277fd87452ba2ecbda8adda85991bb16ea274c041796ed8765eb6b4858bde1` |
+| `ATTENUATION.csv` | `f1b0c16ad2bc065f0052de71a44378a83721df33e548024cc87244f08c53778d` |
+| `CALIBRATION.csv` | `230dc84c0c7b17274c74904aeff03ff4d21868495703ab28a745f1fe0752f588` |
+| `COST.csv` | `ca15c9b9f6c02e6c1b6d50b1cf33a852dfc04928476123d12d48533b685e5d35` |
+| `DESIGN.json` | `7f03438acbfaf78714220ad201140ac4d390a3ccc44b92f2b7be1caebf112e51` |
+| `EPISODE_CONTRASTS.csv` | `67fb354e023763c3438c788a64fd84013614c3325f6eac653b4a9948c8ab0ad2` |
+| `HOLD.csv` | `25d4422c1b09fdf871d3a9011c79fe8706539ffc67b7e28f019f2b2c8ad915e6` |
+| `NORMALIZER.csv` | `94d8d6412333a4b6386168a89fab0e8d1b1bb8deee6ac33f3dae1a1a037c4206` |
+| `OUTCOMES.csv` | `73ff2794641b110489b5a3810e9cd1c10d5b94ddac685fc59d60814f6b0d72dd` |
+| `PAIRED.csv` | `8471a849af52b80eeae4475f3b1a65a68b07eddaf32273bb82a3f73cb15d5879` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2, P5 and Z1 are complete. P6 started on mean self-attenuation. W0 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1, F2, P5, Z1 and P6 are complete. W0 started on aggregate figures. C0 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
