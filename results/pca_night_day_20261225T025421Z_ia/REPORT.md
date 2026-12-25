@@ -36,3 +36,16 @@ At 5%, replacing G0 with G1 changed capped loss by −0.02 [−0.09, 0.06] days 
 Across the 16 diagnostic bases, mean exact Gaussian J was 0.18709 under RAW_FIXED and 0.22314 in the equal-J and CLEAN scenarios. All six full-rank arms preserved the conditional Gaussian J. In dynamic G0 under RAW_FIXED, mean past RMS on scaled coordinates moved from 0.992 at onset to 1.984 at day 250. The corresponding unscaled divisor moved from 0.976 to 0.993. Working J for the same arm moved from 0.2453 to 0.2032. The diagnostic uses generator truth and stays outside the detector. [Target diagnostics](p2_gaussian_k97/TARGET.csv) [Past RMS](p2_gaussian_k97/PAST_RMS.csv)
 
 This pilot covers one Gaussian factor geometry, one FIT, and one nuisance magnitude and onset. Transport requires fresh cohorts under different supports, scales and times. P2-R1 was quota-rejected before authoring a patch. This run retains aggregate first-hit classes and FIT mean summaries. The private per-trajectory checkpoint and complete FIT mean vectors are deferred. [Deviations](../../docs/DEVIATIONS.md)
+
+## Generation 2 (25 December): later K20 results
+
+Orchestration moved from Codex to a Claude Code session; implementation code was written by Claude Code Opus 5.6 only. The four items below are exploratory, synthetic, at width 20, and do not extend the K97 reading above. Each report states its own design and limits.
+
+| Item | Reading | Report |
+| --- | --- | --- |
+| C0, crossed FIT and CAL | With the composite CLEAN and QUARTER_X2 cutoff, the share of cells whose largest HOLD risk exceeds nominal 5% is 0.16 (static) and 0.41 (dynamic). The CAL panel is the larger component of cutoff variance in this design. No delay measurement. | [C0](CALIBRATION_VARIATION_REPORT.md) |
+| P7, FIT centre before or after RMS | No measured change in capped loss in any of four cells. | [P7](CENTER_EFFECT_REPORT.md) |
+| R0, moments of the working increment | The fitted working score is not a supermartingale under the null. Under the scaled null the null correction is much larger with the static map than after causal RMS. No detection result. | [R0](SCORE_RISK_REPORT.md) |
+| R1, variance-aware metric | In the GARCH-t7 cell, capped loss falls by 13.2 [11.5, 14.9] days against the RMS anchor at a lower attained risk. The Gaussian strata are not at matched risk. A gap to the privileged oracle remains. | [R1](VARIANCE_SCORE_REPORT.md) |
+
+E0 (restart and mixture evidence) was in implementation when this section was written. E1, Z2 and the remaining queue items have not been run.
