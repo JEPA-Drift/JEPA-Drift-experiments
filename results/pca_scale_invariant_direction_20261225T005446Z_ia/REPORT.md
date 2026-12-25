@@ -86,6 +86,21 @@ Doubling the noise on the first 24 of 97 physical coordinates after factor mixin
 
 On the scaled null with clean-only cutoffs, the alarm counts were 256, 122, 167 and 21 out of 256 in table order. Common-scale angular invariance therefore does not extend to this change in coordinate scales. At the composite cutoffs, physical RMS minus raw capped loss was −18.10 days [−24.35, −11.85] in RAW_FIXED, with a higher attained risk. The initial result motivated one independent replication with a fresh FIT and larger CAL, HOLD and ALT cohorts. [Calibration](s2_coordinate/CALIBRATION.csv), [HOLD](s2_coordinate/HOLD.csv), [outcomes](s2_coordinate/OUTCOMES.csv), [paired loss](s2_coordinate/PAIRED.csv)
 
+The replication used 256 CAL and 512 HOLD bases and 128 ALT bases. Mean RAW_FIXED J was .18948, with range [.15726, .21854]. Physical RMS preserved a cutoff factor of 1.147 versus 5.936 for raw. At the composite nominal .05 cutoff, scaled HOLD alarms were 11/512 for physical RMS and 12/512 for raw. Useful RAW_FIXED hits were 76/256 versus 3/256, with a paired capped-loss difference of −11.34 days [−14.98, −7.70]. Postprojection RMS detected 9/256 with 23/512 scaled HOLD alarms. Spatial JS detected 1/256 with 10/512 scaled HOLD alarms. This repeats the direction of the physical RMS effect in one specified Gaussian perturbation across two FIT draws. [Replication design](s2_coordinate_fresh/DESIGN.json), [population J](s2_coordinate_fresh/POPULATION_J.csv), [replication HOLD](s2_coordinate_fresh/HOLD.csv), [replication outcomes](s2_coordinate_fresh/OUTCOMES.csv), [paired loss](s2_coordinate_fresh/PAIRED.csv)
+
+### S2 common-scale stress transfer
+
+The synthetic GARCH-t7 and whole-vector circular bootstrap retain the same design and monitor clock. The bootstrap uses one independently generated centered donor, with 16-day blocks. The GARCH innovations have independent latent coordinate volatility processes. J is a Gaussian reference for both stress generators. [Transfer design](s2_heavy/DESIGN.json), [reference J](s2_heavy/POPULATION_J.csv)
+
+| Factor K=97, nominal .05, composite cutoff | Composite cutoff / clean cutoff | HOLD clean / scaled, each / 256 | Strong useful hits CLEAN / RAW_FIXED / SNR_FIXED, each / 128 |
+|---|---:|---:|---:|
+| GARCH-t7, raw LR-JS | 3.725 | 0 / 22 | 0 / 9 / 50 |
+| GARCH-t7, spatial Gaussian JS | 1.000 | 12 / 12 | 31 / 2 / 28 |
+| Whole-vector bootstrap, raw LR-JS | 4.281 | 0 / 17 | 0 / 9 / 47 |
+| Whole-vector bootstrap, spatial Gaussian JS | 1.000 | 23 / 22 | 62 / 5 / 55 |
+
+The angular score reduced the separation between clean and scaled null risks and preserved strong clean recall under composite calibration. The bootstrap spatial worst-stratum risk was 23/256, or 8.98%, at nominal .05. At weak reference J and equal SNR, spatial JS had 2/128 useful hits in GARCH-t7 and 5/128 in the bootstrap. On RAW_FIXED the four paired spatial-minus-raw capped-loss intervals included zero. The useful-hit comparisons condition on each experiment's FIT and CAL and, for bootstrap, its donor. [Calibration](s2_heavy/CALIBRATION.csv), [HOLD](s2_heavy/HOLD.csv), [outcomes](s2_heavy/OUTCOMES.csv), [paired loss](s2_heavy/PAIRED.csv)
+
 ## S3 · Market and residual channels with joint calibration
 
 Each joint bank scores PC1 and the full residual on every path. CAL fits one strict cutoff to the maximum over channels and days. The angular bank normalizes the full whitened vector before splitting, so its scalar PC1 input keeps its angular magnitude. The raw scalar PC1 member uses a fixed two-sided Page design with amplitude √(2·.05). The angular member estimates its scalar direction from past rows. All four shift families have equal total population Gaussian J at each intensity and scenario. [K=20 design](s3_k20/DESIGN.json), [K=97 design](s3_k97/DESIGN.json)

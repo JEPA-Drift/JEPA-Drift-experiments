@@ -84,13 +84,26 @@ C5 was authored by Claude Code `claude-opus-5-6`. Including C5, 123 focused test
 | POPULATION_J.csv | `b4dd2a4229439247e890c5c139a39773edc086646354815850f18ec04905c64e` |
 | DESIGN.json | `344c5f61118d0ebe92fc6e73c3ced6c9eb87b71e3d48bb1fdc9419c6bc2f6e6c` |
 
+The fresh coordinate replication gave 76/256 useful RAW_FIXED hits for physical RMS and 3/256 for raw, with scaled HOLD alarm counts of 11/512 and 12/512. Paired capped loss differed by −11.34 days [−14.98, −7.70]. The initial coordinate pilot at `3006cb8a4c6e456abf5dc1f2a470f3ede367530c` was remotely verified at 01:51:47 UTC. In GARCH-t7 and synthetic bootstrap, spatial cutoff inflation was 1.000, with 12/256 and 22/256 scaled HOLD alarms. Spatial RAW_FIXED useful hits at strong reference J were 2/128 and 5/128. No stress claim transfers to native data.
+
+| Transfer artifact | Global stress SHA-256 | Fresh coordinate SHA-256 |
+|---|---|---|
+| CALIBRATION.csv | `4fd06c05a7f9b032612cf2946943ef180b777c463808306075f6b5fe5a433350` | `d066bf89504135715083e84c7427dadc85e1dda15d99fc687cf23de029fea524` |
+| COST.csv | `b599b7ff0d6b5ce4461e46bfc7ced25cf283a7aa60cee9f1406ea4baacc2fb7f` | `e9c0ae53f3cc1cded2fe821b950e2bd143729f490a19ead2ec4fe53db5a946bb` |
+| FIT.csv | `7aeb4349d180b9900c06f37c941237ce820a0204ae89d579894462141cb1f089` | `a6a52cd7ef6b31365c373d62401a9acf907841d453543d14491d58a9d5a393ac` |
+| HOLD.csv | `deaeb8cdfc2c558e50c8ae21d3f150b3cdf337cb863e24f842e9aecaf36657b3` | `0a86480350c26753c13bac6f6c7a076be5ecb8ea0e4042ccdedac789d8e2aa9b` |
+| OUTCOMES.csv | `8757f73ffaf25f4fa6c634b2191c133be3e47e6865ddb3c5e685f3878b4308f9` | `2a98e9f68a7f07fe12a8a991dc4bc9f1723a1c0648cf65b7abee6a287b81a598` |
+| PAIRED.csv | `5a3a92f11cf3a5ad990dace709be4e31d6bb6beed052b15636c2e87b0da927d4` | `c3e4fc54b6bbf7ee7dfe07761261a744e645949ffd94f54a66c5a41cf4d14ab2` |
+| POPULATION_J.csv | `88a6d0211aa18109009b773e7a90ea5a972e689f561bec5bf8d5fdd3102326cb` | `5f780ff33afcbdf5c046dbd5649ad612e6c0e9f7929cb536e4b4eac515cdd3db` |
+| DESIGN.json | `c106a2a3aa91097b807e22e703d49a43c10be18edee2e3c184ae159be7f1959e` | `263366f318b838f590b82b45f0e7e27b306d4e2277cb86529cb531035275b940` |
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Final Gaussian angular results were remotely verified at 01:45:04 UTC. The joint experiments at `33e618c7b400cce559061bdb13166441137325e8` were remotely verified at 01:47:14 UTC. The initial coordinate pilot returned, and the GARCH-t7 and bootstrap worker and a fresh coordinate replication were admitted. C6 is the active single Claude mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. The S1 widths were remotely verified at 01:08:04 and 01:10:20 UTC. DEV and C3 were remotely verified at 01:41:49 UTC. Final Gaussian angular results were remotely verified at 01:45:04 UTC. Joint experiments were remotely verified at 01:47:14 UTC. Both C5 stress workers and the fresh coordinate replication returned successfully. C6 is the active single Claude mission. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 

@@ -1,0 +1,125 @@
+{
+  "arms": {
+    "coordinate_only": {
+      "PHYSICAL_RMS_JS": "RAW KERNEL AFTER LAGGED PER-COORDINATE RMS, WHITENER REFIT ON FIT ROWS NORMALIZED ALIKE ABOUT THE SAME FIT CENTER",
+      "RAW_RMS_JS": "RAW KERNEL ON WHITENED ROWS OVER THEIR LAGGED GLOBAL RMS"
+    },
+    "frozen": "SPATIAL_JS_GAUSS",
+    "reference": "RAW_LR_JS",
+    "rms": {
+      "initial": "FIT MEAN SQUARE",
+      "mean_square_floor": 1e-06,
+      "window": 32
+    },
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "backgrounds": [
+    "GARCH_T7",
+    "BLOCK_BOOT_T7"
+  ],
+  "batch_paths": 16,
+  "calibration": {
+    "CLEAN": "CLEAN CAL CUTOFF",
+    "COMPOSITE": "MAXIMUM OF PER-STRATUM CAL CUTOFFS",
+    "alphas": [
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT_CUTOFF_OF_CAL_EPOCH_MAXIMA",
+    "unattainable": "INFINITE_ALL_MISS"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "stream": [
+      "FRAME",
+      "GARCH_T7",
+      "BLOCK_BOOT_T7",
+      "GAUSSIAN"
+    ]
+  },
+  "data": {
+    "BLOCK_BOOT_T7": "WHOLE-VECTOR CIRCULAR BLOCKS OF ONE CENTERED COMMON-VOLATILITY GARCH-T7 DONOR",
+    "GARCH_T7": "INDEPENDENT GARCH(1,1)-T7 PER LATENT COORDINATE",
+    "GAUSSIAN": "IID, COORDINATE SCALE CONTROL ONLY",
+    "block_days": 16,
+    "dataset": null,
+    "donor_days": 4096,
+    "garch_alpha": 0.05,
+    "garch_beta": 0.93,
+    "nu": 7,
+    "population": "M2 FACTOR SPECTRUM, ONE SHARED FRAME",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 97,
+  "fit": {
+    "center": "FIT COLUMN MEANS",
+    "covariance": "LEDOIT_WOLF",
+    "days": 4096,
+    "draws": 1,
+    "intervals": "CONDITIONAL ON THE SINGLE FIT AND, FOR THE BOOTSTRAP, ON THE SINGLE DONOR",
+    "updates": false
+  },
+  "guarantee": "NONE: NO SYMMETRY OR EVIDENCE CLAIM AT THE FITTED CENTER OR UNDER THE BOOTSTRAP",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, STREAM)), 4 UINT32 WORDS; M2 KEYS UNDER EACH ROOT",
+  "namespace": 21332,
+  "numpy": "2.4.4",
+  "population_j": "FULL J UNDER D SIGMA D IN POPULATION_J ONLY; IT MAY EXCEED j AND IS NOT A DETECTOR OUTCOME",
+  "scale": {
+    "common": "ALL RAW COORDINATES",
+    "coordinate": "FIRST 24 RAW COORDINATES AFTER MIXING, SHIFT ADDED UNSCALED",
+    "factor": 2.0,
+    "start": 126,
+    "strata": [
+      "CLEAN",
+      "SCALE_X2"
+    ]
+  },
+  "scenarios": {
+    "CLEAN": "NO SCALE",
+    "J_MATCHED_OTHER_RAW_SHIFT": "COORDINATE CONTROL ONLY: A DIFFERENT RAW SHIFT, RESCALED PER BASE TO FULL J = j WITH THE TRUE D SIGMA D; SIMULATION ONLY",
+    "RAW_FIXED": "SCALED NOISE, UNCHANGED RAW SHIFT",
+    "SNR_FIXED": "NOISE AND SHIFT X2"
+  },
+  "seed": 20261227,
+  "selection": "SPATIAL_JS_GAUSS FROZEN BY C3 DEV; NOTHING IS SELECTED FROM THIS HOLD OR ALT",
+  "shift": {
+    "coordinate_j": [
+      0.2231435513142
+    ],
+    "j": [
+      0.05,
+      0.2231435513142
+    ],
+    "reference": "J IS SET UNDER THE CLEAN GAUSSIAN COVARIANCE; A REFERENCE ONLY UNDER BOTH STRESSES",
+    "support": 8,
+    "target": "RANDOM RESIDUAL EIGENVECTORS"
+  },
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_C5_STRESS_TRANSFER",
+  "timing": "PROJECTION, NORMALIZATION AND KERNEL PER ARM; SIMULATION EXCLUDED",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95",
+    "paired": "ARM MINUS RAW_LR_JS PER BASE AT A COMMON NOMINAL ALPHA, NOT AT MATCHED RISK"
+  }
+}
