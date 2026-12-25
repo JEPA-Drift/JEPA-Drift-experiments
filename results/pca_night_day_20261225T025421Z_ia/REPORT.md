@@ -50,3 +50,4 @@ Orchestration moved from Codex to a Claude Code session; implementation code was
 | E0, restart and mixture evidence | With a known zero centre, the 1/alpha readings stay below nominal on HOLD. Against the fixed-start product, the mixture of starts gains recall and does not reduce capped loss. | [E0](EVIDENCE_REPORT.md) |
 
 E1, Z2 and the remaining queue items have not been run.
+The operation closed on 25 December with partial science; see the [closure summary](../../prompts/wrapups/wrapup-pca-night-day-20261225T025421Z-ia.md).

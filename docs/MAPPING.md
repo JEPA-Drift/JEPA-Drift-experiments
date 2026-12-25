@@ -459,3 +459,15 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day aggregate figures (W0)
 
 The figures use nominal alpha 0.05. `p2_risk_loss` joins each P2 capped-loss row to its matching HOLD risk from `OUTCOMES.csv` and `HOLD.csv`. The static G0 and G1 markers coincide in CLEAN and nearly coincide in the scaled stratum. `p2_paired_effects` uses `PAIRED.csv` for capped-loss contrasts and the matching HOLD rows for risk differences. `b1_target_families` uses `LOC.csv`, `SHAPE.csv` and `HOLD.csv` for the two target panels and their shared risk panel. [Renderer](../experiments/ia_day_figures.py) [P2 aggregate tables](../results/pca_night_day_20261225T025421Z_ia/p2_gaussian_k97/) [B1 aggregate tables](../results/pca_night_day_20261225T025421Z_ia/b1_readout_factorial_k20/) [PNG and PDF figures](../figures/pca_night_day_20261225T025421Z_ia/w0/)
+
+## IA generation 2: C0, P7, R0, R1, E0
+
+C0 ([report](../results/pca_night_day_20261225T025421Z_ia/CALIBRATION_VARIATION_REPORT.md)): `HOLD.csv` traces the risk ranges and exceedance shares, `CALIBRATION.csv` the binding stratum, `COMPONENTS.csv` and `DISPERSION.csv` the cutoff variation, `BETA_CONTROL.csv` the scalar control. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/c0_calibration_variation_k20/) [Runner](../experiments/ia_day_calibration_variation.py)
+
+P7 ([report](../results/pca_night_day_20261225T025421Z_ia/CENTER_EFFECT_REPORT.md)): `PAIRED.csv` and `HOLD.csv` trace the centring contrasts and attained risks, `CENTERS.csv` and `FIT.csv` the fitted references, `CALIBRATION.csv` the cutoffs. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/p7_center_effect_k20/) [Runner](../experiments/ia_day_center_effect.py)
+
+R0 ([report](../results/pca_night_day_20261225T025421Z_ia/SCORE_RISK_REPORT.md)): `GAUSSIAN_MOMENTS.csv` traces the conditional moments, `IDENTITIES.csv` the exact checks, `STUDENT_MOMENTS.csv` the GARCH-t7 cell, `diagnostic_seed_2026122599/` the one diagnostic draw. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/r0_score_risk_k20/) [Runner](../experiments/ia_day_score_risk.py)
+
+R1 ([report](../results/pca_night_day_20261225T025421Z_ia/VARIANCE_SCORE_REPORT.md)): `CALIBRATION.csv` traces the binding strata and cutoffs, `HOLD.csv` the attained risks, `PAIRED.csv` the contrasts. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/r1_variance_score_k20/) [Runner](../experiments/ia_day_variance_score.py)
+
+E0 ([report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md)): `HOLD.csv` traces the crossing risks, `PAIRED.csv` the contrasts, `OUTCOMES.csv` the early and missed counts. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/e0_evidence_k20/) [Runner](../experiments/ia_day_evidence.py)

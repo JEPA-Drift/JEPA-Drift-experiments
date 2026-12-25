@@ -459,3 +459,49 @@ Crossing the normalizer and covariance fit isolates changes in the working score
 ## Recommendations
 
 Scope RMS transport to the tested passing worlds and retain the GARCH result. Keep the full-mixture baseline and ocd when moving to later geometry studies. The joint market/residual calibration and prior concentration or mismatch remain distinct questions. Continue to report paired endpoints at attained risks by nuisance stratum.
+
+# Generation 2 closure (Claude Code, 25 December)
+
+## Context
+Codex (generation 1) lost the orchestration; a Claude Code `claude-sonnet-5-6` session took over as generation 2 owner and fenced the old one. All implementation code of this generation was authored by Claude Code `claude-opus-5-6` workers without write access. Synthetic data only; no native panel was read.
+
+## Validated Results
+Exploratory readings at width 20, one frame each; see the reports under `results/pca_night_day_20261225T025421Z_ia/`.
+- C0: share of crossed FIT/CAL cells whose largest HOLD risk exceeds 5%: 0.16 static, 0.41 dynamic.
+- P7: recentring after the causal RMS does not measurably change capped loss.
+- R0: the fitted working score is not a null supermartingale.
+- R1: GARCH-t7 cell only, variance-aware minus RMS anchor capped loss -13.2 [-14.9, -11.5] days at lower attained risk; Gaussian strata unmatched in risk.
+- E0: with a known zero centre, the 1/alpha readings stay below 5% on HOLD; mixture minus product capped loss +1.4 [0.4, 2.5] days (CLEAN) with recall +0.022.
+
+SHA-256 of the main tables:
+- `c0_calibration_variation_k20/HOLD.csv` `8b127dc058c1fce8df59bba7cb416b5065852e8f7d1e13265b2abc446b6b2360`
+- `c0_calibration_variation_k20/COMPONENTS.csv` `6504ed85351ef6355bab80ff90f687996a2d7b87e026ac795168d4281b0120b7`
+- `c0_calibration_variation_k20/BETA_CONTROL.csv` `17f7f8e8a60c9b1e27f650f0679fc4d15ce7d87e1be8e4431ce40abff458bf3b`
+- `p7_center_effect_k20/PAIRED.csv` `485c0db6e4dcf94021a8750a1e6946c3a4947c033a60b37cdbafa86ced3c50ff`
+- `p7_center_effect_k20/HOLD.csv` `660a672837733fcc5afcad9981e59b25ae1da02d1a66f8319bedd9b0c02cc8bf`
+- `p7_center_effect_k20/CALIBRATION.csv` `0cea10f57b371f17064574dad90a91ab2c019d1ea9ed0ca919723a74131c69de`
+- `r0_score_risk_k20/GAUSSIAN_MOMENTS.csv` `52dd68892c27016d6a10052a6902cbf47dd03f3ca77a18a775a8526d86ac7a5a`
+- `r0_score_risk_k20/IDENTITIES.csv` `333aa5ba66702abac4132a6d4a57f9792d72905aef49f16ef9bb6cfbc6db56e7`
+- `r0_score_risk_k20/STUDENT_MOMENTS.csv` `557747c0ccc87f2798fe87b53baaefc7af97f133e1347b63e292c1747461dade`
+- `r1_variance_score_k20/PAIRED.csv` `530066533470aa98f9e15c21041ea8c696feb13659bea57b969a20e6b322ed02`
+- `r1_variance_score_k20/HOLD.csv` `4da4a39c217a95c0110f65fe396a6cf4f943a2763139a7577e50ba57f25c3411`
+- `r1_variance_score_k20/CALIBRATION.csv` `37ce8409bef58cc27b2c2f87f3c9589fc0cec20bf25db1b2c2c12f006da5fe8b`
+- `e0_evidence_k20/PAIRED.csv` `23072dd43ae06b5cd6e75673fe461fed4df29e014c093c3f6ff7439bff1abcab`
+- `e0_evidence_k20/HOLD.csv` `430bacd53c9535824a24779d41f8e49ad4b7d7791338d76e6d0f88374421292c`
+- `e0_evidence_k20/OUTCOMES.csv` `cb34e5e79ac23fb5a1c1a26829f3b16daff53c729280f29626e5d37471f29493`
+
+## Errors and Dead Ends
+- A first P7 candidate used the G1 map instead of G0; it was replaced before any run.
+- The first R0 worker output held two diffs; only the replacement the worker named was applied.
+- R0 innovation rows on day 142 miss zero in the primary draw; one diagnostic seed does not repeat it.
+- R1 used one composite cutoff over Gaussian and GARCH strata, which leaves its Gaussian contrasts unmatched.
+- The traceability rows and this summary were added at closure, not before each generation 2 commit.
+
+## Current State
+Operation CLOSED before the 21:40 UTC cutoff; science PARTIAL. The five-hour quota shared with the other campaign reached the 70% admission gate and resets after the 22:00 hard stop. Not run: E1, Z2, Z0, Z3, N0, Q2 (N1 skipped earlier). `main` was not changed.
+
+## Vigilance Points
+No native-data, ARL or covariance-drift claim follows from these items. E0 exactness needs the true centre. Intervals are pointwise and conditional on the fitted objects, with no multiplicity correction. Raw worker transcripts, receipts and first-hit arrays stay outside Git.
+
+## Recommendations
+First, R1 with cutoffs calibrated per noise family, on a new seed with a frozen reading. Then E1, and E0 with an estimated centre to measure how far the Ville bound degrades.
