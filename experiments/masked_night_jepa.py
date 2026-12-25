@@ -1,7 +1,8 @@
 """J0 EMA masked-feature JEPA for the masked-night experiments, in T-JEPA target order.
 
 Shapes, with b rows, D = OBS_DIM, k selected columns and latent width d:
-MaskedJEPA(generator, *, width=64, latent=8, depth=2, heads=4, predictor_width=32, use_reg=True)
+MaskedJEPA(generator, identity_bias=0.0, *, width=64, latent=8, depth=2, heads=4,
+           predictor_width=32, use_reg=True)
 MaskedJEPA.forward(values, missing, mask) -> (prediction, target), both (b, n_target, d).
 MaskedJEPA.encode(values, missing) -> (b, d), the mean of the online full-row latents.
 MaskedJEPA.ema_step(momentum) -> None, the only teacher update; call it after optimizer.step().
@@ -25,6 +26,10 @@ weights are 1. REG is drawn even when unused, so REG on and off share all other 
 The online encoder is drawn first, so FeatureEncoder replays it from an equal generator state.
 
 The teacher is a frozen deep copy, so optimizers must filter parameters by requires_grad.
+
+identity_bias is added to the diagonal of the predictor attention logits. It is fixed, untrained
+and absent from the state. It is not keyword-only, so the E0 ARCHITECTURE and recipe digests,
+which are read from the keyword defaults, do not change.
 """
 import copy
 
@@ -97,29 +102,43 @@ class FeatureEncoder(nn.Module):
 
 
 class _Predictor(nn.Module):
-    def __init__(self, width, latent, hidden, heads, generator):
+    def __init__(self, width, latent, hidden, heads, generator, identity_bias=0.0):
         super().__init__()
         hidden = _integer("predictor_width", hidden, 1, 2 ** 31)
         self.context = _linear(latent, hidden, generator)
         self.query = _linear(width, hidden, generator)
         self.blocks = _blocks(hidden, PREDICTOR_DEPTH, heads, generator)
         self.output = _linear(hidden, latent, generator)
+        self.identity_bias = float(identity_bias)
+
+    def _biased(self, tokens):
+        """Every block with identity_bias added to the diagonal attention logits."""
+        # ponytail: explicit blocks, since the encoder fast path need not add a float mask.
+        bias = self.identity_bias * tokens.new_ones(tokens.shape[1]).diag()
+        for layer in self.blocks.layers:
+            x = layer.norm1(tokens)
+            tokens = tokens + layer.self_attn(x, x, x, attn_mask=bias, need_weights=False)[0]
+            x = layer.linear1(layer.norm2(tokens))
+            tokens = tokens + layer.linear2(layer.activation(x))
+        return self.blocks.norm(tokens)
 
     def forward(self, latents, identities):
         queries = self.query(identities).expand(len(latents), -1, -1)
         tokens = torch.cat([self.context(latents), queries], dim=1)
-        return self.output(self.blocks(tokens)[:, -len(identities):])
+        hidden = self._biased(tokens) if self.identity_bias else self.blocks(tokens)
+        return self.output(hidden[:, -len(identities):])
 
 
 class MaskedJEPA(nn.Module):
     """Online context encoder and predictor regressing latents of an EMA full-row teacher."""
 
-    def __init__(self, generator, *, width=64, latent=8, depth=2, heads=4,
-                 predictor_width=32, use_reg=True):
+    def __init__(self, generator, identity_bias=0.0, *, width=64, latent=8, depth=2,
+                 heads=4, predictor_width=32, use_reg=True):
         super().__init__()
         self.online = FeatureEncoder(
             generator, width=width, latent=latent, depth=depth, heads=heads, use_reg=use_reg)
-        self.predictor = _Predictor(width, latent, predictor_width, heads, generator)
+        self.predictor = _Predictor(
+            width, latent, predictor_width, heads, generator, identity_bias)
         self.teacher = copy.deepcopy(self.online).requires_grad_(False)
 
     def forward(self, values, missing, mask):

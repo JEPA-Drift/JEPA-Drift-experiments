@@ -11,7 +11,7 @@ run_ablation(cell, profile, *, device) -> (table, fits), one PRE_DEV row per mod
 matched_recipes(recipe) -> {mode: Recipe}, equal in everything except mask.mode.
 ridge_groups(config, seed, world_id) -> the column blocks MASKED_RIDGE predicts in one mode.
 freeze(cell, profile, table, fits, directory, *, device) -> {(mode, arm): frozen encoder}.
-run_heldout(cell, screen, encoders, *, device) -> (table, setup) of the held-out endpoints.
+run_heldout(cell, screen, encoders, *, device, pairs=PAIRS) -> (table, setup), held-out rows.
 world_scope(world_id) -> E0_SOURCE_WORLD, SMOKE_WORLD or FRESH_WORLD.
 
 A fits value is an A0 ArmResult for restore_arm and extract, or a LinearEncoder with transform
@@ -182,14 +182,15 @@ def freeze(cell, profile, table, fits, directory, *, device):
     return encoders
 
 
-def run_heldout(cell, screen, encoders, *, device):
+def run_heldout(cell, screen, encoders, *, device, pairs=PAIRS):
     """Screen every frozen encoder on one shared set of R0 cohorts; returns table and setup."""
     profile = screen.profile
     world = make_world(e0.SEED, profile.world_id, nonlinear=cell == NONLINEAR_SHARED)
     norm, cohorts = r0._draw(world, screen)
     sets = {cohort: {"n_base": len(paths), "rows_sha256": array_sha256(paths)}
             for cohort, paths in cohorts.items()}
-    setup = {**r0.setup_payload(screen), "modes": MODES, "references": PAIRS}
+    modes = tuple(dict.fromkeys(mode for pair in pairs for mode, _ in pair))
+    setup = {**r0.setup_payload(screen), "modes": modes, "references": pairs}
     identity = {"scope": world_scope(profile.world_id), "profile": profile.name, "cell": cell,
                 "seed": e0.SEED, "world_id": profile.world_id,
                 "device": str(resolve_device(device)),
@@ -207,7 +208,7 @@ def run_heldout(cell, screen, encoders, *, device):
         rows.extend({"mode": mode, **row}
                     for row in r0._arm_rows(arm, screened, sets, screen.alphas))
         print(f"{mode} {arm} status={screened.status}", flush=True)
-    for row in r0._contrast_rows(screens, sets, screen.alphas, pairs=PAIRS):
+    for row in r0._contrast_rows(screens, sets, screen.alphas, pairs=pairs):
         (mode, arm), (reference_mode, reference_arm) = row["arm"], row["reference_arm"]
         rows.append({**row, "mode": mode, "arm": arm, "reference_mode": reference_mode,
                      "reference_arm": reference_arm})
