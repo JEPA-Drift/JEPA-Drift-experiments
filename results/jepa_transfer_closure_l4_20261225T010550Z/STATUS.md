@@ -15,4 +15,5 @@
 | T2A follow-up | Worlds 0 and 1 at A32768 and fresh worlds 101 and 102 at A8192 verified and ACKed, 384 policies and 4,536 paired contrasts |
 | T2B first screen | A8192 on 2 worlds × 2 initializations verified and ACKed, 36 fits, 1,040 policies and 10,800 paired contrasts |
 | T2B A32768 diagnostic | World 0 init 0 verified and ACKed, four fits, 140 policies and 1,188 paired contrasts. T2B closed. |
-| Active work | G3 physical nuisance order |
+| G3 Gaussian | Fresh random-coordinate screen verified and ACKed, 15 risks, 30 policies and 120 paired contrasts |
+| Active work | One G3 GARCH-t7 diagnostic |

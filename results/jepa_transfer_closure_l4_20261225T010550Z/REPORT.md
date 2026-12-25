@@ -74,6 +74,20 @@ The single larger cell uses 5,120 updates per fit over the same 40 epochs. It co
 
 The larger prefix brings the learned JEPA forecasts above 0.02 nats on AUX_TEST, with positive gain on each edge. Their target quadratic probe still takes 35.96 more capped days than same-start DIRECT and 27.74 more than same-start fixed MSE on the 128 paired ALT bases. The z4 JEPA and DIRECT losses differ by 0.13 days in this cell, and the pooled-only anchor takes 76.78 days. The strongest neural forecast probe takes 62.44 days at 4.69% risk. On the same target cohorts, the matched analytical forecast probe takes 35.75 days at 4.30%, and form-known composition takes 27.19 days at 5.47%. These readings separate useful auxiliary prediction from successful transfer through the tested readout. T2 closes with no JEPA-specific gain over the equally informed controls.
 
+## G3 physical nuisance order
+
+The new Gaussian factor world randomizes the scaled physical coordinate independently of the latent target support, with one coordinate shared across nuisance strata, target families and ALT signs per base. Scale is 1.5× from day 1 or day 126 after factor mixing. RMS uses the preceding 32 observations and a FIT warm-up. The sparse and diffuse targets have identical Gaussian KL of 0.510826 nats in the latent frame. FIT has 600 clean rows, CAL 128 bases and HOLD 256 bases per stratum, and each target family uses 64 ALT bases with two signs. Each arm uses the maximum of the three strict stratum CAL boundaries. The privileged undo arm knows the physical coordinate, multiplier and onset, and uses the same FIT residual score after undo. [Gaussian aggregate](G3_RANDOM_PHYSICAL_NUISANCE.csv)
+
+| Arm, nominal 0.05 | Clean HOLD risk / diffuse recall / loss | Day-1 HOLD risk / diffuse recall / loss | Day-126 HOLD risk / diffuse recall / loss |
+| --- | --- | --- | --- |
+| FIT residual | 0.00% / 0.00% / 125.00 d | 3.91% / 27.34% / 112.17 d | 1.56% / 25.78% / 114.20 d |
+| Physical raw | 8.20% / 17.19% / 116.41 d | 8.20% / 17.19% / 116.41 d | 8.20% / 17.19% / 116.87 d |
+| RMS before projection | 7.03% / 50.00% / 99.02 d | 7.03% / 50.00% / 99.02 d | 7.03% / 50.00% / 97.73 d |
+| RMS after projection | 0.00% / 0.00% / 125.00 d | 2.73% / 23.44% / 113.45 d | 1.17% / 21.88% / 115.05 d |
+| Privileged undo | 5.86% / 60.16% / 94.83 d | 5.86% / 60.16% / 94.83 d | 5.86% / 60.16% / 94.83 d |
+
+On diffuse ALT, RMS-after minus RMS-before gives 25.98, 14.43 and 17.33 capped days over the 64 paired bases per stratum. RMS-before has higher observed HOLD risk in every stratum. For the sparse target, RMS-before recalls 24.22%, 24.22% and 25.00%, and RMS-after 2.34%, 13.28% and 13.28%. The previous fixed-coordinate Gaussian world had lower nuisance risk with RMS-before than RMS-after. The new randomized-coordinate world preserves the descriptive diffuse loss ordering and reverses the nuisance risk ordering. The comparison supports a setting-dependent tradeoff. [Previous fixed-coordinate G3](../jepa_predictive_signal_l4_20261224T235326Z/REPORT.md#g3-physical-nuisance-timing)
+
 ## BAF source decision
 
 **B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)
