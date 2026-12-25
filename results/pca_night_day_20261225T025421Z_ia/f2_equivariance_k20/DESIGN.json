@@ -1,0 +1,272 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DYNAMIC_G0": {
+      "arm": "DYNAMIC_G0",
+      "geometry": "G0",
+      "normalizer": "DYNAMIC",
+      "role": "FACTORIAL"
+    },
+    "STATIC_G0": {
+      "arm": "STATIC_G0",
+      "geometry": "G0",
+      "normalizer": "STATIC",
+      "role": "FACTORIAL"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE COMPOSITE CUTOFF PER FRAME AND ARM",
+    "strata": [
+      "CLEAN",
+      "NUISANCE"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "empirical": {
+    "DIAGONAL_FROZEN_UNIT/DYNAMIC_G0": "MAP_UNIT_AGAINST_UNIT_FREE_ROWS",
+    "DIAGONAL_FROZEN_UNIT/STATIC_G0": "SHRINKAGE_TARGET",
+    "ROTATION_FROZEN_UNIT/DYNAMIC_G0": "RMS_BASIS_AND_MAP_UNIT",
+    "ROTATION_REFIT_UNIT/DYNAMIC_G0": "RMS_BASIS_AND_SHRINKAGE_TARGET",
+    "ROTATION_REFIT_UNIT/STATIC_G0": "SHRINKAGE_TARGET"
+  },
+  "exact": [
+    {
+      "arm": "STATIC_G0",
+      "change": "DIAGONAL_REFIT_UNIT",
+      "check": "COMPLETE_PIPELINE",
+      "reason": "THE REFITTED UNIT DIVIDES THE SCALES OUT"
+    },
+    {
+      "arm": "DYNAMIC_G0",
+      "change": "DIAGONAL_REFIT_UNIT",
+      "check": "COMPLETE_PIPELINE",
+      "reason": "THE REFITTED UNIT DIVIDES THE SCALES OUT"
+    },
+    {
+      "arm": "STATIC_G0",
+      "change": "ROTATION_FROZEN_UNIT",
+      "check": "COMPLETE_PIPELINE",
+      "reason": "LEDOIT_WOLF IS ROTATION EQUIVARIANT AND THE LR_JS BANK INVARIANT"
+    },
+    {
+      "arm": "STATIC_G0",
+      "change": "DIAGONAL",
+      "check": "TRANSPORTED_MAP",
+      "reason": "W T^-1 T V = W V"
+    },
+    {
+      "arm": "STATIC_G0",
+      "change": "ROTATION",
+      "check": "TRANSPORTED_MAP",
+      "reason": "W T^-1 T V = W V"
+    },
+    {
+      "arm": "DYNAMIC_G0",
+      "change": "DIAGONAL",
+      "check": "PHYSICAL_BASIS_RMS_TRANSPORTED_MAP",
+      "reason": "W T^-1 T R^-1 V = W R^-1 V"
+    },
+    {
+      "arm": "DYNAMIC_G0",
+      "change": "ROTATION",
+      "check": "PHYSICAL_BASIS_RMS_TRANSPORTED_MAP",
+      "reason": "W T^-1 T R^-1 V = W R^-1 V"
+    },
+    {
+      "arm": "DYNAMIC_G0",
+      "change": "DIAGONAL",
+      "check": "MOVED_BASIS_RMS_HELD_MAP",
+      "reason": "COORDINATE RMS REMOVES POSITIVE SCALES WHILE ITS FLOOR IS INACTIVE"
+    }
+  ],
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "frames": {
+    "DIAGONAL_FROZEN_UNIT": {
+      "transform": "DIAGONAL",
+      "unit_refitted": false
+    },
+    "DIAGONAL_REFIT_UNIT": {
+      "transform": "DIAGONAL",
+      "unit_refitted": true
+    },
+    "ORIGINAL": {
+      "transform": "IDENTITY",
+      "unit_refitted": false
+    },
+    "ROTATION_FROZEN_UNIT": {
+      "transform": "ROTATION",
+      "unit_refitted": false
+    },
+    "ROTATION_REFIT_UNIT": {
+      "transform": "ROTATION",
+      "unit_refitted": true
+    }
+  },
+  "identity_check": {
+    "bases": 16,
+    "failure": "IMPLEMENTATION ERROR; THE RUN STOPS BEFORE CAL",
+    "role": "DEV_ALT",
+    "tolerance": 1e-09
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "EQUAL_J",
+    "OTHER_NUISANCES",
+    "G1_ARMS",
+    "CROSSED_FIT"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "reading": {
+    "frozen_unit": "THE DYNAMIC ARM ALSO DIVIDES OUT UNITS THAT THE MAP ALREADY WHITENS; NOT AN RMS-BASIS EFFECT ALONE",
+    "j": "INVERTIBLE FRAMES KEEP THE EXACT J; IT DIFFERS BETWEEN STRATA, WHICH ARE NEVER CONTRASTED",
+    "rotation": "THE NUISANCE STAYS DIAGONAL IN THE ORIGINAL COORDINATES, NOT IN THE ROTATED ONES"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 20261252,
+  "size_profile": "CUSTOM",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DAY_F2_EQUIVARIANCE_STRESS",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "transforms": {
+    "acts_on": "FIT-SCALED RETURNS X / D0 AND THEIR MEAN M0 / D0; PREDECLARED, NOT SELECTED",
+    "diagonal": {
+      "range": [
+        0.25,
+        4.0
+      ],
+      "rule": "GEOMETRIC SCALES IN COORDINATE ORDER"
+    },
+    "rotation": {
+      "rule": "ONE HAAR DRAW WITH DETERMINANT ONE",
+      "seed": 17970
+    }
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95 PER STRATUM",
+    "scope": "CONDITIONAL ON ONE FIT AND THE CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE; SIGNS ARE AVERAGED; FRAMES, ARMS AND STRATA SHARE BASES"
+  }
+}

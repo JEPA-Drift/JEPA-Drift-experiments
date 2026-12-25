@@ -363,13 +363,31 @@ B1 returned a complete diff under verified `claude-opus-5-6`. Twenty scoped test
 | `PAIRED_SHAPE.csv` | `eee89e6341b9b9773668d0924330cb5b2aef497532ba1010d8c6938c07965590` |
 | `SHAPE.csv` | `51035e66c905dcd39459ca8d8339cf306eaafda3fe29f784b6a98a50047590d9` |
 
+## F2 transform order and equivariance
+
+F2 returned a complete verified `claude-opus-5-6` diff. Eleven F2 tests passed within 32 scoped tests. The frozen K20 worker finished at 14:44:38 UTC. The audit verified eight identities, 30 cutoffs, 120 HOLD and ALT cells and 96 paired contrasts. The highest exact gap on DEV_ALT was 2.06e-13 at tolerance 1e-9. All exact complete-pipeline comparisons reproduced the measured endpoints. On the scaled stratum at nominal 5%, rotating the frozen-unit dynamic arm added 27.74 capped days [24.62, 30.86] and moved HOLD alarms from 13 to 20 per 512. The complete-pipeline change combines the new RMS basis with the fitted map. [Report](../../results/pca_night_day_20261225T025421Z_ia/EQUIVARIANCE_REPORT.md)
+
+| F2 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_equivariance.py` | `d6d20deaa1f58b6a34ce2856bb0ce9aa6f9a7f30282e159b49a307184fcf2d0e` |
+| `tests/test_ia_day_equivariance.py` | `8a3d62ded4f24bf6995a7aa7bd17e7ef4137b78204dfaa992670d94da90c7c86` |
+| `CALIBRATION.csv` | `b5d16ce14148cae850871cffc3bfd7306c5cabdccacc02394b2d3e924616b2b1` |
+| `COST.csv` | `1ccc39e2767923d032a01bf002245741de6aaf15878575694c3d4b00a991176b` |
+| `DESIGN.json` | `f7d84f0651cdbc738be59dc8bd892d0cf572edbb96fd568852321a4b46d2901c` |
+| `EMPIRICAL_GAPS.csv` | `ec600961786ab8b67b7b2b76c12a9b5631978598926521071d2ce0f2e007642e` |
+| `EXACT_IDENTITIES.csv` | `e7ad0d8d41a67ae912efb5a379adf46791c07843c2d56d01e2523f811fcf3bfd` |
+| `FRAMES.csv` | `f43d2f63c09e871b7c4162e0ad3357d8673bda0c51d8524677e3f9659a301f5b` |
+| `HOLD.csv` | `f2be78f7de648515835bee55af57cd3112522e2a6afe088428f35614fe3d75c9` |
+| `OUTCOMES.csv` | `e8dc58063ff42321bfc73431a92696304a887de5e74e1ba52db6740899de10dc` |
+| `PAIRED.csv` | `109d22eaed4a8bd3b5166c62cd9e23a7047f825d1abea092968c630f0f0305dd` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2 and B1 are complete. F2 started on transform order and equivariance. Z1 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2, B1 and F2 are complete. Z1 started on finite-shift angular information. P5 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

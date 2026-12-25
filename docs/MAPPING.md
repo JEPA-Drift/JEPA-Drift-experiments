@@ -439,3 +439,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day representation and readout factorial (B1)
 
 `BASELINE.csv` traces retained Gaussian KL and the population-centered moment changes by representation, target and sign. `CALIBRATION.csv` and `HOLD.csv` trace the frozen cutoffs and observed risk. `LOC.csv` and `SHAPE.csv` contain separate target outcomes. The three `PAIRED_*.csv` tables trace contrasts at fixed representation or fixed readout on the same cohorts. [Runner](../experiments/ia_day_readout_factorial.py) [Report](../results/pca_night_day_20261225T025421Z_ia/READOUT_FACTORIAL_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/b1_readout_factorial_k20/)
+
+## IA night and day transform order and equivariance (F2)
+
+`FRAMES.csv` traces FIT units and shrinkage. `EXACT_IDENTITIES.csv` and `EMPIRICAL_GAPS.csv` give score path checks on independent DEV_ALT bases. `CALIBRATION.csv` and `HOLD.csv` trace the composite cutoffs and observed risk by stratum. `OUTCOMES.csv` and `PAIRED.csv` trace the common generator KL within each stratum, first-hit counts and frame-minus-original contrasts. [Runner](../experiments/ia_day_equivariance.py) [Report](../results/pca_night_day_20261225T025421Z_ia/EQUIVARIANCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f2_equivariance_k20/)
