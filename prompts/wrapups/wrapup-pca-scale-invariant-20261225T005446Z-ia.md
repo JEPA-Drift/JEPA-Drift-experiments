@@ -30,17 +30,21 @@ The K=97 worker returned successfully and passed the same aggregate audit. The f
 | OUTCOMES.csv | `06f3efcb4b30a299b6a73fa3a8d183461c4bd537a8786ef396b5ad70bb95b5dd` |
 | DESIGN.json | `9a8c5bbc27e9617471f4fe3865b4293a5491558f20f1728d563756966627c1bf` |
 
+C2's angular kernel and focused tests were authored by Claude Code 2.1.358 with effective model `claude-opus-5-6`. Including C2, 83 targeted tests passed. They cover predictable state, positive common-scale path identities at the exact center, failure under center error, zero and extreme angular norms, and conditional symmetry with a skewed counterexample. The reviewed diff SHA-256 is `004f4c8e692c32874b1cc444ad7ae11c27f781cf52aa250786aac104b38996b2`.
+
 ## Errors and Dead Ends
 
 The VI.2 fixture path was absent. The campaign uses synthetic generators. The first C1 service submission was rejected in the shell before launch because a terminal-status variable expanded early. The corrected submission created the only C1 worker.
 
 ## Current State
 
-The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. C1 is integrated and acknowledged. K=20 was published at `2d4fcb2bc126e93f032288acc48c559a62cad0a2` and remotely verified at 01:08:04 UTC. Both S1 workers have returned. The C2 kernel delivery is awaiting review. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
+The native queue idle probe created a fresh owner turn and received a durable ACK at 01:00:36 UTC. C1 is integrated and acknowledged. K=20 was published at `2d4fcb2bc126e93f032288acc48c559a62cad0a2` and remotely verified at 01:08:04 UTC. K=97 was published at `387d3d189882c2b595140e4a596313fef7885d4e` and remotely verified at 01:10:20 UTC. C2 is integrated and was acknowledged at 01:11:52 UTC. C3 began from the tested code snapshot. Admissions close at 08:30 UTC and an independent hard stop is armed for 08:45 UTC. The pinned Python is 3.12.9 with NumPy 2.4.4 and single-thread BLAS.
 
 ## Vigilance Points
 
 The composite threshold produced differing risks across strata. The theoretical Neyman–Pearson power refers to a known-onset, known-signed-direction Gaussian experiment. The Page oracle has access to a true scale path and direction up to sign. Pilot risks condition on FIT and CAL. The populations within a width share latent draws.
+
+C2's delivered diff contains one trailing blank line in its kernel. The published file preserves the reviewed diff. C3 can remove the formatting artifact as part of its next Claude-authored patch.
 
 ## Recommendations
 

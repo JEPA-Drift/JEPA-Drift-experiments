@@ -46,6 +46,12 @@ Under the known-center isotropic Gaussian null, Z = √K U has even projection m
 
 In the original raw identity Gaussian score the expected post-change increment is `J − ‖a−θ‖²/2`. Positive-part James–Stein shrinkage multiplies the window mean by a nonnegative scalar. It preserves the cosine whenever the result is nonzero and can reduce amplitude error. The raw Gaussian increment identity applies to that likelihood score. [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661)
 
+### S2 kernel checks
+
+The spatial Page paths agree on paired common-scale draws with the exact center, including both the half-shift and equal-information identities. A fixed center error breaks the path identity in the test. The tests also check that the current row leaves the direction and RMS state unchanged through that day, and that zero rows give neutral symmetry and sign factors. [Kernel](../../experiments/pca_scale_invariant.py), [tests](../../tests/test_pca_scale_invariant.py)
+
+A mean-zero skewed two-point distribution in the tests gives expected sign factor 7/6 for one fixed direction. Marginal symmetry also permits serial effects. For a stationary symmetric sign chain that repeats the previous sign with probability p, a predictor aligned with that sign gives conditional mean sign factor `1 + (2p−1)/2`. With projection magnitude a>0, the corresponding conditional mean tanh factor is `1 + (2p−1)tanh(a)`. Both exceed one when p>1/2. [Skewed check](../../tests/test_pca_scale_invariant.py)
+
 ## Prior work and scope
 
 Window-limited CUSUM predates these comparisons, including a James–Stein version for Gaussian means. Spatial-sign CUSUM also has direct precedent. Spatial signs with self-normalization have been studied for high-dimensional changepoint inference. Multiscale online procedures already address sparse and dense Gaussian changes. The campaign comparisons concern shared finite-epoch calibration under controlled scale and information, causal angular location scores, and joint availability of a market and residual channel. [Xie, Moustakides and Xie, 2023](https://doi.org/10.1109/TIT.2023.3274646), [Halme, Veeravalli and Koivunen, 2025](https://doi.org/10.1109/TIT.2025.3588661), [Zhang and Li, 2013](https://doi.org/10.1080/10485252.2012.726992), [Jiang, Wang and Shao, 2023](https://doi.org/10.1016/j.jmva.2022.105114), [Chen, Wang and Samworth, 2022](https://doi.org/10.1111/rssb.12447)
