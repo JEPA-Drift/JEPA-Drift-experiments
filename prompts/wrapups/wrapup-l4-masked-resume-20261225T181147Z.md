@@ -8,6 +8,7 @@ Continuation of campaign `l4-masked-night-20261225T023500Z` under a new research
 
 - The A1 mask-geometry delivery, admitted in the previous campaign at 10:18:08 UTC and recovered after its deadline, is integrated unchanged as `experiments/masked_night_mask_ablation.py` and `tests/test_masked_night_mask_ablation.py`. Patch SHA-256 `a4cca68f641701205f5b1aaa4a8d8886dff88cbf9d63b03aa2b6d1f78085acb5`. Its eight focused tests passed on CPU and Pyflakes passed.
 - No numerical A1 result exists yet.
+- The common-dimension readout of published R0 and I0 aggregates is in `results/masked_night_l4_resume_20261225T181147Z/COMMON_DIMENSION.md`; its 112 quoted values match the source tables. Under private scale the shuffled control matches or exceeds EMA-JEPA (JEPA minus shuffled capped loss +4.95 and +5.25 ticks), a negative result for attributing the advantage over reconstruction to predictive structure.
 
 ## Errors and Dead Ends
 
@@ -15,7 +16,7 @@ The delivery provides `run_ablation` without a command-line runner or a table ex
 
 ## Current State
 
-Source integrated. The Claude owner transport is being qualified; scientific admission is closed until then.
+The Claude owner transport was qualified at 18:40:26 UTC by an adapter-delivered turn and durable ACK. The A1 runner lot was admitted to `claude-opus-5-6` at 18:40:26 UTC.
 
 ## Vigilance Points
 
