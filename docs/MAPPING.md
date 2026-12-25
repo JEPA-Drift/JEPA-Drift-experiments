@@ -411,3 +411,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day AR dependence and causal residualization (T0)
 
 `FITS.csv` records fitted coefficients and remaining lag-one FIT dependence. `CALIBRATION.csv` and `HOLD.csv` trace thresholds and risks by background, coefficient and arm. `OUTCOMES.csv` reports onset and later path J with its Gaussian or reference reading. `PAIRED.csv` records residualized-minus-unresidualized effects, and `DEPENDENCE.csv` records changes relative to the zero-AR source on shared bases. [Runner](../experiments/ia_day_dependence.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DEPENDENCE_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/t0_dependence_k20/)
+
+## IA night and day bounded dimension extension (F0)
+
+`PROFILE.csv` and `COST.csv` trace admission, elapsed time and peak process RSS. `DIMENSIONS.csv`, `TARGETS.csv` and `FRAME.csv` trace changes in spectrum, support, FIT geometry and clean target information. `NORM.csv`, `CALIBRATION.csv`, `HOLD.csv` and `OUTCOMES.csv` trace operating points by width and stratum. `PAIRED.csv` compares arms on shared bases in each width, and `DIMENSION_CONTRAST.csv` compares those effects across independent cohorts. [Runner](../experiments/ia_day_large_dimension.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DIMENSION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f0_dimension/)

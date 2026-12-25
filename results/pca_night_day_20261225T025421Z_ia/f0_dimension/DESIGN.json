@@ -1,0 +1,247 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "FULL_RAW": {
+      "q0_arm": "RAW_LR_JS",
+      "role": "FROZEN_REFERENCE"
+    },
+    "FULL_RMS": {
+      "q0_arm": "PHYSICAL_RMS_LR_JS",
+      "role": "Q0_FINALIST"
+    },
+    "JOINT_RAW_NORM_BALANCED": {
+      "q0_arm": "JOINT_RAW_NORM_BALANCED",
+      "role": "Q0_FINALIST"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scales": "JOINT MEMBER SCALES FROM THE INDEPENDENT NORM ROLE OF THE SAME K",
+    "scope": "ONE CUTOFF PER K, ARM AND ALPHA OVER BOTH STRATA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K239_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 239
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K239_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 239
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "cohort_namespace": 17968,
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": {
+    "added_axes": "THE EXTRA RESIDUAL EIGENVALUES LIE NEAR THE FLOOR, SO MEAN COORDINATE VARIANCE FALLS",
+    "factor": "MARKET EIGENVALUE FIXED AT EVERY K, SO ITS VARIANCE PER COORDINATE FALLS AS 1 / K",
+    "fit": "4096 DAYS AT EVERY K, SO FIT DAYS PER AXIS FALL",
+    "interpolation": "NONE; EACH K IS SIMULATED AND NO VALUE BETWEEN OR BEYOND THEM IS INFERRED",
+    "nested": "EIGENVALUES ONLY: ONE RULE, SO THE SPECTRUM OF THE SMALLER K IS A PREFIX OF THE LARGER ONE",
+    "not_nested": "EIGENVECTORS, RAW COORDINATES, ASSET UNIVERSE, FIT PANEL, BASES AND TARGET AXES",
+    "nuisance": "K // 4 RANDOM RAW COORDINATES SCALED BY 2; THE COUNT GROWS AND THE FRACTION IS NEARLY FIXED",
+    "reading": "K CHANGES ALL OF THESE TOGETHER, SO A CONTRAST ACROSS K HAS NO SINGLE CAUSE",
+    "sparse_support": "8 RANDOM POPULATION RESIDUAL EIGENVECTORS AT EVERY K, NOT RAW COORDINATES; THE COUNT IS FIXED AND THE FRACTION OF AXES FALLS"
+  },
+  "dimensions": [
+    97,
+    239
+  ],
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "information": {
+    "clean_full_j": 0.2231435513142,
+    "quarter_x2": "THE RAW SHIFT IS UNCHANGED; ITS J UNDER D SIGMA D IS REPORTED AND NOT HELD EQUAL",
+    "rule": "0.5 D' SIGMA^-1 D = J FOR EVERY TARGET, BASE AND K UNDER THE CLEAN SIGMA"
+  },
+  "initial": "K239_STRONG_QUARTER_X2_RAW",
+  "key": "COHORT SEED = SEEDSEQUENCE([SEED, COHORT_NAMESPACE]); IT REPLACES SEED IN THE P0 KEY, WHICH HOLDS K",
+  "limits": {
+    "admission": "PROJECTED SECONDS FROM ONE DEV_NULL BATCH PER STRATUM; THE ANCHOR IS DROPPED FIRST",
+    "check": "AFTER EACH FIT AND EACH SCORED BATCH",
+    "peak_rss_mb": 2048.0,
+    "seconds": 1200.0
+  },
+  "matrix": {
+    "background": "GAUSSIAN",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "targets": [
+      "MARKET",
+      "SPARSE_RESIDUAL"
+    ]
+  },
+  "namespace": 17473,
+  "not_run": [
+    "WEAK_J",
+    "GARCH",
+    "OTHER_NUISANCES",
+    "OTHER_DIMENSIONS",
+    "SEVERAL_FITS",
+    "NATIVE_COVARIANCE"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "role_roots": {
+    "K239": {
+      "ALT": "272476021267810391402519276398267110432",
+      "CAL": "258280707160022346344211316309578095702",
+      "DEV_NULL": "254187993282836158098911908907794902394",
+      "FIT": "96734680136778760659333796653589150122",
+      "HOLD": "10317990334856687897540882787193874915",
+      "NORM": "171850216628174355907498251909642663545"
+    },
+    "K97": {
+      "ALT": "203371696281671198079742811166704370349",
+      "CAL": "248000699625552303031739622012838562572",
+      "DEV_NULL": "316467465363783103865857093274644908305",
+      "FIT": "69461931419217491006932567661883157808",
+      "HOLD": "167998258295402379252168420686674767167",
+      "NORM": "202068301033315603631915375325289660804"
+    }
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 2026123101,
+  "selection": "NONE HERE; THE ARMS WERE FROZEN BY THE Q0 SELECTION AT K97",
+  "size_ceilings": {
+    "n_alt": 256,
+    "n_cal": 512,
+    "n_hold": 1024,
+    "n_norm": 128
+  },
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512,
+    "n_norm": 128
+  },
+  "stage": "IA_DAY_F0_K239_EXTENSION",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "across_k": "INDEPENDENT COHORTS; VARIANCES ADD",
+    "hold": "WILSON 95 PER STRATUM",
+    "paired": "NORMAL 95 OVER BASES SHARED BY THE ARMS, BOTH SIGNS AVERAGED FIRST",
+    "scope": "GIVEN ONE FRAME, FIT, SCALES AND CUTOFFS PER K"
+  }
+}

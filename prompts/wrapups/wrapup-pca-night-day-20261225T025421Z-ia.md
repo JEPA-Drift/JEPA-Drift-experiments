@@ -243,13 +243,34 @@ T0 returned a complete diff under verified `claude-opus-5-6` and passed 18 missi
 | `OUTCOMES.csv` | `1e8ca8d5d24f066117a871c0e9ed5a6c9bb7f07aac3ee192975118bc0ba4fd71` |
 | `PAIRED.csv` | `c2a07cb15568cf916217cbcbe560deaaad5972461de205743dd32bc681cc45d0` |
 
+## F0 bounded K97 and K239 extension
+
+F0 returned a complete diff under verified `claude-opus-5-6` and passed nine mission tests within 21 scoped tests. The full evaluation completed at 09:52:46 UTC in 88.94 seconds, with 364.82 MiB peak process RSS under a 2 GiB cgroup limit. Both cohorts retained clean full J = 0.22314. At nominal 5%, the K239 balanced bank had 256/256 useful market alerts per stratum. Under scale its HOLD count was 31/512 versus 40/512 for full raw. The scaled residual RMS loss change was −10.21 days at K97 and −0.12 days at K239. The cross-width change was +10.10 days [5.62, 14.57] with independent cohorts at common nominal points. [Report](../../results/pca_night_day_20261225T025421Z_ia/DIMENSION_REPORT.md)
+
+| F0 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_large_dimension.py` | `b98a5608a4288eccf1b58938d19696df0fed1e1cff01a921225b6bf13d041167` |
+| `tests/test_ia_day_large_dimension.py` | `db330d3dc0935b4b13da9f4151574eefc60e78f52922e066f41937df5714562d` |
+| `CALIBRATION.csv` | `ad9cca5e736d505a806b3a780e3a76595c2bc30aa2d75e016345906f3a8d0897` |
+| `COST.csv` | `9d0790ce8199cf61f5b04ea9adfa8ad98fef78b0fa6448a8bf79697bcdc3039b` |
+| `DESIGN.json` | `1e7c2843a1085176065fe986b51a64c2d0133466d4ef635ee2ce907502bdd86f` |
+| `DIMENSIONS.csv` | `657e4aa78002fce943d5b6849d1803587c65afd88e185179244472df2be0cbd7` |
+| `DIMENSION_CONTRAST.csv` | `a479c676ee7845d1b9165aecdee81ed9d12e01173478a88dc1111746b4890bbd` |
+| `FRAME.csv` | `0cc295872cfbee6e97005df9459d35aeb77600f63b27e28e9b934cc063f435f1` |
+| `HOLD.csv` | `e700af52b5e17c878403a3ca0d2d16be445f59be34bdacbeb6d0c69f784774a3` |
+| `NORM.csv` | `c5b010f4d703e84b3c46f9771933c561eb883908ddce2ee7fe99aca2a0494971` |
+| `OUTCOMES.csv` | `37af71539a728c92fce2366551efe77b8a832a2d126c6b6373dd23bc1b47e36b` |
+| `PAIRED.csv` | `8b1491b35127688648c32979a280c4fa28a062a33bbdc87b6ecf1b36308ab372` |
+| `PROFILE.csv` | `22a6988a256fa9485428842dee57d90832452439b1a2f50425d4a841aeb0a982` |
+| `TARGETS.csv` | `5b059f896671341b03008b9b7678fd5eb7ccc10c0cf20d0d47c06c6e85c45dff` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, the Q0 fresh operating matrix and the T0 AR pilot are complete. F0 is the active source mission on the bounded K239 extension. Q0-dependent reporting and endpoint follow-ons are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, the Q0 fresh operating matrix, the T0 AR pilot and the F0 extension are complete. Q1 is the active source mission on transient targets. T1, F1 and W1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
