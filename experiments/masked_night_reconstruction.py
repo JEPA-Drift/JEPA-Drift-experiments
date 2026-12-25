@@ -5,7 +5,8 @@ MaskedReconstruction(generator, **architecture) takes the MaskedJEPA keyword arg
 MaskedReconstruction.forward(values, missing, mask) -> (prediction, target, observed), (b, t).
 MaskedReconstruction.encode(values, missing) -> (b, d), the J0 pooled extraction.
 fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-        recipe=Recipe(), architecture=None, device="cpu") -> ArmResult, from raw x (n, D).
+        recipe=Recipe(), architecture=None, device="cpu", on_final=None) -> ArmResult, from raw
+        x (n, D); on_final goes to fit_jepa and is refused for the other arms.
 restore_arm(arm, checkpoint, *, device="cpu") -> frozen eval-mode module with encode.
 shuffle_columns(x, role, seed, world_id) -> column-shuffled copy of PRETRAIN rows (n, D).
 
@@ -245,10 +246,12 @@ def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, recipe, architectu
 
 
 def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-            recipe=Recipe(), architecture=None, device="cpu"):
+            recipe=Recipe(), architecture=None, device="cpu", on_final=None):
     """Fit one matched arm on PRETRAIN, selecting on PRE_DEV where the arm is trained."""
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}, expected one of {ARMS}")
+    if on_final is not None and arm not in (JEPA, SHUFFLED_JEPA):
+        raise ValueError(f"on_final needs a latent-target arm, got {arm!r}")
     if (pretrain_role, pre_dev_role) != (PRETRAIN, PRE_DEV):
         raise ValueError(f"roles must be {PRETRAIN} and {PRE_DEV}, "
                          f"got {pretrain_role!r} and {pre_dev_role!r}")
@@ -274,7 +277,7 @@ def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_
         fit = _fit_reconstruction(fitted, pre_dev, **options)
     else:
         fit = fit_jepa(fitted, pre_dev, pretrain_role=pretrain_role,
-                       pre_dev_role=pre_dev_role, **options)
+                       pre_dev_role=pre_dev_role, on_final=on_final, **options)
     digests = {"pretrain": array_sha256(pretrain), "fitted_pretrain": array_sha256(fitted),
                "pre_dev": array_sha256(pre_dev), "initial_encoder": state_sha256(initial),
                "checkpoint": fit.checkpoint and state_sha256(fit.checkpoint.state)}
