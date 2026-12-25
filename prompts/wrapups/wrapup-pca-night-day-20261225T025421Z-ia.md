@@ -325,13 +325,32 @@ W1 and both corrections returned complete diffs under verified `claude-opus-5-6`
 | `REQUESTS.json` | `017dddc41a477f3611e9d45f2990c4b20228c872d475073081cfc5ae138bbd3c` |
 | `EVIDENCE.csv` | `3a114f77099bac24a2523790d0c07e80916e238ee50451824eb9efb95b8dd9c0` |
 
+## I2 prior concentration and mismatch
+
+I2 returned a complete diff under verified `claude-opus-5-6`. Eight mission tests passed within a 14-test run with the I0 prior kernel. The independent result audit reconciled 96 frozen cutoffs, 252 endpoint rows, 35 evidence rows and 209 paired contrast means. The frozen K97 CPU pilot finished at 14:28:26 UTC. After 33 observations, matched mixture KL was 3.58 nats for 64 uniform atoms, 2.52 for 256 uniform atoms and 3.59 for 256 concentrated atoms. On the held-out law, mean working gain was negative for all three banks. At nominal 5% the energy control detected 76/256 held-out paths versus 36 to 44 for the banks. The larger uniform scan reduced capped loss by 2.70 days on held-out directions, at 29 versus 24 HOLD alarms per 512. The study covers the declared finite laws and one held-out draw. [Report](../../results/pca_night_day_20261225T025421Z_ia/PRIOR_MISMATCH_REPORT.md)
+
+| I2 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_prior_mismatch.py` | `42bb48c4fcc34bd35d871df1aeb7ceaf8052342900876ee2b8d08d547026b7d5` |
+| `tests/test_ia_day_prior_mismatch.py` | `caa9f45a484bcbe3c8a794685b01bb7a19712c417293c66dd0b8c6b97c432403` |
+| `CALIBRATION.csv` | `51e818e2e5a44832c806c3152188883aaca411ac20e063d72d878db7f9f52739` |
+| `CONTRASTS.csv` | `edf9e8e705d40e6195e5be369d7ad4ca91a9f73e39c674a90fef48692bde5764` |
+| `COST.csv` | `8bcb296708aa5e68453cc0c2b3798c61cabc66131d8a3d85a9d7a8089d138ae8` |
+| `DESIGN.json` | `598814fb6197cb087848b10facb0708a9321d6c1f9bf56d11e4901085b1ca9e8` |
+| `KNOWN_ONSET.csv` | `c9809d7b4155bd7a1f22a91b5747e1a01d3601cc713b9666d8d14041aad7ba2e` |
+| `MATCHED_EVIDENCE.csv` | `8b69d46d04541b9b66f097dc8229e580d912de4324123e4c9231a49a5798c9cb` |
+| `MISMATCHED_EVIDENCE.csv` | `befa51d27de40b206c0353c340c02b408fa65202329d638728b61b677827d7e1` |
+| `ORACLES.csv` | `ce76f0607fb60419cc062cc5e49a2a3bce13d45ef8bebdd307ad458d3041f86e` |
+| `PRIORS.csv` | `131f12f2976aebf6ab56087e45956edc714124ed635e173541b620a490f9d603` |
+| `SCANNED.csv` | `bf16c3e54f7278a848180e4c2357df714919a6affd740ae7f8134728e1db347f` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1 and W1 are complete. B1 started on matched representation and readout baselines. The I2 CPU pilot returned and awaits scientific review. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1 and I2 are complete. B1 started on matched representation and readout baselines. F2 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

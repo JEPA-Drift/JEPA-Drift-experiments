@@ -431,3 +431,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day evidence export (W1)
 
 `EVIDENCE.csv` traces each numeric cell to an aggregate CSV path, SHA-256, unique row key and metric defined in `REQUESTS.json`. The export also records three evidence markers. [Exporter](../experiments/ia_day_evidence_export.py) [Report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md) [Evidence bundle](../results/pca_night_day_20261225T025421Z_ia/w1_evidence/)
+
+## IA night and day prior concentration and mismatch (I2)
+
+`PRIORS.csv` records entropy and held-out alignment. `MATCHED_EVIDENCE.csv` traces mixture KL and index information under the matched laws. `MISMATCHED_EVIDENCE.csv` records the working log-likelihood gain and KL shortfalls under wrong weights and held-out support. `CALIBRATION.csv`, `KNOWN_ONSET.csv`, `SCANNED.csv`, `ORACLES.csv` and `CONTRASTS.csv` trace exposure-specific cutoffs, achieved risk, first-hit counts, access and paired outcomes. [Runner](../experiments/ia_day_prior_mismatch.py) [Report](../results/pca_night_day_20261225T025421Z_ia/PRIOR_MISMATCH_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/i2_prior_mismatch_k97/)

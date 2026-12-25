@@ -1,0 +1,296 @@
+{
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "one_look": "STRICT CAL CUTOFF PER HORIZON",
+    "scan": "STRICT CUTOFF OF CAL MAXIMA",
+    "unattainable": "INFINITE CUTOFF, NO ALARM; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_64",
+      "relation": "MATCHED",
+      "truth": "UNIFORM_64"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_256",
+      "relation": "MATCHED",
+      "truth": "UNIFORM_256"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "CONCENTRATED_256",
+      "relation": "MATCHED",
+      "truth": "CONCENTRATED_256"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_256",
+      "relation": "MISMATCHED_WEIGHTS",
+      "truth": "CONCENTRATED_256"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_64",
+      "relation": "MISMATCHED_SUPPORT",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_256",
+      "relation": "MISMATCHED_SUPPORT",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "KNOWN ONSET, NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "CONCENTRATED_256",
+      "relation": "MISMATCHED_SUPPORT",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "KNOWN ONSET AND NULL GEOMETRY; NO DIRECTION, PRIOR OR J",
+      "monitor": "ENERGY",
+      "relation": "NO_PRIOR",
+      "truth": "UNIFORM_64"
+    },
+    {
+      "access": "KNOWN ONSET AND NULL GEOMETRY; NO DIRECTION, PRIOR OR J",
+      "monitor": "ENERGY",
+      "relation": "NO_PRIOR",
+      "truth": "UNIFORM_256"
+    },
+    {
+      "access": "KNOWN ONSET AND NULL GEOMETRY; NO DIRECTION, PRIOR OR J",
+      "monitor": "ENERGY",
+      "relation": "NO_PRIOR",
+      "truth": "CONCENTRATED_256"
+    },
+    {
+      "access": "KNOWN ONSET AND NULL GEOMETRY; NO DIRECTION, PRIOR OR J",
+      "monitor": "ENERGY",
+      "relation": "NO_PRIOR",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "ORACLE FOR THE HELD-OUT LAW: KNOWN ONSET, NULL GEOMETRY, J AND THE HELD-OUT DICTIONARY; NEVER THE REALIZED INDEX OR SHIFT",
+      "monitor": "HELD_OUT_64",
+      "relation": "ORACLE",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "ORACLE: KNOWN ONSET, NULL GEOMETRY AND THE REALIZED SHIFT",
+      "monitor": "KNOWN_DIRECTION",
+      "relation": "ORACLE",
+      "truth": "UNIFORM_64"
+    },
+    {
+      "access": "ORACLE: KNOWN ONSET, NULL GEOMETRY AND THE REALIZED SHIFT",
+      "monitor": "KNOWN_DIRECTION",
+      "relation": "ORACLE",
+      "truth": "UNIFORM_256"
+    },
+    {
+      "access": "ORACLE: KNOWN ONSET, NULL GEOMETRY AND THE REALIZED SHIFT",
+      "monitor": "KNOWN_DIRECTION",
+      "relation": "ORACLE",
+      "truth": "CONCENTRATED_256"
+    },
+    {
+      "access": "ORACLE: KNOWN ONSET, NULL GEOMETRY AND THE REALIZED SHIFT",
+      "monitor": "KNOWN_DIRECTION",
+      "relation": "ORACLE",
+      "truth": "HELD_OUT_64"
+    }
+  ],
+  "clock": {
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "contrasts": {
+    "HELD_OUT_256_MINUS_64": [
+      [
+        "UNIFORM_256",
+        "HELD_OUT_64"
+      ],
+      [
+        "UNIFORM_64",
+        "HELD_OUT_64"
+      ],
+      "MONITOR ONLY; SAME TRUE LAW"
+    ],
+    "HELD_OUT_CONCENTRATED_256_MINUS_ENERGY": [
+      [
+        "CONCENTRATED_256",
+        "HELD_OUT_64"
+      ],
+      [
+        "ENERGY",
+        "HELD_OUT_64"
+      ],
+      "MONITOR ONLY; SAME TRUE LAW"
+    ],
+    "HELD_OUT_MINUS_MATCHED_CONCENTRATED_256": [
+      [
+        "CONCENTRATED_256",
+        "HELD_OUT_64"
+      ],
+      [
+        "CONCENTRATED_256",
+        "CONCENTRATED_256"
+      ],
+      "TRUE LAW ONLY; SAME MONITOR AND CUTOFF"
+    ],
+    "HELD_OUT_MINUS_MATCHED_UNIFORM_256": [
+      [
+        "UNIFORM_256",
+        "HELD_OUT_64"
+      ],
+      [
+        "UNIFORM_256",
+        "UNIFORM_256"
+      ],
+      "TRUE LAW ONLY; SAME MONITOR AND CUTOFF"
+    ],
+    "HELD_OUT_MINUS_MATCHED_UNIFORM_64": [
+      [
+        "UNIFORM_64",
+        "HELD_OUT_64"
+      ],
+      [
+        "UNIFORM_64",
+        "UNIFORM_64"
+      ],
+      "TRUE LAW ONLY; SAME MONITOR AND CUTOFF"
+    ],
+    "HELD_OUT_UNIFORM_256_MINUS_ENERGY": [
+      [
+        "UNIFORM_256",
+        "HELD_OUT_64"
+      ],
+      [
+        "ENERGY",
+        "HELD_OUT_64"
+      ],
+      "MONITOR ONLY; SAME TRUE LAW"
+    ],
+    "HELD_OUT_UNIFORM_64_MINUS_ENERGY": [
+      [
+        "UNIFORM_64",
+        "HELD_OUT_64"
+      ],
+      [
+        "ENERGY",
+        "HELD_OUT_64"
+      ],
+      "MONITOR ONLY; SAME TRUE LAW"
+    ],
+    "MATCHED_256_MINUS_64": [
+      [
+        "UNIFORM_256",
+        "UNIFORM_256"
+      ],
+      [
+        "UNIFORM_64",
+        "UNIFORM_64"
+      ],
+      "MONITOR AND TRUE LAW"
+    ],
+    "MATCHED_CONCENTRATED_MINUS_UNIFORM_SAME_ATOMS": [
+      [
+        "CONCENTRATED_256",
+        "CONCENTRATED_256"
+      ],
+      [
+        "UNIFORM_256",
+        "UNIFORM_256"
+      ],
+      "MONITOR AND TRUE LAW"
+    ],
+    "WRONG_MINUS_RIGHT_WEIGHTS": [
+      [
+        "UNIFORM_256",
+        "CONCENTRATED_256"
+      ],
+      [
+        "CONCENTRATED_256",
+        "CONCENTRATED_256"
+      ],
+      "MONITOR ONLY; SAME TRUE LAW"
+    ]
+  },
+  "horizons": [
+    1,
+    17,
+    33,
+    65,
+    125
+  ],
+  "j": 0.2231435513142,
+  "key": "I1 KEY ([SEED, NAMESPACE], (K, ROLE, STREAM, BASE)) UNDER A DIFFERENT SEED; TRUE LAW ABSENT",
+  "laws": {
+    "bank_seed": 20261229,
+    "concentrated": "ATOMS OF UNIFORM_256; CORE_MASS ON THE FIRST 64",
+    "core_mass": 0.9,
+    "held_out": "64 UNIFORM DIRECTIONS FROM THE SAME GENERATING LAW; NO BANK ATOM UP TO SIGN",
+    "held_out_seed": 20270101,
+    "namespace": 1227903058,
+    "uniform": "64 ATOMS NESTED IN 256"
+  },
+  "namespace": 1227967556,
+  "numpy": "2.4.4",
+  "primary_horizon": 33,
+  "primary_rule": "FIRST HORIZON WHERE N J EXCEEDS THE LARGEST BANK ENTROPY; FIXED FROM THE DESIGN ALONE",
+  "readings": {
+    "MATCHED": "AVERAGE OVER THE BANK'S OWN LAW; EMPIRICAL REFERENCE FOR THIS PRIOR ONLY",
+    "MISMATCHED_SUPPORT": "WORKING SCORE ON DIRECTIONS ABSENT FROM THE BANK; NOT MIXTURE INFORMATION",
+    "MISMATCHED_WEIGHTS": "WORKING SCORE UNDER OTHER TRUE WEIGHTS ON THE SAME ATOMS; NOT MIXTURE INFORMATION",
+    "NO_PRIOR": "DIRECTION-FREE CONTROL",
+    "ORACLE": "REFERENCE UNDER ITS OWN ACCESS ONLY; ITS GAP IS NOT ATTRIBUTED TO LEARNABLE INFORMATION"
+  },
+  "scanned": [
+    {
+      "access": "NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE ONSET, REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_64",
+      "relation": "MATCHED",
+      "truth": "UNIFORM_64"
+    },
+    {
+      "access": "NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE ONSET, REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_64",
+      "relation": "MISMATCHED_SUPPORT",
+      "truth": "HELD_OUT_64"
+    },
+    {
+      "access": "NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE ONSET, REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_256",
+      "relation": "MATCHED",
+      "truth": "UNIFORM_256"
+    },
+    {
+      "access": "NULL GEOMETRY, DICTIONARY, WEIGHTS AND J; NEVER THE ONSET, REALIZED INDEX OR SHIFT",
+      "monitor": "UNIFORM_256",
+      "relation": "MISMATCHED_SUPPORT",
+      "truth": "HELD_OUT_64"
+    }
+  ],
+  "scope": "NAMED FINITE LAWS AND ONE HELD-OUT DRAW; NO MINIMAX CLAIM, NO UNKNOWN-SUPPORT GUARANTEE, NO DELAY THEOREM",
+  "seed": 20261231,
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DAY_I2_PRIOR_MISMATCH",
+  "status": "EXPLORATORY",
+  "uncertainty": "ONE ALT BASE IS ONE UNIT; INTERVALS ARE CONDITIONAL ON THE LAWS AND THE CAL CUTOFFS",
+  "width": 97
+}
