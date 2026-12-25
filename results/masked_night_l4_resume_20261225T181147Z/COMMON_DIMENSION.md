@@ -2,6 +2,8 @@
 
 This reads published aggregates of campaign `l4-masked-night-20261225T023500Z`. Nothing was refitted or recalibrated. The six encoders have latent width 8; RAW has 64 columns and is a different dimension.
 
+Later result, [CK1](CK1.md): the JEPA and shuffled encoders read here are epoch-4 and epoch-5 checkpoints. At the full budget of 40 epochs JEPA loses its private-scale covariance advantage over reconstruction and is faster than its shuffled control.
+
 Sources: `R0_{LINEAR,NONLINEAR}.csv` (`record=ARM, role=ALT` and `record=CONTRAST, metric=LOSS`; SHA-256 `6181cc8caab765298d63a3df8bee55e0aefec667b15d7c3f4718f85a6f22ea09`, `348e1ebdc2811339c810653cd206059113cb5931947df06e96fd53bbb7ffc02c`) from [`masked_night_monitor_run.py`](../../experiments/masked_night_monitor_run.py), and `I0_{LINEAR,NONLINEAR}.csv` (column `normalized`; `85c97bb5628a50b4ec547f89fb4f67f2e630510f80627368cdcec108d89ddc45`, `7ec54cd14a97c25f74deaa2f6a1f7a49030efb8418219510107657211375972a`) from [`masked_night_information.py`](../../experiments/masked_night_information.py), all under [`masked_night_l4_20261225T023500Z/`](../masked_night_l4_20261225T023500Z/).
 
 Each cell of the next tables is `useful alarms of 64 | HOLD alarms of 256 | capped mean loss in ticks` (125 is the cap: no useful alarm). Each drift is read with its matched bank (mean drift with `MEAN_BANK`, covariance drift with `SECOND_MOMENT_BANK`), at observed Gaussian KL 0.22314.
