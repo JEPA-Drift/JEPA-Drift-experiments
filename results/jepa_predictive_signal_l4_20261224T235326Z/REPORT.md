@@ -43,6 +43,40 @@ At 32,768 TRAIN pairs, the same intervention completed another 116 forecasts and
 
 Predictor latent ridge improves all eight cells' HOLD QML relative to their encoder ridge. Its flip capped loss ranges from 36.08 to 121.20 days. On the residual monitor the two ridge readouts each have mean HOLD risk 3.81%, with capped losses 80.96 and 114.62 days. The risk means describe these cohorts. Mean JEPA product reconstruction R² rises to 0.93435. Mean latent prediction R² is 0.01407. The same-checkpoint comparisons use common cohorts and the published N1 rows contain cell-level means.
 
+## N2 scalar predictive objectives
+
+The scalar objective screen uses two fresh strong p8 worlds, dimensions 1 and 2, and N1 initialization streams 0 and 1 with shared order key 0. Each neural fit sees 8,192 TRAIN pairs and takes 480 updates. DEV selects the deployed forecast checkpoint. The common network uses 418 or 483 fitted parameters, with the learned target and decoder adding 163 for the JEPA arm. The bounded target uses the a-priori transformation `tanh(0.3 P)`, followed by a TRAIN-only product calibration. The learned target uses a stopped scalar prediction, product reconstruction and a target variance hinge. Context variance and covariance regularization are explicit in the arm names and definitions.
+
+The L4 run took 52 seconds and produced 52 forecasts, 416 policies and 576 paired summaries. The monitoring banks use the same sizes as N1. At nominal 0.05 the table averages eight neural cells per arm and two worlds per reference. [Forecasts, policies, fit records and paired base contrasts](N2_STRONG_P8_T8192.csv)
+
+| Arm | DEV QML gain | HOLD QML gain | Flip HOLD risk | Flip useful recall | Flip capped days |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Oracle | 0.05005 | 0.05308 | 6.74% | 98.44% | 27.37 |
+| Matched two-index product | 0.04636 | 0.05021 | 4.88% | 99.22% | 28.80 |
+| Direct QML | 0.02683 | 0.02763 | 6.35% | 94.92% | 49.30 |
+| Direct product MSE | 0.02791 | 0.02886 | 5.91% | 96.19% | 47.18 |
+| Fixed product, context penalty off | 0.02312 | 0.02365 | 5.20% | 92.29% | 58.58 |
+| Fixed product, context penalty on | 0.00755 | 0.00731 | 5.52% | 39.45% | 98.08 |
+| Fixed bounded product | 0.00794 | 0.00767 | 4.79% | 38.48% | 99.20 |
+| Predictable JEPA | 0.01114 | 0.01111 | 5.57% | 63.77% | 85.41 |
+
+Turning on the context variance and covariance penalties increased the fixed-product mean flip loss by 39.49 days across these matched fits. The learned scalar improved on the regularized fixed-product arm by 12.67 capped days in the paired ALT contrast and trailed Direct QML by 36.11 days. Each contrast uses 128 common ALT bases per cell and each QML contrast uses 512 common HOLD bases. The residual monitor yields 89.00 days for the learned scalar, 54.86 for unregularized fixed product and 52.94 for Direct QML, at observed HOLD risks 4.22%, 5.69%, and 5.98%. The learned scalar reconstructs the DEV product at mean R² 0.99898 and has mean DEV latent prediction R² 0.02146. The single-task scalar screen closes here and the transfer experiment retains equally informed direct and fixed-target controls.
+
+## N3 four-index structured comparator
+
+The CPU screen fits the same four-factor product form in the leading four-plane of the TRAIN product-weighted fourth Hermite tensor and from one random full-context start. A privileged reference fits within the true four-plane using four starts, with neither axis identities nor true amplitude supplied. The tensor fit also uses four starts. Each start fits on TRAIN and DEV selects the lowest QML start. The generic MLP, degree-four Hermite ridge and causal oracle provide references. One fresh p8 world and the parent C2C world use TRAIN 8,192 and 32,768 and the N1-sized evaluation banks. CPU runner time was 264 seconds. All 36 structured starts reached the optimizer's convergence criterion. [Fresh world](N3_STRONG_P8_FRESH0.csv), [historical diagnostic](N3_STRONG_P8_HISTORICAL0.csv)
+
+| Arm at 32,768 TRAIN | Fresh HOLD QML gain | Fresh flip days and risk | Parent HOLD QML gain | Parent flip days and risk |
+| --- | ---: | ---: | ---: | ---: |
+| Oracle | 0.05169 | 26.74 / 4.30% | 0.05243 | 26.35 / 4.30% |
+| Random full-context product | 0.04975 | 26.92 / 4.10% | 0.05029 | 27.48 / 5.08% |
+| True-plane product | 0.04953 | 27.53 / 4.10% | 0.05040 | 28.13 / 4.30% |
+| Estimated tensor-plane product | 0.03066 | 44.93 / 6.64% | 0.02816 | 42.61 / 5.27% |
+| Degree-four Hermite ridge | 0.00227 | 117.67 / 3.52% | 0.00209 | 118.46 / 4.49% |
+| Direct MLP | −0.00043 | 125.00 / 5.27% | 0.00551 | 108.84 / 3.32% |
+
+These are nominal 0.05 flip policies. At TRAIN 32,768 the random-start arm achieves 100% useful flip recall in both worlds and the estimated-plane arm achieves 98.44%. The latter's largest offline principal angles to the true plane are 12.79° and 14.01°. At TRAIN 8,192 those angles rise to 32.72° and 38.94°. The true-plane arm still reaches 27.85 and 27.75 capped days at 3.32% and 4.49% observed risk, while the two estimated-plane fits take 86.05 and 110.16 days at 6.84% and 4.49%. This comparison implicates finite-sample plane estimation. With one full-context start at 8,192, loss is 28.27 days in the fresh world and 119.87 days in the parent world at 4.30% and 3.91% observed risk. That variation leaves the small-sample optimization question open. At 32,768 the structural prior closes most of the gap in both tested worlds.
+
 ## Decisions
 
 [Mission status and decisions](NEXT.md)
