@@ -435,3 +435,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day prior concentration and mismatch (I2)
 
 `PRIORS.csv` records entropy and held-out alignment. `MATCHED_EVIDENCE.csv` traces mixture KL and index information under the matched laws. `MISMATCHED_EVIDENCE.csv` records the working log-likelihood gain and KL shortfalls under wrong weights and held-out support. `CALIBRATION.csv`, `KNOWN_ONSET.csv`, `SCANNED.csv`, `ORACLES.csv` and `CONTRASTS.csv` trace exposure-specific cutoffs, achieved risk, first-hit counts, access and paired outcomes. [Runner](../experiments/ia_day_prior_mismatch.py) [Report](../results/pca_night_day_20261225T025421Z_ia/PRIOR_MISMATCH_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/i2_prior_mismatch_k97/)
+
+## IA night and day representation and readout factorial (B1)
+
+`BASELINE.csv` traces retained Gaussian KL and the population-centered moment changes by representation, target and sign. `CALIBRATION.csv` and `HOLD.csv` trace the frozen cutoffs and observed risk. `LOC.csv` and `SHAPE.csv` contain separate target outcomes. The three `PAIRED_*.csv` tables trace contrasts at fixed representation or fixed readout on the same cohorts. [Runner](../experiments/ia_day_readout_factorial.py) [Report](../results/pca_night_day_20261225T025421Z_ia/READOUT_FACTORIAL_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/b1_readout_factorial_k20/)

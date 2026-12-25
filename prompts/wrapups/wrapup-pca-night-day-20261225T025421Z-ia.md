@@ -344,13 +344,32 @@ I2 returned a complete diff under verified `claude-opus-5-6`. Eight mission test
 | `PRIORS.csv` | `131f12f2976aebf6ab56087e45956edc714124ed635e173541b620a490f9d603` |
 | `SCANNED.csv` | `bf16c3e54f7278a848180e4c2357df714919a6affd740ae7f8134728e1db347f` |
 
+## B1 representation and readout factorial
+
+B1 returned a complete diff under verified `claude-opus-5-6`. Twenty scoped tests passed, including eight B1 and twelve B0 tests. The frozen K20 worker finished at 14:38:20 UTC. The audit verified 27 cutoffs, 81 operating rows, four cohort identities, 12 analytical rows and 162 paired contrasts. At nominal 5%, changing identity from the mean to the energy readout improved covariance capped loss by 60.25 days and worsened location loss by 39.33 days. HOLD counts were 37 and 40 out of 512, respectively. Eight-axis PCA retained more covariance KL than the seeded eight-axis random map. The PCA energy arm had 3.76 days higher covariance capped loss at 14 versus 23 HOLD alarms per 512. Results are conditional on one FIT draw and one projection seed. [Report](../../results/pca_night_day_20261225T025421Z_ia/READOUT_FACTORIAL_REPORT.md)
+
+| B1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_readout_factorial.py` | `b50c788e3860a2055a1cf132bc2af67a59564a9e4ee74d994e63d4979809af81` |
+| `tests/test_ia_day_readout_factorial.py` | `f5ea5d836237a92b1eb6d26fe930653dfb717d7ad7e1c0e8522bc6a66f929b35` |
+| `BASELINE.csv` | `0d04290af1ae53c96c1279e81ba66f7562db61aa3c1dbd3467840985943fb2b5` |
+| `CALIBRATION.csv` | `1e6d8f2f982cb2506a9621246513d4efbc9dc6624012a311bcf429ee90ba3e7a` |
+| `COST.csv` | `5e91a0b4b85a8094bc353e168f40b19e8eb416db35aaf276ce2de1817b408a35` |
+| `DESIGN.json` | `76dac429bc999b1f13f6d5ce9b5fb0cdf8911cbd903593f7ba912f1d02628580` |
+| `HOLD.csv` | `b74bdc7e3d4805e118a4a9ae83ae23e398b7ed19393d3862c3441117bf031b8a` |
+| `LOC.csv` | `b5088d47dd6b1a697b4ea08791a1d5e115c7867f2e2034b5de098863b942dd11` |
+| `PAIRED_HOLD.csv` | `2089e6ffef379ec3b0fe2ea29ccb844e825e956306e86a0060e7250076339505` |
+| `PAIRED_LOC.csv` | `f1b769ac939d4d05b3ee557cff0c7d0074008424c95335a5f53e7813ddb1ebb8` |
+| `PAIRED_SHAPE.csv` | `eee89e6341b9b9773668d0924330cb5b2aef497532ba1010d8c6938c07965590` |
+| `SHAPE.csv` | `51035e66c905dcd39459ca8d8339cf306eaafda3fe29f784b6a98a50047590d9` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1 and I2 are complete. B1 started on matched representation and readout baselines. F2 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1, F1, W1, I2 and B1 are complete. F2 started on transform order and equivariance. Z1 is ready for the next Claude slot. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The eight-hour and noon checkpoints fired at 10:56:15 and 12:00 UTC and were reconciled at 14:25:16 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

@@ -1,0 +1,106 @@
+{
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "null": "CLEAN",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, ONE PER REPRESENTATION AND READOUT",
+    "sharing": "THE SAME CUTOFF SERVES HOLD, LOC AND SHAPE"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "numpy": "2.4.4",
+  "provenance": {
+    "access": "SAME_DAY_CANONICAL_ROWS_AND_FROZEN_FIT",
+    "contract": "OBSERVED ROWS, NO UPSTREAM ENCODER",
+    "join": "COMPARE ONLY ROWS WITH THE SAME COHORT_DIGEST, CAL COHORT AND NOMINAL ALPHA",
+    "source": "IA_DAY_B1_SYNTHETIC_K20",
+    "timing": "OBSERVED, AVAILABLE AND SCORED ON THE SAME ONE-BASED DAY",
+    "upstream": "INPUT_ROWS"
+  },
+  "readout_limit": "MEAN AND ENERGY SHARE ONE SCAN; DIRECTIONAL ALSO CHANGES THE ACCUMULATOR",
+  "readouts": {
+    "DIRECTIONAL": "B0 RAW_LR_JS: PAGE MAXIMUM OVER WINDOWS, DIRECTION FROM STRICTLY EARLIER ROWS",
+    "ENERGY": "THE SAME SCAN ON ONE AXIS: THE DAILY SQUARED NORM CENTERED AND SCALED BY ITS FIT MEAN AND SD",
+    "MEAN": "GAUSSIAN MEAN-CHANGE MIXTURE SCAN OVER ALL RETAINED AXES, STARTS FROM DAY 65"
+  },
+  "representations": {
+    "input_width": 20,
+    "kinds": [
+      "IDENTITY",
+      "PCA",
+      "RANDOM"
+    ],
+    "random": "ONE PROJECTION SEEDED BY THE RUN SEED; RESULTS ARE CONDITIONAL ON IT AND ON ONE FIT DRAW",
+    "retained_dimensions": [
+      20,
+      8,
+      8
+    ]
+  },
+  "seed": 20261231,
+  "selection": "NONE: NO DEV STAGE, RANKING OR CHOICE; EVERY CELL IS REPORTED",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DAY_B1_READOUT_FACTORIAL",
+  "status": "EXPLORATORY",
+  "targets": {
+    "LOC": {
+      "endpoint": "LOCATION_CHANGE",
+      "intervention": "MEAN MOVED BY +/- DELTA FROM THE ONSET, COVARIANCE UNCHANGED",
+      "signs": "PLUS SHIFT, MINUS SHIFT"
+    },
+    "SHAPE": {
+      "endpoint": "COVARIANCE_CHANGE",
+      "intervention": "VARIANCE OF THE SUPPORT EIGENVECTORS MULTIPLIED FROM THE ONSET, MEAN UNCHANGED",
+      "signs": "INFLATION, DEFLATION"
+    },
+    "coupling": "LOC AND SHAPE SHARE ALT NOISE AND ARE DEPENDENT; SEPARATE TABLES, NEVER POOLED",
+    "daily_j": 0.2231435513142,
+    "kl": "GAUSSIAN, AFTER THE CHANGE AGAINST BEFORE",
+    "support": "8 RANDOM RESIDUAL EIGENVECTORS PER BASE, COMMON TO BOTH TARGETS",
+    "variance_factors": [
+      1.3722043470137835,
+      0.7020847922287619
+    ]
+  }
+}
