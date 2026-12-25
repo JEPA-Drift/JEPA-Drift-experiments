@@ -1,0 +1,180 @@
+{
+  "contrasts": "capped loss only, other endpoints omitted",
+  "display": {
+    "conditional": {
+      "budget": 8192,
+      "head": "LOGISTIC",
+      "is_predeclared_default": true,
+      "omitted_budgets": [
+        512,
+        2048
+      ],
+      "omitted_heads": [
+        "NONLINEAR",
+        "TREE"
+      ],
+      "references_in_every_block": [
+        "X_ONLY",
+        "ORACLE"
+      ],
+      "wirings": [
+        "FIXED_SHARED",
+        "JOINT"
+      ]
+    },
+    "covariance": {
+      "bank": "SECOND_MOMENT_BANK",
+      "omitted_banks": [
+        "MEAN_BANK"
+      ],
+      "strata": [
+        "CLEAN",
+        "PRIVATE_SCALE_X2"
+      ],
+      "target_kind": "COVARIANCE"
+    },
+    "location": {
+      "bank": "MEAN_BANK",
+      "omitted_banks": [
+        "SECOND_MOMENT_BANK"
+      ],
+      "strata": [
+        "CLEAN",
+        "PRIVATE_SCALE_X2"
+      ],
+      "target_kind": "MEAN"
+    }
+  },
+  "displayed_rows": "ALT rows with their attained HOLD risk",
+  "files": {
+    "conditional.pdf": "4001ad87d551879533a7e52f78ce20d94c16d5f39ca17b070ecbde49ea127ec1",
+    "conditional.png": "371c99f3495cf387b8adb9db9fe9fd0b48a6e4df9aedde693457b527090ad419",
+    "covariance.pdf": "1d146579a50ba269a2c47adef49272571714d9eab4ca1e36e14fcf083f2c958f",
+    "covariance.png": "1f6ac770dd040adbc3f017ff6199787f9a9fc40ec21a434d86a77432fa05c95c",
+    "location.pdf": "30508cbab5063da5470b83eab8655f74328c8401b4f5d850f8bd7b54b590b40d",
+    "location.png": "da9a35e98009b36b5758c895f1f51b5e761b017f78a0fc70ece1da14deb1789d",
+    "points.csv": "3a65d60696cff22b44e105386db9bb0826582f5fd765b5599e9c7e172db8cc23"
+  },
+  "points": {
+    "conditional": {
+      "not_plotted": {},
+      "plotted": 588,
+      "rows": 588
+    },
+    "covariance": {
+      "not_plotted": {},
+      "plotted": 312,
+      "rows": 312
+    },
+    "location": {
+      "not_plotted": {},
+      "plotted": 312,
+      "rows": 312
+    }
+  },
+  "profile": "PRIMARY",
+  "sources": [
+    {
+      "file": "R0_LINEAR.csv",
+      "identity": {
+        "cell": "LINEAR_SHARED",
+        "device": "cuda:0",
+        "e0_csv_sha256": "705a0b4e7a3e6eea992c64efa0060d439e7b67eb66994ad1977b2911190e0683",
+        "n_alt": 64,
+        "n_cal": 128,
+        "n_hold": 256,
+        "n_norm": 4096,
+        "norm_replicate": 1,
+        "norm_sha256": "9aec855d6a0079cda257e638c84e5f9937d356457734d6dc42f6bdff50407fe7",
+        "profile": "PRIMARY",
+        "recipe_sha256": "a703b892cc944c877d37d7c8b4c17d2eff79ce626d1e4f2575ae384b4f710f18",
+        "seed": 20261225,
+        "setup_sha256": "4815fc901144fe8e835c8f46fffbfeb78625171384d787f321c1e1a351641deb",
+        "world_id": 0
+      },
+      "rows": 1440,
+      "sha256": "6181cc8caab765298d63a3df8bee55e0aefec667b15d7c3f4718f85a6f22ea09",
+      "source": "R0"
+    },
+    {
+      "file": "R0_NONLINEAR.csv",
+      "identity": {
+        "cell": "NONLINEAR_SHARED",
+        "device": "cuda:0",
+        "e0_csv_sha256": "c75b9d03010599e0e7fc0b608e4dfcbc5bae77ab3dcac3f2d1db4a23bca0308e",
+        "n_alt": 64,
+        "n_cal": 128,
+        "n_hold": 256,
+        "n_norm": 4096,
+        "norm_replicate": 1,
+        "norm_sha256": "19768b75bf5e1baed2b03f145277a66ced3c2dd5e1ece789eff457737f9e58f2",
+        "profile": "PRIMARY",
+        "recipe_sha256": "a703b892cc944c877d37d7c8b4c17d2eff79ce626d1e4f2575ae384b4f710f18",
+        "seed": 20261225,
+        "setup_sha256": "4815fc901144fe8e835c8f46fffbfeb78625171384d787f321c1e1a351641deb",
+        "world_id": 0
+      },
+      "rows": 1440,
+      "sha256": "348e1ebdc2811339c810653cd206059113cb5931947df06e96fd53bbb7ffc02c",
+      "source": "R0"
+    },
+    {
+      "file": "Y2_LINEAR.csv",
+      "identity": {
+        "cell": "LINEAR_SHARED",
+        "device": "cuda:0",
+        "e0_csv_sha256": "705a0b4e7a3e6eea992c64efa0060d439e7b67eb66994ad1977b2911190e0683",
+        "e0_recipe_sha256": "a703b892cc944c877d37d7c8b4c17d2eff79ce626d1e4f2575ae384b4f710f18",
+        "gate": "VALID",
+        "gate_score_failed": 0,
+        "gate_x_failed": 0,
+        "head_dev_sha256": "9c864a8ce8d17c2dcdb63834c57c3199eb2758092658e1d04cf4ed2ae708d2ad",
+        "head_train_sha256": "52d7418dec93bd69d366c9a4c6c7326cf6a2d973a14930c18e0fa0247d44bfd6",
+        "label_delay_ticks": 0,
+        "n_alt": 64,
+        "n_cal": 128,
+        "n_hold": 256,
+        "n_norm": 4096,
+        "norm_replicate": 1,
+        "norm_sha256": "c2e2b0695fe0f2c7c2ac63babd9f64accb5c859dd973d73f43a19686139da325",
+        "pretrain_sha256": "54ade0962aa82560ee6a47e978e8eae1a054c16a41a9f31a3c54e379ffb4db10",
+        "profile": "PRIMARY",
+        "seed": 20261225,
+        "setup_sha256": "d7488edda606898301ff8e2cf0cf958b2587f9129addf85eacfdb0e21e66cb2e",
+        "world_id": 0
+      },
+      "rows": 8256,
+      "sha256": "71c804957aaa0494a37bc71154910308b41f7e9093f9a9ebbf3d528a44ee65d6",
+      "source": "Y2"
+    },
+    {
+      "file": "Y2_NONLINEAR.csv",
+      "identity": {
+        "cell": "NONLINEAR_SHARED",
+        "device": "cuda:0",
+        "e0_csv_sha256": "c75b9d03010599e0e7fc0b608e4dfcbc5bae77ab3dcac3f2d1db4a23bca0308e",
+        "e0_recipe_sha256": "a703b892cc944c877d37d7c8b4c17d2eff79ce626d1e4f2575ae384b4f710f18",
+        "gate": "VALID",
+        "gate_score_failed": 0,
+        "gate_x_failed": 0,
+        "head_dev_sha256": "db5325a18cb7bb4f61a58c919fdf6be85f8e6b8f1b158b0d433003340393315d",
+        "head_train_sha256": "4c5c540fde5d4673ba143ec078c2737ae6ecd5f1c40091bb6c84e220e5c35954",
+        "label_delay_ticks": 0,
+        "n_alt": 64,
+        "n_cal": 128,
+        "n_hold": 256,
+        "n_norm": 4096,
+        "norm_replicate": 1,
+        "norm_sha256": "3809462dd262163bad15c248e1b4ed5e5ebb5cbf08bc381847be19e2f762dd8d",
+        "pretrain_sha256": "4f92781dd53696c148905e80fafb5a566459e7c7c1426d4336f178e4cab00edf",
+        "profile": "PRIMARY",
+        "seed": 20261225,
+        "setup_sha256": "d7488edda606898301ff8e2cf0cf958b2587f9129addf85eacfdb0e21e66cb2e",
+        "world_id": 0
+      },
+      "rows": 8256,
+      "sha256": "969501b886062ed5e6e2a67f6a82c181fb675998c6aad4561c6860b8d2154635",
+      "source": "Y2"
+    }
+  ]
+}

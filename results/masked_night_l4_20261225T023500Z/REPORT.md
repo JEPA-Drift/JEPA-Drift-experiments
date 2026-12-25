@@ -13,4 +13,8 @@ The campaign evaluates frozen masked-feature representations on synthetic MTAB l
 
 ## Evidence boundary
 
-The experiments use one paired MTAB realization and fixed role-separated cohorts. Contrast uncertainty is conditional on the fitted models and CAL boundaries. The analysis scope is synthetic MTAB, with BAF blocked at FIT-only source qualification. V0 figures and the offline I0 diagnostic are follow-up lots. The four R0 and Y2 aggregates retain complete operating-point and reference keys for the comparisons above. [Producer and result mapping](../../docs/MAPPING.md#l4-masked-feature-representation-screen)
+The experiments use one paired MTAB realization and fixed role-separated cohorts. Contrast uncertainty is conditional on the fitted models and CAL boundaries. The analysis scope is synthetic MTAB, with BAF blocked at FIT-only source qualification. The four R0 and Y2 aggregates retain complete operating-point and reference keys for the comparisons above. [Producer and result mapping](../../docs/MAPPING.md#l4-masked-feature-representation-screen)
+
+## Figures
+
+V0 plots attained HOLD risk against useful ALT recall, capped loss and paired loss contrasts. The default conditional display uses the 8,192-label logistic head with fixed-shared and joint wiring, plus X-only and oracle arms. Pointwise risk and recall bars use exact binomial intervals. The paired loss bars use the producer intervals for R0 and one producer SEM for Y2. [Location](../../figures/masked_night_l4_20261225T023500Z/location.pdf) · [Covariance](../../figures/masked_night_l4_20261225T023500Z/covariance.pdf) · [Conditional](../../figures/masked_night_l4_20261225T023500Z/conditional.pdf) · [Points](../../figures/masked_night_l4_20261225T023500Z/points.csv) · [Metadata](../../figures/masked_night_l4_20261225T023500Z/metadata.json)
