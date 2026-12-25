@@ -1,0 +1,269 @@
+{
+  "arms": {
+    "FITTED_RESIDUAL_RMS": {
+      "access": "CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "FITTED_RESIDUAL_RMS",
+      "normalizer": "RMS",
+      "role": "WORKING",
+      "rows": "FITTED_RESIDUAL"
+    },
+    "FITTED_RESIDUAL_STATIC": {
+      "access": "CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "FITTED_RESIDUAL_STATIC",
+      "normalizer": "STATIC",
+      "role": "WORKING",
+      "rows": "FITTED_RESIDUAL"
+    },
+    "OBSERVED_RMS": {
+      "access": "CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "OBSERVED_RMS",
+      "normalizer": "RMS",
+      "role": "WORKING",
+      "rows": "OBSERVED"
+    },
+    "OBSERVED_STATIC": {
+      "access": "CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "OBSERVED_STATIC",
+      "normalizer": "STATIC",
+      "role": "WORKING",
+      "rows": "OBSERVED"
+    },
+    "ORACLE_INNOVATION_RMS": {
+      "access": "OFFLINE_GENERATOR_AR_COEFFICIENT_PLUS_CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "ORACLE_INNOVATION_RMS",
+      "normalizer": "RMS",
+      "role": "ORACLE_OFFLINE_DIAGNOSTIC",
+      "rows": "ORACLE_INNOVATION"
+    },
+    "ORACLE_INNOVATION_STATIC": {
+      "access": "OFFLINE_GENERATOR_AR_COEFFICIENT_PLUS_CANONICAL_ROWS_AND_FROZEN_FIT",
+      "arm": "ORACLE_INNOVATION_STATIC",
+      "normalizer": "STATIC",
+      "role": "ORACLE_OFFLINE_DIAGNOSTIC",
+      "rows": "ORACLE_INNOVATION"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "matched": "QUARTER_X2 CUTOFFS PRESUME A KNOWN STRATUM; NO COMPOSITE IS USED",
+    "readings": [
+      [
+        "CLEAN",
+        "CLEAN"
+      ],
+      [
+        "QUARTER_X2",
+        "CLEAN"
+      ],
+      [
+        "QUARTER_X2",
+        "QUARTER_X2"
+      ]
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA PER WORLD, STRATUM AND ARM",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT EVIDENCE OF CONTROL"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": {
+    "oracle_offline": {
+      "COEFFICIENT_ESTIMATION_AT_RMS": {
+        "FITTED_RESIDUAL_RMS": 1,
+        "ORACLE_INNOVATION_RMS": -1
+      },
+      "COEFFICIENT_ESTIMATION_AT_STATIC": {
+        "FITTED_RESIDUAL_STATIC": 1,
+        "ORACLE_INNOVATION_STATIC": -1
+      },
+      "IGNORED_AR_AT_RMS": {
+        "OBSERVED_RMS": 1,
+        "ORACLE_INNOVATION_RMS": -1
+      },
+      "IGNORED_AR_AT_STATIC": {
+        "OBSERVED_STATIC": 1,
+        "ORACLE_INNOVATION_STATIC": -1
+      },
+      "RMS_ON_ORACLE_INNOVATION": {
+        "ORACLE_INNOVATION_RMS": 1,
+        "ORACLE_INNOVATION_STATIC": -1
+      }
+    },
+    "working": {
+      "RESIDUALIZATION_AT_RMS": {
+        "FITTED_RESIDUAL_RMS": 1,
+        "OBSERVED_RMS": -1
+      },
+      "RESIDUALIZATION_AT_STATIC": {
+        "FITTED_RESIDUAL_STATIC": 1,
+        "OBSERVED_STATIC": -1
+      },
+      "RMS_BY_RESIDUALIZATION": {
+        "FITTED_RESIDUAL_RMS": 1,
+        "FITTED_RESIDUAL_STATIC": -1,
+        "OBSERVED_RMS": -1,
+        "OBSERVED_STATIC": 1
+      },
+      "RMS_ON_FITTED_RESIDUAL": {
+        "FITTED_RESIDUAL_RMS": 1,
+        "FITTED_RESIDUAL_STATIC": -1
+      },
+      "RMS_ON_OBSERVED": {
+        "OBSERVED_RMS": 1,
+        "OBSERVED_STATIC": -1
+      }
+    }
+  },
+  "data": {
+    "ar_burn": 64,
+    "ar_coefficients": [
+      0.0,
+      0.3
+    ],
+    "control": "COEFFICIENT 0: ORACLE AND OBSERVED ARMS COINCIDE",
+    "coupling": "COEFFICIENTS, STRATA, ARMS AND SIGNS SHARE THE LATENT BASES OF ONE BACKGROUND",
+    "dataset": null,
+    "garch": {
+      "GARCH_T7": [
+        0.05,
+        0.93
+      ],
+      "GAUSSIAN": [
+        0.0,
+        0.0
+      ]
+    },
+    "innovations": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "coefficient": "ONE POOLED LAG-ONE COEFFICIENT IN FIT-WHITENED UNITS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "row_scale": "FIT ROOT MEAN SQUARE OF EACH KIND OF ROWS, DAY 1 EXCLUDED, NO RECENTERING",
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "normalizer": {
+    "comparison": "OFF AND ON SHARE ROWS, CENTER, ROW SCALE AND WHITENER",
+    "mean_square_floor": 1e-06,
+    "state": "STRICTLY EARLIER ROWS OF THE SAME KIND, FIT-PADDED",
+    "window": 32
+  },
+  "not_run": [
+    "K97",
+    "WEAK_J",
+    "OBSERVED_MEAN_SHIFT",
+    "EQUAL_J",
+    "OTHER_NUISANCES",
+    "G1_MAPS",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE",
+    "day": 126,
+    "factor": 2.0,
+    "kind": "COVARIANCE_ONLY",
+    "shape": "STEP",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "support": "QUARTER",
+    "transient": "ON ITS FIRST DAY THE LAGGED ROW IS STILL UNSCALED, FOR THE ORACLE TOO"
+  },
+  "numpy": "2.4.4",
+  "oracle": {
+    "blind_to": "D, SUPPORT, DELTA, SIGN, ONSET, SIGMA AND VOLATILITY",
+    "maps": "ROW SCALE AND WHITENER FITTED ON THE SAME FIT PANEL",
+    "sees": "GENERATOR AR COEFFICIENT",
+    "use": "OFFLINE TEMPORAL-COST DIAGNOSTIC"
+  },
+  "order": [
+    "VOLATILITY",
+    "AR RECURSION OF THE NOISE",
+    "PHYSICAL SCALE D ON THE NOISE",
+    "ADD THE AR-PROPAGATED INNOVATION MEAN, NOT MULTIPLIED BY D",
+    "FIT CENTER AND SCALE",
+    "LAG-ONE RESIDUAL IN ITS FIT RMS UNITS",
+    "RMS OFF OR ON",
+    "FIT WHITENER",
+    "LR-JS SCORE"
+  ],
+  "seed": 2026122522,
+  "size_profile": "PILOT",
+  "sizes": {
+    "n_alt": 64,
+    "n_cal": 128,
+    "n_hold": 256
+  },
+  "stage": "IA_DAY_T1_INNOVATION_BY_RMS",
+  "status": "EXPLORATORY_PILOT",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "declared_j": 0.2231435513142,
+    "information": "J PER DAY UNDER CLEAN; UNDER QUARTER_X2 THE J GIVEN THE TRUE D IS REPORTED, NOT FIXED",
+    "j_meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL"
+    },
+    "kind": "INNOVATION_MEAN_SHIFT",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95",
+    "scope": "CONDITIONAL ON ONE FIT PER WORLD AND THE CUTOFFS",
+    "unit": "INDEPENDENT KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}

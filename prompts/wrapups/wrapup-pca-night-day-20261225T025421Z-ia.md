@@ -284,13 +284,30 @@ Q1 returned a complete diff under verified `claude-opus-5-6` and passed eight mi
 | `PROFILE.csv` | `60f9fdac0231cacc3a385a03beeee0c8674296a7a36389a90117208f5c4cb484` |
 | `SURVIVAL.csv` | `2aa282c79e67132279e21764b4d2b0674633aacf760815088503c47bad864d91` |
 
+## T1 prediction and physical RMS
+
+T1 returned a complete diff under verified `claude-opus-5-6` and passed 19 mission tests within 37 scoped tests. The K20 run completed at 10:06:42 UTC. At nominal 5% and AR 0.3, the scaled RMS-by-residualization loss interactions were −16.48 days for Gaussian and −6.63 for GARCH-t7 under same-stratum calibration. CLEAN-cutoff HOLD tests on scaled fitted residuals had 253→19/256 and 177→12/256 alarms when RMS was added. The corresponding matched risks were 12→15/256 and 8→11/256. Oracle comparisons are labelled as offline. [Report](../../results/pca_night_day_20261225T025421Z_ia/INNOVATION_REPORT.md)
+
+| T1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_innovation_run.py` | `24e0d8d067721bbcae4e0ad4e487f027434ffb4c3e9c505d7d77a04cfdffef1f` |
+| `tests/test_ia_day_innovation_run.py` | `6f0c82b392ad2b62c106b57bf792760700ac10e71fd5e9e1bddf7157454aff56` |
+| `CALIBRATION.csv` | `eabf1b87a0eb8e101e9f14fec3edcfb5ec398213abb2006d0c0be6d3e5ec7e87` |
+| `COST.csv` | `076d91bd17bb59bc3da575f3b30db07b9dcbf4e45f7a41a2c4dfce525bdd3c11` |
+| `DESIGN.json` | `b731fe6d1992b4911cfc956dadcab2fc7a37702a39c6c972227a0e43af0b3967` |
+| `FITS.csv` | `fe5f6a66d644f594cbe0a23dc98538bec819f0113889ca453e1477b44945f5a5` |
+| `HOLD.csv` | `2d1109ac8f27173866a8cad713805daba2f48b63b75e7b4a967e5794a46a1d1e` |
+| `ORACLE_DIAGNOSTIC.csv` | `ffb402fdec19b2126264c73b21a6ce86463aca4a33de1f1103534f671b32c83b` |
+| `OUTCOMES.csv` | `9f077b518ee7380bb06d96d226ec62ac45e2b7370efd72ce598048da35e8d5a0` |
+| `PAIRED.csv` | `8597e8df031e8a608afe7e422872b433b8cb57859a62158f1d155b3dd5158e16` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0 and Q1 are complete. T1 is the active source mission on prediction and scale adaptation. F1 and W1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1 and T1 are complete. F1 is the active source mission on retained information and dimension proxies. W1 is eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 
