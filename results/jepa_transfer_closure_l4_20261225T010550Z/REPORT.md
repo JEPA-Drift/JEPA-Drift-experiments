@@ -61,6 +61,19 @@ The table gives mean independent auxiliary gain and target flip policies across 
 
 Warm-start DIRECT gains are 0.02295–0.02435 on AUX_TEST. Its z4 probe lowers paired flip loss against the pooled plane by 5.35–7.98 days in all four fits, with pooled risk 5.86% and 5.66% in the two worlds and mean DIRECT risks 6.05% and 5.18%. It also takes 4.85 fewer days on average than equal-start JEPA with the same z4 probe. The warm-start DIRECT forecast probe takes 94.77 days, trailing the matched auxiliary forecast probe at 50.61 and 53.18 days. Warm-start JEPA independent gain stays below 0.009 in all four trainable-plane fits. The persistent DIRECT auxiliary gain and its z4 transfer justify one fixed A32768 diagnostic at world 0 and initialization 0, on the four predetermined warm/frozen arms. This diagnostic uses the same epoch schedule and does not expand the objective grid.
 
+### A32768 diagnostic and neural decision
+
+The single larger cell uses 5,120 updates per fit over the same 40 epochs. It completes in 49.06 seconds with no fit failures, and holds the target cohorts and auxiliary test fixed. The pooled anchor agrees exactly with its T2A counterpart. The following policies use target TRAIN 2,048 and nominal 0.05. [World 0 init 0 A32768](T2B_P32_WORLD0_INIT0_A32768.csv)
+
+| Auxiliary objective | Mean AUX_TEST gain at A8192 → A32768 | A32768 z4 quadratic, risk / recall / loss | A32768 forecast quadratic, risk / recall / loss |
+| --- | ---: | --- | --- |
+| Pooled DIRECT QML | 0.02368 → 0.03719 | 5.27% / 85.16% / 76.38 d | 4.69% / 95.31% / 62.44 d |
+| Pooled fixed MSE | 0.00088 → 0.03252 | 6.25% / 85.94% / 74.23 d | 2.93% / 89.06% / 70.66 d |
+| Pooled JEPA | 0.00222 → 0.03052 | 5.08% / 85.94% / 76.25 d | 5.66% / 64.84% / 98.40 d |
+| Pooled frozen DIRECT QML | 0.02271 → 0.03565 | 4.69% / 84.38% / 76.78 d | 3.13% / 89.06% / 71.90 d |
+
+The larger prefix brings the learned JEPA forecasts above 0.02 nats on AUX_TEST, with positive gain on each edge. Their target quadratic probe still takes 35.96 more capped days than same-start DIRECT and 27.74 more than same-start fixed MSE on the 128 paired ALT bases. The z4 JEPA and DIRECT losses differ by 0.13 days in this cell, and the pooled-only anchor takes 76.78 days. The strongest neural forecast probe takes 62.44 days at 4.69% risk. On the same target cohorts, the matched analytical forecast probe takes 35.75 days at 4.30%, and form-known composition takes 27.19 days at 5.47%. These readings separate useful auxiliary prediction from successful transfer through the tested readout. T2 closes with no JEPA-specific gain over the equally informed controls.
+
 ## BAF source decision
 
 **B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)

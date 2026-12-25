@@ -12,6 +12,7 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 - T2A A32768 world 0 and world 1 have independent auxiliary matched gains 0.05124 and 0.05032. Zero-target-label graph loss and risk are 27.19 days and 5.47%, and 30.76 days and 2.93%. Aggregate hashes are `f1c9364588b47c77b34152b93f284a5f18b259f90113178cc8eba7b6e4c517c0` and `ff9dcea31b821e361ca409f6d7e20dbafb69b491e9e43060cde58a69357a82bb`.
 - T2A A8192 fresh worlds 101 and 102 have auxiliary matched QML gains 0.03543 and 0.03765. Their graph losses are 40.08 and 40.66 days at 3.13% risk each. Aggregate hashes are `079affe16e1bd7c14c454aaa570b9dc2bec40eacf6241a193c67d79a913a9db4` and `1b90b5f6b6c8b54ec2a6620e331305622cd045aa5b1f83554fe094063e524a1f`.
 - T2B A8192 completed 36 L4 fits, 1,040 policies and 10,800 paired rows without fit failures. Trainable pooled DIRECT gained 0.02365 nats on AUX_TEST and had 75.53 mean capped days at 5.62% observed risk on z4. Equal-start JEPA gained 0.00294 and had 80.38 days at 5.66% risk. Aggregate SHA-256 values by world/init 0/0, 0/1, 1/0 and 1/1 are `5b615a63d20d8fe4813156c6255e50aaa63009bd661194f0fd9c5c71f94e515d`, `7432c84d2167c4d480ef540bbca4ecd666562c3d3c720f4bd901d4ac31588261`, `21c64a32e283913b8faffd851399d9e754c7fb08e608da6d85baa1367fa03255` and `2938c6ff3b97c6567e9fc64f78ec8d439a23a2e09849676e965a34945a68f7da`.
+- T2B A32768 world 0 init 0 completes four fits, 140 policies and 1,188 paired rows. Pooled JEPA AUX_TEST gain rises to 0.03052. Its r5 flip loss is 98.40 at 5.66% risk. Paired loss exceeds equal-start DIRECT by 35.96 days and fixed MSE by 27.74 days. The diagnostic SHA-256 is `8ecb9b862e96b575b1bc23c4155b5ff08d40858780be66ec6a65d3eab15c82d0`.
 
 ## Errors and Dead Ends
 
@@ -19,7 +20,7 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Current State
 
-- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A, T2B source, its style-only correction and the T2B first screen have durable ACKs. The correction preserves the executable AST. The T2B fixed A32768 diagnostic and G3 are pending. All activity uses the campaign-private supervisor.
+- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A, both T2B GPU batches, T2B source and its style-only correction have durable ACKs. The correction preserves the executable AST. G3 is pending. All activity uses the campaign-private supervisor.
 - The read-only exploratory environment has Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124 and one NVIDIA L4. The admission cutoff is 08:51:05 UTC and the independent deadline is 09:06:05 UTC.
 
 ## Vigilance Points
@@ -29,4 +30,4 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Recommendations
 
-- Consume the single A32768 diagnostic and complete the independent G3 nuisance screen. Retain the same-start DIRECT and fixed MSE comparisons when reporting JEPA.
+- Keep the parity family closed. The independent physical-nuisance screen remains the final computation.
