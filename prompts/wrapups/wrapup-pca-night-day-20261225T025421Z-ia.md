@@ -301,13 +301,26 @@ T1 returned a complete diff under verified `claude-opus-5-6` and passed 19 missi
 | `OUTCOMES.csv` | `9f077b518ee7380bb06d96d226ec62ac45e2b7370efd72ce598048da35e8d5a0` |
 | `PAIRED.csv` | `8597e8df031e8a608afe7e422872b433b8cb57859a62158f1d155b3dd5158e16` |
 
+## F1 fixed-map retained information
+
+F1 returned a complete diff under verified `claude-opus-5-6` and passed 14 mission tests within 23 scoped tests. The offline run completed at 10:12:20 UTC. Full-map relative retention deviated by less than 9.8e-15, and the 72-row F0 join agreed in mean full J within 8.0e-15 relative. The leading 32 fitted axes retained 32.97% and 12.14% of clean sparse-residual J at K97 and K239, with 76.26% and 51.33% explained variance. Under scale at K239, marginal leading-axis market retention was 13.00%, and its share conditional on the trailing block was 99.08%. The join preserves the fixed-map, score-bank and causal RMS readings. [Report](../../results/pca_night_day_20261225T025421Z_ia/INFORMATION_GEOMETRY_REPORT.md)
+
+| F1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_information_geometry.py` | `b57ba30d08bcda7401722c27a8d15bbfce2f6fed00ad83f5550acf00bf49ef8e` |
+| `tests/test_ia_day_information_geometry.py` | `001426cb44eb5a7344b1db92b93373c07ab91dc7b4b2c754470a0bb72e52c0dd` |
+| `COVARIANCE.csv` | `cd17dfa7a345f7abe13cf4efc342e329e6e24c5e71d1d2217e121aa76d71b1a0` |
+| `DESIGN.json` | `110b6188dc2da8c9f827827ad61f7cd03ee7b221ce81e2dfda5158e3226898b7` |
+| `GEOMETRY.csv` | `2b7e706a44d3a1ddf31687a9aee3fc63eb559828f259c235fbfd5b3f87077c88` |
+| `JOINED.csv` | `8aec3e08b699cb81887c3d8bc1ecfb3850a85eaedc62d0ea076855fe53208641` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1 and T1 are complete. F1 is the active source mission on retained information and dimension proxies. W1 is eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0, Q1, T1 and F1 are complete. W1 is the active source mission on article evidence export. I2, B1 and Z1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

@@ -1,0 +1,57 @@
+{
+  "cases": "F0 POPULATIONS, FITS, TARGETS AND SCALE STRATA REBUILT FROM THE F0 SEED; NO MONITORED PATH IS DRAWN",
+  "clean_full_j": 0.2231435513142,
+  "cohort_seed": "73283727305225327086403620776190767159",
+  "conditional_share": "ONE MINUS THE RETENTION OF THE COMPLEMENT; TWO MARGINAL RETENTIONS ARE NEVER ADDED",
+  "dimensions": [
+    97,
+    239
+  ],
+  "explained_variance": "CLEAN_POPULATION_COVARIANCE_IN_FIT_CANONICAL_UNITS",
+  "join": {
+    "check": "FULL J OF EVERY CELL AGAINST THE F0 TABLE",
+    "key": [
+      "K",
+      "target",
+      "stratum"
+    ],
+    "reading": "DESCRIPTIVE_NO_DELAY_ATTRIBUTED_TO_FIXED_MAP_J_OR_M",
+    "sha256": "37af71539a728c92fce2366551efe77b8a832a2d126c6b6373dd23bc1b47e36b",
+    "statistics": {
+      "FULL_RAW": {
+        "map_relation": "READS_THE_FIXED_FITTED_MAP",
+        "statistic": "LR_JS_PAGE_MAXIMUM_ON_ALL_FITTED_AXES"
+      },
+      "FULL_RMS": {
+        "map_relation": "CAUSAL_DIVISORS_NOT_A_FIXED_MAP",
+        "statistic": "LR_JS_PAGE_MAXIMUM_AFTER_CAUSAL_COORDINATE_RMS"
+      },
+      "JOINT_RAW_NORM_BALANCED": {
+        "map_relation": "SCORE_BANK_ON_TWO_FITTED_BLOCKS",
+        "statistic": "MAXIMUM_OF_NORM_SCALED_FIRST_AXIS_AND_REMAINING_AXES"
+      }
+    }
+  },
+  "kl": "0.5 (A d)' (A D SIGMA D A')^-1 (A d) WITH THE FULL PROJECTED COVARIANCE, GIVEN THE TRUE D SIGMA D",
+  "maps": [
+    "FITTED",
+    "POPULATION_CANONICAL"
+  ],
+  "multiplier": {
+    "gamma": 7500.0,
+    "gamma_reading": "EVIDENCE THRESHOLD ON THE E-VALUE SCALE; NOT AN ATTAINED RISK OR A RUN LENGTH",
+    "rule": "M(d, GAMMA) OF THE ISOTROPIC MATCHED-PRIOR GAUSSIAN MIXTURE",
+    "use": "HISTORICAL DIMENSION PROXY; NO DELAY THEOREM FOR COVARIANCE CHANGES OR CAUSAL MAPS"
+  },
+  "n_base": 128,
+  "numpy": "2.4.4",
+  "retention": "RETAINED KL OVER FULL KL OF THE SAME BASE AND STRATUM",
+  "seed": 2026123101,
+  "splits": [
+    1,
+    8,
+    32
+  ],
+  "stage": "IA_DAY_F1_INFORMATION_GEOMETRY",
+  "status": "OFFLINE_DESCRIPTIVE"
+}

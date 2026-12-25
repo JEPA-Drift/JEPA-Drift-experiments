@@ -423,3 +423,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day prediction and RMS interaction (T1)
 
 `FITS.csv` traces AR coefficients and FIT residual diagnostics by arm. `CALIBRATION.csv` and `HOLD.csv` give same-stratum and CLEAN-cutoff transfer readings. `OUTCOMES.csv` traces same-stratum ALT endpoints and scale-conditional J. `PAIRED.csv` records working factorial contrasts, and `ORACLE_DIAGNOSTIC.csv` records contrasts involving the true AR coefficient. [Runner](../experiments/ia_day_innovation_run.py) [Report](../results/pca_night_day_20261225T025421Z_ia/INNOVATION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/t1_innovation_rms_k20/)
+
+## IA night and day fixed-map information geometry (F1)
+
+`GEOMETRY.csv` traces explained variance, exact conditional-on-covariance Gaussian KL, marginal retention, complementary conditional shares and the historical dimension multiplier. `COVARIANCE.csv` records projected covariance spectra and off-diagonal terms. `JOINED.csv` adds these diagnostics to the intact F0 operating-point rows from the hashed source in `DESIGN.json`. [Runner](../experiments/ia_day_information_geometry.py) [Report](../results/pca_night_day_20261225T025421Z_ia/INFORMATION_GEOMETRY_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f1_information_geometry/)
