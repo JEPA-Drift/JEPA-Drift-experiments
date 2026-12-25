@@ -69,20 +69,25 @@ def stream(namespace, source, replicate, role, base, purpose):
     return np.random.default_rng(np.random.SeedSequence(key))
 
 
-def draw_path(namespace, source, replicate, role, base, rows=DAYS):
-    """One (rows, 20) path: iid Gaussian or coordinate-wise GARCH(.05, .90)-t7 after 32 burn days; rows may differ from 375 for FIT only."""
+def draw_path(namespace, source, replicate, role, base, rows=DAYS, *, with_scale=False):
+    """One (rows, 20) Gaussian or GARCH(.05, .90)-t7 path (rows != 375 for FIT only); with_scale adds the conditional sd from earlier rows."""
     rows = _int(rows, 'rows')
     if rows < 2 or (role != 'FIT' and rows != DAYS):
         raise ValueError('rows must be at least 2, and 375 unless role is FIT')
     rng = stream(namespace, source, replicate, role, base, 'PATH')
     if source == 'GAUSSIAN':
-        return rng.standard_normal((rows, WIDTH))
+        out = rng.standard_normal((rows, WIDTH))
+        return (out, np.ones_like(out)) if with_scale else out
     eps = rng.standard_t(T_DF, (rows + BURN, WIDTH)) * np.sqrt((T_DF - 2) / T_DF)
     var, out = np.ones(WIDTH), np.empty_like(eps)
+    scale = np.empty_like(eps) if with_scale else None
     for t in range(rows + BURN):
-        out[t] = np.sqrt(var) * eps[t]
+        sd = np.sqrt(var)
+        if with_scale:
+            scale[t] = sd
+        out[t] = sd * eps[t]
         var = 1 - GARCH_A - GARCH_B + GARCH_A * out[t] ** 2 + GARCH_B * var
-    return out[BURN:].copy()
+    return (out[BURN:].copy(), scale[BURN:].copy()) if with_scale else out[BURN:].copy()
 
 
 def draw_support(namespace, source, replicate, role, base, size='ONE'):

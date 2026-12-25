@@ -14,6 +14,8 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 - T2B A8192 completed 36 L4 fits, 1,040 policies and 10,800 paired rows without fit failures. Trainable pooled DIRECT gained 0.02365 nats on AUX_TEST and had 75.53 mean capped days at 5.62% observed risk on z4. Equal-start JEPA gained 0.00294 and had 80.38 days at 5.66% risk. Aggregate SHA-256 values by world/init 0/0, 0/1, 1/0 and 1/1 are `5b615a63d20d8fe4813156c6255e50aaa63009bd661194f0fd9c5c71f94e515d`, `7432c84d2167c4d480ef540bbca4ecd666562c3d3c720f4bd901d4ac31588261`, `21c64a32e283913b8faffd851399d9e754c7fb08e608da6d85baa1367fa03255` and `2938c6ff3b97c6567e9fc64f78ec8d439a23a2e09849676e965a34945a68f7da`.
 - T2B A32768 world 0 init 0 completes four fits, 140 policies and 1,188 paired rows. Pooled JEPA AUX_TEST gain rises to 0.03052. Its r5 flip loss is 98.40 at 5.66% risk. Paired loss exceeds equal-start DIRECT by 35.96 days and fixed MSE by 27.74 days. The diagnostic SHA-256 is `8ecb9b862e96b575b1bc23c4155b5ff08d40858780be66ec6a65d3eab15c82d0`.
 - G3 random-coordinate Gaussian screen passed ten focused tests and Pyflakes. It completed 15 risks, 30 ALT policies and 120 paired rows in 23.80 seconds. RMS-before has 7.03% HOLD risk in every stratum against 0.00%, 2.73% and 1.17% for RMS-after. RMS-after minus RMS-before diffuse capped loss is 25.98, 14.43 and 17.33 days. Aggregate SHA-256 is `934b6d5f5fe94d6e87d583e4d786990ec7e939e32775aca57b453c180f02f936`.
+- G3 GARCH-t7 completes the same row counts in 25.70 seconds on the same mixing. RMS-after minus RMS-before diffuse capped loss is +1.17, −1.29 and −1.20 days. The privileged state arm reaches 60.94% diffuse recall and 94.17 capped days at 0.39% risk in each stratum. Its aggregate SHA-256 is `3beb2fd54c2096dca91c6ffb991a919546fbba88270da502159b7af6eb1aa530`.
+- The final combined targeted suite passed 69 tests and Pyflakes. Six source receipts report `claude-opus-5-6`. Two small Claude-authored corrections address a comment and the optional volatility-scale allocation and docstring. The latter preserves the historical draws in the deterministic checks.
 
 ## Errors and Dead Ends
 
@@ -21,7 +23,7 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Current State
 
-- Native queue delivered the separate transport probe in a new owner turn. The probe, T2A, both T2B GPU batches, T2B source and its style-only correction, and the G3 Gaussian source and aggregate have durable ACKs. The correction preserves the executable AST. One optional GARCH-t7 source lot remains in flight. All activity uses the campaign-private supervisor.
+- Native queue delivered the separate transport probe in a new owner turn. All fourteen source, numerical and probe receipts are acknowledged. The last numerical job ended at 2026-12-25 01:49:30 UTC and admissions closed after consumption. The campaign-private timer is reconciled separately after the final remote SHA check.
 - The read-only exploratory environment has Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124 and one NVIDIA L4. The admission cutoff is 08:51:05 UTC and the independent deadline is 09:06:05 UTC.
 
 ## Vigilance Points
@@ -31,4 +33,4 @@ New exploratory branch from published parent `84be658dc0f9889cfbef4fbdbd11bb995f
 
 ## Recommendations
 
-- Keep the parity family closed. Retain the G3 tradeoff at attained risks and close the nuisance branch after the single GARCH-t7 diagnostic.
+- Keep the parity family closed and retain the G3 tradeoff at attained risks. The masked-column BAF question requires a qualified FIT-only source and independent internal TRAIN preprocessing.

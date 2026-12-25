@@ -1,8 +1,13 @@
-"""L4-G3 predictive screen: residual correlation under a fixed physical scale nuisance (synthetic Gaussian)."""
+"""L4-G3 predictive screen: residual correlation under a fixed physical scale nuisance (synthetic only).
+
+Gaussian by default. The opt-in GARCH(1,1)-t7 background intervenes on standardized innovations with the underlying
+scale path held fixed: its ALT has no volatility feedback, and only a Gaussian reference KL is reported.
+"""
 import argparse
 import os
 import sys
 import time
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -37,12 +42,19 @@ RANDOM_ARMS = (*ARMS, P.ORACLE)
 RANDOM_CONTRASTS = (*CONTRASTS, *((n, P.ORACLE) for n in ARMS))
 RANDOM_FIELDS = (*FIELDS, 'access', 'nuisance_policy')
 NUISANCE_POLICY = 'UNIFORM_PHYSICAL_COORDINATE_PER_BASE_SEPARATE_KEY'
+GARCH, GARCH_SCHEMA = A.GARCH, 'l4-g3-predictive-random-nuisance-garch-v1'
+GARCH_NAMESPACE = f'{RANDOM_NAMESPACE}-garch'
+STATE_ORACLE = 'ORACLE_NUISANCE_MIXING_AND_SCALE_STATE'
+GARCH_ARMS = (*ARMS, STATE_ORACLE)
+GARCH_CONTRASTS = (*CONTRASTS, *((n, STATE_ORACLE) for n in ARMS))
+KL_TYPE = 'GAUSSIAN_REFERENCE_KL_NOT_PROCESS_KL'
+GARCH_FIELDS = (*RANDOM_FIELDS, 'kl_type', 'gaussian_reference_kl_nats')
 
 
 def row(table, meta, **kw):
     """Return one schema-checked aggregate row."""
     d = dict(meta, table=table, **kw)
-    fields = RANDOM_FIELDS if d.get('schema') == RANDOM_SCHEMA else FIELDS
+    fields = {RANDOM_SCHEMA: RANDOM_FIELDS, GARCH_SCHEMA: GARCH_FIELDS}.get(d.get('schema'), FIELDS)
     if set(d) - set(fields):
         raise ValueError(f'unknown fields {sorted(set(d) - set(fields))}')
     return {f: d.get(f) for f in fields}
@@ -56,9 +68,9 @@ def apply_nuisance(paths, stratum):
     return out
 
 
-def draw_coordinates(namespace, fit_id, role, count):
+def draw_coordinates(namespace, fit_id, role, count, source=G.SOURCE):
     """Return one uniform physical coordinate per base from a namespace apart from every path and support stream."""
-    key = f'{namespace}|scale-coordinate', G.SOURCE, fit_id, role
+    key = f'{namespace}|scale-coordinate', source, fit_id, role
     return np.array([S.stream(*key, b, 'SUPPORT').integers(S.WIDTH) for b in range(count)])
 
 
@@ -69,6 +81,29 @@ def apply_random_nuisance(paths, stratum, coordinates, undo=False):
         cells = np.arange(len(out)), slice(start - 1, None), coordinates
         out[cells] = out[cells] / SCALE if undo else out[cells] * SCALE
     return out
+
+
+def access_class(name):
+    """Return the information class of an arm, including the GARCH state oracle."""
+    return P.access(P.ORACLE if name == STATE_ORACLE else name)
+
+
+def intervene_innovations(path, scale, pairs, rho):
+    """Map standardized innovations from the onset on, then restore the generator scales, which are held fixed."""
+    out, first = path.copy(), S.ONSET_DAY - 1
+    out[first:] = (S.intervene_covariance(path / scale, pairs, rho) * scale)[first:]
+    return out
+
+
+def normalize_state(paths, scale, mix):
+    """Privileged: invert the known mixing, then divide by the true predictable latent scale."""
+    return paths @ np.linalg.inv(mix) / scale
+
+
+def fit_state_arm(fit, scale, mix):
+    """Privileged reference from clean FIT under the same map, on the 19 known residual latent axes."""
+    z = normalize_state(fit, scale, mix)
+    return P.Arm(None, A.fit_model(z, SimpleNamespace(centre=z.mean(axis=0), w=np.eye(S.WIDTH))), None)
 
 
 def project(arms, paths):
@@ -141,27 +176,63 @@ def random_design(coordinates):
         undo='privileged: inverts the known coordinate, scale and date, then applies the FIT residual score with its own '
              'CAL cutoffs; its strata differ by rounding only, so its binding stratum is uninformative',
         ordinary_arms='score observed paths only; contrasts against the undo arm measure privileged headroom',
-        garch_t7='not run: the existing path interface does not return a volatility state')
+        garch_t7='not run in this mode: separate opt-in --garch output')
 
 
-def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False):
+def garch_design(coordinates, kls):
+    """Return the design items that differ under the GARCH background."""
+    items = random_design(coordinates)
+    del items['undo']
+    items.update(
+        arms={n: access_class(n) for n in GARCH_ARMS},
+        garch_t7=dict(a=S.GARCH_A, b=S.GARCH_B, df=S.T_DF, burn=S.BURN, axes='independent latent axes, before mixing',
+                      mixing_namespace=RANDOM_NAMESPACE),
+        intervention='covariance map on standardized innovations from day 126, times the baseline scales: the underlying '
+                     'scale path is held fixed, without feedback from ALT returns; baseline state and innovations are '
+                     'shared by ALT signs, families and strata; no clean ALT twin is scored',
+        state_oracle='privileged: undoes the nuisance, inverts the mixing, divides by the true predictable scale; scores 19 '
+                     'residual latent axes against clean FIT under the same map; its strata differ by rounding only',
+        ordinary_arms='fit and scored on physical observations only; contrasts against the state oracle combine '
+                      'knowledge of nuisance, mixing and state',
+        declared_kl=dict(type=KL_TYPE, cells=kls, max_gap=max(kls.values()) - min(kls.values()), process_kl=None))
+    return items
+
+
+def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False, garch=False):
     """Return aggregate rows for all arms, strata and families on shared latent paths."""
+    if garch and not random_coordinate:
+        raise ValueError('the GARCH background requires the random-coordinate mode')
     started = time.perf_counter()
-    draws, mix = R.Draws(namespace, G.SOURCE, fit_id), F.mixing(namespace)
-    arms, cost = fit_arms(draws.path('FIT', 0, counts['fit']) @ mix), {}
+    source = GARCH if garch else G.SOURCE
+    draws, mix = R.Draws(namespace, source, fit_id), F.mixing(RANDOM_NAMESPACE if garch else namespace)
+    states = {}
+
+    def load(role, count, rows=S.DAYS):
+        if not garch:
+            return [draws.path(role, b, rows) for b in range(count)]
+        drawn = [S.draw_path(*draws.key, role, b, rows, with_scale=True) for b in range(count)]
+        states[role] = np.stack([scale for _, scale in drawn])
+        return [path for path, _ in drawn]
+
+    fit = load('FIT', 1, counts['fit'])[0] @ mix
+    arms, cost = fit_arms(fit), {}
+    state_arm = fit_state_arm(fit, states['FIT'][0], mix) if garch else None
     alphas = [R.ALPHA] if random_coordinate else [a for a in A.ALPHAS if A.attainable(a, counts['cal'])]
-    meta = dict(schema=SCHEMA, source=G.SOURCE, namespace=namespace, fit_id=fit_id, policy='COMPOSITE',
+    meta = dict(schema=SCHEMA, source=source, namespace=namespace, fit_id=fit_id, policy='COMPOSITE',
                 policy_role='PRIMARY', calibration='MAX_OVER_THREE_STRATA', label=G.LABEL, n_fit=counts['fit'],
                 n_cal=counts['cal'], **G.CLOCK)
     strata, names, contrasts, coordinates = STRATA, ARMS, CONTRASTS, {}
     if random_coordinate:
         strata, names, contrasts = tuple(RANDOM_STARTS), RANDOM_ARMS, RANDOM_CONTRASTS
         meta.update(schema=RANDOM_SCHEMA, nuisance_policy=NUISANCE_POLICY)
-        coordinates = {r: draw_coordinates(namespace, fit_id, r, counts[r.lower()]) for r in ('CAL', 'HOLD', 'ALT')}
+        coordinates = {r: draw_coordinates(namespace, fit_id, r, counts[r.lower()], source) for r in ('CAL', 'HOLD', 'ALT')}
+    if garch:
+        names, contrasts = GARCH_ARMS, GARCH_CONTRASTS
+        meta.update(schema=GARCH_SCHEMA)
     rows, kls = [], {}
 
     def access(n):
-        return dict(access=P.access(n)) if random_coordinate else {}
+        return dict(access=access_class(n)) if random_coordinate else {}
 
     def bank(role, latent, st):
         x = np.stack(latent) @ mix
@@ -169,7 +240,10 @@ def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False):
             return score(arms, apply_nuisance(x, st), cost)
         x = apply_random_nuisance(x, st, coordinates[role])
         undone = apply_random_nuisance(x, st, coordinates[role], undo=True)
-        return {**score(arms, x, cost), **P.score({P.ORACLE: arms[P.REFERENCE]}, undone, cost)}
+        name, arm = P.ORACLE, arms[P.REFERENCE]
+        if garch:
+            name, arm, undone = STATE_ORACLE, state_arm, normalize_state(undone, states[role], mix)
+        return {**score(arms, x, cost), **P.score({name: arm}, undone, cost)}
 
     def contrast(cell, a, st, metric, values, n_paths):
         for left, right in contrasts:
@@ -179,7 +253,7 @@ def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False):
                             **access(right), **{k: c[k] for k in ('delta', 'se', 'lo95', 'hi95')}))
 
     cal, hold = ({st: bank(role, latent, st) for st in strata} for role, latent in (
-        (role, [draws.path(role, b) for b in range(counts[role.lower()])]) for role in ('CAL', 'HOLD')))
+        (role, load(role, counts[role.lower()])) for role in ('CAL', 'HOLD')))
     cuts = {(a, n): calibrate({st: cal[st][n] for st in strata}, a, strata) for a in alphas for n in names}
     alarms = {(a, n, st): D.alarm_outcomes(hold[st][n], c['threshold'])['alarm']
               for (a, n), c in cuts.items() for st in strata}
@@ -201,13 +275,16 @@ def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False):
             contrast(meta, a, st, 'RISK', {n: alarms[a, n, st] for n in names}, counts['hold'])
 
     bases = range(counts['alt'])
-    raw = [draws.path('ALT', b) for b in bases]
+    raw = load('ALT', counts['alt'])
     for family, amp in F.CELLS:
         sups = [draws.support('ALT', b, family) for b in bases]
         kls[family] = kl = S.target_kl(sups[0], amp)
-        cell = dict(meta, family=family, amplitude=amp, pair_rho=G.pair_rho(sups[0], amp), joint_kl_nats=kl,
-                    n_support=len(set(sups)))
-        signed = {s: [S.intervene_covariance(z, sup, s * amp) for z, sup in zip(raw, sups)] for s in R.SIGNS}
+        kl_fields = dict(kl_type=KL_TYPE, gaussian_reference_kl_nats=kl) if garch else dict(joint_kl_nats=kl)
+        cell = dict(meta, family=family, amplitude=amp, pair_rho=G.pair_rho(sups[0], amp),
+                    n_support=len(set(sups)), **kl_fields)
+        signed = {s: [intervene_innovations(z, states['ALT'][b], sup, s * amp) if garch
+                      else S.intervene_covariance(z, sup, s * amp) for b, (z, sup) in enumerate(zip(raw, sups))]
+                  for s in R.SIGNS}
         for st in strata:
             scores = {s: bank('ALT', signed[s], st) for s in R.SIGNS}
             for a in alphas:
@@ -227,15 +304,17 @@ def run(counts, namespace=NAMESPACE, fit_id=0, random_coordinate=False):
     rows += [row('COST', meta, arm=n, procedure=k, unit='ALL_SCORED_PATHS', n_paths=n_paths, seconds=t, **access(n))
              for n, spent in cost.items() for k, t in spent.items()]
     rows.append(row('COST', meta, unit='RUN_TOTAL', seconds=time.perf_counter() - started))
-    return design_rows(meta, counts, alphas, kls, random_design(coordinates) if random_coordinate else ()) + rows
+    overrides = garch_design(coordinates, kls) if garch else random_design(coordinates) if random_coordinate else ()
+    return design_rows(meta, counts, alphas, kls, overrides) + rows
 
 
 def parser():
     """Build the command-line parser."""
-    p = argparse.ArgumentParser(description='L4-G3 predictive scale-nuisance screen (synthetic Gaussian only)')
+    p = argparse.ArgumentParser(description='L4-G3 predictive scale-nuisance screen (synthetic only)')
     p.add_argument('--output', required=True, help='new aggregate CSV written through the FAIR export')
     p.add_argument('--namespace', help='default is fixed per mode; use another namespace for smoke runs to keep it fresh')
     p.add_argument('--random-coordinate', action='store_true', help='scale one random physical coordinate per base')
+    p.add_argument('--garch', action='store_true', help='with --random-coordinate: diagnostic GARCH(1,1)-t7 background')
     p.add_argument('--fit-id', type=int, default=0)
     for k, v in G.COUNTS.items():
         p.add_argument(f'--{k}', type=int, default=v, help=f'{k} count (default {v}; alt is bases shared by families)')
@@ -246,23 +325,26 @@ def main(argv=None, saver=None):
     """Validate the request, run the screen and export one new aggregate file."""
     a = parser().parse_args(argv)
     counts = {k: getattr(a, k) for k in G.COUNTS}
-    own, other = (RANDOM_NAMESPACE, NAMESPACE) if a.random_coordinate else (NAMESPACE, RANDOM_NAMESPACE)
+    modes = NAMESPACE, RANDOM_NAMESPACE, GARCH_NAMESPACE
+    own = modes[a.random_coordinate + a.garch]
     namespace = own if a.namespace is None else a.namespace
     try:
+        if a.garch and not a.random_coordinate:
+            raise R.Refusal('--garch requires --random-coordinate')
         low = [k for k in counts if counts[k] < P.MINIMUM[k]]
         if low:
             raise R.Refusal(f'counts below the minimum {P.MINIMUM}: {low}')
         if not namespace or not 0 <= a.fit_id <= S.UINT32_MAX:
             raise R.Refusal('namespace must be nonempty and fit-id a uint32')
-        if namespace in (*PRIOR_NAMESPACES, other):
-            raise R.Refusal('namespace belongs to an earlier L4 screen or to the other mode')
+        if namespace in PRIOR_NAMESPACES or (namespace in modes and namespace != own):
+            raise R.Refusal('namespace belongs to an earlier L4 screen or to another mode')
         if os.path.exists(a.output):
             raise R.Refusal('--output already exists')
         saver = saver or R.repo_saver()
     except R.Refusal as e:
         print(f'REFUSED: {e}', file=sys.stderr)
         return 2
-    saver(a.output, run(counts, namespace, a.fit_id, a.random_coordinate))
+    saver(a.output, run(counts, namespace, a.fit_id, a.random_coordinate, *([True] if a.garch else [])))
     return 0
 
 

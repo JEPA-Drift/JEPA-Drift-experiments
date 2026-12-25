@@ -2,6 +2,8 @@
 
 This exploratory campaign starts from the published commit `84be658dc0f9889cfbef4fbdbd11bb995fdbdd40`. T2 uses the two published T1 worlds as mechanism diagnostics. The parent results remain the references for single-task readouts, objective sensitivity, the four-index family and the historical neural transfer screen. [Parent report](../jepa_predictive_signal_l4_20261224T235326Z/REPORT.md)
 
+Structured auxiliary forecasts transfer on the four tested parity worlds. The larger neural diagnostic recovers useful auxiliary prediction for JEPA and retains a paired target monitoring deficit against equal-start DIRECT and fixed MSE. The masked-column objective remains open because the authorized BAF FIT source was unavailable. [Decision table](NEXT.md)
+
 The campaign reuses the read-only L4 environment with Python 3.12.9, NumPy 2.4.4 and Torch 2.6.0+cu124. This is an exploratory runtime exception. Code authorship requires an effective `claude-opus-5-6` receipt and a code-only snapshot restricted to Read, Grep and Glob. [Execution status](STATUS.md)
 
 ## T2 transfer controls
@@ -59,7 +61,7 @@ The table gives mean independent auxiliary gain and target flip policies across 
 | Pooled frozen, JEPA | 0.00680 | 5.76% / 78.52% / 82.37 d | 5.03% / 42.38% / 105.30 d |
 | Untouched random | — | 4.54% / 0.59% / 124.84 d | — |
 
-Warm-start DIRECT gains are 0.02295–0.02435 on AUX_TEST. Its z4 probe lowers paired flip loss against the pooled plane by 5.35–7.98 days in all four fits, with pooled risk 5.86% and 5.66% in the two worlds and mean DIRECT risks 6.05% and 5.18%. It also takes 4.85 fewer days on average than equal-start JEPA with the same z4 probe. The warm-start DIRECT forecast probe takes 94.77 days, trailing the matched auxiliary forecast probe at 50.61 and 53.18 days. Warm-start JEPA independent gain stays below 0.009 in all four trainable-plane fits. The persistent DIRECT auxiliary gain and its z4 transfer justify one fixed A32768 diagnostic at world 0 and initialization 0, on the four predetermined warm/frozen arms. This diagnostic uses the same epoch schedule and does not expand the objective grid.
+Warm-start DIRECT gains are 0.02295–0.02435 on AUX_TEST. Its z4 probe lowers paired flip loss against the pooled plane by 5.35–7.98 days in all four fits, with pooled risk 5.86% and 5.66% in the two worlds and mean DIRECT risks 6.05% and 5.18%. It also takes 4.85 fewer days on average than equal-start JEPA with the same z4 probe. The warm-start DIRECT forecast probe takes 94.77 days, trailing the matched auxiliary forecast probe at 50.61 and 53.18 days. Warm-start JEPA independent gain stays below 0.009 in all four trainable-plane fits. The persistent DIRECT auxiliary gain and its z4 transfer justify one fixed A32768 diagnostic at world 0 and initialization 0, on the four predetermined warm/frozen arms and with the epoch schedule fixed.
 
 ### A32768 diagnostic and neural decision
 
@@ -88,6 +90,20 @@ The new Gaussian factor world randomizes the scaled physical coordinate independ
 
 On diffuse ALT, RMS-after minus RMS-before gives 25.98, 14.43 and 17.33 capped days over the 64 paired bases per stratum. RMS-before has higher observed HOLD risk in every stratum. For the sparse target, RMS-before recalls 24.22%, 24.22% and 25.00%, and RMS-after 2.34%, 13.28% and 13.28%. The previous fixed-coordinate Gaussian world had lower nuisance risk with RMS-before than RMS-after. The new randomized-coordinate world preserves the descriptive diffuse loss ordering and reverses the nuisance risk ordering. The comparison supports a setting-dependent tradeoff. [Previous fixed-coordinate G3](../jepa_predictive_signal_l4_20261224T235326Z/REPORT.md#g3-physical-nuisance-timing)
 
+### GARCH-t7 diagnostic
+
+The diagnostic uses the same physical mixing and separate coordinate-wise GARCH(1,1)-t7 draws with parameters 0.05 and 0.90. The covariance map acts on standardized latent innovations from onset, with the underlying scale path held fixed. The 0.510826 nat budget is a Gaussian reference for that map. The privileged state arm removes the known physical nuisance, inverts mixing and divides by the true predictable scales, scoring 19 residual axes with its standardized clean FIT reference. Deployable arms use physical observations. [GARCH-t7 aggregate](G3_RANDOM_PHYSICAL_NUISANCE_GARCH_T7.csv)
+
+| Arm, nominal 0.05 | Clean HOLD risk / diffuse recall / loss | Day-1 HOLD risk / diffuse recall / loss | Day-126 HOLD risk / diffuse recall / loss |
+| --- | --- | --- | --- |
+| FIT residual | 3.52% / 3.91% / 123.66 d | 8.98% / 11.72% / 121.06 d | 6.25% / 11.72% / 121.08 d |
+| Physical raw | 4.30% / 0.00% / 125.00 d | 4.30% / 0.00% / 125.00 d | 4.30% / 0.00% / 125.00 d |
+| RMS before projection | 5.47% / 5.47% / 123.00 d | 5.47% / 5.47% / 123.00 d | 5.47% / 5.47% / 123.00 d |
+| RMS after projection | 3.52% / 3.13% / 124.17 d | 9.77% / 11.72% / 121.71 d | 6.25% / 11.72% / 121.80 d |
+| Privileged state arm | 0.39% / 60.94% / 94.17 d | 0.39% / 60.94% / 94.17 d | 0.39% / 60.94% / 94.17 d |
+
+RMS-after minus RMS-before diffuse loss is +1.17, −1.29 and −1.20 capped days over 64 paired bases per stratum. This background shows a much smaller loss difference between the deployable RMS orders. The state arm is a privileged diagnostic combining nuisance, mixing and volatility access, so its higher recall cannot be attributed to volatility access alone.
+
 ## BAF source decision
 
 **B0 and B1 BLOCKED.** The tracked BAF Base Parquet footer reports one row group of 1,000,000 rows with month minimum 0 and maximum 7. Its published preprocessing was fitted on months 0–2, including the proposed internal evaluation month. The scoped local search found no qualified raw or partitioned source bounded to FIT. The metadata check read no BAF data rows. The masked-column pretext and controlled conditional BAF drift remain empirically open. [Repository loader](../../jepadrift/data_loader/baf.py) · [BAF paper](https://arxiv.org/abs/2211.13358)
@@ -97,3 +113,5 @@ On diffuse ALT, RMS-after minus RMS-before gives 25.98, 14.43 and 17.33 capped d
 Tripuraneni et al. motivate a task-diverse shared subspace control, with the linear meta-learning result tied to its linear model. Gaussian multi-index work motivates the Hermite moment and the separation between finding support and learning the link. Results on SGD dynamics depend on the target and training assumptions of the cited work. [Task diversity](https://papers.nips.cc/paper/2020/hash/59587bffec1c7846f3e34230141556ae-Abstract.html) · [Linear representations](https://proceedings.mlr.press/v139/tripuraneni21a.html) · [Leap complexity](https://proceedings.mlr.press/v195/abbe23a.html) · [Gaussian multi-index gradient flow](https://doi.org/10.1002/cpa.70006) · [Generative leap](https://arxiv.org/abs/2506.05500)
 
 T1 and T2 predict noisy auxiliary outcome products. T-JEPA predicts masked feature representations from visible tabular features. VIME motivates a reconstruction control for such masked inputs. Conditional-change detection motivates monitoring the change in the outcome law given fixed covariates, with the sequential operating point measured for each working score. [T-JEPA](https://arxiv.org/abs/2410.05016) · [VIME](https://proceedings.neurips.cc/paper/2020/hash/7d97667a3e056acab9aaf653807b4a03-Abstract.html) · [Conditional distribution changes](https://papers.neurips.cc/paper_files/paper/2022/hash/eb189151ced0ff808abafd16a51fec92-Abstract-Conference.html)
+
+The target intervention in T2 changes the outcome law conditional on context and preserves the context law. G3 changes covariance in a latent generating frame and separately varies an observed physical-scale nuisance. Its Gaussian reference KL describes the declared injection, while QML and first-hit summaries describe fitted working scores. Equal nominal alpha leaves risk comparison conditional on the attained HOLD results. [Traceability](../../docs/MAPPING.md#l4-parity-transfer-closure-and-physical-nuisance)
