@@ -77,6 +77,18 @@ The CPU screen fits the same four-factor product form in the leading four-plane 
 
 These are nominal 0.05 flip policies. At TRAIN 32,768 the random-start arm achieves 100% useful flip recall in both worlds and the estimated-plane arm achieves 98.44%. The latter's largest offline principal angles to the true plane are 12.79° and 14.01°. At TRAIN 8,192 those angles rise to 32.72° and 38.94°. The true-plane arm still reaches 27.85 and 27.75 capped days at 3.32% and 4.49% observed risk, while the two estimated-plane fits take 86.05 and 110.16 days at 6.84% and 4.49%. This comparison implicates finite-sample plane estimation. With one full-context start at 8,192, loss is 28.27 days in the fresh world and 119.87 days in the parent world at 4.30% and 3.91% observed risk. That variation leaves the small-sample optimization question open. At 32,768 the structural prior closes most of the gap in both tested worlds.
 
+## T1 held-out pair transfer
+
+The p32 pilot draws four orthonormal hidden directions. Auxiliary PRETRAIN and AUX_DEV see the five sign-pair tasks other than `(3,4)`, with independent Gaussian pair innovations conditional on context. The held-out task uses its own TRAIN, DEV, CAL, HOLD and ALT/TWIN cohorts. Only its correlation flips on ALT starting at day 126, with conditional KL 0.2231435513142. The analytic moment plane uses 8,192 auxiliary contexts with five observed outcomes per context. Every target probe uses the same nested target TRAIN prefixes. The analytic pilot ran for 46 seconds on CPU and completed 25 forecasts, 200 policies and 594 paired contrasts. [Analytical pilot](T1A_P32_WORLD0_A8192.csv)
+
+| Target TRAIN pairs | Pooled quadratic HOLD QML gain | Pooled flip risk / recall / loss | Raw quadratic HOLD QML gain | Raw flip risk / recall / loss |
+| ---: | ---: | ---: | ---: | ---: |
+| 128 | −0.02513 | 5.86% / 2.34% / 124.10 d | −0.03147 | 4.30% / 0.00% / 125.00 d |
+| 512 | 0.00222 | 5.08% / 24.22% / 116.32 d | −0.00055 | 4.49% / 0.00% / 125.00 d |
+| 2,048 | 0.01330 | 5.86% / 76.56% / 84.82 d | 0.00186 | 4.10% / 10.16% / 120.40 d |
+
+These are nominal 0.05 flip policies. At 2,048 pairs the paired loss contrast is −35.58 days across 128 ALT bases, with mean HOLD risk higher by 1.76 percentage points across 512 HOLD bases. Under the residual monitor at that size, pooled and raw quadratic probes take 77.44 and 122.30 days, at 3.32% and 3.52% observed risk. The pooled plane has offline largest principal-angle sine 0.327 and minimum held-out-axis reconstruction R² 0.904. PCA, random projections, and the pooled linear probe have zero useful flip recall at 2,048 pairs. The pooled quadratic probe uses 15 coefficients including its intercept. The raw quadratic probe uses 561. This pilot establishes an analytical comparison for the neural transfer arms.
+
 ## Decisions
 
 [Mission status and decisions](NEXT.md)

@@ -1,4 +1,4 @@
-2026-12-25T00:25:37Z
+2026-12-25T00:31:49Z
 
 ## 1. Context and Discussion Objectives
 
@@ -14,10 +14,11 @@ Run the new exploratory L4 campaign on the researcher-created `explore/jepa-pred
 - The N2 seed-alignment correction passed seven focused tests and Pyflakes. It uses the exact N1 initialization and batch-order streams with fresh N2 data namespaces. The CUDA run completed 52 cells, 416 policies and 576 paired rows. SHA-256 is `2112f449bc54138fff5509fb8329913febc0304cd278aa9bc2b0eb35b40026cb`. Direct QML obtained 49.30 capped flip days at 6.35% HOLD risk, the learned scalar 85.41 at 5.57% and fixed product without context regularization 58.58 at 5.20%, all at nominal 0.05.
 - The N3 source passed 16 focused and adjacent tests and Pyflakes. Its exact source required hunk recount during verification.
 - N3 completed 20 cells and 176 policies, with 36 converged starts. The aggregate SHA-256 values are `e084439b33caee5d3e0b64a105f868bf157535d8695ae99527f31081c84d559e` for fresh world 0 and `e08bde1be25c154a6bbe6952a188c7941e4fa33159075949c365f184459fb131` for historical world 0. At TRAIN 32,768 and nominal 0.05, the random full-context product takes 26.92 days at 4.10% HOLD risk and 27.48 at 5.08%, versus oracle losses 26.74 and 26.35 at 4.30% risk.
+- T1A passed seven focused tests and Pyflakes. The p32 analytical pilot completed 25 forecasts, 200 policies and 594 paired contrasts. SHA-256 is `d81d8cf8895eacbcc0574790f159bab322c1d21e13ea9157416392d62ed22404`. At target TRAIN 2,048 and nominal 0.05, the pooled quadratic probe takes 84.82 capped flip days at 5.86% HOLD risk against 120.40 days at 4.10% for raw-context quadratic ridge.
 
 ## 3. Current State of the System and Handover
 
-- N1 source and both aggregates were published and verified at `99543df8a0fc2a1424b3b06af7820296ab301cce`. N2 and N3 are complete and ready for publication. T1 analytical implementation is active after N1 and N2 completion.
+- N1 through N3 were published and verified at `8683067951be6e4ef536dfd90a5efa36f45b322a`. T1A is complete and ready to publish. The T1B neural source mission is active on the exact model and a minimal T1A interface snapshot.
 - Historical exploratory runtime uses Python 3.12.9, NumPy 2.4.4, Torch 2.6.0+cu124, CUDA 12.4 and NVIDIA L4. Admission ends 07:23 UTC and the independent timer expires at 07:38 UTC on 2026-12-25.
 - Source and numerical jobs have private terminal receipts and bounded timeouts. The campaign is open.
 
@@ -27,6 +28,7 @@ Run the new exploratory L4 campaign on the researcher-created `explore/jepa-pred
 - N1 aggregate for [TRAIN 8,192](../../results/jepa_predictive_signal_l4_20261224T235326Z/N1_STRONG_P8_T8192.csv) and [TRAIN 32,768](../../results/jepa_predictive_signal_l4_20261224T235326Z/N1_STRONG_P8_T32768.csv), [report](../../results/jepa_predictive_signal_l4_20261224T235326Z/REPORT.md) and [decisions](../../results/jepa_predictive_signal_l4_20261224T235326Z/NEXT.md).
 - [N2 runner](../../experiments/conditional_l4_predictive_n2.py), [tests](../../tests/test_conditional_l4_predictive_n2.py) and [aggregate](../../results/jepa_predictive_signal_l4_20261224T235326Z/N2_STRONG_P8_T8192.csv).
 - [N3 runner](../../experiments/conditional_l4_predictive_n3.py), [tests](../../tests/test_conditional_l4_predictive_n3.py), [fresh aggregate](../../results/jepa_predictive_signal_l4_20261224T235326Z/N3_STRONG_P8_FRESH0.csv) and [historical aggregate](../../results/jepa_predictive_signal_l4_20261224T235326Z/N3_STRONG_P8_HISTORICAL0.csv).
+- [T1 analytical runner](../../experiments/conditional_l4_predictive_t1.py), [tests](../../tests/test_conditional_l4_predictive_t1.py) and [aggregate](../../results/jepa_predictive_signal_l4_20261224T235326Z/T1A_P32_WORLD0_A8192.csv).
 
 ## 5. Vigilance Points
 
