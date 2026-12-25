@@ -1,11 +1,31 @@
-# Evidence export
+# E0: fixed-start product, mixture of starts and Page maximum of one bounded factor (synthetic K20)
 
-The frozen manifest selects 14 evidence entries for the campaign. The export contains 20 numeric cells from nine published aggregate tables and three nonnumeric markers. The numeric entries are exploratory synthetic results. Each cell traces to a table path relative to this results directory, its SHA-256, a unique row key and the named metric. The source cell is preserved verbatim. Intervals, attained risks and study context are carried over where requested and available in the source row. `DECLARED:` fields record context supplied by the manifest. [Requests](w1_evidence/REQUESTS.json) [Evidence CSV](w1_evidence/EVIDENCE.csv) [Exporter](../../experiments/ia_day_evidence_export.py)
+Exploratory, synthetic Gaussian only, seed 2026122541; CAL 1024, HOLD 4096 and ALT 512 bases. Tables and `DESIGN.json`: `e0_evidence_k20/`. Source: `experiments/ia_day_evidence.py`; tests: `tests/test_ia_day_evidence.py` (8 cases).
 
-The I1 exact-identity marker links to the finite-prior information decomposition. The P4 unresolved-mechanism marker records that the Gaussian, Student and GARCH comparison leaves the individual contribution of marginal tails and volatility dependence open. Numeric operating-point entries retain their attained-risk context, including comparisons made at common nominal alpha with different achieved risks. [I1 report](INFORMATION_REPORT.md#information-after-125-post-change-observations) [P4 report](TAIL_REPORT.md)
+## Construction
+The factor F = 2 / (1 + exp(-2u)) has conditional mean exactly 1 when the row is centrally symmetric about a **known** zero centre and the direction reads earlier rows only. The product from day 65 and the uniform mixture of 16 starts (every 16 days from 65) are test martingales, so Ville's inequality bounds by alpha their probability of ever reaching 1/alpha. The Page maximum over the same starts is not one and has a CAL cutoff only. These results do not compare with the arms of other items, which centre rows on a FIT estimate.
 
-The 19 exporter tests passed after the W1 corrections. An independent check matched each numeric cell and digest to its source. Re-exporting the frozen manifest reproduced the candidate CSV byte for byte. Its SHA-256 is `3a114f77099bac24a2523790d0c07e80916e238ee50451824eb9efb95b8dd9c0`.
+## HOLD crossing risk at nominal 5 %
 
-## Native evidence
+| Reading | CLEAN | QUARTER_X2 |
+|---|---|---|
+| product, 1/alpha | 3.1 % | 3.4 % |
+| mixture, 1/alpha | 2.2 % | 3.1 % |
+| product, CAL cutoff | 3.7 % | 4.2 % |
+| mixture, CAL cutoff | 3.2 % | 4.3 % |
+| Page, CAL cutoff | 2.6 % | 4.2 % |
 
-The authorized VI.2 fixture was absent when the bounded metadata reader checked availability at 03:30 UTC on 25 December 2026. The export records `NATIVE_UNAVAILABLE`. No native returns were opened.
+## Paired contrasts on ALT, nominal 5 %
+Capped loss in days (positive: the first reading is worse) and useful recall, 95 % intervals over bases.
+
+| Contrast | CLEAN loss / recall | QUARTER_X2 loss / recall |
+|---|---|---|
+| mixture minus product, both 1/alpha (primary) | +1.4 [0.4, 2.5] / +0.022 [0.009, 0.036] | +1.1 [-0.0, 2.2] / +0.030 [0.011, 0.050] |
+| mixture minus Page, both CAL | -1.9 [-2.6, -1.2] / +0.021 [0.012, 0.031] | -1.1 [-1.8, -0.4] / +0.018 [0.003, 0.033] |
+| product, 1/alpha minus CAL | +1.4 [1.1, 1.7] / -0.007 [-0.012, -0.002] | +0.9 [0.6, 1.2] / -0.012 [-0.018, -0.005] |
+| mixture, 1/alpha minus CAL | +2.8 [2.3, 3.2] / -0.013 [-0.021, -0.004] | +2.5 [1.9, 3.1] / -0.046 [-0.059, -0.033] |
+
+Against the product, the mixture trades delay for recall: it raises no alarm before the onset (days 65 to 125; the product raises 12 of 1024), misses fewer paths under the scaled quarter (212 against 316 of 1024) and does not reduce capped loss. All contrasts share a nominal alpha and not an attained risk.
+
+## Limits
+One frame, one FIT, one CAL panel and one start schedule; no multiplicity correction. The exact statement needs the true centre: an estimated centre breaks it. No ARL statement. Not run: estimated centre, K97, weak J, heavy tails, other schedules, native data.

@@ -47,5 +47,6 @@ Orchestration moved from Codex to a Claude Code session; implementation code was
 | P7, FIT centre before or after RMS | No measured change in capped loss in any of four cells. | [P7](CENTER_EFFECT_REPORT.md) |
 | R0, moments of the working increment | The fitted working score is not a supermartingale under the null. Under the scaled null the null correction is much larger with the static map than after causal RMS. No detection result. | [R0](SCORE_RISK_REPORT.md) |
 | R1, variance-aware metric | In the GARCH-t7 cell, capped loss falls by 13.2 [11.5, 14.9] days against the RMS anchor at a lower attained risk. The Gaussian strata are not at matched risk. A gap to the privileged oracle remains. | [R1](VARIANCE_SCORE_REPORT.md) |
+| E0, restart and mixture evidence | With a known zero centre, the 1/alpha readings stay below nominal on HOLD. Against the fixed-start product, the mixture of starts gains recall and does not reduce capped loss. | [E0](EVIDENCE_REPORT.md) |
 
-E0 (restart and mixture evidence) was in implementation when this section was written. E1, Z2 and the remaining queue items have not been run.
+E1, Z2 and the remaining queue items have not been run.
