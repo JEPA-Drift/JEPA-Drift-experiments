@@ -2,7 +2,7 @@
 
 ## Context
 
-The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the sequential location and covariance screen on the paired E0 representations.
+The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the linear conditional-drift screen on the frozen E0 representations.
 
 ## Validated Results
 
@@ -14,6 +14,9 @@ The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jep
 - For the higher-strength covariance target (observed Gaussian KL 0.22314, `SECOND_MOMENT_BANK`, nominal alpha 0.05), clean linear JEPA and RAW had 0/256 HOLD alarms each and 0/64 and 4/64 useful ALT alarms, respectively. Their paired capped-loss difference (JEPA minus RAW) was +4.58 ticks, with conditional Wald 95% interval [-0.13, 9.28]. The clean nonlinear cell also had 0/256 HOLD alarms for each arm, 0/64 versus 5/64 useful ALT alarms, and a paired difference of +5.88 [0.61, 11.14].
 - Under `PRIVATE_SCALE_X2` for that same target and monitor, linear JEPA and RAW had 7/256 and 6/256 HOLD alarms, and 45/64 and 40/64 useful ALT alarms. The paired capped-loss difference was -14.55 [-22.97, -6.12]. Nonlinear JEPA and RAW had 10/256 and 8/256 HOLD alarms, and 47/64 and 45/64 useful ALT alarms. Their difference was -7.80 [-15.86, 0.26]. All four intervals use 64 paired paths and design effect 1 within each cell and stratum.
 - Y0 provides Bernoulli targets at DESIGN KL 0.005 and 0.02 with exactly matched null and alternative X. Y1 provides logistic and width-32 nonlinear heads over nested 512, 2,048 and 8,192 row training budgets with shared development data.
+- The Y2 linear L4 run emitted 8,256 aggregate rows. The 48 logistic and nonlinear `HEAD`, 2,046 `ARM` and 3,420 `CONTRAST` rows in the completed designs passed verification. The remaining rows explicitly record tree unavailability or unusable tree-dependent contrasts. The X-only gate passed for all paired bases. Independent cohorts used NORM 4,096 rows, CAL 128 paths, HOLD 256 paths and ALT 64 paths per target. The separate audit Bernoulli KL estimates were 0.005073 and 0.020294. CSV SHA-256 is `71c804957aaa0494a37bc71154910308b41f7e9093f9a9ebbf3d528a44ee65d6`. Setup SHA-256 is `d7488edda606898301ff8e2cf0cf958b2587f9129addf85eacfdb0e21e66cb2e`. [Runner](../../experiments/masked_night_conditional_screen.py) · [Linear aggregate](../../results/masked_night_l4_20261225T023500Z/Y2_LINEAR.csv)
+- At nominal alpha 0.05, Bernoulli KL target 0.02 and an 8,192-row logistic head, `FIXED_SHARED` JEPA and RAW had 10/256 and 20/256 HOLD alarms and 0/64 and 2/64 useful ALT alarms. The paired capped-loss difference (JEPA minus RAW) was +1.72 ticks with paired SEM 1.22. The `JOINT` width-32 comparison had 6/256 and 19/256 HOLD alarms, 1/64 useful ALT alarms for each arm, and a paired difference of -0.95 ticks with paired SEM 2.17. These examples use 64 paired paths and design effect 1.
+- At the same nominal level and target, the privileged Bernoulli oracle produced 14/256 HOLD alarms and 24/64 useful ALT alarms. The X-only arm produced 11/256 HOLD alarms and 2/64 useful-window alarms. Its exact score identity puts both alarms in the corresponding null twins as well.
 
 ## Errors and Dead Ends
 
@@ -21,12 +24,12 @@ Claude's first CUDA repair admission hit its five-hour limit. The durable 05:01 
 
 ## Current State
 
-The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163`. Both R0 primary runs completed and their CSVs were checked for CAL ranks, HOLD counts, ALT partitions and paired endpoints. The Y2 conditional-monitor delivery is pending review. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
+The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163` and the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d`. The Y2 kernel and runner passed 43 focused tests including the CPU CLI. The CUDA smoke passed the state, CAL, HOLD, ALT and pairing checks. The matching nonlinear Y2 primary run and the independent S0 source lot are ongoing. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
 
 ## Vigilance Points
 
-The two primary cells share source draws under an invertible coordinate transform. The R0 intervals are conditional on fitted representations and CAL boundaries. The quoted contrasts share nominal calibration levels and have the attained HOLD counts shown above. Unequal observed HOLD counts limit the comparison, and the paired cells do not supply independent replication. Checkpoints remain private and the published CSVs contain aggregate rows.
+The paired primary cells share source draws under an invertible coordinate transform. The R0 intervals and Y2 standard errors are conditional on fitted representations and CAL boundaries. The quoted contrasts share nominal calibration levels and have the attained HOLD counts shown above. Unequal observed HOLD counts limit the comparison. The Y2 simulation supplies labels at the current tick. Checkpoints remain private and the published CSVs contain aggregate rows.
 
 ## Recommendations
 
-Use the frozen representations and independent roles for the conditional screen. Keep fixed shared probabilities and jointly fitted predictors explicit in the results, alongside the privileged oracle and X-only controls.
+Complete the paired nonlinear conditional screen from the unchanged setup. Use the fixed-shared and joint contrasts alongside the privileged oracle, X-only and attained HOLD risk in the combined report.
