@@ -1,0 +1,263 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "JOINT_RAW_NORM_BALANCED": {
+      "arm": "JOINT_RAW_NORM_BALANCED",
+      "nominated_by": "C1",
+      "role": "NOMINEE"
+    },
+    "PHYSICAL_RMS_LR_JS": {
+      "arm": "PHYSICAL_RMS_LR_JS",
+      "nominated_by": "P4",
+      "role": "NOMINEE"
+    },
+    "RAW_LR_JS": {
+      "arm": "RAW_LR_JS",
+      "nominated_by": "NONE",
+      "role": "FROZEN_REFERENCE"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER BACKGROUND, ARM AND ALPHA, SHARED BY EVERY DURATION",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K97_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 97
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 97,
+  "endpoints": {
+    "alarm_days": "DAYS ABOVE THE CUTOFF PER PHASE WITHOUT A RESET AFTER AN ALARM",
+    "bins": [
+      [
+        65,
+        95
+      ],
+      [
+        96,
+        125
+      ],
+      [
+        126,
+        157
+      ],
+      [
+        158,
+        189
+      ],
+      [
+        190,
+        220
+      ],
+      [
+        221,
+        250
+      ],
+      [
+        251,
+        281
+      ],
+      [
+        282,
+        312
+      ],
+      [
+        313,
+        343
+      ],
+      [
+        344,
+        375
+      ]
+    ],
+    "by_offset": "FIRST HIT ON DAYS 126..125 + DURATION; AN EARLIER FIRST ALARM COUNTS AS NOT DETECTED",
+    "delay": "MEAN OVER USEFUL FIRST HITS ONLY; SELECTION-DEPENDENT AND NEVER RANKED WITHOUT RECALL",
+    "identity": "CAPPED LOSS = LOSS_USEFUL + LOSS_EARLY + LOSS_LATE + LOSS_ABSENT",
+    "not_lorden": "THE CAPPED LOSS IS NOT A LORDEN DELAY OR A CENSORED MEAN; NO SUPREMUM OVER PASTS IS TAKEN",
+    "primary": "HISTORICAL CAPPED LOSS: DAY - 125 ON DAYS 126..250, ELSE 125; THE SAME FOR EVERY DURATION",
+    "survival": "AT RISK = NO ALARM SINCE DAY 65; SURVIVAL IS OVER ALL PATHS; EVERY PATH RUNS TO DAY 375"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K97_STRONG_QUARTER_X2_RAW",
+  "key": "Q0 EVALUATION STAGE SEED OF THIS SEED REPLACES SEED IN THE P0 KEY; THE Q0 SEED ITSELF IS REFUSED",
+  "matrix": [
+    {
+      "background": "GAUSSIAN",
+      "stratum": "CLEAN",
+      "target": "MARKET"
+    },
+    {
+      "background": "GAUSSIAN",
+      "stratum": "QUARTER_X2",
+      "target": "MARKET"
+    },
+    {
+      "background": "GARCH_T7",
+      "stratum": "CLEAN",
+      "target": "SPARSE_RESIDUAL"
+    },
+    {
+      "background": "GARCH_T7",
+      "stratum": "QUARTER_X2",
+      "target": "SPARSE_RESIDUAL"
+    }
+  ],
+  "namespace": 17473,
+  "not_run": [
+    "OTHER_DURATIONS",
+    "WEAK_J",
+    "MARKET_UNDER_GARCH",
+    "SPARSE_UNDER_GAUSSIAN",
+    "K239",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "role_roots": {
+    "ALT": "155603816541729276025331286288903030361",
+    "CAL": "275299390150383596263636859900629523527",
+    "DEV_NULL": "116047821214569582630775766261897623029",
+    "FIT": "39024155850519854747201030970293248780",
+    "HOLD": "252319029876799539088752078738966968564",
+    "NORM": "209774216179450184522760023958728549823"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seconds_limit": 1200.0,
+  "seed": 2026123101,
+  "selection": "NONE; ARMS WERE FROZEN BY Q0, AND DEV_NULL ONLY TIMES ONE BATCH",
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 512,
+    "n_hold": 1024,
+    "n_norm": 128
+  },
+  "stage": "IA_DAY_Q1_ENDPOINTS",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "transient": {
+    "after_offset": "SHIFT REMOVED, NUISANCE SCALE KEPT, MONITOR STATE CARRIED TO DAY 375",
+    "duration_125": "SAME LOSS AND RECALL AS THE PERSISTENT SHIFT, WHICH DIFFERS ONLY AFTER DAY 250",
+    "durations": [
+      32,
+      64,
+      125
+    ],
+    "last_shift_days": [
+      157,
+      189,
+      250
+    ],
+    "pairing": "DURATIONS, SIGNS, ARMS AND STRATA SHARE LATENT ROWS, SUPPORTS AND SHIFTS"
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM, POINTWISE",
+    "paired": "SHARED BASES AT A COMMON NOMINAL ALPHA; NO RISK MATCHING AND NO MULTIPLICITY CORRECTION",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT PER BACKGROUND, THE NORM SCALES AND THE CUTOFFS"
+  }
+}

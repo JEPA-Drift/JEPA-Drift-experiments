@@ -264,13 +264,33 @@ F0 returned a complete diff under verified `claude-opus-5-6` and passed nine mis
 | `PROFILE.csv` | `22a6988a256fa9485428842dee57d90832452439b1a2f50425d4a841aeb0a982` |
 | `TARGETS.csv` | `5b059f896671341b03008b9b7678fd5eb7ccc10c0cf20d0d47c06c6e85c45dff` |
 
+## Q1 transient duration and first-hit endpoints
+
+Q1 returned a complete diff under verified `claude-opus-5-6` and passed eight mission tests within 15 scoped tests. The K97 run completed at 10:00:39 UTC. At nominal 5% the balanced joint had 39, 367 and 512 first alerts by offset in 512 QUARTER_X2 Gaussian market paths of duration 32, 64 and 125. The historical useful window counted 90, 404 and 512. The 32-day scaled market shift added 55.58 capped days [52.91, 58.26] over duration 125 within the joint arm. RMS changes on the 32-day GARCH-t7 residual target had intervals spanning zero. Common thresholds, the early-hit denominator and the per-class loss sum were verified. [Report](../../results/pca_night_day_20261225T025421Z_ia/ENDPOINT_REPORT.md)
+
+| Q1 source or output | SHA-256 |
+| --- | --- |
+| `experiments/ia_day_endpoints.py` | `0e3b0e807f5b6ff186d3be52d4c36db226935665157e6d6a012f77022637da51` |
+| `tests/test_ia_day_endpoints.py` | `56c42b976faf72cb8964d8c0fe54effe339e4bba67b4f7af4f12088b1f46c6e7` |
+| `CALIBRATION.csv` | `b8eecc858ccf1ccac1b4a6eab7b9bbd324889c07a5943d5dba2af23c974685f3` |
+| `COST.csv` | `ffd2d3980aa3d3946f24a6d0cd8cbfd88ad027ae2b750c5495dee1a4cf8e785a` |
+| `DESIGN.json` | `aa1b686d217a84b3a8f5784d0f24d3dcd183b7de2555ad030b9f890d26c9c8ba` |
+| `HOLD.csv` | `eeb79fb7c735db781c717fac79b7534ae9391a599a7347cb56590ab5acceba00` |
+| `HOLD_PAIRED.csv` | `813a808b9fb396f85099b51206820942c15cd724cbb2d484fd49fdf2aec190e2` |
+| `HOLD_SURVIVAL.csv` | `7be5cacac83173811740ceef720c1ed903bda8adb7796340d1a7de8704e950b0` |
+| `NORM.csv` | `3dd1c2f57c8dc82e5cbf7e3b50efcadee110129d34da4d07bc81dfe273afe82a` |
+| `OUTCOMES.csv` | `9e19d3089338889d959fa2aee1689c8fbe17b2f6331b6221f4ee09be79953744` |
+| `PAIRED.csv` | `a55e8856728af592b7d6c2d0e95f286d93304ca925e792eb9c6a6e84502576d2` |
+| `PROFILE.csv` | `60f9fdac0231cacc3a385a03beeee0c8674296a7a36389a90117208f5c4cb484` |
+| `SURVIVAL.csv` | `2aa282c79e67132279e21764b4d2b0674633aacf760815088503c47bad864d91` |
+
 ## Errors and Dead Ends
 
 The initial design inherited a nominal grid that omitted 0.01 and lacked the independent NORM role. P0-R1 corrected both without shifting existing seed keys. P0-R2 removed three inline comments with no executable change. The provider refused P2-R1 under the five-hour quota, with reset metadata at 05:00 UTC. The verified P2 runner executed its aggregate pilot. The local first-hit checkpoint and complete transformed FIT mean vectors remain pending for later runs. D1's source hunk header undercounted one line. Git hunk recount restored its authored entry point and the subsequent test run passed. Original B0 could preserve a previous input digest after replacing values. B0-R1 corrected the identity at raw panel construction.
 
 ## Current State
 
-P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, the Q0 fresh operating matrix, the T0 AR pilot and the F0 extension are complete. Q1 is the active source mission on transient targets. T1, F1 and W1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
+P0, P1, the P2 aggregate pilot, D0, D1 at K20 and K97, P3, I0, I1, P4, the D2, C1 and C2 pilots, corrected B0, Q0, T0, F0 and Q1 are complete. T1 is the active source mission on prediction and scale adaptation. F1 and W1 are eligible. The timed idle callback was acknowledged at 02:59:07 UTC. Claude accepted the real D0 capacity probe after the 05:03 wake. The 07:40 checkpoint and the 07:53 wake were reconciled at 09:23:08 UTC after redelivery. The runtime is Python 3.12.9 and NumPy 2.4.4 with one BLAS thread per worker. The core checkpoint remains nonblocking at 10:56:15 UTC. The admission cutoff is 21:40 UTC and the hard stop is 22:00 UTC on 25 December.
 
 ## Vigilance Points
 

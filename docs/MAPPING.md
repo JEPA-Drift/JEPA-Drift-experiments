@@ -415,3 +415,7 @@ The P3 runner freezes four Gaussian K97 RAW_FIXED nuisance cells. Read `HOLD.csv
 ## IA night and day bounded dimension extension (F0)
 
 `PROFILE.csv` and `COST.csv` trace admission, elapsed time and peak process RSS. `DIMENSIONS.csv`, `TARGETS.csv` and `FRAME.csv` trace changes in spectrum, support, FIT geometry and clean target information. `NORM.csv`, `CALIBRATION.csv`, `HOLD.csv` and `OUTCOMES.csv` trace operating points by width and stratum. `PAIRED.csv` compares arms on shared bases in each width, and `DIMENSION_CONTRAST.csv` compares those effects across independent cohorts. [Runner](../experiments/ia_day_large_dimension.py) [Report](../results/pca_night_day_20261225T025421Z_ia/DIMENSION_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/f0_dimension/)
+
+## IA night and day transient duration and first-hit endpoints (Q1)
+
+`OUTCOMES.csv` records first-hit class counts, capped-loss components, useful recall, conditional delay and detection by offset. `SURVIVAL.csv` and `HOLD_SURVIVAL.csv` trace each bin's at-risk count, first hits and all-path survival. `CALIBRATION.csv`, `HOLD.csv` and `HOLD_PAIRED.csv` record shared duration thresholds, observed risks and paired alarm counts. `PAIRED.csv` traces within-duration arm comparisons and within-arm duration contrasts. [Runner](../experiments/ia_day_endpoints.py) [Report](../results/pca_night_day_20261225T025421Z_ia/ENDPOINT_REPORT.md) [Aggregate bundle](../results/pca_night_day_20261225T025421Z_ia/q1_transient_k97/)
