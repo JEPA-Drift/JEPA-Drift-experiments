@@ -2,7 +2,7 @@
 
 ## Context
 
-The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint adds the linear conditional-drift screen on the frozen E0 representations.
+The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jepa-masked-night-20261225T023500Z-l4` from `d5bc30b7265a4ced3006bf90919df71f53bd56ea`. It compares compact masked-feature JEPA with matched reconstruction, shuffled, random, and linear controls on generated MTAB rows. This checkpoint completes the paired conditional-drift screen on the frozen E0 representations.
 
 ## Validated Results
 
@@ -17,6 +17,8 @@ The campaign began at 2026-12-25 02:35:13 UTC on exploratory branch `explore/jep
 - The Y2 linear L4 run emitted 8,256 aggregate rows. The 48 logistic and nonlinear `HEAD`, 2,046 `ARM` and 3,420 `CONTRAST` rows in the completed designs passed verification. The remaining rows explicitly record tree unavailability or unusable tree-dependent contrasts. The X-only gate passed for all paired bases. Independent cohorts used NORM 4,096 rows, CAL 128 paths, HOLD 256 paths and ALT 64 paths per target. The separate audit Bernoulli KL estimates were 0.005073 and 0.020294. CSV SHA-256 is `71c804957aaa0494a37bc71154910308b41f7e9093f9a9ebbf3d528a44ee65d6`. Setup SHA-256 is `d7488edda606898301ff8e2cf0cf958b2587f9129addf85eacfdb0e21e66cb2e`. [Runner](../../experiments/masked_night_conditional_screen.py) · [Linear aggregate](../../results/masked_night_l4_20261225T023500Z/Y2_LINEAR.csv)
 - At nominal alpha 0.05, Bernoulli KL target 0.02 and an 8,192-row logistic head, `FIXED_SHARED` JEPA and RAW had 10/256 and 20/256 HOLD alarms and 0/64 and 2/64 useful ALT alarms. The paired capped-loss difference (JEPA minus RAW) was +1.72 ticks with paired SEM 1.22. The `JOINT` width-32 comparison had 6/256 and 19/256 HOLD alarms, 1/64 useful ALT alarms for each arm, and a paired difference of -0.95 ticks with paired SEM 2.17. These examples use 64 paired paths and design effect 1.
 - At the same nominal level and target, the privileged Bernoulli oracle produced 14/256 HOLD alarms and 24/64 useful ALT alarms. The X-only arm produced 11/256 HOLD alarms and 2/64 useful-window alarms. Its exact score identity puts both alarms in the corresponding null twins as well.
+- The Y2 nonlinear L4 run emitted 8,256 aggregate rows with the same setup, training and development label digests, status counts and exact X-only gate as the linear cell. The independent audit Bernoulli KL estimates were 0.005063 and 0.020255. CSV SHA-256 is `969501b886062ed5e6e2a67f6a82c181fb675998c6aad4561c6860b8d2154635`. [Nonlinear aggregate](../../results/masked_night_l4_20261225T023500Z/Y2_NONLINEAR.csv)
+- At nominal alpha 0.05, Bernoulli KL target 0.02 and an 8,192-row logistic head, nonlinear `FIXED_SHARED` JEPA and RAW had 13/256 and 21/256 HOLD alarms and 0/64 and 1/64 useful ALT alarms. With `JOINT` width-32 heads they had 7/256 and 20/256 HOLD alarms and again 0/64 and 1/64 useful ALT alarms. Each paired capped-loss difference was +0.97 ticks with paired SEM 0.97 over 64 paths and design effect 1. The nonlinear oracle had 15/256 HOLD alarms and 25/64 useful ALT alarms. The X-only arm had 8/256 HOLD alarms and its 2/64 useful-window alarms also occurred in their null twins.
 
 ## Errors and Dead Ends
 
@@ -24,7 +26,7 @@ Claude's first CUDA repair admission hit its five-hour limit. The durable 05:01 
 
 ## Current State
 
-The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163` and the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d`. The Y2 kernel and runner passed 43 focused tests including the CPU CLI. The CUDA smoke passed the state, CAL, HOLD, ALT and pairing checks. The matching nonlinear Y2 primary run and the independent S0 source lot are ongoing. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
+The two E0 cells were published through `ecdf68a650f6383e7434f30a2fdd4cd4c7a82163` and the paired R0 screen through `864c0803da8fd0a697ad7bbfb4deaa01901ec74d`. Linear Y2 was published at `b95422a4bdd690c6eb99efc1d0d6404d5e9f8d12`. The Y2 kernel and runner passed 43 focused tests including the CPU CLI. The CUDA smoke and both primary cells passed the state, CAL, HOLD, ALT and pairing checks. S0-R1 is ongoing. Every integrated source and test delivery used effective `claude-opus-5-6`. Runtime is Python 3.12.9, Torch 2.6.0+cu124, NumPy 2.4.4, pandas 3.1.2, and SciPy 1.17.1. The 07:51 UTC continuation wake, 10:20:13 UTC admission cutoff, and 10:35:13 UTC independent stop are registered.
 
 ## Vigilance Points
 
@@ -32,4 +34,4 @@ The paired primary cells share source draws under an invertible coordinate trans
 
 ## Recommendations
 
-Complete the paired nonlinear conditional screen from the unchanged setup. Use the fixed-shared and joint contrasts alongside the privileged oracle, X-only and attained HOLD risk in the combined report.
+Use the fixed-shared and joint contrasts alongside the privileged oracle, X-only and attained HOLD risk in the combined figures. Qualify the S0 private-endpoint and shared-nuisance counterexample independently.
