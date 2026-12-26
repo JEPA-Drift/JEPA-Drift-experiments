@@ -1,0 +1,7 @@
+# B01 local frozen-code cache
+
+One bounded DEV run loaded the four verified L24 views on CUDA from the existing linear MTAB world 101, initialization 0. JEPA, reconstruction, shuffled JEPA and PCA8 each produced finite float64 codes of shape `(4, 2, 375, 8)`, with four independent bases and both signs within each base. No representation was refitted.
+
+The DEV mean control used ALT generator keys 3,275,000–3,275,003, reserved separately from the bridge's final ALT role. The independent audit regenerated the input and prefix digests and checked full-array and prefix digests for every view. All four arrays opened read-only through the deployed cache reader. The role and source commitments match the pinned L05 table, L13 state manifest and producer commit `9fa4b56791c22c573857bbecb32e23796ddfd61a`.
+
+The run took 6.51 seconds, reached 1,107,468 KiB peak host RSS and wrote 768,000 bytes of array payload. Encoding uses a fixed 1,024-row shape and drops padded rows. The [DEV manifest](READY_DEV.json) is a public metadata mirror. The feature arrays and fitted states remain local to L4. This run establishes the cache interface on the declared synthetic source. No final CAL, HOLD or ALT trajectories were drawn by the smoke. The [producer](../../experiments/dec27_l4_b01.py) and [tests](../../tests/test_dec27_l4_b01.py) were delivered by verified Opus 5.6. All 57 targeted B01 and L24 tests passed.
