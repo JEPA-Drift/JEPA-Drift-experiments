@@ -407,3 +407,7 @@ The [L20 report](../results/dec26_l4_reg_toggle/REPORT.md) uses FIT, REG_OFF_TRA
 ### L4-RISK common calibration target
 
 The [L4-RISK report](../results/dec26_l4_risk/REPORT.md) uses FIT, CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_risk/W101_LINEAR.csv) and the linked [synthetic base first hits](../results/dec26_l4_risk/W101_LINEAR_BASES.csv). The [producer](../experiments/dec26_l4_risk.py) records the frozen world-101 anchor, two fixed banks, fresh NORM and CAL, sealed composite cutoffs, independent final cohorts, attained risks and paired first-hit outcomes.
+
+### L4-TEMP temporal null calibration
+
+The [L4-TEMP report](../results/dec26_l4_temp/REPORT.md) uses FIT, CUT, MAXIMUM_LAW, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_temp/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_temp.py) records exact L18 source laws, historical and matched score references, matched and source-blind cutoffs, raw Gaussian block KL, attained risks and paired outcomes.
