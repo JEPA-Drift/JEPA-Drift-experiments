@@ -471,3 +471,7 @@ R0 ([report](../results/pca_night_day_20261225T025421Z_ia/SCORE_RISK_REPORT.md))
 R1 ([report](../results/pca_night_day_20261225T025421Z_ia/VARIANCE_SCORE_REPORT.md)): `CALIBRATION.csv` traces the binding strata and cutoffs, `HOLD.csv` the attained risks, `PAIRED.csv` the contrasts. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/r1_variance_score_k20/) [Runner](../experiments/ia_day_variance_score.py)
 
 E0 ([report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md)): `HOLD.csv` traces the crossing risks, `PAIRED.csv` the contrasts, `OUTCOMES.csv` the early and missed counts. Seed and sizes are in `DESIGN.json`. [Tables](../results/pca_night_day_20261225T025421Z_ia/e0_evidence_k20/) [Runner](../experiments/ia_day_evidence.py)
+
+## IA per-background variance-aware calibration (I01)
+
+`DESIGN.json` records the synthetic worlds, independent role seeds, R1 formula and first-hit endpoint. `CALIBRATION.csv` records the binding null stratum and strict cutoff for each background, arm and nominal level. `HOLD.csv` gives attained risks, `OUTCOMES.csv` gives first-hit categories and `PAIRED.csv` gives paired base contrasts. `CAUSALITY.csv` traces the perturbation check, `METRIC.csv` traces the metric diagnostics and `PROFILE.csv` and `COST.csv` record runtimes. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i01.md) [Aggregate tables](../results/dec26_ia/i01_r1_background_k20/)

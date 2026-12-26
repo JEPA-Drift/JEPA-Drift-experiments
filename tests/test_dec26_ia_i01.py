@@ -1,0 +1,204 @@
+"""I01: cutoffs stay inside one background, roles are disjoint and ordered, and the R1 score is reused unchanged."""
+import json
+import math
+from itertools import combinations, product
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from experiments import dec26_ia_i01 as run
+from experiments import ia_day_variance_score as original
+from experiments.ia_day_design import ROLES, root_seed
+from experiments.pca_info_direction import page_path
+from experiments.pca_info_direction_run import ONSET, USEFUL_LAST, WINDOWS
+
+SEED, BASES, K = 7, range(2), run.K20
+TINY = dict(n_norm=2, n_dev_alt=2, n_cal=20, n_hold=4, n_alt=4)
+
+
+@pytest.fixture(scope="module")
+def inputs():
+    """Worlds, fitted operators and strata of the test seed."""
+    return run.make_inputs(SEED, K)
+
+
+@pytest.fixture(scope="module")
+def study():
+    """(status, ordered draw and save events, {table: frame}) of one tiny complete run."""
+    events, tables, deliver = [], {}, run.deliver_law
+
+    def spy(world, cell, role, bases):
+        events.append(role)
+        return deliver(world, cell, role, bases)
+
+    def save(name, rows):
+        events.append(f"{name} SAVED")
+        tables[name] = pd.DataFrame(rows)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(run, "deliver_law", spy)
+        status = run.run_study(SEED, K, save, TINY)
+    return status, events, tables
+
+
+def delivered(inputs, background, stratum, role):
+    """(operators, raw rows, law) of one background and stratum on the test bases."""
+    worlds, operators, cells = inputs
+    return operators[background], *run.deliver_law(worlds[background], cells[stratum], role, BASES)
+
+
+def test_the_original_score_and_formula_are_reused():
+    """The kernel, metric and increment are the R1 objects themselves, not copies."""
+    for name in ("score", "past_covariance", "direction", "working_increments", "conditional_covariance", "FORMULA"):
+        assert getattr(run, name) is getattr(original, name)
+    assert run.SEED != original.SEED
+
+
+def test_a_cutoff_never_reads_another_background():
+    """Raising every GARCH maximum moves GARCH cutoffs only; each cutoff is the larger of its own two strata."""
+    rng = np.random.default_rng(3)
+    maxima = {key: rng.random(20) for key in product(run.BACKGROUNDS, run.STRATA, run.ARMS)}
+    raised = {key: values + 100.0 * (key[0] == "GARCH_T7") for key, values in maxima.items()}
+    own, other = run.frozen_cuts(maxima), run.frozen_cuts(raised)
+    assert set(own) == set(product(run.BACKGROUNDS, run.ARMS))
+    for key, records in own.items():
+        for before, after in zip(records, other[key]):
+            assert before["cutoff"] == max(before["cutoff_clean"], before["cutoff_quarter_x2"])
+            if not before["attainable"]:
+                assert before["cutoff"] == after["cutoff"] == math.inf
+            elif key[0] == "GARCH_T7":
+                assert after["cutoff"] == pytest.approx(before["cutoff"] + 100.0)
+            else:
+                assert after["cutoff"] == before["cutoff"]
+
+
+def test_roles_have_distinct_roots_and_rows(inputs):
+    """No two roles share a root seed or a row, and no role shares a root with the published R1 seed."""
+    roots = [root_seed(seed, K, role, "NOISE") for seed in (run.SEED, original.SEED) for role in ROLES]
+    assert len(set(roots)) == len(roots)
+    for background in run.BACKGROUNDS:
+        rows = [delivered(inputs, background, "CLEAN", role)[1][:2]
+                for role in ("DEV_NULL", "DEV_ALT", "NORM", "CAL", "HOLD", "ALT")]
+        for one, two in combinations(rows, 2):
+            assert not np.isclose(one[:, :ONSET - 1], two[:, :ONSET - 1]).all(axis=-1).any()
+
+
+def test_strata_of_a_background_share_noise_until_the_onset(inputs):
+    """QUARTER_X2 rows equal the CLEAN rows before day 126 and differ from that day on."""
+    for background in run.BACKGROUNDS:
+        clean, scaled = (delivered(inputs, background, stratum, "CAL")[1] for stratum in run.STRATA)
+        np.testing.assert_array_equal(clean[:, :ONSET - 1], scaled[:, :ONSET - 1])
+        assert np.abs(clean[:, ONSET - 1:] - scaled[:, ONSET - 1:]).max() > 0.0
+
+
+def test_metric_states_rebuild_the_scored_paths(inputs):
+    """The recorded increments give the R1 paths back; recorded conditions, shrinkage and errors are coherent."""
+    for background in run.BACKGROUNDS:
+        operators, raw, law = delivered(inputs, background, "QUARTER_X2", "NORM")
+        states, (paths, intensity) = run.metric_states(operators, raw, law), run.score(operators, raw, law, "NORM", [])
+        scored = {arm: {name: values[:, run.BURN:] for name, values in terms.items()} for arm, terms in states.items()}
+        for arm, terms in states.items():
+            members = [page_path(terms[f"increment_w{window}"]) for window in WINDOWS]
+            np.testing.assert_allclose(np.maximum.reduce(members), paths[arm], rtol=1e-9, atol=1e-9)
+            assert np.isfinite(scored[arm]["condition"]).all() and scored[arm]["condition"].min() >= 1.0 - 1e-9
+        np.testing.assert_allclose(scored[run.ANCHOR]["condition"], 1.0)
+        np.testing.assert_array_equal(scored[run.ORACLE]["norm_error"], 0.0)
+        np.testing.assert_array_equal(scored[run.VARIANCE]["shrinkage"], intensity[:, run.BURN:])
+        assert scored[run.VARIANCE]["norm_error"].min() > 0.0
+
+
+def test_a_large_shift_alarms_in_the_useful_window_and_the_null_does_not(inputs):
+    """Positive control: four FIT SD on every coordinate from day 126 alarms by day 250 in both deployable arms."""
+    operators, raw, law = delivered(inputs, "GAUSSIAN", "CLEAN", "HOLD")
+    shifted = raw.copy()
+    shifted[:, ONSET - 1:] += 4.0 * operators.fit.scale
+    for rows, alarmed in ((raw, False), (shifted, True)):
+        paths, _ = run.score(operators, rows, law, "HOLD", [])
+        for arm in (run.ANCHOR, run.VARIANCE):
+            days = run.first_hits(paths[arm], [dict(cutoff=12.0)])
+            assert ((days >= ONSET) & (days <= USEFUL_LAST)).all() if alarmed else (days == -1).all()
+
+
+def test_a_score_that_reads_the_future_stops_the_run(monkeypatch):
+    """Negative control: a path that uses the last row is refused before NORM or CAL is drawn."""
+    frozen, saved = run.score, []
+
+    def leaking(operators, raw, law, role, ledger):
+        paths, intensity = frozen(operators, raw, law, role, ledger)
+        return {arm: path + raw[:, -1, :1] for arm, path in paths.items()}, intensity
+
+    monkeypatch.setattr(run, "score", leaking)
+    assert run.run_study(SEED, K, lambda name, rows: saved.append(name), TINY) == "CAUSALITY_VIOLATION"
+    assert saved == ["PROFILE", "CAUSALITY"]
+
+
+def test_every_role_is_drawn_after_the_previous_table(study):
+    """Cutoffs are saved before the first HOLD path and HOLD risk before the first ALT path."""
+    status, events, _ = study
+    assert status == "COMPLETE"
+    assert list(dict.fromkeys(events)) == [
+        "DEV_NULL", "PROFILE SAVED", "CAUSALITY SAVED", "NORM", "DEV_ALT", "METRIC SAVED", "CAL", "CALIBRATION SAVED",
+        "HOLD", "HOLD SAVED", "ALT", "OUTCOMES SAVED", "PAIRED SAVED", "COST SAVED"]
+
+
+def test_tables_cover_every_background_and_keep_all_paths(study):
+    """Row counts are complete, every ALT path has one first-hit class and past-only gaps are below tolerance."""
+    _, _, tables = study
+    expected = dict(PROFILE=1, CAUSALITY=18, METRIC=288, CALIBRATION=27, HOLD=54, OUTCOMES=54, PAIRED=324, COST=14)
+    assert {name: len(table) for name, table in tables.items()} == expected
+    assert tables["CAUSALITY"]["past_only"].all() and (tables["CAUSALITY"]["later_path_change"] > 0.0).all()
+    for name in ("CAUSALITY", "METRIC", "CALIBRATION", "HOLD", "OUTCOMES", "PAIRED"):
+        assert set(tables[name]["background"]) == set(run.BACKGROUNDS)
+    counts = tables["OUTCOMES"][["count_early", "count_useful", "count_late", "count_absent"]]
+    assert (counts.sum(axis=1) == 2 * TINY["n_alt"]).all()
+    cal = tables["CALIBRATION"]
+    assert cal.loc[cal["nominal_alpha"] == 0.05, "attainable"].all()
+    assert (tables["COST"]["seconds"] > 0.0).all()
+
+
+def test_non_gains_are_labelled():
+    """A gain needs a favourable interval and no higher attained HOLD risk; everything else is a non-gain."""
+    low = dict(estimate=-3.0, lower=-5.0, upper=-1.0)
+    assert run.reading("CAPPED_LOSS", low, 0.04, 0.05) == run.GAIN
+    assert run.reading("CAPPED_LOSS", low, 0.06, 0.05) == "GAIN_AT_HIGHER_HOLD_RISK"
+    assert run.reading("USEFUL_RECALL", low, 0.04, 0.05) == "LOSS"
+    assert run.reading("CAPPED_LOSS", dict(estimate=0.0, lower=-1.0, upper=1.0), 0.04, 0.05) == "NOT_RESOLVED"
+    assert run.reading("EPOCH_ALARM", low, 0.04, 0.05) == "DESCRIPTIVE"
+
+
+def test_paired_rows_flag_every_primary_non_gain(study):
+    """The flag is set exactly on primary outcomes without a gain at no higher HOLD risk."""
+    paired = study[2]["PAIRED"]
+    primary = paired["outcome"].isin(run.BETTER)
+    assert (paired["non_gain"] == (primary & (paired["reading"] != run.GAIN))).all()
+    assert (paired.loc[~primary, "reading"] == "DESCRIPTIVE").all()
+
+
+def test_plan_is_written_first_and_the_time_gate_stops_the_run(tmp_path):
+    """An exceeded projection leaves the plan and the profile only, with the exact formula and scope recorded."""
+    output = tmp_path / "gate"
+    assert run.main(["--output", str(output), "--max-seconds", "1e-9"]) == 1
+    assert {path.name for path in output.iterdir()} == {"DESIGN.json", "PROFILE.csv"}
+    record = json.loads((output / "DESIGN.json").read_text(encoding="utf-8"))
+    assert record["formula"] == dict(original.FORMULA) and record["seed"] == run.SEED and record["width"] == K
+    assert record["calibration"]["backgrounds"] == list(run.BACKGROUNDS)
+    assert record["calibration"]["strata"] == list(run.STRATA) == ["CLEAN", "QUARTER_X2"]
+    assert len(set(record["role_roots"].values())) == len(record["role_roots"])
+
+
+@pytest.mark.parametrize("extra", [["--n-cal", "1"], ["--seed", "-1"], ["--max-seconds", "0"]])
+def test_invalid_arguments_are_refused(tmp_path, extra):
+    """Too few bases, a negative seed or no time budget end before any directory is made."""
+    output = tmp_path / "refused"
+    with pytest.raises(SystemExit):
+        run.main(["--output", str(output), *extra])
+    assert not output.exists()
+
+
+def test_the_root_seed_is_new():
+    """No other experiment module names this root seed."""
+    own = Path(run.__file__)
+    others = [path for path in own.parent.glob("*.py") if path.name != own.name]
+    assert not [path.name for path in others if str(run.SEED) in path.read_text(encoding="utf-8")]
