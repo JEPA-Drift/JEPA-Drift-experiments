@@ -415,3 +415,7 @@ The [L4-TEMP report](../results/dec26_l4_temp/REPORT.md) uses FIT, CUT, MAXIMUM_
 ### L4-INNOV causal AR filtering
 
 The [L4-INNOV report](../results/dec26_l4_innov/REPORT.md) uses FIT, IDENTITY, CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_innov/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_innov.py) records independent causal filter fits, exact identity diagnostics, matched per-view cutoffs, paired alternative constructions, attained risks and finite Gaussian block information.
+
+### L25 article evidence and figures
+
+The [article decision report](../results/dec26_l4_l25/REPORT.md) uses the [evidence matrix](../results/dec26_l4_l25/evidence.csv), which carries a source line and digest for every projected record. The [producer](../experiments/dec26_l4_l25.py) records panel coverage and figure digests in the [manifest](../results/dec26_l4_l25/metadata.json). The figures retain the CK1 gate, attained-risk operating points and separate temporal alternatives.

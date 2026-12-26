@@ -1,0 +1,92 @@
+{
+  "files": {
+    "ck1_risk.pdf": "ae715c42fd083b559d6236adf9eccee49535722cf1db8933653a141d8bf7c360",
+    "ck1_risk.png": "2cf1e9f394ea58a693f1a8f72d782f16e401405d96a46021bad54a8b59fb2913",
+    "evidence.csv": "2b865dabbed3df96d645a709c789c30fa1a8f27ec2bc98db27a80cd6ba08ad9e",
+    "temp_innov.pdf": "04b86f40f6478d613dd670c48ed70e73499b6f700864aec65ac4eba7fb605fe5",
+    "temp_innov.png": "585163de2058257853ec2a2a07597906e76f1cdf61b421c0452f788ae8ebbf6b"
+  },
+  "panels": {
+    "ck1_risk": {
+      "CK1_HELDOUT": {
+        "omitted": {},
+        "rows": 4
+      },
+      "L4_RISK COVARIANCE CLEAN": {
+        "omitted": {},
+        "rows": 4
+      },
+      "L4_RISK COVARIANCE PRIVATE_SCALE_X2": {
+        "omitted": {},
+        "rows": 4
+      },
+      "L4_RISK MEAN CLEAN": {
+        "omitted": {},
+        "rows": 4
+      },
+      "L4_RISK MEAN PRIVATE_SCALE_X2": {
+        "omitted": {},
+        "rows": 4
+      }
+    },
+    "temp_innov": {
+      "L4-INNOV, INNOVATION_SHIFT": {
+        "omitted": {},
+        "rows": 12
+      },
+      "L4-INNOV, OBSERVED_STEP": {
+        "omitted": {},
+        "rows": 12
+      },
+      "L4-TEMP, AR source, RAW_FIXED step": {
+        "omitted": {},
+        "rows": 12
+      }
+    }
+  },
+  "rows": 1315,
+  "sources": [
+    {
+      "group": "CK1_HELDOUT",
+      "path": "results/masked_night_l4_resume_20261225T181147Z/CK1_HELDOUT_LINEAR.csv",
+      "rows": 5,
+      "sha256": "39986f37a184c9e469b1e96dbd3e07a562d86c3e8a09d719562f7fe3ab95aca7"
+    },
+    {
+      "group": "CK1_HELDOUT",
+      "path": "results/masked_night_l4_resume_20261225T181147Z/CK1_HELDOUT_NONLINEAR.csv",
+      "rows": 5,
+      "sha256": "a08ea275a54212740f8e65f4e3289e500548d36b45ff81f509a9ac6b6533a867"
+    },
+    {
+      "group": "L05_CORE",
+      "path": "results/dec26_l4_core/synthesis.csv",
+      "rows": 864,
+      "sha256": "684ace7a19a5f2f613f5a369f45c070dfbbd98b7e9cb48fd842457d5bd2e61cb"
+    },
+    {
+      "group": "L4_RISK",
+      "path": "results/dec26_l4_risk/W101_LINEAR.csv",
+      "rows": 64,
+      "sha256": "eb08b77001b1625b4c6438e0adb9aa0007a3c2ca99fe06d361c38a49127a03b0"
+    },
+    {
+      "group": "L4_TEMP",
+      "path": "results/dec26_l4_temp/W101_LINEAR.csv",
+      "rows": 180,
+      "sha256": "7013542603943621bedb0e60ed55fc498c601c22881ea5ecac36f79f43500bee"
+    },
+    {
+      "group": "L4_INNOV",
+      "path": "results/dec26_l4_innov/W101_LINEAR.csv",
+      "rows": 99,
+      "sha256": "edf3170969ddafe7e8831ade60e1dfc6267334c703a3f851f60e803e00468e4b"
+    },
+    {
+      "group": "L11_LABELS",
+      "path": "results/dec26_l4_sample_efficiency/W101_LINEAR.csv",
+      "rows": 98,
+      "sha256": "86320955bf4a9604fd27b09610b883058da1c9ff1a6bf7c01641ba887e776cda"
+    }
+  ]
+}
