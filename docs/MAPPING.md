@@ -427,3 +427,7 @@ The [interface report](../results/dec26_l4_l24/REPORT.md) and [metadata export](
 ### L4-ACCESS conditional-score diagnostic
 
 The [L4-ACCESS report](../results/dec26_l4_access/REPORT.md) uses HEAD, CUT, ARM and CONTRAST rows and separate PROBE and CONTROL rows in the [linear aggregate](../results/dec26_l4_access/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_access.py) records the shared fitted head, true-probability and direction access, the exact ALT twin gate and the disjoint offline diagnostic.
+
+### L23 fixed label availability
+
+The [L23 report](../results/dec26_l4_l23/REPORT.md) uses FIT, HEAD, CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_l23/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l23.py) records event-row scoring, matured-label exposure, distinct event and alarm clocks, separately calibrated cutoffs and paired outcomes.
