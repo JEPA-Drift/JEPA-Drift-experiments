@@ -379,3 +379,7 @@ The [L12 report](../results/dec26_l4_compression/REPORT.md) uses ARM and CONTRAS
 ### L4 L14 scale-normalized checkpoint selection
 
 The [L14 report](../results/dec26_l4_normalized_selection/REPORT.md) uses EPOCH and RULE rows from the [world 104](../results/dec26_l4_normalized_selection/W104_LINEAR.csv) and [world 105](../results/dec26_l4_normalized_selection/W105_LINEAR.csv) PRE_DEV aggregates. The [producer](../experiments/dec26_l4_l14.py) records selection and assessment digests, checkpoint rules and state hashes, normalized skill and teacher covariance diagnostics.
+
+### L4 L15 offline score-probe capacity
+
+The [L15 report](../results/dec26_l4_probe_capacity/REPORT.md) reads the [linear aggregate](../results/dec26_l4_probe_capacity/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l15.py) records probe capacity, independent split provenance, signed score objectives, both analytic controls and paired adjacent-rung differences.
