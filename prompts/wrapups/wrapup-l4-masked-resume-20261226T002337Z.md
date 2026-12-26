@@ -11,7 +11,8 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 - CK2 results (GPU, both cells): `CK2_LINEAR.csv` `c8a7aaf0b35f0397bb7b8183fa31f1de19177f3f52fc4a7d28ae05e6f543844e`, `CK2_NONLINEAR.csv` `aa9d601f3e8809274a06f2205600ce485a9e673f5b1c54617274400717ecaccc`. Control, selected and no-selection rows equal I0 exactly. Retained share of the local score, linear and nonlinear: JEPA 0.190/0.185 at epoch 4 and 0.546/0.509 at epoch 40; epoch-40 shuffled 0.223/0.205; reconstruction 0.592/0.532; masked ridge 0.593/0.577.
 - A3 code: `experiments/masked_night_readout_ablation.py`, its test, and one optional `pairs` argument on the CK2 `report`. With the CK2 tests: 9 passed in 550 s on CPU. The A3 smoke setup alone takes 392 s, over the 3 minutes asked in its brief.
 - A3 results (GPU, both cells): `A3_LINEAR.csv` `1db3e3ba…`, `A3_NONLINEAR.csv` `68d1a7b1…`, `A3_HELDOUT_LINEAR.csv` `5e0130c3…`, `A3_HELDOUT_NONLINEAR.csv` `af934ec5…` (full digests in `A3.md`). `MEAN` rows equal CK2 and CK1 textually. With 8 principal components of the column latents every neural encoder, frozen random included, keeps 0.56 to 0.62 of the local score; several CK1 detection comparisons depend on the readout.
-- T0 code: `experiments/masked_night_task_transfer.py` and its test. 4 passed in 279 s on CPU, over the 3 minutes asked in its brief.
+- T0 code: `experiments/masked_night_task_transfer.py` and its test (`19d9905c`). 4 passed in 279 s on CPU, over the 3 minutes asked in its brief.
+- T0 results (GPU, both cells): `T0_LINEAR.csv` `849e412b364fdeed501dca252e5ed6db917f9606d5ada1046bc55c5a5464d279`, `T0_NONLINEAR.csv` `4335e5b37d423ab602b5cc5b527c5293358daf83c90aee76df708c873fe6c790`, every status `COMPLETE`. Six held-out smooth tasks, heads at 512 to 8192 labels. With the nonlinear head and the `TOKEN_PCA` readout, the lowest losses of the neural codes come from the untrained and epoch-4 encoders; epoch-40 JEPA is 12 to 19 thousandths of excess log loss above the untrained encoder. With `MEAN`, or with a logistic head, epoch-40 JEPA is below it.
 
 ## Errors and Dead Ends
 
@@ -21,13 +22,15 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 
 ## Current State
 
-Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2 is published in `results/masked_night_l4_resume_20261226T002337Z/`. Next: decide which of the A3, S1 and T0 briefs still answers an open question.
+Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2, A3 and T0 are published in `results/masked_night_l4_resume_20261226T002337Z/`. S1 stays deferred: a robustness stress does not resolve the readout question. No further mission is admitted.
 
 ## Vigilance Points
 
-- CK2 is post hoc on the screened world 0 and shares its DIAG rows with I0, so the two tables are dependent.
+- CK2, A3 and T0 are post hoc on the screened world 0. CK2 shares its DIAG rows with I0, so the two tables are dependent.
+- The A3 and T0 tests take several minutes each; merged as they are, they would take `make check` over its 5-minute budget.
 - The owner adapter lives in the private campaign state and is not versioned; its timers do not survive a reboot.
 
 ## Recommendations
 
 - Put an interval on any CK2 difference of a few hundredths, by repeating it on independent DIAG draws, before relying on its sign.
+- Fix the readout, the head and the checkpoint rule before drawing an unused world; on world 0 the order of epoch-40 JEPA and the untrained encoder changes with the first two.
