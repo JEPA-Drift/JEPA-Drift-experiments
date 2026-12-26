@@ -1,0 +1,277 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "A_C_PENALTY_C": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "A_C_PENALTY_C",
+      "coefficient": "A_C",
+      "deployable": true,
+      "historical_arm": "VARIANCE_LR_JS",
+      "penalty": "C_T"
+    },
+    "A_C_PENALTY_I": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "A_C_PENALTY_I",
+      "coefficient": "A_C",
+      "deployable": true,
+      "historical_arm": "NEW_CELL",
+      "penalty": "I"
+    },
+    "A_I_PENALTY_C": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "A_I_PENALTY_C",
+      "coefficient": "A_I",
+      "deployable": true,
+      "historical_arm": "NEW_CELL",
+      "penalty": "C_T"
+    },
+    "A_I_PENALTY_I": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "A_I_PENALTY_I",
+      "coefficient": "A_I",
+      "deployable": true,
+      "historical_arm": "RMS_LR_JS",
+      "penalty": "I"
+    },
+    "A_STAGED_PENALTY_C": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "A_STAGED_PENALTY_C",
+      "coefficient": "A_STAGED",
+      "deployable": true,
+      "historical_arm": "NEW_CELL",
+      "penalty": "C_T"
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "memory": 64,
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "access": "THE STRATUM IS NEVER GIVEN TO A MONITOR; GARCH-T7 IS ASSUMED KNOWN",
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER ARM AND ALPHA: THE LARGER OF ITS CLEAN AND QUARTER_X2 CAL CUTOFFS",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "checks": {
+    "first_changed_day": 151,
+    "identity_tolerance": 1e-08,
+    "role": "DEV_NULL",
+    "rule": "PATHS THROUGH DAY 150 AND STATES THROUGH DAY 151 MUST NOT MOVE; CORNERS AND LINEAR TERMS AGREE",
+    "tolerance": 1e-12
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "j_meaning": "GAUSSIAN_REFERENCE_ONLY",
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "edges": {
+    "COEFFICIENT_AT_C": "A_C_PENALTY_C MINUS A_I_PENALTY_C",
+    "COEFFICIENT_AT_I": "A_C_PENALTY_I MINUS A_I_PENALTY_I",
+    "INTERACTION": "PENALTY_AT_A_C MINUS PENALTY_AT_A_I",
+    "PENALTY_AT_A_C": "A_C_PENALTY_C MINUS A_C_PENALTY_I",
+    "PENALTY_AT_A_I": "A_I_PENALTY_C MINUS A_I_PENALTY_I",
+    "STAGED_SCALAR_AT_C": "A_STAGED_PENALTY_C MINUS A_C_PENALTY_C"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "formula": {
+    "coefficients": {
+      "A_C": "C_T^-1 THETA_C, THE JS SHRINK AND UNIT CAP OF M_T IN THE METRIC C_T^-1",
+      "A_I": "THETA_I, THE JS SHRINK AND UNIT CAP OF M_T IN THE IDENTITY METRIC",
+      "A_STAGED": "C_T^-1 THETA_I, THE IDENTITY SHRINK AND CAP KEPT WHEN PRECONDITIONING"
+    },
+    "fixed": "A PENALTY CONTRAST FIXES A_T, NOT THETA_T; THE STAGED ARM FIXES THETA_I, NOT A_T",
+    "increment": "L(T, W) = A_T' Y_T - A_T' P_T A_T / 2",
+    "penalties": {
+      "C_T": "THE FULL R1 C_T WITH ITS OWN MEMORY AND SHRINKAGE",
+      "I": "IDENTITY"
+    },
+    "r1": {
+      "anchor": "C_T = I",
+      "covariance": "C_T = H_T I + (1 - H_T) S_T",
+      "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+      "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+      "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+      "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+      "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+      "oracle": "C_T = COV(Y_T | PAST) FROM THE GENERATOR, WITH THE SAME M_T, F_T RULE AND BANK",
+      "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+      "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+      "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+      "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+    },
+    "source": "experiments/ia_day_variance_score.py, IMPORTED UNCHANGED"
+  },
+  "held_fixed": {
+    "COEFFICIENT_AT_C": "PENALTY MATRIX C_T",
+    "COEFFICIENT_AT_I": "PENALTY MATRIX I",
+    "INTERACTION": "NONE; THE PENALTY CONTRAST AT A_C MINUS THE PENALTY CONTRAST AT A_I",
+    "PENALTY_AT_A_C": "COEFFICIENT A_C AND ITS LINEAR TERM",
+    "PENALTY_AT_A_I": "COEFFICIENT A_I AND ITS LINEAR TERM",
+    "STAGED_SCALAR_AT_C": "PENALTY MATRIX C_T AND THE RAY C_T^-1 M_T; ONLY THE SHRINK AND CAP SCALAR MOVES"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "not_run": [
+    "ORACLE",
+    "WEAK_J",
+    "EQUAL_J",
+    "OTHER_BACKGROUNDS",
+    "K97",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "reading": {
+    "gain": "FAVOURABLE 95 INTERVAL AND ATTAINED HOLD RISK NOT ABOVE THE REFERENCE; NOT A MATCHED-RISK TEST",
+    "non_gain": "LOSS, NOT_RESOLVED OR GAIN_AT_HIGHER_HOLD_RISK; EVERY SUCH ROW IS KEPT",
+    "score": "A WORKING SCORE: NO LIKELIHOOD, E-PROCESS OR ARL STATEMENT"
+  },
+  "role_roots": {
+    "ALT": "60431282798913339226929012212585071689",
+    "CAL": "222006904460741020278072894809978892917",
+    "DEV_ALT": "18129921671707042535658819005502155030",
+    "DEV_NULL": "261637297624536850117280757890650436212",
+    "FIT": "321864094049929672522719197739314221243",
+    "FRAME": "46812669794151541537053218056328229237",
+    "HOLD": "176664648316519738648014843711563181592",
+    "NORM": "147546476962129537221793847309090119007"
+  },
+  "roles": {
+    "alternative": "ALT",
+    "calibration": "CAL",
+    "choices": "NONE; NOTHING IS TUNED OR SELECTED, AND ONLY CAL SETS CUTOFFS",
+    "null": "HOLD",
+    "probe": "DEV_NULL",
+    "undrawn": [
+      "NORM",
+      "DEV_ALT"
+    ]
+  },
+  "seconds_limit": 900.0,
+  "seed": 2026122603,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I03_PENALTY_COEFFICIENT_FACTORIAL",
+  "status": "EXPLORATORY",
+  "strata": {
+    "CLEAN": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+    "QUARTER_X2": "K20_STRONG_QUARTER_X2_RAW"
+  },
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "timing": "THE BANK ROW TIMES ALL FIVE ARMS TOGETHER; WALL ROWS INCLUDE SIMULATION, RMS AND MAP",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS; ARMS AND STRATA SHARE BASES"
+  },
+  "width": 20
+}

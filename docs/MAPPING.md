@@ -479,3 +479,7 @@ E0 ([report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md)): 
 ## IA diagonal covariance comparator (I02)
 
 The runner's `--diagonal` mode adds the diagonal of the historical R1 shrunk covariance on shared paths. `DESIGN.json` records the fresh cohort seed and metric formula. `CALIBRATION.csv` and `HOLD.csv` trace the strict within-family cutoffs and attained risks. `OUTCOMES.csv` traces first hits, and `PAIRED.csv` traces diagonal minus identity and full minus diagonal alongside the baseline contrasts. `CAUSALITY.csv`, `METRIC.csv`, `PROFILE.csv` and `COST.csv` preserve the prefix, metric and runtime diagnostics. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i02.md) [Aggregate tables](../results/dec26_ia/i02_diagonal_k20/)
+
+## IA coefficient and penalty attribution (I03)
+
+`DESIGN.json` declares the two predictable coefficients, two penalty matrices and staged shrink-and-cap arm. `IDENTITIES.csv` traces equivalence to the original R1 corners and equality of the linear term in each fixed-coefficient contrast. `CAUSALITY.csv` traces the prefix checks. `CALIBRATION.csv` and `HOLD.csv` record strict cutoffs and attained risks. `OUTCOMES.csv` gives first-hit categories, `PAIRED.csv` gives the factorial and staged contrasts, and `PROFILE.csv` and `COST.csv` record timings. [Runner](../experiments/dec26_ia_i03.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i03.md) [Aggregate tables](../results/dec26_ia/i03_attribution_k20/)
