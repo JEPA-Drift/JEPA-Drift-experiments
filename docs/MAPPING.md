@@ -554,3 +554,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA matched IID reference reservoir (IA-PAIR)
 
 `DESIGN.json` records the two IID populations, eligible claims, spent reference vectors and exhaustion rule. `LAW.csv` traces the factor-two Gaussian information cost. DEV and full profiles trace the workload gate. `HOLD.csv` records observed risk for matched references, the centre-based baselines and the separate shifted-reference failure control. `OUTCOMES.csv` and `PAIRED.csv` trace signed detection, capped loss, useful delay and paired contrasts. [Runner](../experiments/dec26_ia_pair.py) [Report](../prompts/wrapups/wrapup-dec26-ia-pair.md) [Aggregate tables](../results/dec26_ia/ia_pair_final_k20/)
+
+## IA Article C evidence export (I24)
+
+`EVIDENCE.csv` preserves cohort denominators, endpoints and source table and line references for I02, IA-RISK, IA-SCHUR, I19, IA-CENTER and IA-PAIR. The R1 and Schur market figures use the displayed arms' observed HOLD risk and ALT recall and capped loss at the original thresholds. [Matrix](../results/dec26_ia/i24_evidence/EVIDENCE.csv) [Figures](../figures/dec26_ia/i24_evidence/) [Runner](../experiments/dec26_ia_i24.py) [Article synthesis](sections/dec26_ia_evidence.md) [Report](../prompts/wrapups/wrapup-dec26-ia-i24.md)
