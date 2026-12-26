@@ -262,3 +262,101 @@ def test_the_diagonal_plan_has_its_own_seed_and_names_both_contrasts(tmp_path):
         assert record["edges"][edge] == " MINUS ".join(pair)
     assert set(run.DIAGONAL_EDGES.values()) == {(run.DIAGONAL, run.ANCHOR), (run.VARIANCE, run.DIAGONAL)}
     assert "DIAGONAL_METRIC" not in record["not_run"] and {"WEAK_J", "EQUAL_J"} <= set(record["not_run"])
+
+
+@pytest.fixture(scope="module")
+def selected():
+    """(status, {table: frame}) of one tiny complete run of the I04 scope."""
+    tables = {}
+
+    def save(name, rows):
+        tables[name] = pd.DataFrame(rows)
+
+    return run.run_study(SEED, K, save, TINY, **run.SELECTED_SCOPE), tables
+
+
+def test_the_selected_scope_is_exact_positive_and_past_only_at_k97():
+    """With no generator truth supplied, K97 paths equal the R1 paths, C_t is positive and hits are first and strict."""
+    worlds, fitted, cells = run.make_inputs(SEED, run.K97, run.SELECTED_SCOPE["backgrounds"])
+    assert list(worlds) == list(fitted) == ["GARCH_T7"]
+    operators = fitted["GARCH_T7"]
+    for stratum in run.STRATA:
+        raw, law = run.deliver_law(worlds["GARCH_T7"], cells[stratum], "ALT", BASES[:1])
+        frozen, states = original.score(operators, raw, law, "ALT", [])
+        paths, intensity = run.score_arms(operators, raw, None, "ALT", [], diagonal=True, oracle=False)
+        assert tuple(paths) == run.SELECTED_ARMS
+        np.testing.assert_array_equal(intensity, states)
+        for arm in (run.ANCHOR, run.VARIANCE):
+            np.testing.assert_array_equal(paths[arm], frozen[arm])
+        changed = raw.copy()
+        changed[:, run.PREFIX:] += 4.0 * operators.fit.scale
+        moved, _ = run.score_arms(operators, changed, None, "ALT", [], diagonal=True, oracle=False)
+        for arm, path in paths.items():
+            top, gap = path.max(), np.abs(moved[arm] - path)
+            assert top > 0.0 and gap[:, :run.PREFIX].max() <= run.TOLERANCE < gap[:, run.PREFIX:].max()
+            days = run.first_hits(path, [dict(cutoff=0.5 * top), dict(cutoff=top)])
+            expected = [next((day for day, value in enumerate(row, 1) if value > 0.5 * top), -1) for row in path]
+            np.testing.assert_array_equal(days, [expected, [-1, -1]])
+        Y, _ = operators.transform(run.OPERATOR, operators.fit.canonical(raw))
+        for rows in Y:
+            (full, weight), (diagonal, _) = run.past_covariance(rows), run.diagonal_covariance(rows)
+            assert weight.min() >= 1.0 / run.MEMORY
+            for covariance in (full, diagonal):
+                assert (np.linalg.eigvalsh(covariance)[:, 0] >= weight * (1.0 - 1e-6)).all()
+
+
+def test_the_selected_study_repeats_the_garch_rows_without_an_oracle(study, selected):
+    """At one seed the restricted run gives the I01 GARCH rows of both shared arms, and scores one family only."""
+    status, tables = selected
+    assert status == "COMPLETE"
+    expected = dict(PROFILE=1, CAUSALITY=6, METRIC=96, CALIBRATION=9, HOLD=18, OUTCOMES=18, PAIRED=108, COST=14)
+    assert {name: len(table) for name, table in tables.items()} == expected
+    for name in ("CAUSALITY", "METRIC", "CALIBRATION", "HOLD", "OUTCOMES", "PAIRED"):
+        column, shared = "arm", [run.ANCHOR, run.VARIANCE]
+        if name == "PAIRED":
+            column, shared = "edge", ["VARIANCE_MINUS_ANCHOR"]
+        own, published = (
+            table[(table["background"] == "GARCH_T7") & table[column].isin(shared)].reset_index(drop=True)
+            for table in (tables[name], study[2][name]))
+        pd.testing.assert_frame_equal(own, published)
+        assert set(tables[name]["background"]) == {"GARCH_T7"} and run.ORACLE not in set(tables[name]["arm"])
+    assert tables["CAUSALITY"]["past_only"].all() and not tables["PAIRED"]["privileged"].any()
+    assert set(tables["PAIRED"]["edge"]) == {"VARIANCE_MINUS_ANCHOR", *run.DIAGONAL_EDGES}
+    assert (tables["METRIC"]["norm_error_access"] == run.TRUTH_ACCESS).all()
+    cost = tables["COST"].pivot(index="cohort", columns="suite", values="scored_paths")
+    for suite in ("ALL_ARMS_WALL", *run.SELECTED_ARMS):
+        assert cost.loc[["CAL", "HOLD", "ALT"], suite].tolist() == [40, 8, 16]
+
+
+def test_the_selected_plan_declares_k97_its_own_roots_and_sizes(tmp_path, monkeypatch):
+    """The flag alone fixes width, seed, sizes, budget and scope, and the plan names no oracle or other family."""
+    output, calls = tmp_path / "selected", []
+
+    def capture(*plan, **scope):
+        calls.append((plan, scope))
+        return "COMPLETE"
+
+    monkeypatch.setattr(run, "run_study", capture)
+    assert run.main(["--output", str(output), "--selected"]) == 0
+    ((seed, width, _, sizes, limit), scope), = calls
+    record = json.loads((output / "DESIGN.json").read_text(encoding="utf-8"))
+    assert (seed, width, limit) == (2026122604, 97, 1500.0)
+    assert sizes == dict(n_norm=64, n_dev_alt=32, n_cal=512, n_hold=1024, n_alt=256)
+    assert scope == dict(diagonal=True, oracle=False, backgrounds=("GARCH_T7",))
+    assert (record["seed"], record["width"], record["sizes"], record["seconds_limit"]) == (seed, width, sizes, limit)
+    assert record["size_profile"] == "DEFAULT" and record["calibration"]["backgrounds"] == ["GARCH_T7"]
+    assert record["calibration"]["alphas"] == [0.01, 0.025, 0.05] and "K97" not in record["not_run"]
+    assert set(record["arms"]) == set(run.SELECTED_ARMS) and "oracle" not in record["formula"]
+    assert set(record["edges"]) == {"VARIANCE_MINUS_ANCHOR", *run.DIAGONAL_EDGES}
+    others = {str(root_seed(other, width, role, "NOISE"))
+              for other in (run.SEED, run.DIAGONAL_SEED, original.SEED) for role in ROLES}
+    assert len(set(record["role_roots"].values()) - others) == len(ROLES)
+
+
+@pytest.mark.parametrize("extra", [["--width", "20"], ["--diagonal"]])
+def test_the_selected_scope_refuses_another_width_or_scope(tmp_path, extra):
+    """The I04 scope has one width and is not combined with the I02 flag."""
+    output = tmp_path / "refused"
+    with pytest.raises(SystemExit):
+        run.main(["--output", str(output), "--selected", *extra])
+    assert not output.exists()

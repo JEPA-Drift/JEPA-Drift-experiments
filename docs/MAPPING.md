@@ -483,3 +483,7 @@ The runner's `--diagonal` mode adds the diagonal of the historical R1 shrunk cov
 ## IA coefficient and penalty attribution (I03)
 
 `DESIGN.json` declares the two predictable coefficients, two penalty matrices and staged shrink-and-cap arm. `IDENTITIES.csv` traces equivalence to the original R1 corners and equality of the linear term in each fixed-coefficient contrast. `CAUSALITY.csv` traces the prefix checks. `CALIBRATION.csv` and `HOLD.csv` record strict cutoffs and attained risks. `OUTCOMES.csv` gives first-hit categories, `PAIRED.csv` gives the factorial and staged contrasts, and `PROFILE.csv` and `COST.csv` record timings. [Runner](../experiments/dec26_ia_i03.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i03.md) [Aggregate tables](../results/dec26_ia/i03_attribution_k20/)
+
+## IA selected GARCH-t7 covariance comparison at K97 (I04)
+
+The runner's `--selected` mode fixes the K97 family and three deployable arms. `DESIGN.json` records that selection and the fresh seed. `CALIBRATION.csv` and `HOLD.csv` record within-family cutoffs and attained risks. `OUTCOMES.csv` and `PAIRED.csv` preserve first hits and the full-minus-diagonal comparison. `PROFILE.csv` and `COST.csv` trace the selected workload. `unrestricted_dev_profile/` contains the preceding four-arm, three-family profile, which stopped before CAL. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i04.md) [Aggregate tables](../results/dec26_ia/i04_selected_garch_k97/)

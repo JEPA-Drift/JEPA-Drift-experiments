@@ -1,0 +1,2 @@
+probe_role,probe_bases,setup_seconds,score_probe_seconds,metric_probe_seconds,planned_score_batches,planned_metric_batches,projected_seconds,limit_seconds,within_limit
+DEV_NULL,16,0.31271993741393089,4.3799469899386168,11.738499000668526,128,8,679.73226662538946,1500,True

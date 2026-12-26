@@ -9,6 +9,9 @@ and ALT are read once. Each table is written before the next role is drawn, and 
 Reading: a working score with empirical cutoffs; J is a Gaussian reference in the two t7 backgrounds.
 Opt-in I02 (--diagonal): a fourth arm scores the same rows under diag(C_t), with C_t and its shrinkage intensity
 exactly as in R1, on fresh cohorts of its own root seed. Without the flag the I01 arms and tables are unchanged.
+Opt-in I04 (--selected): GARCH-t7 alone at K97, with the identity, diagonal and shrunk-full arms on common paths.
+The family and arms follow the K20 runs I01 and I02. The oracle is not scored: generator truth enters the offline
+metric error alone.
 """
 import os
 
@@ -29,21 +32,22 @@ import pandas as pd
 
 from experiments.audit_shape_runner import endpoint, mean_interval
 from experiments.ia_day_attenuation import UNMATCHED, interval_columns
-from experiments.ia_day_design import K20, ROLES, STRONG_J, describe, root_seed
+from experiments.ia_day_design import K20, K97, ROLES, STRONG_J, describe, root_seed
 from experiments.ia_day_nuisance import joined
 from experiments.ia_day_precondition import fit_operators
 from experiments.ia_day_precondition_run import CUT, NULL_CELLS, TRUTH_ACCESS, calibrate, declared_cells
 from experiments.ia_day_score_risk import BLOCKS, batch_size, block_means, deliver_law
-from experiments.ia_day_tail_transport import BACKGROUNDS, CONVENTIONS, MEANING, make_worlds
+from experiments.ia_day_tail_transport import BACKGROUNDS, CONVENTIONS, GARCH_T7, MEANING, make_worlds
 from experiments.ia_day_variance_score import (
     ANCHOR, ARMS, BURN, EDGES, FORMULA, MEMORY, OPERATOR, ORACLE, VARIANCE, conditional_covariance, covariance_path,
-    direction, outcomes, past_covariance, score, window_means, working_increments)
+    direction, outcomes, past_covariance, score, variance_path, window_means, working_increments)
 from experiments.ia_day_variance_score import labels as original_labels
 from experiments.pca_ia_continuous import quiet_risk
 from experiments.pca_info_direction import SCORE_START
 from experiments.pca_info_direction_run import (
     BATCH_PATHS, DIMENSIONS, LR_FAMILIES, WINDOWS, cost_rows, day_counts, path_maxima, timed)
 from experiments.pca_info_direction_transfer import first_hits
+from experiments.pca_scale_invariant_run import KERNELS
 from jepadrift.pipelines import save_fair_csv
 from jepadrift.stats.intervals import wilson
 
@@ -60,6 +64,16 @@ DIAGONAL_EDGES = MappingProxyType({
     "DIAGONAL_MINUS_ANCHOR": (DIAGONAL, ANCHOR), "VARIANCE_MINUS_DIAGONAL": (VARIANCE, DIAGONAL)})
 DIAGONAL_RULE = (
     "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX")
+SELECTED, SELECTED_SEED, SELECTED_LIMIT = GARCH_T7, 2026122604, 1500.0
+SELECTED_SIZES = MappingProxyType(dict(SIZES, n_cal=512, n_hold=1024, n_alt=256))
+SELECTED_SCOPE = MappingProxyType(dict(diagonal=True, oracle=False, backgrounds=(SELECTED,)))
+SELECTED_ARMS = (ANCHOR, VARIANCE, DIAGONAL)
+
+
+def compared(diagonal, oracle):
+    """{edge: (arm, reference)} of one scope; without the oracle arm no edge names it."""
+    edges = {**EDGES, **DIAGONAL_EDGES} if diagonal else EDGES
+    return {edge: pair for edge, pair in edges.items() if oracle or ORACLE not in pair}
 
 
 def labels(arm):
@@ -75,9 +89,21 @@ def diagonal_covariance(rows):
     return covariance * np.eye(rows.shape[1]), intensity
 
 
-def score_arms(operators, raw, law, role, ledger, diagonal=False):
-    """The R1 score of every historical arm, then the opt-in diagonal arm on the same rows."""
-    paths, intensity = score(operators, raw, law, role, ledger)
+def deployable_score(operators, raw, role, ledger):
+    """The R1 identity and shrunk-full paths with the shrinkage intensities; generator truth is not an argument."""
+    Y, _ = operators.transform(OPERATOR, operators.fit.canonical(raw))
+    (n, _, K), paths = Y.shape, {}
+    with timed(ledger, K, role, ANCHOR, n):
+        paths[ANCHOR] = KERNELS["RAW_LR_JS"](Y)
+    with timed(ledger, K, role, VARIANCE, n):
+        paths[VARIANCE], intensity = variance_path(Y)
+    return paths, intensity
+
+
+def score_arms(operators, raw, law, role, ledger, diagonal=False, oracle=True):
+    """The R1 score of every historical arm, or of the deployable ones, then the opt-in diagonal arm."""
+    paths, intensity = (score(operators, raw, law, role, ledger) if oracle
+                        else deployable_score(operators, raw, role, ledger))
     if diagonal:
         Y, _ = operators.transform(OPERATOR, operators.fit.canonical(raw))
         with timed(ledger, Y.shape[2], role, DIAGONAL, len(Y)):
@@ -85,9 +111,10 @@ def score_arms(operators, raw, law, role, ledger, diagonal=False):
     return paths, intensity
 
 
-def make_inputs(seed, width):
+def make_inputs(seed, width, backgrounds=BACKGROUNDS):
     """({background: World}, {background: Operators}, {stratum: cell}); only each clean FIT panel is ever fitted."""
     worlds, cells = make_worlds(seed, width), declared_cells(width)
+    worlds = {name: worlds[name] for name in backgrounds}
     return (worlds, {name: fit_operators(world.fit) for name, world in worlds.items()},
             {stratum: cells[scenario] for stratum, scenario in NULL_CELLS.items()})
 
@@ -101,35 +128,37 @@ def deliveries(inputs, role, n):
             yield (name, stratum), operators[name], *deliver_law(world, cell, role, bases)
 
 
-def path_count(role, n):
+def path_count(role, n, backgrounds=BACKGROUNDS):
     """Paths of n bases over every background and stratum; an ALT base has two signs."""
-    return n * (BATCH_PATHS // batch_size(role)) * len(BACKGROUNDS) * len(STRATA)
+    return n * (BATCH_PATHS // batch_size(role)) * len(backgrounds) * len(STRATA)
 
 
-def cohort(inputs, role, n, reduce, ledger, diagonal=False):
+def cohort(inputs, role, n, reduce, ledger, diagonal=False, oracle=True):
     """{(background, stratum, arm): reduce((background, arm), path), bases last}; arms share every row."""
     parts = {}
     for (background, stratum), operators, raw, law in deliveries(inputs, role, n):
-        for arm, path in score_arms(operators, raw, law, role, ledger, diagonal)[0].items():
+        for arm, path in score_arms(operators, raw, law, role, ledger, diagonal, oracle)[0].items():
             parts.setdefault((background, stratum, arm), []).append(reduce((background, arm), path))
     return joined(parts)
 
 
 def frozen_cuts(cal):
     """Read-only {(background, arm): one record per alpha}: the larger stratum cutoff of that background alone."""
+    names, arms = (dict.fromkeys(key[i] for key in cal) for i in (0, 2))
     return MappingProxyType({(background, arm): calibrate({name: cal[background, name, arm] for name in STRATA})
-                             for background, arm in product(BACKGROUNDS, dict.fromkeys(arm for *_, arm in cal))})
+                             for background, arm in product(names, arms)})
 
 
-def metric_states(operators, raw, law, diagonal=False):
+def metric_states(operators, raw, law, diagonal=False, oracle=True):
     """{arm: {term: (paths, LENGTH)}} of the metric and its increments; the error and ORACLE read generator truth."""
     Y, divisors = operators.transform(OPERATOR, operators.fit.canonical(raw))
     states = {}
     for path, (rows, means) in enumerate(zip(Y, window_means(Y))):
         truth = conditional_covariance(operators, divisors, law, path)
         size, identity = np.linalg.norm(truth, axis=(1, 2)), np.broadcast_to(np.eye(rows.shape[1]), truth.shape)
-        metrics = {ANCHOR: (identity, np.ones(len(truth))), VARIANCE: past_covariance(rows),
-                   ORACLE: (truth, np.full(len(truth), math.nan))}
+        metrics = {ANCHOR: (identity, np.ones(len(truth))), VARIANCE: past_covariance(rows)}
+        if oracle:
+            metrics[ORACLE] = truth, np.full(len(truth), math.nan)
         if diagonal:
             metrics[DIAGONAL] = diagonal_covariance(rows)
         for arm, (covariance, shrinkage) in metrics.items():
@@ -143,11 +172,11 @@ def metric_states(operators, raw, law, diagonal=False):
     return {arm: {name: np.stack(values) for name, values in group.items()} for arm, group in states.items()}
 
 
-def metric_rows(inputs, role, n, diagonal=False):
+def metric_rows(inputs, role, n, diagonal=False, oracle=True):
     """One row per background, stratum, arm and day block; days, then signs, are averaged before the base interval."""
     parts, rows = {}, []
     for cell, operators, raw, law in deliveries(inputs, role, n):
-        for arm, terms in metric_states(operators, raw, law, diagonal).items():
+        for arm, terms in metric_states(operators, raw, law, diagonal, oracle).items():
             group = parts.setdefault((*cell, arm), {})
             for name, values in terms.items():
                 group.setdefault(name, []).append(block_means(values, role))
@@ -161,14 +190,14 @@ def metric_rows(inputs, role, n, diagonal=False):
     return rows
 
 
-def causality_rows(inputs, diagonal=False):
+def causality_rows(inputs, diagonal=False, oracle=True):
     """Largest change of paths and shrinkage before, and of paths after, a shift of every row past day PREFIX."""
     rows = []
     for (background, stratum), operators, raw, law in deliveries(inputs, PROBE, BATCH_PATHS):
         changed = raw.copy()
         changed[:, PREFIX:] += 4.0 * operators.fit.scale
         (own, state), (other, moved) = (
-            score_arms(operators, values, law, PROBE, [], diagonal) for values in (raw, changed))
+            score_arms(operators, values, law, PROBE, [], diagonal, oracle) for values in (raw, changed))
         state_gap = float(np.abs(moved - state)[:, :PREFIX + 1].max())
         for arm in own:
             gap = np.abs(other[arm] - own[arm])
@@ -243,7 +272,7 @@ def reading(outcome, interval, own_risk, reference_risk):
 def paired_rows(cuts, hold, hits, risk, edges=EDGES):
     """Per-base arm-minus-reference differences inside one background at one nominal alpha, non-gains flagged."""
     null, rows = risk_table(risk), []
-    for background, stratum, (edge, pair) in product(BACKGROUNDS, STRATA, edges.items()):
+    for background, stratum, (edge, pair) in product(dict.fromkeys(name for name, _ in cuts), STRATA, edges.items()):
         for m, record in enumerate(cuts[background, pair[0]]):
             alpha = record["nominal_alpha"]
             risks = [null[background, stratum, arm, alpha]["risk"] for arm in pair]
@@ -263,12 +292,12 @@ def paired_rows(cuts, hold, hits, risk, edges=EDGES):
     return rows
 
 
-def profile_row(inputs, sizes, limit, setup, diagonal=False):
+def profile_row(inputs, sizes, limit, setup, diagonal=False, oracle=True):
     """Projected seconds of the whole plan from one DEV_NULL batch of scores and one of metric states."""
     start = time.perf_counter()
-    cohort(inputs, PROBE, BATCH_PATHS, lambda key, path: path_maxima(path), [], diagonal)
+    cohort(inputs, PROBE, BATCH_PATHS, lambda key, path: path_maxima(path), [], diagonal, oracle)
     scored = time.perf_counter() - start
-    metric_rows(inputs, PROBE, BATCH_PATHS, diagonal)
+    metric_rows(inputs, PROBE, BATCH_PATHS, diagonal, oracle)
     described = time.perf_counter() - start - scored
     plan = {name: sum(-(-sizes[size] // batch_size(role)) for role, size in group.items())
             for name, group in dict(scored=SCORED, described=DESCRIBED).items()}
@@ -280,28 +309,28 @@ def profile_row(inputs, sizes, limit, setup, diagonal=False):
         within_limit=projected <= limit)
 
 
-def run_study(seed, width, save, sizes, limit=TIME_LIMIT, diagonal=False):
+def run_study(seed, width, save, sizes, limit=TIME_LIMIT, diagonal=False, oracle=True, backgrounds=BACKGROUNDS):
     """Call save(name, rows) as tables complete; return COMPLETE, OVER_TIME_LIMIT or CAUSALITY_VIOLATION."""
     start, ledger = time.perf_counter(), []
-    inputs = make_inputs(seed, width)
-    profile = profile_row(inputs, sizes, limit, time.perf_counter() - start, diagonal)
+    inputs = make_inputs(seed, width, backgrounds)
+    profile = profile_row(inputs, sizes, limit, time.perf_counter() - start, diagonal, oracle)
     save("PROFILE", [profile])
     if not profile["within_limit"]:
         return "OVER_TIME_LIMIT"
-    causality = causality_rows(inputs, diagonal)
+    causality = causality_rows(inputs, diagonal, oracle)
     save("CAUSALITY", causality)
     if not all(row["past_only"] for row in causality):
         return "CAUSALITY_VIOLATION"
     metric = []
     for role, size in DESCRIBED.items():
-        with timed(ledger, width, role, "METRIC_STATES_WALL", path_count(role, sizes[size])):
-            metric += metric_rows(inputs, role, sizes[size], diagonal)
+        with timed(ledger, width, role, "METRIC_STATES_WALL", path_count(role, sizes[size], backgrounds)):
+            metric += metric_rows(inputs, role, sizes[size], diagonal, oracle)
     save("METRIC", metric)
 
     def scored(role, reduce):
         n = sizes[SCORED[role]]
-        with timed(ledger, width, role, "ALL_ARMS_WALL", path_count(role, n)):
-            return cohort(inputs, role, n, reduce, ledger, diagonal)
+        with timed(ledger, width, role, "ALL_ARMS_WALL", path_count(role, n, backgrounds)):
+            return cohort(inputs, role, n, reduce, ledger, diagonal, oracle)
 
     cal = scored("CAL", lambda key, path: path_maxima(path))
     cuts = frozen_cuts(cal)
@@ -311,7 +340,7 @@ def run_study(seed, width, save, sizes, limit=TIME_LIMIT, diagonal=False):
     save("HOLD", risk)
     hits = scored("ALT", lambda key, path: first_hits(path, cuts[key]).reshape(len(cuts[key]), 2, -1))
     save("OUTCOMES", outcome_rows(cuts, hits, risk))
-    save("PAIRED", paired_rows(cuts, hold, hits, risk, {**EDGES, **DIAGONAL_EDGES} if diagonal else EDGES))
+    save("PAIRED", paired_rows(cuts, hold, hits, risk, compared(diagonal, oracle)))
     save("COST", cost_rows(ledger))
     return "COMPLETE"
 
@@ -378,32 +407,75 @@ def diagonal_record(record):
         not_run=tuple(name for name in record["not_run"] if name != "DIAGONAL_METRIC"))
 
 
+def selected_record(record):
+    """The I02 plan narrowed to the I04 family and deployable arms; clock, score and cutoff rules are inherited."""
+    return dict(
+        record, stage="IA_DEC26_I04_SELECTED_GARCH_T7",
+        size_profile="DEFAULT" if record["sizes"] == dict(SELECTED_SIZES) else "CUSTOM",
+        selection=dict(
+            background=SELECTED, source="K20 CONTRASTS OF THE COMPLETED RUNS I01 AND I02",
+            order="FIXED BEFORE THE K97 HOLD AND ALT DRAWS OF THIS ROOT SEED",
+            reading="AN EXTENSION OF A SELECTED CONTRAST; NOTHING IS SAID ABOUT THE OTHER BACKGROUNDS AT K97"),
+        formula={name: rule for name, rule in record["formula"].items() if name != "oracle"},
+        solver="DENSE NUMPY SOLVE OF EVERY C_T, AS IN R1",
+        arms={arm: record["arms"][arm] for arm in SELECTED_ARMS},
+        edges={edge: record["edges"][edge] for edge in compared(diagonal=True, oracle=False)},
+        data=dict(
+            record["data"], noise={SELECTED: CONVENTIONS[SELECTED]}, j_meaning={SELECTED: MEANING[SELECTED]},
+            coupling="STRATA, SIGNS AND ARMS SHARE EVERY BASE; NO OTHER BACKGROUND IS SCORED"),
+        fit=dict(record["fit"], draws="ONE CLEAN FIT OF THIS BACKGROUND, INDEPENDENT OF EVERY MONITORED BASE"),
+        calibration=dict(record["calibration"], backgrounds=(SELECTED,)),
+        metric=dict(record["metric"], shrinkage="H_T; 1 FOR IDENTITY"),
+        roles=dict(
+            record["roles"], choices="FAMILY AND ARMS FROM K20 ONLY; ONLY CAL SETS CUTOFFS; HOLD AND ALT SET NOTHING"),
+        reading=dict(
+            {name: rule for name, rule in record["reading"].items() if name != "oracle"},
+            t7="A WORKING SCORE ONLY; J IS A GAUSSIAN REFERENCE"),
+        not_run=("OTHER_BACKGROUNDS", "ORACLE_ARM", *(name for name in record["not_run"] if name != "K97")))
+
+
 def main(argv=None):
     """Command-line entry point: write the plan, then the aggregate tables, to a new directory."""
     parser = argparse.ArgumentParser(description="IA I01 per-background calibration of the original R1 score.")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--width", type=int, choices=DIMENSIONS, default=K20)
-    parser.add_argument("--max-seconds", type=float, default=TIME_LIMIT)
-    parser.add_argument("--diagonal", action="store_true", help="I02: add the diag(C_t) arm on its own root seed")
-    parser.add_argument("--seed", type=int, help=f"root seed; default {SEED}, or {DIAGONAL_SEED} with --diagonal")
+    parser.add_argument("--width", type=int, choices=DIMENSIONS, help=f"default {K20}; fixed at {K97} by --selected")
+    parser.add_argument("--max-seconds", type=float, help=f"default {TIME_LIMIT}; {SELECTED_LIMIT} with --selected")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--diagonal", action="store_true", help="I02: add the diag(C_t) arm on its own root seed")
+    mode.add_argument("--selected", action="store_true", help="I04: the deployable arms on GARCH-t7 at K97")
+    parser.add_argument(
+        "--seed", type=int,
+        help=f"root seed; default {SEED}, {DIAGONAL_SEED} with --diagonal, {SELECTED_SEED} with --selected")
     for name, default in SIZES.items():
-        parser.add_argument(f"--{name.replace('_', '-')}", type=int, default=default)
+        parser.add_argument(
+            f"--{name.replace('_', '-')}", type=int, help=f"default {default}; {SELECTED_SIZES[name]} with --selected")
     args = parser.parse_args(argv)
-    if args.seed is None:
-        args.seed = DIAGONAL_SEED if args.diagonal else SEED
+    defaults = dict(SIZES, width=K20, max_seconds=TIME_LIMIT, seed=DIAGONAL_SEED if args.diagonal else SEED)
+    if args.selected:
+        defaults = dict(SELECTED_SIZES, width=K97, max_seconds=SELECTED_LIMIT, seed=SELECTED_SEED)
+    for name, default in defaults.items():
+        if getattr(args, name) is None:
+            setattr(args, name, default)
+    if args.selected and args.width != K97:
+        parser.error(f"--selected is declared at width {K97} only")
     sizes = {name: getattr(args, name) for name in SIZES}
     if args.output.exists() or args.seed < 0 or not args.max_seconds > 0.0 or min(sizes.values()) < 2:
         parser.error("need a new output directory, seed >= 0, a positive limit and at least two bases per role")
     args.output.mkdir(parents=True)
     record = design_record(args.seed, args.width, sizes, args.max_seconds)
-    metadata = json.dumps(diagonal_record(record) if args.diagonal else record, indent=2, sort_keys=True)
+    if args.diagonal or args.selected:
+        record = diagonal_record(record)
+    if args.selected:
+        record = selected_record(record)
+    metadata = json.dumps(record, indent=2, sort_keys=True)
     (args.output / "DESIGN.json").write_text(metadata + "\n", encoding="utf-8")
 
     def save(name, rows):
         save_fair_csv(pd.DataFrame(rows), args.output / f"{name}.csv")
         print(f"{name} saved", file=sys.stderr, flush=True)
 
-    status = run_study(args.seed, args.width, save, sizes, args.max_seconds, args.diagonal)
+    scope = SELECTED_SCOPE if args.selected else dict(diagonal=args.diagonal)
+    status = run_study(args.seed, args.width, save, sizes, args.max_seconds, **scope)
     print(status, file=sys.stderr, flush=True)
     return int(status != "COMPLETE")
 
