@@ -347,3 +347,7 @@ The [L05 report](../results/dec26_l4_core/REPORT.md) draws from the [unit operat
 ### L4 L06 conditional-drift pilot
 
 The [L06 report](../results/dec26_l4_conditional/REPORT.md) traces the oracle and X-only controls and the fitted residual arms to the [linear](../results/dec26_l4_conditional/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_conditional/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l06.py) records frozen encoder and readout digests in `FIT` rows, matched label counts in `HEAD` rows, and attained HOLD risk and first-hit ALT outcomes in `ARM` and paired `CONTRAST` rows.
+
+### L4 L07 private-endpoint pilot
+
+The [L07 report](../results/dec26_l4_private_endpoint/REPORT.md) traces private-target detection and task-irrelevant shared nuisance flags to the [linear aggregate](../results/dec26_l4_private_endpoint/W101_I0_LINEAR.csv). The [producer](../experiments/dec26_l4_l07.py) uses the frozen L04 fits, adds the privileged coordinate comparator, and reports paired `CONTRAST` rows and attained HOLD risks at all three nominal levels.
