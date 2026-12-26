@@ -419,3 +419,7 @@ The [L4-INNOV report](../results/dec26_l4_innov/REPORT.md) uses FIT, IDENTITY, C
 ### L25 article evidence and figures
 
 The [article decision report](../results/dec26_l4_l25/REPORT.md) uses the [evidence matrix](../results/dec26_l4_l25/evidence.csv), which carries a source line and digest for every projected record. The [producer](../experiments/dec26_l4_l25.py) records panel coverage and figure digests in the [manifest](../results/dec26_l4_l25/metadata.json). The figures retain the CK1 gate, attained-risk operating points and separate temporal alternatives.
+
+### L24 frozen synthetic view interface
+
+The [interface report](../results/dec26_l4_l24/REPORT.md) and [metadata export](../results/dec26_l4_l24/W101_INTERFACE.csv) identify each verified view, its PRETRAIN lineage, and the recorded perturbation checks. The [producer](../experiments/dec26_l4_l24.py) exposes the local callables and writes the metadata.
