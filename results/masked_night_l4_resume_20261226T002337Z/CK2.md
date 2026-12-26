@@ -44,6 +44,8 @@ Same rows, labels and folds. No standard error is available for fitted rows.
 - At epoch 40 JEPA keeps about half of the score. The shuffled control, trained as long, stays near 0.2, so training length alone does not explain the gain. The embedding of that control collapses to an effective rank near 1 ([CK1](../masked_night_l4_resume_20261225T181147Z/CK1.md)), so this contrast does not separate correct pairing from avoided collapse.
 - Epoch-40 JEPA stays below reconstruction and below the two linear 8-dimensional encoders, PCA and masked ridge, in both cells. For this drift no JEPA advantage appears at either checkpoint.
 
+**Later result, [A3](A3.md):** under a second fixed readout of the same column latents, every neural encoder, the frozen random one included, keeps 0.56 to 0.62. The low ratios above belong to mean pooling, not to the column latents.
+
 ## Limits
 
 - One synthetic world, already screened, and one fit per arm. Only two checkpoints were measured.
