@@ -550,3 +550,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA projected centre uncertainty and two-sided evidence (IA-CENTER)
 
 `DESIGN.json` records the frozen coefficients, role streams, complete-capital mixture and historical one-sided comparison. `CONSTANTS.csv` and the DEV and full profile tables trace the theoretical multipliers and workload gate. `HOLD.csv` traces unconditional and FIT-conditional alarm risk and coverage. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits, capped loss, useful recall and paired risk and power contrasts at the common threshold. [Runner](../experiments/dec26_ia_center.py) [Report](../prompts/wrapups/wrapup-dec26-ia-center.md) [Aggregate tables](../results/dec26_ia/ia_center_final_k20/)
+
+## IA matched IID reference reservoir (IA-PAIR)
+
+`DESIGN.json` records the two IID populations, eligible claims, spent reference vectors and exhaustion rule. `LAW.csv` traces the factor-two Gaussian information cost. DEV and full profiles trace the workload gate. `HOLD.csv` records observed risk for matched references, the centre-based baselines and the separate shifted-reference failure control. `OUTCOMES.csv` and `PAIRED.csv` trace signed detection, capped loss, useful delay and paired contrasts. [Runner](../experiments/dec26_ia_pair.py) [Report](../prompts/wrapups/wrapup-dec26-ia-pair.md) [Aggregate tables](../results/dec26_ia/ia_pair_final_k20/)
