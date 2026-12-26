@@ -503,3 +503,6 @@ The runner's `--selected` mode fixes the K97 family and three deployable arms. `
 ## IA calibration-conditional replication (I07)
 
 The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/CAL panels on common HOLD and ALT bases. `RANKS.csv`, `CALIBRATION.csv` and `HOLD.csv` trace the theoretical tails, cutoffs and observed risks. `OUTCOMES.csv` and `PAIRED.csv` trace power and first hits. `CONDITIONAL.csv` joins within-FIT risk dispersion, pointwise interval categories and paired power differences over CAL panels. [Runner](../experiments/dec26_ia_i06.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i07.md) [Aggregate tables](../results/dec26_ia/i07_conditional_risk_k20/)
+## IA matched-factor sequential aggregation (I11)
+
+`DESIGN.json` declares the common known-centre E0 factor and the 311-day monitoring clock. `CALIBRATION.csv` traces analytical mixture and SR thresholds and strict empirical cutoffs. `HOLD.csv` separates finite-horizon risk, the SR-only theoretical ARL lower endpoint and truncated null monitoring length. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits and power contrasts. [Runner](../experiments/dec26_ia_i11.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i11.md) [Aggregate tables](../results/dec26_ia/i11_sequential_aggregation_k20/)

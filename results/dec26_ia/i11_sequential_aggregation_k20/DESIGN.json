@@ -1,0 +1,296 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "ROWS X / D0 ABOUT THE KNOWN ZERO CENTER AND THE FROZEN CLEAN FIT MAP"
+  },
+  "arl": "SHIRYAEV_ROBERTS/SR_GAMMA_HORIZON_OVER_ALPHA ONLY: E[T] >= GAMMA IN MONITORING DAYS IF CONTINUED; NO ARL IS ESTIMATED",
+  "batch_paths": 16,
+  "calibration": {
+    "EMPIRICAL_CAL_MAXIMA": "FIRST DAY STRICTLY ABOVE THE CAL CUTOFF; A SEPARATE READING WITHOUT A VILLE BOUND",
+    "SR_GAMMA_HORIZON_OVER_ALPHA": "FIRST DAY AT OR ABOVE GAMMA = 311 / ALPHA; USES NO CAL PATH",
+    "VILLE_INVERSE_ALPHA": "FIRST DAY AT OR ABOVE 1 / ALPHA; USES NO CAL PATH",
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "cutoff_unit": "NATURAL LOG",
+    "families": "ONE STRICT CUTOFF PER STATISTIC AND ALPHA: THE MAXIMUM OF ITS TWO NULL CAL CUTOFFS",
+    "gamma": {
+      "0.01": 31100.0,
+      "0.025": 12440.0,
+      "0.05": 6220.0
+    },
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "classes": "EARLY 65..125, USEFUL 126..250, LATE 251..375, MISSED; ON HOLD THEY ARE CALENDAR WINDOWS ONLY",
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    "SHIRYAEV_ROBERTS/EMPIRICAL_CAL_MAXIMA MINUS START_MIXTURE/EMPIRICAL_CAL_MAXIMA",
+    "PAGE_MAXIMUM/EMPIRICAL_CAL_MAXIMA MINUS START_MIXTURE/EMPIRICAL_CAL_MAXIMA",
+    "SHIRYAEV_ROBERTS/SR_GAMMA_HORIZON_OVER_ALPHA MINUS START_MIXTURE/VILLE_INVERSE_ALPHA"
+  ],
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "delays": {
+    "capped_loss": "DAY - 125 FOR A USEFUL FIRST HIT, ELSE 125; ALL PATHS",
+    "mean_delay_given_useful": "DAY - 125 AVERAGED OVER USEFUL FIRST HITS ONLY",
+    "truncated_null_length": "HOLD MEAN OF MIN(T, 311), RIGHT-CENSORED AT DAY 375; NOT AN ARL ESTIMATE"
+  },
+  "dimension": 20,
+  "factor": {
+    "bounds": [
+      0,
+      2
+    ],
+    "formula": "2 / (1 + EXP(-2U)), U = DIRECTION' SQRT(K) Y / ||Y||",
+    "name": "SPATIAL_JS_SYM",
+    "window": 64
+  },
+  "fit": {
+    "center": "FIT MEAN CENTERS THE FIT PANEL ONLY; MONITORED ROWS USE THE KNOWN ZERO CENTER",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+  "key": "SOURCE SEED = SEEDSEQUENCE([SEED, SOURCE_NAMESPACE]); IT REPLACES SEED IN THE P0 KEY OF EVERY ROLE",
+  "monitoring": {
+    "clock": "T = DAY - 64",
+    "days": 311,
+    "first_day": 65,
+    "last_day": 375
+  },
+  "namespace": 17473,
+  "not_run": [
+    "OTHER_GAMMA",
+    "OTHER_STARTS",
+    "FIXED_START_PRODUCT",
+    "ESTIMATED_CENTER",
+    "K97",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "null": {
+    "center": "KNOWN AND EQUAL TO ZERO; AN ESTIMATED CENTER WOULD BREAK THE EXACT STATEMENT",
+    "conclusion": "E[F | PAST] = 1 ON EVERY DAY; MIXTURE AND R_T - T ARE MARTINGALES",
+    "direction": "LR-JS MEAN OF STRICTLY EARLIER SPATIAL ROWS",
+    "not_needed": "GAUSSIANITY, INDEPENDENCE OR A CORRECT COVARIANCE",
+    "radius": "THE ROW IS DIVIDED BY ITS OWN NORM, AN EVEN FUNCTION OF THE ROW, SO SYMMETRY IS KEPT",
+    "scale": "D0 AND THE WHITENING MAP ARE FROZEN ON FIT; THE NOISE SCALE IS FIXED GIVEN THE PAST",
+    "strata": "EXACT IN BOTH STRATA: A ZERO-MEAN COORDINATE SCALE STEP KEEPS CENTRAL SYMMETRY",
+    "symmetry": "GIVEN THE PAST, THE RAW ROW X AND -X HAVE THE SAME LAW; THE GENERATOR IS IID GAUSSIAN"
+  },
+  "numpy": "2.4.4",
+  "readings": [
+    {
+      "analytic_validity": true,
+      "calibration": "VILLE_INVERSE_ALPHA",
+      "guarantee": "P(SUP M >= 1 / ALPHA) <= ALPHA AT ANY HORIZON UNDER THE STATED NULL",
+      "kind": "TEST_MARTINGALE",
+      "operator": ">=",
+      "starts": "GRID_16_STARTS_PREWEIGHTED",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": true,
+      "calibration": "SR_GAMMA_HORIZON_OVER_ALPHA",
+      "guarantee": "P(T <= 311) <= 311 / GAMMA IN MONITORING DAYS; E[T] >= GAMMA ONLY IF CONTINUED WITHOUT A HORIZON",
+      "kind": "UNNORMALIZED_E_DETECTOR",
+      "operator": ">=",
+      "starts": "DAILY_UNIT_STARTS",
+      "statistic": "SHIRYAEV_ROBERTS"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "guarantee": "EMPIRICAL MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "MAXIMUM_OVER_STARTS",
+      "operator": ">",
+      "starts": "GRID_16_STARTS_UNWEIGHTED",
+      "statistic": "PAGE_MAXIMUM"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "guarantee": "EMPIRICAL MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "TEST_MARTINGALE",
+      "operator": ">",
+      "starts": "GRID_16_STARTS_PREWEIGHTED",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "guarantee": "EMPIRICAL MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "UNNORMALIZED_E_DETECTOR",
+      "operator": ">",
+      "starts": "DAILY_UNIT_STARTS",
+      "statistic": "SHIRYAEV_ROBERTS"
+    }
+  ],
+  "risk": "HOLD RISK IS THE CROSSING PROBABILITY ON DAYS 65..375, SAVED BEFORE ANY ALT PATH IS DRAWN",
+  "role_roots": {
+    "ALT": "335117673413039886115120594012019259239",
+    "CAL": "229175302360529181922825569042904117095",
+    "FIT": "81165002421105342600469102355611580580",
+    "HOLD": "158897921773636092271383824864675224204"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "NONE; NO DEV OR NORM ROLE IS DRAWN",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "START WEIGHTS ARE CONSTANTS; NO DATA ROLE SETS THEM"
+  },
+  "seed": 2026122611,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "source_namespace": 17712,
+  "stage": "IA_DAY_I11_MATCHED_FACTOR_AGGREGATION",
+  "starts": {
+    "applies_to": [
+      "START_MIXTURE",
+      "PAGE_MAXIMUM"
+    ],
+    "choice": "EVERY 16 DAYS FROM DAY 65, UNIFORM, FIXED IN CODE; THE ONSET IS NOT A START",
+    "days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "inactive": "A START NOT YET REACHED AND ANY UNASSIGNED MASS STAY AT VALUE 1",
+    "shiryaev_roberts": "ONE NEW UNIT OF CAPITAL ON EACH DAY 65..375; NEVER DIVIDED BY A NUMBER OF STARTS",
+    "weight_sum": 1.0,
+    "weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ]
+  },
+  "statistics": {
+    "PAGE_MAXIMUM": "UNWEIGHTED MAXIMUM OF THE GRID START PRODUCTS; NOT AN E-PROCESS, EMPIRICAL CUTOFF ONLY",
+    "SHIRYAEV_ROBERTS": "R_T = (1 + R_(T-1)) F_T, R_0 = 0; E-DETECTOR, NOT A TEST MARTINGALE",
+    "START_MIXTURE": "WEIGHTED SUM OF THE GRID START PRODUCTS, UNSTARTED CAPITAL AT 1; TEST MARTINGALE"
+  },
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM, POINTWISE",
+    "paired": "NORMAL 95 OVER SHARED BASES, NO MULTIPLICITY CORRECTION",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CAL CUTOFFS"
+  }
+}
