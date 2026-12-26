@@ -62,14 +62,14 @@ def load_ck1(csv, directory, cell, profile, pretrain):
     return table, {**identity, "ck1_csv_sha256": digest}
 
 
-def report(diag, fits, described):
+def report(diag, fits, described, pairs=ck.PAIRS):
     """I0 CONTROL, ARM and CONTRAST rows of every (checkpoint, arm) on the same DIAG rows."""
     rows = [row for row in i0.report(diag, {}, {}) if row["record"] == i0.CONTROL]
     for (label, arm), fit in fits.items():
         found = i0.report(diag, {arm: fit}, {arm: described[label, arm]})
         rows.extend({**row, "checkpoint": label} for row in found if row["record"] == i0.ARM)
     # ponytail: i0.report only contrasts JEPA with a reference, so each pair borrows two slots.
-    for left, right in ck.PAIRS:
+    for left, right in pairs:
         slots = {JEPA: fits[left], RECONSTRUCTION: fits[right]}
         found = i0.report(diag, slots, dict.fromkeys(slots, {}))
         row = next(row for row in found if row.get("reference_arm") == RECONSTRUCTION)

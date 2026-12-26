@@ -9,6 +9,7 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 - Transport: the quota-recovery correction of the campaign-scoped owner adapter (patch `f58de971`, delivered by `claude-opus-5-6`) passes its fake-executable tests twice (107 s each), and the previous adapter fails the new tests. A recovery after a real quota refusal has not been observed.
 - CK2 code: `experiments/masked_night_checkpoint_information.py` and its test (`bfc7af4a`). With the I0 and CK1 tests: 27 passed in 425 s on CPU.
 - CK2 results (GPU, both cells): `CK2_LINEAR.csv` `c8a7aaf0b35f0397bb7b8183fa31f1de19177f3f52fc4a7d28ae05e6f543844e`, `CK2_NONLINEAR.csv` `aa9d601f3e8809274a06f2205600ce485a9e673f5b1c54617274400717ecaccc`. Control, selected and no-selection rows equal I0 exactly. Retained share of the local score, linear and nonlinear: JEPA 0.190/0.185 at epoch 4 and 0.546/0.509 at epoch 40; epoch-40 shuffled 0.223/0.205; reconstruction 0.592/0.532; masked ridge 0.593/0.577.
+- A3 code: `experiments/masked_night_readout_ablation.py`, its test, and one optional `pairs` argument on the CK2 `report`. With the CK2 tests: 9 passed in 550 s on CPU. The A3 smoke setup alone takes 392 s, over the 3 minutes asked in its brief.
 
 ## Errors and Dead Ends
 
