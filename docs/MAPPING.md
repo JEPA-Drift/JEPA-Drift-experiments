@@ -475,3 +475,7 @@ E0 ([report](../results/pca_night_day_20261225T025421Z_ia/EVIDENCE_REPORT.md)): 
 ## IA per-background variance-aware calibration (I01)
 
 `DESIGN.json` records the synthetic worlds, independent role seeds, R1 formula and first-hit endpoint. `CALIBRATION.csv` records the binding null stratum and strict cutoff for each background, arm and nominal level. `HOLD.csv` gives attained risks, `OUTCOMES.csv` gives first-hit categories and `PAIRED.csv` gives paired base contrasts. `CAUSALITY.csv` traces the perturbation check, `METRIC.csv` traces the metric diagnostics and `PROFILE.csv` and `COST.csv` record runtimes. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i01.md) [Aggregate tables](../results/dec26_ia/i01_r1_background_k20/)
+
+## IA diagonal covariance comparator (I02)
+
+The runner's `--diagonal` mode adds the diagonal of the historical R1 shrunk covariance on shared paths. `DESIGN.json` records the fresh cohort seed and metric formula. `CALIBRATION.csv` and `HOLD.csv` trace the strict within-family cutoffs and attained risks. `OUTCOMES.csv` traces first hits, and `PAIRED.csv` traces diagonal minus identity and full minus diagonal alongside the baseline contrasts. `CAUSALITY.csv`, `METRIC.csv`, `PROFILE.csv` and `COST.csv` preserve the prefix, metric and runtime diagnostics. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i02.md) [Aggregate tables](../results/dec26_ia/i02_diagonal_k20/)

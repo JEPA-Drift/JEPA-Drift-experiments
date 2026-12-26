@@ -202,3 +202,63 @@ def test_the_root_seed_is_new():
     own = Path(run.__file__)
     others = [path for path in own.parent.glob("*.py") if path.name != own.name]
     assert not [path.name for path in others if str(run.SEED) in path.read_text(encoding="utf-8")]
+
+
+def test_the_diagonal_arm_is_the_original_score_under_the_diagonal_of_c(inputs):
+    """diag(C_t) is positive with the full-matrix intensity, and each path is the R1 path under that matrix."""
+    for background, role in zip(run.BACKGROUNDS, ("CAL", "HOLD", "ALT")):
+        operators, raw, law = delivered(inputs, background, "QUARTER_X2", role)
+        frozen, _ = original.score(operators, raw, law, role, [])
+        paths, _ = run.score_arms(operators, raw, law, role, [], diagonal=True)
+        assert list(paths) == [*run.ARMS, run.DIAGONAL]
+        for arm in run.ARMS:
+            np.testing.assert_array_equal(paths[arm], frozen[arm])
+        Y, _ = operators.transform(run.OPERATOR, operators.fit.canonical(raw))
+        assert len(Y) == len(paths[run.DIAGONAL])
+        for rows, means, path in zip(Y, original.window_means(Y), paths[run.DIAGONAL]):
+            (full, expected), (own, intensity) = original.past_covariance(rows), run.diagonal_covariance(rows)
+            values = np.diagonal(full, axis1=1, axis2=2)
+            explicit = np.stack([np.diag(day) for day in values])
+            assert values.min() > 0.0
+            np.testing.assert_array_equal(own, explicit)
+            np.testing.assert_array_equal(intensity, expected)
+            increments = original.working_increments(rows[run.BURN:], *original.direction(means, explicit))
+            members = page_path(np.pad(increments, ((run.BURN, 0), (0, 0))).T.copy())
+            np.testing.assert_allclose(path, members.max(axis=0), rtol=1e-9, atol=1e-9)
+        assert np.abs(paths[run.DIAGONAL] - paths[run.VARIANCE]).max() > 1e-6
+
+
+def test_the_diagonal_study_adds_one_arm_and_moves_no_original_row(study):
+    """The opt-in run scores the arm in every role, past-only, and repeats each I01 row at the same seed."""
+    tables = {}
+
+    def save(name, rows):
+        tables[name] = pd.DataFrame(rows)
+
+    assert run.run_study(SEED, K, save, TINY, diagonal=True) == "COMPLETE"
+    expected = dict(PROFILE=1, CAUSALITY=24, METRIC=384, CALIBRATION=36, HOLD=72, OUTCOMES=72, PAIRED=540, COST=17)
+    assert {name: len(table) for name, table in tables.items()} == expected
+    for name in ("CAUSALITY", "METRIC", "CALIBRATION", "HOLD", "OUTCOMES", "PAIRED"):
+        table = tables[name]
+        new = table["edge"].isin(run.DIAGONAL_EDGES) if name == "PAIRED" else table["arm"] == run.DIAGONAL
+        pd.testing.assert_frame_equal(table[~new].reset_index(drop=True), study[2][name])
+    causality = tables["CAUSALITY"]
+    own = causality[causality["arm"] == run.DIAGONAL]
+    assert len(own) == 6 and own["past_only"].all() and (own["later_path_change"] > 0.0).all()
+    cost = tables["COST"]
+    assert set(cost.loc[cost["suite"] == run.DIAGONAL, "cohort"]) == {"CAL", "HOLD", "ALT"}
+
+
+def test_the_diagonal_plan_has_its_own_seed_and_names_both_contrasts(tmp_path):
+    """The flag alone selects the I02 root seed, whose role roots are disjoint from I01, and declares the new arm."""
+    output = tmp_path / "diagonal"
+    assert run.main(["--output", str(output), "--diagonal", "--max-seconds", "1e-9"]) == 1
+    record = json.loads((output / "DESIGN.json").read_text(encoding="utf-8"))
+    plain = run.design_record(run.SEED, K, dict(run.SIZES), run.TIME_LIMIT)
+    assert record["seed"] == run.DIAGONAL_SEED == 2026122602 and record["size_profile"] == "DEFAULT"
+    assert not set(record["role_roots"].values()) & set(plain["role_roots"].values())
+    assert set(record["arms"]) == {*plain["arms"], run.DIAGONAL} and record["arms"][run.DIAGONAL]["deployable"]
+    for edge, pair in run.DIAGONAL_EDGES.items():
+        assert record["edges"][edge] == " MINUS ".join(pair)
+    assert set(run.DIAGONAL_EDGES.values()) == {(run.DIAGONAL, run.ANCHOR), (run.VARIANCE, run.DIAGONAL)}
+    assert "DIAGONAL_METRIC" not in record["not_run"] and {"WEAK_J", "EQUAL_J"} <= set(record["not_run"])
