@@ -411,3 +411,7 @@ The [L4-RISK report](../results/dec26_l4_risk/REPORT.md) uses FIT, CUT, ARM and 
 ### L4-TEMP temporal null calibration
 
 The [L4-TEMP report](../results/dec26_l4_temp/REPORT.md) uses FIT, CUT, MAXIMUM_LAW, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_temp/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_temp.py) records exact L18 source laws, historical and matched score references, matched and source-blind cutoffs, raw Gaussian block KL, attained risks and paired outcomes.
+
+### L4-INNOV causal AR filtering
+
+The [L4-INNOV report](../results/dec26_l4_innov/REPORT.md) uses FIT, IDENTITY, CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_innov/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_innov.py) records independent causal filter fits, exact identity diagnostics, matched per-view cutoffs, paired alternative constructions, attained risks and finite Gaussian block information.
