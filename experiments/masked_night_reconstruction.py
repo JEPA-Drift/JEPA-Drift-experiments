@@ -5,8 +5,9 @@ MaskedReconstruction(generator, **architecture) takes the MaskedJEPA keyword arg
 MaskedReconstruction.forward(values, missing, mask) -> (prediction, target, observed), (b, t).
 MaskedReconstruction.encode(values, missing) -> (b, d), the J0 pooled extraction.
 fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-        recipe=Recipe(), architecture=None, device="cpu", on_final=None) -> ArmResult, from raw
-        x (n, D); on_final goes to fit_jepa and is refused for the other arms.
+        recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
+        final=False) -> ArmResult, from raw x (n, D); on_final goes to fit_jepa and is refused
+        for the other arms and with final.
 restore_arm(arm, checkpoint, *, device="cpu") -> frozen eval-mode module with encode.
 shuffle_columns(x, role, seed, world_id) -> column-shuffled copy of PRETRAIN rows (n, D).
 
@@ -33,16 +34,21 @@ Scores: J1 Score in standardized input units, with variances centered per column
 entries. Each arm selects on its own PRE_DEV objective, so mse and skill do not compare arms.
 selected_epoch is the chosen checkpoint; fit.updates and fit.budget describe the whole fit.
 
+Final: with final=True the checkpoint of a trained arm is the state after the last epoch and the
+whole budget. PRE_DEV scores are logged and never choose it, so a finite but unviable fit is
+COMPLETE. An INCOMPLETE fit has no checkpoint. FROZEN_RANDOM is the same with or without final.
+init_id keys the initial weights only; schedules, masks and the shuffle follow seed and world_id.
+
 Shuffle: each column moves independently, missing entries included, so each empirical marginal
 is exact while dependence between columns is broken. Moments can differ by summation rounding.
 
 Digests: SHA-256 of the raw inputs, the fitted PRETRAIN rows, the initial encoder replayed from
-the shared key, and the selected state. Seeds: the shuffle key extends the J1 keys 3 to 6.
+the shared key, and the exported state. Seeds: the shuffle key extends the J1 keys 3 to 6.
 """
 import hashlib
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 import torch
@@ -63,6 +69,9 @@ OBJECTIVES = {
     SHUFFLED_JEPA: "EMA teacher latents on column-shuffled PRETRAIN",
     RECONSTRUCTION: "observed standardized raw values on PRETRAIN",
     FROZEN_RANDOM: "none, initial weights only"}
+LOSS_UNITS = {
+    JEPA: "EMA_TEACHER_LATENT", SHUFFLED_JEPA: "EMA_TEACHER_LATENT",
+    RECONSTRUCTION: "STANDARDIZED_RAW_VALUE", FROZEN_RANDOM: "NOT_APPLICABLE"}
 ARMS = tuple(OBJECTIVES)
 INCOMPLETE_NO_OBSERVED_TARGET = "INCOMPLETE_NO_OBSERVED_TARGET"
 
@@ -109,6 +118,8 @@ class ArmResult:
     seed: int
     world_id: int
     digests: dict
+    init_id: int = 0
+    final: bool = False
 
     @property
     def objective(self):
@@ -117,8 +128,15 @@ class ArmResult:
 
     @property
     def selected_epoch(self):
-        """Epoch of the selected checkpoint, 0 for FROZEN_RANDOM, or None without one."""
+        """Epoch of the checkpoint, the last with final, 0 for FROZEN_RANDOM, or None."""
         return None if self.fit.checkpoint is None else self.fit.checkpoint.epoch
+
+    @property
+    def diagnostics(self):
+        """Logged budget and per-epoch PRE_DEV scores, in units that do not compare objectives."""
+        return {"updates": self.fit.updates, "budget_updates": self.fit.budget,
+                "epochs_scored": len(self.fit.scores), "loss_units": LOSS_UNITS[self.arm],
+                "scores": self.fit.scores}
 
 
 def array_sha256(array):
@@ -134,9 +152,9 @@ def state_sha256(state):
     return hashlib.sha256("\n".join(lines).encode()).hexdigest()
 
 
-def initial_generator(seed, world_id):
+def initial_generator(seed, world_id, init_id=0):
     """CPU torch.Generator in the state from which fit_jepa draws its model."""
-    init_seed = int(_stream(_INIT_KEY, seed, world_id).integers(2 ** 63))
+    init_seed = int(_stream(_INIT_KEY, seed, world_id, init_id).integers(2 ** 63))
     return torch.Generator().manual_seed(init_seed)
 
 
@@ -192,13 +210,15 @@ def _cpu_state(model):
             for name, tensor in model.state_dict().items()}
 
 
-def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, recipe, architecture, device):
+def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, init_id, recipe, architecture,
+                        device, on_final):
     started = time.perf_counter()
     normalizer = fit_normalizer(pretrain, PRETRAIN)
     values, missing = _inputs(normalizer, pretrain, device)
     held_out = _inputs(normalizer, pre_dev, device)
     masks = fixed_masks(recipe, seed, world_id)
-    model = MaskedReconstruction(initial_generator(seed, world_id), **architecture).to(device)
+    generator = initial_generator(seed, world_id, init_id)
+    model = MaskedReconstruction(generator, **architecture).to(device)
     trainable = list(model.parameters())
     optimizer = torch.optim.AdamW(
         trainable, lr=recipe.learning_rate, weight_decay=recipe.weight_decay)
@@ -237,6 +257,8 @@ def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, recipe, architectu
         status = INCOMPLETE_NO_OBSERVED_TARGET
     except KeyboardInterrupt:
         status = INCOMPLETE_INTERRUPTED
+    if on_final is not None and status == COMPLETE:
+        on_final(model)
     if status != COMPLETE:
         checkpoint = None
     elif checkpoint is None:
@@ -246,10 +268,13 @@ def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, recipe, architectu
 
 
 def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-            recipe=Recipe(), architecture=None, device="cpu", on_final=None):
-    """Fit one matched arm on PRETRAIN, selecting on PRE_DEV where the arm is trained."""
+            recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
+            final=False):
+    """Fit one matched arm on PRETRAIN; PRE_DEV selects its checkpoint unless final is set."""
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}, expected one of {ARMS}")
+    if final and on_final is not None:
+        raise ValueError("final exports the last state itself and takes no on_final")
     if on_final is not None and arm not in (JEPA, SHUFFLED_JEPA):
         raise ValueError(f"on_final needs a latent-target arm, got {arm!r}")
     if (pretrain_role, pre_dev_role) != (PRETRAIN, PRE_DEV):
@@ -262,12 +287,15 @@ def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_
     if np.shares_memory(pretrain, pre_dev):
         raise ValueError(f"{PRETRAIN} and {PRE_DEV} must be independent arrays")
     device, architecture = resolve_device(device), dict(architecture or {})
-    initial = _cpu_state(_random_encoder(initial_generator(seed, world_id), architecture))
+    generator = initial_generator(seed, world_id, init_id)
+    initial = _cpu_state(_random_encoder(generator, architecture))
     fitted = pretrain
     if arm == SHUFFLED_JEPA:
         fitted = shuffle_columns(pretrain, pretrain_role, seed, world_id)
-    options = {"seed": seed, "world_id": world_id, "recipe": recipe,
-               "architecture": architecture, "device": device}
+    states = []
+    hook = (lambda model: states.append(_cpu_state(model))) if final else on_final
+    options = {"seed": seed, "world_id": world_id, "init_id": init_id, "recipe": recipe,
+               "architecture": architecture, "device": device, "on_final": hook}
     if arm == FROZEN_RANDOM:
         started = time.perf_counter()
         normalizer = fit_normalizer(fitted, PRETRAIN)
@@ -277,11 +305,15 @@ def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_
         fit = _fit_reconstruction(fitted, pre_dev, **options)
     else:
         fit = fit_jepa(fitted, pre_dev, pretrain_role=pretrain_role,
-                       pre_dev_role=pre_dev_role, on_final=on_final, **options)
+                       pre_dev_role=pre_dev_role, **options)
+    if states:
+        checkpoint = Checkpoint(fit.scores[-1].epoch, fit.updates, architecture,
+                                fit_normalizer(fitted, PRETRAIN), states[0])
+        fit = replace(fit, status=COMPLETE, checkpoint=checkpoint)
     digests = {"pretrain": array_sha256(pretrain), "fitted_pretrain": array_sha256(fitted),
                "pre_dev": array_sha256(pre_dev), "initial_encoder": state_sha256(initial),
                "checkpoint": fit.checkpoint and state_sha256(fit.checkpoint.state)}
-    return ArmResult(arm, fit, recipe, seed, world_id, digests)
+    return ArmResult(arm, fit, recipe, seed, world_id, digests, init_id, final)
 
 
 def restore_arm(arm, checkpoint, *, device="cpu"):

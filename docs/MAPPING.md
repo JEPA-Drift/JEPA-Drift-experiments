@@ -331,3 +331,7 @@ The exploratory R0–R5 report identifies the clocks, evaluation roles, source p
 | Continuation matrix update | Claims cite CK1, CK2, A3, T0, S1 and A3B; nothing refitted. [Report](../results/masked_night_l4_resume_20261226T002337Z/REPORT.md) |
 
 The [masked-feature evidence matrix](../results/masked_night_l4_20261225T023500Z/REPORT.md) links the main comparisons, access assumptions and negative results to these aggregates and the published parity closure.
+
+### L4 prospective L03 pilot
+
+The [paired pilot report](../results/dec26_l4_pilot/REPORT.md) traces its summary to the two 823-row CSVs, the [frozen protocol](../experiments/dec26_l4_l01.py) and the [runner](../experiments/dec26_l4_l03.py). The `FIT` rows give the checkpoint, update budget and representation dimension. The `ARM` rows give the realized HOLD and first-hit ALT outcomes. The `CONTRAST` rows pair arms on each shared cohort and retain the attained risks used in the report.

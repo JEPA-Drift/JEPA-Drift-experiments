@@ -2,8 +2,9 @@
 
 Shapes, with n rows, D = OBS_DIM and latent width d:
 fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id, recipe=Recipe(),
-         architecture=None, device="cpu", on_final=None) -> FitResult, from raw x (n, D) where
-         NaN is missing; on_final(model) runs once if the complete budget ends finite.
+         architecture=None, device="cpu", on_final=None, init_id=0) -> FitResult, from raw x
+         (n, D) where NaN is missing; on_final(model) runs once if the complete budget ends
+         finite, viable or not.
 training_batches(recipe, seed, world_id) -> iterator of (rows (batch_size,), ColumnMask).
 fixed_masks(recipe, seed, world_id) -> tuple of n_dev_masks ColumnMask.
 score_checkpoint(model, values, missing, masks, *, epoch, batch_size) -> Score.
@@ -41,6 +42,8 @@ above VARIANCE_FLOOR and effective_rank is the participation ratio. A nonfinite 
 rank 0 and effective_rank nan, which makes the score nonfinite.
 
 Seeds: stream keys extend the D0 domains 0 to 2, so append only and never reorder.
+init_id enters the initialization stream only, so every init_id of one world_id keeps the same
+schedules and masks. init_id 0 is the historical stream.
 """
 import math
 import time
@@ -133,9 +136,10 @@ class FitResult:
     wall_seconds: float
 
 
-def _stream(key, seed, world_id):
+def _stream(key, seed, world_id, init_id=0):
     seed = _integer("seed", seed, 0, 2 ** 64)
-    return _rng(seed, key, _integer("world_id", world_id, 0, 2 ** 32))
+    init_id = _integer("init_id", init_id, 0, 2 ** 32)
+    return _rng(seed, key, _integer("world_id", world_id, 0, 2 ** 32), init_id)
 
 
 def resolve_device(device="cpu"):
@@ -229,7 +233,7 @@ def score_checkpoint(model, values, missing, masks, *, epoch, batch_size):
 
 
 def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-             recipe=Recipe(), architecture=None, device="cpu", on_final=None):
+             recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0):
     """Fit J0 on PRETRAIN for the whole budget and select one checkpoint on PRE_DEV."""
     started = time.perf_counter()
     device = resolve_device(device)
@@ -247,7 +251,7 @@ def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
     held_out = _inputs(normalizer, pre_dev, device)
     masks = fixed_masks(recipe, seed, world_id)
     architecture = dict(architecture or {})
-    init_seed = int(_stream(_INIT_KEY, seed, world_id).integers(2 ** 63))
+    init_seed = int(_stream(_INIT_KEY, seed, world_id, init_id).integers(2 ** 63))
     model = MaskedJEPA(torch.Generator().manual_seed(init_seed), **architecture).to(device)
     trainable = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.AdamW(
