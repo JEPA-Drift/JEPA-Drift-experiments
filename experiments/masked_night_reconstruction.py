@@ -6,8 +6,9 @@ MaskedReconstruction.forward(values, missing, mask) -> (prediction, target, obse
 MaskedReconstruction.encode(values, missing) -> (b, d), the J0 pooled extraction.
 fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
         recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
-        final=False) -> ArmResult, from raw x (n, D); on_final goes to fit_jepa and is refused
-        for the other arms and with final.
+        final=False, on_score=None) -> ArmResult, from raw x (n, D); on_final goes to fit_jepa
+        and is refused for the other arms and with final. on_score(score, model, updates) is the
+        fit_jepa observer of every trained arm, called after each finite epoch score.
 restore_arm(arm, checkpoint, *, device="cpu") -> frozen eval-mode module with encode.
 shuffle_columns(x, role, seed, world_id) -> column-shuffled copy of PRETRAIN rows (n, D).
 
@@ -211,7 +212,7 @@ def _cpu_state(model):
 
 
 def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, init_id, recipe, architecture,
-                        device, on_final):
+                        device, on_final, on_score=None):
     started = time.perf_counter()
     normalizer = fit_normalizer(pretrain, PRETRAIN)
     values, missing = _inputs(normalizer, pretrain, device)
@@ -253,6 +254,8 @@ def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, init_id, recipe, a
                 best = score.mse
                 checkpoint = Checkpoint(
                     score.epoch, updates, architecture, normalizer, _cpu_state(model))
+            if on_score is not None:
+                on_score(score, model, updates)
     except NoObservedTarget:
         status = INCOMPLETE_NO_OBSERVED_TARGET
     except KeyboardInterrupt:
@@ -269,7 +272,7 @@ def _fit_reconstruction(pretrain, pre_dev, *, seed, world_id, init_id, recipe, a
 
 def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
             recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
-            final=False):
+            final=False, on_score=None):
     """Fit one matched arm on PRETRAIN; PRE_DEV selects its checkpoint unless final is set."""
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}, expected one of {ARMS}")
@@ -277,6 +280,8 @@ def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_
         raise ValueError("final exports the last state itself and takes no on_final")
     if on_final is not None and arm not in (JEPA, SHUFFLED_JEPA):
         raise ValueError(f"on_final needs a latent-target arm, got {arm!r}")
+    if on_score is not None and arm == FROZEN_RANDOM:
+        raise ValueError(f"on_score needs a trained arm, got {arm!r}")
     if (pretrain_role, pre_dev_role) != (PRETRAIN, PRE_DEV):
         raise ValueError(f"roles must be {PRETRAIN} and {PRE_DEV}, "
                          f"got {pretrain_role!r} and {pre_dev_role!r}")
@@ -295,7 +300,8 @@ def fit_arm(arm, pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_
     states = []
     hook = (lambda model: states.append(_cpu_state(model))) if final else on_final
     options = {"seed": seed, "world_id": world_id, "init_id": init_id, "recipe": recipe,
-               "architecture": architecture, "device": device, "on_final": hook}
+               "architecture": architecture, "device": device, "on_final": hook,
+               "on_score": on_score}
     if arm == FROZEN_RANDOM:
         started = time.perf_counter()
         normalizer = fit_normalizer(fitted, PRETRAIN)

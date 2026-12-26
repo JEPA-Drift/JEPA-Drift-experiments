@@ -395,3 +395,7 @@ The [L17 report](../results/dec26_l4_scale_transport/REPORT.md) uses CUT, ARM an
 ### L4 L18 temporal-dependence transport
 
 The [L18 report](../results/dec26_l4_temporal_transport/REPORT.md) uses ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_temporal_transport/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l18.py) records the historical cutoff seal, causal background recurrences, unchanged shift, attained HOLD risks and paired first-hit outcomes.
+
+### L4 L19 pretraining sample-size curve
+
+The [L19 report](../results/dec26_l4_pretrain_size/REPORT.md) uses FIT, ARM and CONTRAST rows from the [8,192](../results/dec26_l4_pretrain_size/W101_N8192_LINEAR.csv), [32,768](../results/dec26_l4_pretrain_size/W101_N32768_LINEAR.csv) and [65,536](../results/dec26_l4_pretrain_size/W101_N65536_LINEAR.csv) linear aggregates. The [producer](../experiments/dec26_l4_l19.py) records nested PRETRAIN cohorts, checkpoint budgets, matched controls, attained risks and paired first-hit outcomes.
