@@ -367,3 +367,7 @@ The [L10 report](../results/dec26_l4_observed_bayes/REPORT.md) draws from the [l
 ### L4 L11 fixed-representation label efficiency
 
 The [L11 report](../results/dec26_l4_sample_efficiency/REPORT.md) uses family `AVERAGE` head rows from the [linear aggregate](../results/dec26_l4_sample_efficiency/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l11.py) records matched label digests, fit identities, coefficient counts, expected DIAG risks, observed-X excess risk and paired conditional contrasts.
+
+### L4 L13 supervised projection on frozen tokens
+
+The [L13 report](../results/dec26_l4_supervised_readout/REPORT.md) pairs supervised and TOKEN_PCA HEAD and CONTRAST rows from the [linear aggregate](../results/dec26_l4_supervised_readout/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l13.py) records the fixed encoder and readout hashes, label use, output and head dimensions, observed-input excess risk and paired conditional intervals.
