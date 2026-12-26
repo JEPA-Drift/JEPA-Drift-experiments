@@ -509,3 +509,6 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA spending across early and late onsets (I12)
 
 `DESIGN.json` traces the common known-centre E0 factor and two prespecified raw-shift onset days. `SCHEDULES.csv` records fixed, uniform and geometric weights on the frozen grid. `HOLD.csv` traces attained risk at the common analytic bound. `OUTCOMES.csv` and `PAIRED.csv` trace the signed first-hit categories, onset-specific power and the paired change in the geometric-minus-uniform effect. [Runner](../experiments/dec26_ia_i12.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i12.md) [Aggregate tables](../results/dec26_ia/i12_onset_sensitivity_k20/)
+## IA repeated alarms and refractory period (I13)
+
+`DESIGN.json` traces the first-only product, the repeated policy with a 16-day refractory period, geometric alpha spending and two finite raw-shift episodes. `HOLD.csv` traces null crossing risk and alarm burden. `FIRST_HIT.csv`, `BURDEN.csv`, `EPISODES.csv` and `PAIRED.csv` trace distinct ALT endpoints and whole-policy contrasts. [Runner](../experiments/dec26_ia_i13.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i13.md) [Aggregate tables](../results/dec26_ia/i13_repeated_alarms_k20/)

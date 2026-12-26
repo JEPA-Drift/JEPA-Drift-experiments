@@ -1,0 +1,182 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "ROWS X / D0 ABOUT THE KNOWN ZERO CENTER AND THE FROZEN CLEAN FIT MAP"
+  },
+  "alternative": {
+    "days": 64,
+    "episodes": {
+      "EPISODE_1": [
+        100,
+        163
+      ],
+      "EPISODE_2": [
+        245,
+        308
+      ]
+    },
+    "pairing": "SIGNS, EPISODES AND POLICIES SHARE RAW NOISE AND TARGET PER BASE",
+    "periods": {
+      "AFTER": [
+        309,
+        375
+      ],
+      "BETWEEN": [
+        164,
+        244
+      ],
+      "EPISODE_1": [
+        100,
+        163
+      ],
+      "EPISODE_2": [
+        245,
+        308
+      ],
+      "PRELUDE": [
+        65,
+        99
+      ]
+    },
+    "rule": "SAME SIGNED RAW SHIFT ON BOTH INCLUSIVE INTERVALS, ADDED BEFORE CANONICAL CONVERSION"
+  },
+  "batch_paths": 16,
+  "budget": {
+    "any_alarm_bound": 0.025,
+    "cycle": "CONDITIONAL SYMMETRY GIVES MEAN-ONE FACTORS UNDER THE GLOBAL NULL, SO GIVEN ITS PREDICTABLE START CYCLE J CROSSES WITH PROBABILITY AT MOST ALPHA_J",
+    "not_claimed": "NO REPEATED-MONITORING ARL GUARANTEE; NO GENERAL GUARANTEE UNDER THE INJECTED ALTERNATIVE; A GENERIC TAIL BUDGET UNDER REPEATED TRUE NULL PERIODS IS OUTSIDE THE EXPERIMENT",
+    "sharper": "ANY HOLD ALARM IMPLIES A FIRST-CYCLE CROSSING, SO P(ANY ALARM) <= ALPHA_1 = 0.025",
+    "total": "THE ALPHA_J SUM TO AT MOST 0.05 OVER ALL CYCLES",
+    "total_alpha": 0.05
+  },
+  "cell": {
+    "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+    "reference_j": 0.2231435513142,
+    "stratum": "CLEAN",
+    "target": "RAW_FIXED"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "first_day": 65,
+    "last_day": 375,
+    "onset_reset": false
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrast": {
+    "name": "REPEATED_REFRACTORY_16 MINUS FIRST_ONLY",
+    "reading": "WHOLE_RULES_INCLUDING_FIRST_THRESHOLDS_40_AND_20_NOT_THE_RESET_ALONE"
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 20,
+  "endpoints": {
+    "burden": "EVERY FIRST AND LATER ALARM BY PERIOD; A PREALARM STAYS IN THE PRELUDE",
+    "episode": "FIRST ALARM INSIDE THE 64-DAY EPISODE: DAY - ONSET + 1; CAPPED LOSS 64 WITHOUT ONE",
+    "first_hit": "FIRST ALARM OF THE EPOCH: EARLY BEFORE DAY 100, USEFUL 100..224, LATE AFTER, MISSED; CAP 125",
+    "first_length": "MIN(FIRST ALARM DAY, 375) - 64 MONITORED DAYS, RIGHT-CENSORED AT DAY 375; NOT AN ARL",
+    "hold": "P(ANY ALARM), P(TWO OR MORE) AND A DESCRIPTIVE NULL ALARM COUNT PER BASE",
+    "mean_delay_given_hit": "THE SAME DELAY AVERAGED OVER EPISODE HITS ONLY",
+    "refractory_days_withheld": "MONITORED DAYS WITHOUT ACCUMULATION, NOT A COUNT OF SUPPRESSED ALARMS"
+  },
+  "factor": {
+    "bounds": [
+      0,
+      2
+    ],
+    "formula": "2 / (1 + EXP(-2U)), U = DIRECTION' SQRT(K) Y / ||Y||",
+    "name": "SPATIAL_JS_SYM",
+    "window": 64
+  },
+  "first_only": {
+    "alpha": 0.05,
+    "rule": "UNIT CAPITAL ON DAY 65; FIRST DAY AT OR ABOVE 1 / ALPHA, THEN STOPPED FOREVER",
+    "start_day": 65,
+    "threshold": 20.0
+  },
+  "fit": {
+    "center": "FIT MEAN CENTERS THE FIT PANEL ONLY; MONITORED ROWS USE THE KNOWN ZERO CENTER",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "key": "SOURCE SEED = SEEDSEQUENCE([SEED, SOURCE_NAMESPACE]); IT REPLACES SEED IN THE P0 KEY OF EVERY ROLE",
+  "namespace": 17473,
+  "not_run": [
+    "OTHER_REFRACTORY_PERIODS",
+    "OTHER_BUDGETS",
+    "ONSET_RESET",
+    "EMPIRICAL_CAL",
+    "K97",
+    "NATIVE_DATA"
+  ],
+  "null": {
+    "center": "KNOWN AND EQUAL TO ZERO; AN ESTIMATED CENTER WOULD BREAK THE EXACT STATEMENT",
+    "conclusion": "E[F | PAST] = 1 ON EVERY DAY UNDER THE GLOBAL NULL; A CYCLE PRODUCT IS A TEST MARTINGALE FROM ITS PREDICTABLE START",
+    "direction": "LR-JS MEAN OF STRICTLY EARLIER SPATIAL ROWS",
+    "not_needed": "GAUSSIANITY, INDEPENDENCE OR A CORRECT COVARIANCE",
+    "radius": "THE ROW IS DIVIDED BY ITS OWN NORM, AN EVEN FUNCTION OF THE ROW, SO SYMMETRY IS KEPT",
+    "scale": "D0 AND THE WHITENING MAP ARE FROZEN ON FIT; THE NOISE SCALE IS FIXED GIVEN THE PAST",
+    "symmetry": "GIVEN THE PAST, THE RAW ROW X AND -X HAVE THE SAME LAW; THE GENERATOR IS IID GAUSSIAN"
+  },
+  "numpy": "2.4.4",
+  "repeated": {
+    "alpha_rule": "ALPHA_J = 0.05 * 2^-J FOR CYCLE J = 1, 2, ...",
+    "first_factor_after_alarm": 17,
+    "first_threshold": 40.0,
+    "hit": "FIRST DAY OF THE CYCLE AT OR ABOVE 1 / ALPHA_J",
+    "max_cycles": 19,
+    "max_spent_alpha": 0.049999904632568364,
+    "refractory": "16 DAYS AFTER AN ALARM ADD NO FACTOR; THE DIRECTION STILL READS THEIR ROWS",
+    "refractory_days": 16,
+    "reset": "UNIT CAPITAL AFTER AN ALARM ONLY; A ZERO FACTOR RUINS THE REST OF ITS CYCLE",
+    "start_day": 65,
+    "starts": "SET BY PAST ALARMS AND THE FIXED REFRACTORY PERIOD, NEVER BY AN ONSET, OFFSET OR REGIME LABEL"
+  },
+  "role_roots": {
+    "ALT": "243740147822662475399595958693058543236",
+    "FIT": "87997623308200617450519025655816370913",
+    "HOLD": "233920967358876329841092715144129240896"
+  },
+  "seed": 2026122613,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_hold": 1024
+  },
+  "source_namespace": 17712,
+  "stage": "IA_DAY_I13_REPEATED_ALARMS",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS; PAIRED WITHOUT MULTIPLICITY CORRECTION",
+    "hold": "WILSON 95 FOR PROBABILITIES, NORMAL 95 OVER BASES FOR MEANS, POINTWISE",
+    "scope": "CONDITIONAL ON ONE FRAME AND ONE FIT; ATTAINED RISKS ARE NOT MATCHED"
+  }
+}
