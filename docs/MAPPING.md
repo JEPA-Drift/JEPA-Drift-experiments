@@ -371,3 +371,7 @@ The [L11 report](../results/dec26_l4_sample_efficiency/REPORT.md) uses family `A
 ### L4 L13 supervised projection on frozen tokens
 
 The [L13 report](../results/dec26_l4_supervised_readout/REPORT.md) pairs supervised and TOKEN_PCA HEAD and CONTRAST rows from the [linear aggregate](../results/dec26_l4_supervised_readout/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l13.py) records the fixed encoder and readout hashes, label use, output and head dimensions, observed-input excess risk and paired conditional intervals.
+
+### L4 L12 compression dimension frontier
+
+The [L12 report](../results/dec26_l4_compression/REPORT.md) uses ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_compression/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l12.py) records nested projection identities, CAL thresholds, achieved HOLD risks, ALT first-hit partitions and conditional paired losses at each matched width.
