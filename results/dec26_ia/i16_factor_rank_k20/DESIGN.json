@@ -1,0 +1,225 @@
+{
+  "arms": {
+    "DIAGONAL_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DIAGONAL_LR_JS",
+      "covariance_state": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA PER WORLD, DESIGN AND ARM",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "contrast": "VARIANCE_LR_JS MINUS DIAGONAL_LR_JS",
+  "data": {
+    "background": "GAUSSIAN",
+    "covariance_change": "NONE IN THE NULL OR UNDER ALT",
+    "source": "SYNTHETIC_ONLY",
+    "stratum": "CLEAN"
+  },
+  "design_pairs": {
+    "GAP_AT_RANK_3": "RANK3_WEAK VS RANK3_SEPARATED",
+    "RANK_AT_SEPARATED_GAP": "RANK3_SEPARATED VS RANK1_SEPARATED"
+  },
+  "designs": {
+    "RANK1_SEPARATED": {
+      "eigenvalues": [
+        30.0,
+        3.3,
+        3.0145122541078786,
+        2.7561922592339454,
+        2.5224546620451536,
+        2.3109601381069176,
+        2.1195919791379003,
+        1.946434908282079,
+        1.7897559113742287,
+        1.6479868923516647,
+        1.5197089792217973,
+        1.403638323514327,
+        1.2986132510942388,
+        1.2035826357366062,
+        1.1175953791020379,
+        1.0397908918248195,
+        0.9693904804452895,
+        0.9056895539839662,
+        0.8480505721582039,
+        0.7958966646647596
+      ],
+      "population_gap": "SEPARATED",
+      "population_rank": 1
+    },
+    "RANK3_SEPARATED": {
+      "eigenvalues": [
+        30.0,
+        24.0,
+        18.0,
+        3.3,
+        3.0145122541078786,
+        2.7561922592339454,
+        2.5224546620451536,
+        2.3109601381069176,
+        2.1195919791379003,
+        1.946434908282079,
+        1.7897559113742287,
+        1.6479868923516647,
+        1.5197089792217973,
+        1.403638323514327,
+        1.2986132510942388,
+        1.2035826357366062,
+        1.1175953791020379,
+        1.0397908918248195,
+        0.9693904804452895,
+        0.9056895539839662
+      ],
+      "population_gap": "SEPARATED",
+      "population_rank": 3
+    },
+    "RANK3_WEAK": {
+      "eigenvalues": [
+        3.8201625000000003,
+        3.6382499999999998,
+        3.465,
+        3.3,
+        3.0145122541078786,
+        2.7561922592339454,
+        2.5224546620451536,
+        2.3109601381069176,
+        2.1195919791379003,
+        1.946434908282079,
+        1.7897559113742287,
+        1.6479868923516647,
+        1.5197089792217973,
+        1.403638323514327,
+        1.2986132510942388,
+        1.2035826357366062,
+        1.1175953791020379,
+        1.0397908918248195,
+        0.9693904804452895,
+        0.9056895539839662
+      ],
+      "population_gap": "WEAK",
+      "population_rank": 3
+    }
+  },
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN FIT PER WORLD AND DESIGN",
+    "rank": "DESCRIPTIVE; NO ARM READS IT"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "diagonal": "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "gaps": "WEAK FACTORS ARE SMALL AS WELL AS CLOSE TO THE RESIDUAL, SO STRENGTH AND GAP FALL TOGETHER",
+  "numpy": "2.4.4",
+  "pairing": "DESIGNS, TARGETS, SIGNS AND ARMS OF ONE WORLD SHARE LATENT ROWS; WORLDS SHARE NOTHING",
+  "primary": [
+    "CAPPED_LOSS",
+    "USEFUL_RECALL"
+  ],
+  "seed": 2026122616,
+  "selection": "NONE; ONLY CAL SETS CUTOFFS, AND HOLD AND ALT SET NOTHING",
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I16_RANK_EIGENGAP_PILOT",
+  "status": "EXPLORATORY",
+  "targets": {
+    "DENSE": "EVERY TRAILING AXIS, EQUAL WHITENED LOADINGS, KEYED SIGNS; NO LEADING AXIS",
+    "MARKET": "ALL GENERATED FACTOR AXES, EQUAL WHITENED LOADINGS, KEYED SIGNS; C2 MARKET RULE",
+    "SPARSE": "8 KEYED TRAILING AXES, EQUAL WHITENED LOADINGS, KEYED SIGNS; C2 RESIDUAL RULE",
+    "dense_key": "SEEDSEQUENCE([WORLD SEED, DENSE NAMESPACE], SPAWN_KEY=(BASE,))",
+    "dense_namespace": 4796726,
+    "full_j": 0.2231435513142,
+    "signs": "PLUS AND MINUS SHARE ONE ALT BASE",
+    "strength": "0.5 D' SIGMA^-1 D = J FOR EVERY TARGET, BASE AND DESIGN"
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES AT A COMMON NOMINAL ALPHA, NOT MATCHED RISK",
+    "scope": "CONDITIONAL ON THE FRAME, FIT AND CUTOFFS OF ONE WORLD; NO POOLING, NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20,
+  "world_key": "SEEDSEQUENCE(SEED, SPAWN_KEY=(WORLD,)), FOUR LITTLE-ENDIAN 32-BIT WORDS; THEN THE C2 KEYS",
+  "worlds": [
+    {
+      "role_roots": {
+        "ALT": "0x288114d24885e61ffca628f67d52b00c",
+        "CAL": "0xedc1dbea3c80d761440e09caaadad9b5",
+        "FIT": "0x5e3352dc1892206d8f36e43e5736f2d3",
+        "FRAME": "0x4a1e41e16718dd64a24f87b2490fa47c",
+        "HOLD": "0x0eff23aa80578c1f0f4cbb3fbcaa6263"
+      },
+      "seed": "0xd37bbcca36e66af7cf34c015a1b63550",
+      "world": 0
+    },
+    {
+      "role_roots": {
+        "ALT": "0x4a33d56c4484463cf3a6a3a032ff796d",
+        "CAL": "0x319516ed4f0989f752d46fb7dbcf16ac",
+        "FIT": "0x0a5696bede336effbe7301ea083aaa6f",
+        "FRAME": "0x1e095aa4741964149719f436c8830831",
+        "HOLD": "0xe4441fe0819a968aa2d80f274b200500"
+      },
+      "seed": "0xb6513eca7f7b712ba8bfe32251460dab",
+      "world": 1
+    },
+    {
+      "role_roots": {
+        "ALT": "0xfa95dfcb6573e4b6d037f012d45f26a3",
+        "CAL": "0xf5612b9d4ee0956d9719abea9cd3b5eb",
+        "FIT": "0x2de724793b4aa38bdfeae0e22b94b057",
+        "FRAME": "0x3b95b747218dc53fc2502a4369e28973",
+        "HOLD": "0x640477d0aaa39ff31742d74766009229"
+      },
+      "seed": "0x0aa64b3b0ba6091d01d51f5c29921c36",
+      "world": 2
+    }
+  ]
+}

@@ -522,3 +522,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA estimated Schur market residual (I15)
 
 `DESIGN.json` traces the causal 64-day covariance fit and four frozen monitor arms. `CALIBRATION.csv` traces strict cutoffs from independent CAL maxima, and `HOLD.csv` traces attained risk by null stratum. `SCHUR.csv` traces prefix diagnostics, the offline population split and the information in the deployed direction. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits and paired capped-loss and useful-recall contrasts. [Runner](../experiments/dec26_ia_i15.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i15.md) [Aggregate tables](../results/dec26_ia/i15_estimated_schur_k20/)
+
+## IA R1 across fresh factor-rank and eigengap worlds (I16)
+
+`DESIGN.json` records the world and role seeds, the paired population spectra and equal-information shift rules. `SPECTRUM.csv` traces population and fitted eigengaps. `CALIBRATION.csv` and `HOLD.csv` trace strict cutoffs and attained risk by world, spectrum and arm. `OUTCOMES.csv` and `PAIRED.csv` trace first hits and within-world full-minus-diagonal effects at common nominal levels. [Runner](../experiments/dec26_ia_i16.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i16.md) [Aggregate tables](../results/dec26_ia/i16_factor_rank_k20/)
