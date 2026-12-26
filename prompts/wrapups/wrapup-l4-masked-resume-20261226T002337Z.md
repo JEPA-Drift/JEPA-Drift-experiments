@@ -11,6 +11,7 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 - CK2 results (GPU, both cells): `CK2_LINEAR.csv` `c8a7aaf0b35f0397bb7b8183fa31f1de19177f3f52fc4a7d28ae05e6f543844e`, `CK2_NONLINEAR.csv` `aa9d601f3e8809274a06f2205600ce485a9e673f5b1c54617274400717ecaccc`. Control, selected and no-selection rows equal I0 exactly. Retained share of the local score, linear and nonlinear: JEPA 0.190/0.185 at epoch 4 and 0.546/0.509 at epoch 40; epoch-40 shuffled 0.223/0.205; reconstruction 0.592/0.532; masked ridge 0.593/0.577.
 - A3 code: `experiments/masked_night_readout_ablation.py`, its test, and one optional `pairs` argument on the CK2 `report`. With the CK2 tests: 9 passed in 550 s on CPU. The A3 smoke setup alone takes 392 s, over the 3 minutes asked in its brief.
 - A3 results (GPU, both cells): `A3_LINEAR.csv` `1db3e3ba…`, `A3_NONLINEAR.csv` `68d1a7b1…`, `A3_HELDOUT_LINEAR.csv` `5e0130c3…`, `A3_HELDOUT_NONLINEAR.csv` `af934ec5…` (full digests in `A3.md`). `MEAN` rows equal CK2 and CK1 textually. With 8 principal components of the column latents every neural encoder, frozen random included, keeps 0.56 to 0.62 of the local score; several CK1 detection comparisons depend on the readout.
+- T0 code: `experiments/masked_night_task_transfer.py` and its test. 4 passed in 279 s on CPU, over the 3 minutes asked in its brief.
 
 ## Errors and Dead Ends
 
