@@ -391,3 +391,7 @@ The [L16 report](../results/dec26_l4_factor_recovery/REPORT.md) uses PROBE, CONT
 ### L4 L17 private-scale nuisance transport
 
 The [L17 report](../results/dec26_l4_scale_transport/REPORT.md) uses CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_scale_transport/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l17.py) records both threshold sets, causal scale conditions, attained HOLD risks, first-hit outcomes and paired conditional intervals.
+
+### L4 L18 temporal-dependence transport
+
+The [L18 report](../results/dec26_l4_temporal_transport/REPORT.md) uses ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_temporal_transport/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l18.py) records the historical cutoff seal, causal background recurrences, unchanged shift, attained HOLD risks and paired first-hit outcomes.
