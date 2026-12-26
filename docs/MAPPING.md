@@ -335,3 +335,7 @@ The [masked-feature evidence matrix](../results/masked_night_l4_20261225T023500Z
 ### L4 prospective L03 pilot
 
 The [paired pilot report](../results/dec26_l4_pilot/REPORT.md) traces its summary to the two 823-row CSVs, the [frozen protocol](../experiments/dec26_l4_l01.py) and the [runner](../experiments/dec26_l4_l03.py). The `FIT` rows give the checkpoint, update budget and representation dimension. The `ARM` rows give the realized HOLD and first-hit ALT outcomes. The `CONTRAST` rows pair arms on each shared cohort and retain the attained risks used in the report.
+
+### L4 L04 readout factorial
+
+The [factorial report](../results/dec26_l4_factorial/REPORT.md) traces the same-encoder and same-readout contrasts to both 2,051-row CSVs and the [runner's factorial mode](../experiments/dec26_l4_l03.py). The two sides of each `CONTRAST` row retain their state and normalization digests, roles, first-hit difference and attained HOLD risks.
