@@ -542,3 +542,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA fresh risk and power of three frozen R1 arms (IA-RISK)
 
 `DESIGN.json` records the fixed arms, separate cohort roles and the strong raw-fixed shift. The DEV and full profiles trace the workload gate. `CALIBRATION.csv` and `HOLD.csv` trace independent composite cutoffs and attained epoch risk. `OUTCOMES.csv` and `PAIRED.csv` trace first hits, capped loss, useful recall and paired risk and power differences at two nominal levels. [Runner](../experiments/dec26_ia_risk.py) [Report](../prompts/wrapups/wrapup-dec26-ia-risk.md) [Aggregate tables](../results/dec26_ia/ia_risk_final_k20/)
+
+## IA covariance-prefix boundary for market conditioning (IA-SCHUR)
+
+`DESIGN.json` records the covariance-step schedules, common score centre and jointly calibrated banks. DEV and full `PROFILE` tables trace the gate. `CALIBRATION.csv` and `HOLD.csv` trace the strict composite cutoffs and attained null risk. `INFORMATION.csv` traces the piecewise Gaussian split and fixed and rolling deployed directions with shifted and unshifted histories. `OUTCOMES.csv` and `PAIRED.csv` trace first hits, capped loss and paired risk and power differences. [Runner](../experiments/dec26_ia_schur.py) [Report](../prompts/wrapups/wrapup-dec26-ia-schur.md) [Aggregate tables](../results/dec26_ia/ia_schur_final_k20/)

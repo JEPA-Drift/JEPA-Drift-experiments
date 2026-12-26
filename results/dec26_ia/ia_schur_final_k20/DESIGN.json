@@ -1,0 +1,284 @@
+{
+  "arms": {
+    "BANK_JOINT_FIXED": {
+      "arm": "BANK_JOINT_FIXED",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_FIXED+RESIDUAL_RAW"
+    },
+    "BANK_JOINT_ROLLING": {
+      "arm": "BANK_JOINT_ROLLING",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_ROLLING+RESIDUAL_RAW"
+    },
+    "BANK_MARGINAL": {
+      "arm": "BANK_MARGINAL",
+      "channel": "BANK",
+      "components": "MARGINAL+RESIDUAL_RAW"
+    },
+    "MARKET_CONDITIONAL_FIXED": {
+      "arm": "MARKET_CONDITIONAL_FIXED",
+      "channel": "MARKET",
+      "components": "CONDITIONAL_FIXED"
+    },
+    "MARKET_CONDITIONAL_ROLLING": {
+      "arm": "MARKET_CONDITIONAL_ROLLING",
+      "channel": "MARKET",
+      "components": "CONDITIONAL_ROLLING"
+    },
+    "MARKET_MARGINAL": {
+      "arm": "MARKET_MARGINAL",
+      "channel": "MARKET",
+      "components": "MARGINAL"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "cohort": "CAL_NULL",
+    "levels": {
+      "0.025": "SECONDARY",
+      "0.05": "PRIMARY"
+    },
+    "n_cal": 2048,
+    "omitted": "THE 1% RECORD OF THE SHARED HELPER IS DROPPED BEFORE HOLD",
+    "rule": "K = CEIL((N + 1)(1 - ALPHA)), K-TH SMALLEST MAXIMUM OF DAYS 65..375, ALARM IF SCORE > CUTOFF",
+    "scope": "PER ARM AND ALPHA, THE LARGEST OF THE FOUR SCHEDULE CUTOFFS; ONE CUTOFF AFTER EACH BANK MAXIMUM",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "cohorts": {
+    "ALT_FINAL": {
+      "key_role": "ALT",
+      "planned_bases": 256,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "CAL_NULL": {
+      "key_role": "CAL",
+      "planned_bases": 2048,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "HOLD_FINAL": {
+      "key_role": "HOLD",
+      "planned_bases": 4096,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    }
+  },
+  "contrasts": {
+    "BANK_ROLLING_MINUS_FIXED": "BANK_JOINT_ROLLING MINUS BANK_JOINT_FIXED",
+    "MARKET_ROLLING_MINUS_FIXED": "MARKET_CONDITIONAL_ROLLING MINUS MARKET_CONDITIONAL_FIXED",
+    "PRICE_OF_FIXED_CONDITIONAL": "BANK_JOINT_FIXED MINUS BANK_MARGINAL",
+    "PRICE_OF_ROLLING_CONDITIONAL": "BANK_JOINT_ROLLING MINUS BANK_MARGINAL"
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "design_profile": "PRESPECIFIED",
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN PRE-MONITOR FIT, INDEPENDENT OF EVERY BASE AND NEVER UPDATED"
+  },
+  "information": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "chain_rule": "J_FULL = J_R + J_M_GIVEN_R PER DAY UNDER THE TRUE D_T SIGMA D_T, SUMMED OVER DAYS",
+    "direction": "J OF M - R' BETA_T UNDER THE TRUE COVARIANCE OF DAY T; NOT J_M_GIVEN_R",
+    "first_day": 126,
+    "last_day": 250,
+    "uncancelled_share": "SUM |D_M - BETA_T' D_R| / SUM (|D_M| + |BETA_T' D_R|); ONE MEANS NO CANCELLATION",
+    "unshifted": "ROLLING BETA OF THE SAME ALT ROWS WITHOUT THE SHIFT; NEVER RETURNED TO A SCORE",
+    "use": "GENERATOR_SIDE_DIAGNOSTIC_NOT_DETECTOR_POWER"
+  },
+  "invocation": {
+    "max_seconds": 300.0,
+    "mode": "FULL"
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "ARM, SCHEDULE, TARGET AND SIGN ARE ABSENT FROM EVERY KEY; BOTH ALT SIGNS ARE ONE BASE",
+    "roots": {
+      "ALT": {
+        "NOISE": "164756015046335326321129556156924120347",
+        "NUISANCE_DAY": "75110350858661266454754867733788775409",
+        "NUISANCE_SUPPORT": "259794236020540744144275315168415254342",
+        "TARGET": "276402399083676203198904445190243550567"
+      },
+      "CAL": {
+        "NOISE": "174308628354933312621587494393916033593",
+        "NUISANCE_DAY": "191754530863010350941997529292139138136",
+        "NUISANCE_SUPPORT": "165274852574964156579891846632608275660",
+        "TARGET": "265557022288816157840979253061347631602"
+      },
+      "DEV_NULL": {
+        "NOISE": "258787615210028092722908030344193835625",
+        "NUISANCE_DAY": "209453265451161518699959758316417821057",
+        "NUISANCE_SUPPORT": "11417568698584464448626032253170743816",
+        "TARGET": "129522778921849408664820642985383306535"
+      },
+      "FIT": {
+        "NOISE": "303538109108872785996716776065521499923",
+        "NUISANCE_DAY": "233559136889082402964805025886067751014",
+        "NUISANCE_SUPPORT": "81656071873973017657355858830646112843",
+        "TARGET": "93962227381971685335312561258093205669"
+      },
+      "FRAME": {
+        "NOISE": "314501590628276706530628783071518961694",
+        "NUISANCE_DAY": "129881501634802626434029485678491461740",
+        "NUISANCE_SUPPORT": "70359596713883779128385101619793365469",
+        "TARGET": "151830233294664579336644303047330285439"
+      },
+      "HOLD": {
+        "NOISE": "56746280001591664432600403543060314441",
+        "NUISANCE_DAY": "174562006256642665764415899005573181896",
+        "NUISANCE_SUPPORT": "314337768486188970731038101171134734277",
+        "TARGET": "48081532401022831855471365509380949518"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "not_run": [
+    "ORACLE_ARM",
+    "PER_COMPONENT_CUTOFFS",
+    "K97",
+    "OTHER_TARGETS",
+    "OTHER_START_DAYS"
+  ],
+  "numpy": "2.4.4",
+  "order": "DESIGN, PROFILE, CAL_NULL, CALIBRATION, HOLD_FINAL, HOLD, ALT_FINAL, INFORMATION, OUTCOMES, PAIRED",
+  "profile": {
+    "gate": "A FULL RUN STOPS BEFORE CAL IF ELAPSED PLUS PLANNED SECONDS EXCEED MAX_SECONDS",
+    "parts": [
+      "CONDITIONAL_ROLLING",
+      "RESIDUAL_RAW",
+      "ALT_UNSHIFTED_ROLLING",
+      "ALT_INFORMATION"
+    ],
+    "probe_batches": 4,
+    "rehearsal": "THE ALT CODE RUNS ON UNSHIFTED DEV_NULL ROWS WITH DEV_NULL TARGET KEYS; SCORES ARE DISCARDED",
+    "role": "DEV_NULL",
+    "warmup_batches": 1
+  },
+  "reading": "EQUAL ALPHA IS NOT EQUAL ATTAINED RISK, AND SIMILAR HOLD COUNTS DO NOT SHOW RISK EQUIVALENCE",
+  "schedules": {
+    "access": "NEVER GIVEN TO AN ARM",
+    "cells": {
+      "AFTER": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_AFTER_RAW",
+        "nuisance": {
+          "day": 158,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "BEFORE": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_BEFORE_RAW",
+        "nuisance": {
+          "day": 96,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "CLEAN": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_CLEAN_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 1.0,
+          "shape": "STEP",
+          "support": "NONE"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "START": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_START_RAW",
+        "nuisance": {
+          "day": 1,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      }
+    },
+    "step": "RAW SD TIMES 2 FROM THE START DAY THROUGH DAY 375 ON ONE KEYED QUARTER OF COORDINATES"
+  },
+  "score": {
+    "access": "CANONICAL RAW ROWS AND THE FROZEN FIT; NO SCHEDULE, SCALE, ONSET, TARGET OR TRUE COVARIANCE",
+    "bank": "MAXIMUM OF THE COMPONENT PATHS",
+    "center": "STATIC_G0 COLUMN MEANS OF DAYS 1..64 IN EVERY MARKET SCORE, NEVER UPDATED",
+    "fixed": "I15 LEDOIT_WOLF REGRESSION OF DAYS 1..64",
+    "invalid": "RAISE ON NON-FINITE ROWS OR NONPOSITIVE SCHUR VARIANCE",
+    "market": "TWO-SIGN PAGE PAIR AT FIXED AMPLITUDE 0.316228",
+    "residual": "I15 LR_JS PATH ON THE OTHER AXES, COMPUTED ONCE AND SHARED BY EVERY BANK",
+    "rolling": "LEDOIT_WOLF REGRESSION OF THE 64 ROWS BEFORE EACH DAY; SAME ESTIMATE AT DAY 65"
+  },
+  "seed": 2026122621,
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 2048,
+    "n_hold": 4096
+  },
+  "stage": "IA_DEC26_SCHUR_COVARIANCE_PREFIX_BOUNDARY",
+  "targets": {
+    "check": "EQUAL J AND ZERO PRECISION INNER PRODUCT WITHIN A RELATIVE 1e-09, ELSE RAISE",
+    "clean_daily_j": 0.2231435513142,
+    "definitions": {
+      "MARKET": "FIRST POPULATION EIGENVECTOR",
+      "MIXED": "(MARKET + SPARSE_RESIDUAL) / SQRT(2), THE SAME BASE",
+      "SPARSE_RESIDUAL": "8 KEYED RESIDUAL EIGENVECTORS PER BASE"
+    },
+    "first_shift_day": 126,
+    "order": "ADDED AFTER THE NUISANCE SCALE, NEVER RESCALED"
+  },
+  "uncertainty": {
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES, POINTWISE",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
