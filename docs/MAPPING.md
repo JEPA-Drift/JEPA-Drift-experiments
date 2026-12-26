@@ -343,3 +343,7 @@ The [factorial report](../results/dec26_l4_factorial/REPORT.md) traces the same-
 ### L4 L05 primary risk synthesis
 
 The [L05 report](../results/dec26_l4_core/REPORT.md) draws from the [unit operating points](../results/dec26_l4_core/points.csv), [paired contrasts](../results/dec26_l4_core/contrasts.csv) and [equal-world synthesis](../results/dec26_l4_core/synthesis.csv). The [manifest](../results/dec26_l4_core/metadata.json) identifies the twelve inputs and their hashes. The [producer](../experiments/dec26_l4_l05.py) writes both figure sets directly from the operating points.
+
+### L4 L06 conditional-drift pilot
+
+The [L06 report](../results/dec26_l4_conditional/REPORT.md) traces the oracle and X-only controls and the fitted residual arms to the [linear](../results/dec26_l4_conditional/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_conditional/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l06.py) records frozen encoder and readout digests in `FIT` rows, matched label counts in `HEAD` rows, and attained HOLD risk and first-hit ALT outcomes in `ARM` and paired `CONTRAST` rows.
