@@ -17,3 +17,5 @@ The [evidence matrix](evidence.csv) contains 1,315 projections from seven saved 
 
 - CK1 paired intervals and L4-RISK operating points. [PNG](../../figures/dec26_l4_l25/ck1_risk.png) · [PDF](../../figures/dec26_l4_l25/ck1_risk.pdf)
 - AR temporal calibration and the two separate innovation-filter alternatives. [PNG](../../figures/dec26_l4_l25/temp_innov.png) · [PDF](../../figures/dec26_l4_l25/temp_innov.pdf)
+
+Later conditional checks preserve the same article scope. L4-ACCESS found small true- versus fitted-probability loss differences with intervals spanning zero. L23's privileged likelihood lost 6.99 ticks at a 20-tick label delay, with 214 versus 207 HOLD alarms out of 4,096. L21's projected geometry improved under SIGReg, while the point estimate for loss against original JEPA favored different arms in the two conditions. The L22 variational interface was deferred after feasibility review. [L4-ACCESS](../dec26_l4_access/REPORT.md) · [L23](../dec26_l4_l23/REPORT.md) · [L21](../dec26_l4_l21/REPORT.md) · [L22](../dec26_l4_l22/REPORT.md)

@@ -431,3 +431,7 @@ The [L4-ACCESS report](../results/dec26_l4_access/REPORT.md) uses HEAD, CUT, ARM
 ### L23 fixed label availability
 
 The [L23 report](../results/dec26_l4_l23/REPORT.md) uses FIT, HEAD, CUT, ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_l23/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l23.py) records event-row scoring, matured-label exposure, distinct event and alarm clocks, separately calibrated cutoffs and paired outcomes.
+
+### L21 matched SIGReg objective and L22 feasibility
+
+The [L21 report](../results/dec26_l4_l21/REPORT.md) uses TRAINING and FIT rows for objective and geometry diagnostics, and CUT, ARM and CONTRAST rows for the sequential comparisons in the [linear aggregate](../results/dec26_l4_l21/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l21.py) records the verified frozen controls, separate projection streams, fixed training budget and composite null seal. The [L22 feasibility report](../results/dec26_l4_l22/REPORT.md) traces the deferred variational interface to the full paper and to the existing L24 interface.

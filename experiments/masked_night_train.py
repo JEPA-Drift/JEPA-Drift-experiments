@@ -2,10 +2,15 @@
 
 Shapes, with n rows, D = OBS_DIM and latent width d:
 fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id, recipe=Recipe(),
-         architecture=None, device="cpu", on_final=None, init_id=0, on_score=None)
+         architecture=None, device="cpu", on_final=None, init_id=0, on_score=None,
+         batch_objective=None)
          -> FitResult, from raw x (n, D) where NaN is missing; on_final(model) runs once if
          the complete budget ends finite, viable or not. on_score(score, model, updates) runs
          after each finite epoch score and raw-MSE selection; its inputs are read-only.
+         batch_objective(prediction_loss, model, values, missing, mask) runs once per update,
+         on the exact PRETRAIN batch and mask of that update, and returns the scalar tensor to
+         minimize. It must not modify its inputs and must keep every trainable parameter in the
+         graph, as prediction_loss does. Scores and selection keep the raw masked MSE.
 training_batches(recipe, seed, world_id) -> iterator of (rows (batch_size,), ColumnMask).
 fixed_masks(recipe, seed, world_id) -> tuple of n_dev_masks ColumnMask.
 score_checkpoint(model, values, missing, masks, *, epoch, batch_size) -> Score.
@@ -175,6 +180,16 @@ def _finite_score(score):
                                    score.prediction_variance, score.effective_rank)))
 
 
+def _objective(loss):
+    """The batch_objective result, which must be a scalar tensor attached to the graph."""
+    if not isinstance(loss, torch.Tensor):
+        raise ValueError(f"batch_objective must return a tensor, got {type(loss).__name__}")
+    if loss.ndim or not loss.requires_grad:
+        raise ValueError("batch_objective must return a differentiable scalar, got shape "
+                         f"{tuple(loss.shape)} with requires_grad={loss.requires_grad}")
+    return loss
+
+
 def _inputs(normalizer, x, device):
     return tuple(torch.from_numpy(array).to(device) for array in normalizer.normalize(x))
 
@@ -235,7 +250,7 @@ def score_checkpoint(model, values, missing, masks, *, epoch, batch_size):
 
 def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
              recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
-             on_score=None):
+             on_score=None, batch_objective=None):
     """Fit J0 on PRETRAIN for the whole budget and select one checkpoint on PRE_DEV."""
     started = time.perf_counter()
     device = resolve_device(device)
@@ -265,8 +280,11 @@ def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
         for rows, mask in training_batches(recipe, seed, world_id):
             rows = torch.from_numpy(rows).to(device)
             model.train()
-            prediction, target = model(values[rows], missing[rows], mask)
+            batch = values[rows], missing[rows]
+            prediction, target = model(*batch, mask)
             loss = (prediction - target).square().mean()
+            if batch_objective is not None:
+                loss = _objective(batch_objective(loss, model, *batch, mask))
             optimizer.zero_grad()
             loss.backward()
             if not _finite([loss, *(p.grad for p in trainable)]):
