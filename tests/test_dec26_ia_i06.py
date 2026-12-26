@@ -189,3 +189,111 @@ def test_main_writes_the_plan_and_compact_tables(tmp_path):
     for bad in ([str(output), *argv], [str(tmp_path / "other"), "--n-prefix", "1024"]):
         with pytest.raises(SystemExit):
             run.main(["--output", *bad])
+
+
+@pytest.fixture(scope="module")
+def replication():
+    """{table: frame} of one small I07 run with two FIT draws and three CAL panels."""
+    tables = {}
+
+    def save(name, rows):
+        tables[name] = pd.DataFrame(rows)
+
+    run.run_pilot(SEED, run.strata_cells(run.K20), save, SIZES, n_fit=2, n_panel=3, conditional=True)
+    return tables
+
+
+def test_each_mode_keeps_its_own_defaults(tmp_path, monkeypatch):
+    """I06 defaults hold without the flag, and the flag alone selects the I07 seed, draws, panels and sizes."""
+    calls, designs = [], []
+    monkeypatch.setattr(run, "run_pilot", lambda seed, cells, save, *plan: calls.append((seed, *plan)))
+    for name, flags in (("i06", []), ("i07", ["--conditional-replication"])):
+        assert run.main(["--output", str(tmp_path / name), *flags]) == 0
+        designs.append(json.loads((tmp_path / name / "DESIGN.json").read_text()))
+    small = dict(n_prefix=512, n_cal=1024, n_hold=1024, n_alt=128)
+    large = dict(small, n_hold=4096, n_alt=256)
+    assert calls == [(2026122606, small, 2, 2, False), (2026122607, large, 4, 6, True)]
+    first, second = designs
+    assert (first["stage"], first["size_profile"], "mode_defaults" in first) == (
+        "DEC26_IA_I06_TOLERANCE_RANK", "PILOT", False)
+    assert (second["seed"], second["fit"]["draws"], second["sampling"]["panels"]) == (2026122607, 4, 6)
+    assert second["mode_defaults"] == {
+        run.PILOT: dict(small, seed=2026122606, n_fit=2, n_panel=2),
+        run.REPLICATION: dict(large, seed=2026122607, n_fit=4, n_panel=6)}
+
+
+def test_a_small_replication_repeats_byte_for_byte(tmp_path):
+    """Two tiny I07 runs write identical files, with CONDITIONAL over six panels in each of four FIT draws."""
+    argv = ["--conditional-replication", "--n-prefix", "2", "--n-cal", "4", "--n-hold", "2", "--n-alt", "2"]
+    runs = []
+    for name in ("first", "second"):
+        assert run.main(["--output", str(tmp_path / name), *argv]) == 0
+        runs.append({path.name: path.read_bytes() for path in (tmp_path / name).iterdir()})
+    assert runs[0] == runs[1]
+    tables = ("RANKS", "CALIBRATION", "HOLD", "OUTCOMES", "PAIRED", "CONDITIONAL")
+    assert set(runs[0]) == {"DESIGN.json", *(f"{name}.csv" for name in tables)}
+    table = pd.read_csv(tmp_path / "first" / "CONDITIONAL.csv")
+    assert len(table) == 144 and set(table["fit_draw"]) == set(range(4)) and set(table["n_panel"]) == {6}
+
+
+def test_replication_panels_are_distinct_blocks():
+    """Increasing maxima identify the block and prefix behind every cutoff of three panels and two FIT draws."""
+    cal = {(draw, stratum): 1000.0 * draw + np.arange(180.0) for draw in range(2) for stratum in run.NULL_CELLS}
+    rows = pd.DataFrame(run.calibration_rows(cal, SIZES, n_fit=2, n_panel=3))
+    rows = rows[(rows["reading"] == run.STANDARD) & (rows["nominal_alpha"] == 0.05)]
+    assert rows["cutoff"].tolist() == [
+        1000.0 * draw + 60 * panel + last for draw in range(2) for panel in range(3) for last in (19, 57)]
+
+
+def test_conditional_rows_group_the_panels_of_one_fit(replication):
+    """Risks that encode their FIT draw and panel are summarized within FIT, next to the mean ALT outcomes."""
+    hold, outcomes, paired = (replication[name].to_dict("records") for name in ("HOLD", "OUTCOMES", "PAIRED"))
+    for row in hold:
+        row["risk"] = row["fit_draw"] + 0.1 * row["cal_panel"]
+    table = pd.DataFrame(run.conditional_rows(hold, outcomes, paired))
+    assert len(table) == 72 and not table.duplicated(list(run.GROUP)).any() and set(table["n_panel"]) == {3}
+    for name, shift in dict(risk_min=0.0, risk_mean=0.1, risk_max=0.2).items():
+        np.testing.assert_allclose(table[name], table["fit_draw"] + shift, atol=1e-12)
+    np.testing.assert_allclose(table["risk_sd"], 0.1)
+    means = replication["OUTCOMES"].groupby(list(run.GROUP))[["useful_recall_estimate", "capped_loss_estimate"]].mean()
+    found = table.set_index(list(run.GROUP)).loc[means.index, ["useful_recall_mean", "capped_loss_mean"]]
+    np.testing.assert_allclose(found, means, atol=1e-12)
+
+
+def test_interval_categories_partition_the_panels(replication):
+    """A lower bound at alpha straddles, an upper bound at alpha is at or below, and the counts add to n_panel."""
+    hold, outcomes, paired = (replication[name].to_dict("records") for name in ("HOLD", "OUTCOMES", "PAIRED"))
+    for row in hold:
+        low, risk, high = ((1, 1.5, 2), (0, 1, 1), (2, 2.5, 3))[row["cal_panel"]]
+        alpha = row["nominal_alpha"]
+        row.update(wilson_lower=low * alpha, risk=risk * alpha, wilson_upper=high * alpha)
+    counts = ["n_interval_above_alpha", "n_interval_at_or_below_alpha", "n_interval_straddling_alpha"]
+    table = pd.DataFrame(run.conditional_rows(hold, outcomes, paired))
+    assert (table[counts] == 1).all(axis=None) and (table["n_risk_above_alpha"] == 2).all()
+    table = replication["CONDITIONAL"]
+    assert (table[counts].sum(axis=1) == table["n_panel"]).all()
+
+
+def test_unattainable_readings_stay_in_the_conditional_table(replication):
+    """A rank above n keeps its row and panels, and its zero risk is labelled as no evidence of control."""
+    table = replication["CONDITIONAL"]
+    assert table["attainable"].tolist() == (table["rank_k"] <= table["n_cal"]).tolist()
+    lost = table[~table["attainable"]]
+    assert len(lost) and set(lost["n_panel"]) == {3} and (lost["risk_max"] == 0.0).all()
+    assert set(lost["risk_reading"]) == {"INFINITE_CUTOFF_NOT_EVIDENCE_OF_CONTROL"}
+
+
+def test_conditional_differences_use_the_standard_reading_of_the_same_group(replication):
+    """Differences match PAIRED and the gap to the standard row; the standard reading itself has none."""
+    table = replication["CONDITIONAL"].set_index(list(run.GROUP))
+    gaps = replication["PAIRED"].groupby([*run.GROUP, "outcome"])["estimate"].agg(["mean", "min", "max"])
+    for key, row in table.iterrows():
+        reference = table.loc[(*key[:3], run.STANDARD, key[4])]
+        assert (row["reference"], row["reference_risk_mean"]) == (run.STANDARD, reference["risk_mean"])
+        for name in ("useful_recall", "capped_loss"):
+            found = [row[f"{name}_difference_{stat}"] for stat in ("mean", "min", "max")]
+            if key[3] == run.STANDARD:
+                assert np.isnan(found).all() and row["comparison"] == "NONE"
+                continue
+            assert found == pytest.approx(gaps.loc[(*key, name.upper())].tolist())
+            assert found[0] == pytest.approx(row[f"{name}_mean"] - reference[f"{name}_mean"])

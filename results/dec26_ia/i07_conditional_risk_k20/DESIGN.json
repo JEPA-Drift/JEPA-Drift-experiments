@@ -1,0 +1,216 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alarm": "SCORE > CUTOFF",
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "binding_ties": "FIRST STRATUM IN DECLARED ORDER",
+    "rank": "ONE-BASED ORDER STATISTIC OF CAL MAXIMA PER STRATUM",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "standard": "K = CEIL((N + 1)(1 - ALPHA)) PER STRATUM, THEN THE LARGEST CUTOFF",
+    "ties": "CONSERVATIVE UNDER THE STRICT ALARM",
+    "tolerance": "SMALLEST K WITH BETA.SF(ALPHA, N + 1 - K, K) <= DELTA / J, THEN THE LARGEST CUTOFF",
+    "unattainable": "INFINITE CUTOFF, RANK N + 1, FLAGGED; ITS ZERO HOLD EVENTS ARE NOT EVIDENCE OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "detector": {
+    "arm": "DYNAMIC_G0",
+    "cap": 1.0,
+    "choice": "ONE EXISTING DETECTOR FIXED BEFORE THE RUN; NOTHING IS SELECTED OR TUNED",
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": 4,
+    "key": "FIT ROLE, CHILD = FIT DRAW; POPULATION AND FRAME FIXED",
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "guarantees": {
+    "hold": "ESTIMATES THE RISK OF ONE FROZEN FIT AND CAL REALIZATION; NOT THE CAL-TAIL PROBABILITY",
+    "marginal": "STANDARD: P(NEW NULL MAXIMUM > CUTOFF) <= ALPHA PER STRATUM, AVERAGED OVER CAL DRAWS",
+    "stratum_tail": "EXACT FOR ONE IID CONTINUOUS STRATUM AT ITS OWN CUTOFF; NO BETA LAW FOR THE COMPOSITE",
+    "tolerance": "P(ALL STRATUM RISKS <= ALPHA) >= 1 - DELTA OVER CAL GIVEN FIT; UNION BOUND, ANY DEPENDENCE"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "limitations": [
+    "SYNTHETIC IID GAUSSIAN DAYS, K20, ONE POPULATION, ONE DETECTOR AND TWO DECLARED NULL STRATA",
+    "FOUR FIT DRAWS AND SIX CAL PANELS DESCRIBE CONDITIONAL VARIATION; THEY DO NOT ESTIMATE TOLERANCE COVERAGE",
+    "THE GUARANTEE COVERS THE NAMED STRATA ONLY AND ASSUMES IID CAL EPOCHS OF THE MONITORED LAW"
+  ],
+  "mode": "I07_CONDITIONAL_REPLICATION",
+  "mode_defaults": {
+    "I06_PILOT": {
+      "n_alt": 128,
+      "n_cal": 1024,
+      "n_fit": 2,
+      "n_hold": 1024,
+      "n_panel": 2,
+      "n_prefix": 512,
+      "seed": 2026122606
+    },
+    "I07_CONDITIONAL_REPLICATION": {
+      "n_alt": 256,
+      "n_cal": 1024,
+      "n_fit": 4,
+      "n_hold": 4096,
+      "n_panel": 6,
+      "n_prefix": 512,
+      "seed": 2026122607
+    }
+  },
+  "namespace": 17473,
+  "not_run": [
+    "K97",
+    "OTHER_DETECTORS",
+    "OTHER_NUISANCES",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "readings": {
+    "STANDARD": null,
+    "TOLERANCE_D0.05": 0.05,
+    "TOLERANCE_D0.10": 0.1
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "sampling": {
+    "crossed": "EVERY FIT DRAW X EVERY CAL PANEL; FIT DRAWS SHARE ALL RAW CAL, HOLD AND ALT BASES",
+    "hold": "ONE HOLD PANEL PER STRATUM FOR EVERY FIT, CAL PANEL, SIZE, ALPHA AND READING; ITS ERROR IS SHARED",
+    "nested": "THE N_PREFIX PANEL IS THE FIRST N_PREFIX BASES OF THE SAME N_CAL PANEL",
+    "pairing": "STRATA SHARE BASES; ALL READINGS SHARE HOLD AND ALT; BOTH ALT SIGNS SHARE A BASE",
+    "panel": "CAL BASES PANEL * N_CAL .. (PANEL + 1) * N_CAL - 1, DISJOINT",
+    "panels": 6,
+    "roles": "INDEPENDENT KEYED FIT, CAL, HOLD AND ALT STREAMS; CUTOFFS FROZEN BEFORE HOLD AND ALT",
+    "unit": "KEYED BASE; CROSSED OR NESTED ROWS ARE DEPENDENT, NEVER REPLICATES, AND NEVER POOLED"
+  },
+  "seed": 2026122607,
+  "size_profile": "REPLICATION",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 1024,
+    "n_hold": 4096,
+    "n_prefix": 512
+  },
+  "stage": "DEC26_IA_I07_CONDITIONAL_REPLICATION",
+  "status": "EXPLORATORY_REPLICATION",
+  "strata": [
+    "CLEAN",
+    "QUARTER_X2"
+  ],
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "categories": "LOWER > ALPHA, UPPER <= ALPHA, ELSE STRADDLING; COUNTS OF FINITE-HOLD ESTIMATES, NOT CAL TAILS",
+    "conditional": "MEAN, RANGE AND SD (DDOF 1) OVER CAL PANELS AT FIXED FIT; DESCRIPTIVE, NO INTERVAL OR BETA FIT",
+    "hold": "WILSON 95, POINTWISE_PER_STRATUM_AND_CELL_NOT_SIMULTANEOUS",
+    "paired": "TOLERANCE MINUS STANDARD PER ALT BASE AT A COMMON NOMINAL ALPHA; RISKS ARE NOT MATCHED",
+    "spread": "THE RISK SD MIXES CAL-PANEL VARIATION WITH THE ERROR OF THE SHARED FINITE HOLD"
+  }
+}

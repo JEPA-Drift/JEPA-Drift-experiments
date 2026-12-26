@@ -500,3 +500,6 @@ The runner's `--selected` mode fixes the K97 family and three deployable arms. `
 ## IA calibration tolerance ranks (I06)
 
 `DESIGN.json` declares a fixed DYNAMIC_G0 score, crossed FIT and CAL, nested cohort sizes and strict alarms. `RANKS.csv` traces single-stratum calibration tails and the infeasible CAL256 edge. `CALIBRATION.csv` and `HOLD.csv` trace the maximum of the two frozen stratum cutoffs and the attained risks. `OUTCOMES.csv` and `PAIRED.csv` trace power and first-hit losses at common nominal levels. [Runner](../experiments/dec26_ia_i06.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i06.md) [Aggregate tables](../results/dec26_ia/i06_tolerance_ranks_k20/)
+## IA calibration-conditional replication (I07)
+
+The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/CAL panels on common HOLD and ALT bases. `RANKS.csv`, `CALIBRATION.csv` and `HOLD.csv` trace the theoretical tails, cutoffs and observed risks. `OUTCOMES.csv` and `PAIRED.csv` trace power and first hits. `CONDITIONAL.csv` joins within-FIT risk dispersion, pointwise interval categories and paired power differences over CAL panels. [Runner](../experiments/dec26_ia_i06.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i07.md) [Aggregate tables](../results/dec26_ia/i07_conditional_risk_k20/)
