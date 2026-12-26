@@ -339,3 +339,7 @@ The [paired pilot report](../results/dec26_l4_pilot/REPORT.md) traces its summar
 ### L4 L04 readout factorial
 
 The [factorial report](../results/dec26_l4_factorial/REPORT.md) traces the same-encoder and same-readout contrasts to both 2,051-row CSVs and the [runner's factorial mode](../experiments/dec26_l4_l03.py). The two sides of each `CONTRAST` row retain their state and normalization digests, roles, first-hit difference and attained HOLD risks.
+
+### L4 L05 primary risk synthesis
+
+The [L05 report](../results/dec26_l4_core/REPORT.md) draws from the [unit operating points](../results/dec26_l4_core/points.csv), [paired contrasts](../results/dec26_l4_core/contrasts.csv) and [equal-world synthesis](../results/dec26_l4_core/synthesis.csv). The [manifest](../results/dec26_l4_core/metadata.json) identifies the twelve inputs and their hashes. The [producer](../experiments/dec26_l4_l05.py) writes both figure sets directly from the operating points.
