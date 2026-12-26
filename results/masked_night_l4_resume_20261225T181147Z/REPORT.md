@@ -49,3 +49,8 @@ The closed parity family is unchanged; see the earlier matrix.
 - No unused-world run. The rule fixed for CK1 was not met. That epoch-40 JEPA beats its shuffled control is a new hypothesis, which needs its own rule fixed before an unused world is drawn.
 - A checkpoint rule comparable across epochs has not been defined or tested.
 - A3, S1, T0 and F0 of the original queue.
+- CK2, the local-score information of the epoch-40 encoders. Its Opus mission delivered no code.
+
+## Closure
+
+Admission ended at 2026-12-25 21:40 UTC and the independent hard stop ran at 22:00:00 UTC; no scoped job was running then. The CK2 mission, admitted at 20:12:06 UTC, was refused by the provider's five-hour limit at 20:13:21 UTC after read-only calls and produced no diff. The turn meant to consume its receipt was refused too, with a reset at 23:30 UTC. Because that reset fell after the deadline, the transport scheduled no retry, so no turn consumed the CK2, cutoff or hard-stop events. The same owner session closed the scope administratively at 2026-12-26 00:23:02 UTC under a new researcher authorization. Operation status is `CLOSED`; scientific status is `PARTIAL`. CK2 passes to a new continuation branch.

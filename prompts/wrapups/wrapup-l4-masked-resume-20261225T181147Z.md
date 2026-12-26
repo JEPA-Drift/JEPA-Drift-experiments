@@ -25,6 +25,8 @@ The recovered delivery had no command-line runner or export and omitted the shuf
 
 The Claude owner transport was qualified at 18:40:26 UTC by an adapter-delivered turn and durable ACK. A1 and A2 are complete and published with their reports.
 
+Closed on 2026-12-26 at 00:23:02 UTC (`CLOSED_PARTIAL`), after the 22:00 UTC hard stop had run on 25 December. The CK2 mission was refused by the five-hour limit at 20:13:21 UTC and delivered no diff. Transport defect: a quota reset later than the deadline left pending events with no scheduled retry.
+
 ## Vigilance Points
 
 The mask comparison selects each neural fit on PRE_DEV masks of its own mode, so selected reconstruction errors do not compare modes. World 0 is the screened source world and is exploratory. The ridge control keeps an 8-target, 56-context split, unlike the neural 20/44 split.
