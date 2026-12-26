@@ -359,3 +359,7 @@ The [L08 report](../results/dec26_l4_known_mask/REPORT.md) takes its nominal 5% 
 ### L4 L09 time-varying mask
 
 The [L09 report](../results/dec26_l4_time_varying_mask/REPORT.md) traces the threshold comparison to `CAL_STRATUM`, `ARM` and paired `BASE` rows in the [linear](../results/dec26_l4_time_varying_mask/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_time_varying_mask/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l09.py) records the first missing tick, paired first hits, alarm phase, attained HOLD risk and capped ALT loss with a continuous score per condition.
+
+### L4 L10 observed-X Bayes benchmark
+
+The [L10 report](../results/dec26_l4_observed_bayes/REPORT.md) draws from the [linear DIAG aggregate](../results/dec26_l4_observed_bayes/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l10.py) records observed-X and privileged latent `BAYES_RISK` rows, a paired expected regret per task, and the change in observed probabilities at successive quadrature orders.
