@@ -1,0 +1,150 @@
+{
+  "clock": {
+    "first_day": 65,
+    "last_day": 375,
+    "length": 375,
+    "start": "FIXED; PRODUCT FROM DAY 65",
+    "warmup": "DAY 64 IS DRAWN, SO THE LAGGED COEFFICIENT OF DAY 65 READS A REAL OBSERVATION"
+  },
+  "factor": {
+    "centre": "TRUE CENTRE 0, KNOWN",
+    "coefficients": {
+      "FIXED_PLUS_ONE": "A_T = 1",
+      "PREVIOUS_OBSERVATION": "A_T = X_(T-1)"
+    },
+    "formula": "1 + TANH(A_T X_T)",
+    "radius": 0.0
+  },
+  "laws": {
+    "IID_FAIR_SIGN": {
+      "assumption": "IID SIGNS; P(+1) = P(-1) = .5",
+      "marginal": [
+        0.5,
+        0.5
+      ],
+      "transition": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "values": [
+        -1.0,
+        1.0
+      ]
+    },
+    "IID_SKEWED": {
+      "assumption": "IID; P(.5) = .8, P(-2) = .2; NOT SYMMETRIC ABOUT 0",
+      "marginal": [
+        0.2,
+        0.8
+      ],
+      "transition": [
+        [
+          0.2,
+          0.8
+        ],
+        [
+          0.2,
+          0.8
+        ]
+      ],
+      "values": [
+        -2.0,
+        0.5
+      ]
+    },
+    "MARKOV_FAIR_SIGN": {
+      "assumption": "STATIONARY SIGN CHAIN, FAIR START, P(STAY) = .9; THE PAST ACTS THROUGH THE PREVIOUS SIGN ONLY",
+      "marginal": [
+        0.5,
+        0.5
+      ],
+      "transition": [
+        [
+          0.9,
+          0.09999999999999998
+        ],
+        [
+          0.09999999999999998,
+          0.9
+        ]
+      ],
+      "values": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "n_hold": 2048,
+  "not_run": [
+    "FITTED_CENTRE",
+    "ALTERNATIVE",
+    "CAL_CUTOFFS",
+    "NATIVE_DATA"
+  ],
+  "numpy": "2.4.4",
+  "readings": [
+    {
+      "analytic": true,
+      "coefficient": "FIXED_PLUS_ONE",
+      "family": "IID_FAIR_SIGN",
+      "null_bound": 0.05,
+      "reading": "FAIR_FIXED",
+      "threshold": 20.0,
+      "threshold_role": "VILLE_BOUND"
+    },
+    {
+      "analytic": false,
+      "coefficient": "FIXED_PLUS_ONE",
+      "family": "IID_SKEWED",
+      "null_bound": null,
+      "reading": "SKEWED_FIXED",
+      "threshold": 20.0,
+      "threshold_role": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "analytic": true,
+      "coefficient": "PREVIOUS_OBSERVATION",
+      "family": "IID_FAIR_SIGN",
+      "null_bound": 0.05,
+      "reading": "FAIR_LAGGED",
+      "threshold": 20.0,
+      "threshold_role": "VILLE_BOUND"
+    },
+    {
+      "analytic": false,
+      "coefficient": "PREVIOUS_OBSERVATION",
+      "family": "MARKOV_FAIR_SIGN",
+      "null_bound": null,
+      "reading": "MARKOV_LAGGED",
+      "threshold": 20.0,
+      "threshold_role": "DIAGNOSTIC_ONLY"
+    }
+  ],
+  "requirement": "SYMMETRY ABOUT 0 GIVEN THE PAST; NEITHER A ZERO MEAN NOR A SYMMETRIC MARGINAL IS ENOUGH",
+  "seed": 2026122610,
+  "size_profile": "DEFAULT",
+  "stage": "IA_DAY_I10_SYMMETRY_CONTROLS",
+  "status": "EXPLORATORY; PRESPECIFIED SCALAR CONTROLS",
+  "streams": {
+    "families": [
+      "IID_FAIR_SIGN",
+      "IID_SKEWED",
+      "MARKOV_FAIR_SIGN"
+    ],
+    "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(FAMILY, BASE)); FAMILY CODES FROM 1",
+    "namespace": 4796720,
+    "pairing": "FAIR_FIXED AND FAIR_LAGGED READ THE SAME PATHS; THE OTHER FAMILIES HAVE THEIR OWN STREAMS"
+  },
+  "tables": {
+    "HOLD": "OBSERVED CROSSINGS ON DAYS 65..375; WILSON 95, POINTWISE, OVER INDEPENDENT BASES",
+    "LAW": "EXACT ONE-DAY EXPECTATIONS; NO DRAW. E F ABOVE 1 DOES NOT GIVE A CROSSING RATE; E LOG F IS SEPARATE",
+    "MOMENTS": "BASE_TIME_AVERAGE: NORMAL 95 OVER BASES. POOLED_PAIRS_DESCRIPTIVE: SERIAL PAIRS, NO INTERVAL"
+  },
+  "threshold": "FIRST DAY AT OR ABOVE 20 FOR ALL READINGS; THE .05 VILLE BOUND HOLDS FOR ANALYTIC READINGS ONLY"
+}

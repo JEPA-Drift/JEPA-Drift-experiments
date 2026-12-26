@@ -512,3 +512,6 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA repeated alarms and refractory period (I13)
 
 `DESIGN.json` traces the first-only product, the repeated policy with a 16-day refractory period, geometric alpha spending and two finite raw-shift episodes. `HOLD.csv` traces null crossing risk and alarm burden. `FIRST_HIT.csv`, `BURDEN.csv`, `EPISODES.csv` and `PAIRED.csv` trace distinct ALT endpoints and whole-policy contrasts. [Runner](../experiments/dec26_ia_i13.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i13.md) [Aggregate tables](../results/dec26_ia/i13_repeated_alarms_k20/)
+## IA conditional-symmetry failure controls (I10)
+
+`DESIGN.json` traces scalar known-centre factor readings on IID fair signs, an IID zero-mean skewed law and a stationary Markov sign chain. `LAW.csv` traces exact moments, particularly the two lag-conditioned Markov branches. `HOLD.csv` traces finite-horizon crossing counts at the common numeric threshold, and `MOMENTS.csv` traces independent-base summaries and descriptive conditional moments. [Runner](../experiments/dec26_ia_i10.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i10.md) [Aggregate tables](../results/dec26_ia/i10_symmetry_controls_scalar/)
