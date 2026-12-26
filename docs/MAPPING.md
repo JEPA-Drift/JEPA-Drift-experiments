@@ -506,3 +506,6 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA matched-factor sequential aggregation (I11)
 
 `DESIGN.json` declares the common known-centre E0 factor and the 311-day monitoring clock. `CALIBRATION.csv` traces analytical mixture and SR thresholds and strict empirical cutoffs. `HOLD.csv` separates finite-horizon risk, the SR-only theoretical ARL lower endpoint and truncated null monitoring length. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits and power contrasts. [Runner](../experiments/dec26_ia_i11.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i11.md) [Aggregate tables](../results/dec26_ia/i11_sequential_aggregation_k20/)
+## IA spending across early and late onsets (I12)
+
+`DESIGN.json` traces the common known-centre E0 factor and two prespecified raw-shift onset days. `SCHEDULES.csv` records fixed, uniform and geometric weights on the frozen grid. `HOLD.csv` traces attained risk at the common analytic bound. `OUTCOMES.csv` and `PAIRED.csv` trace the signed first-hit categories, onset-specific power and the paired change in the geometric-minus-uniform effect. [Runner](../experiments/dec26_ia_i12.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i12.md) [Aggregate tables](../results/dec26_ia/i12_onset_sensitivity_k20/)

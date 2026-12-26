@@ -1,0 +1,232 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "ROWS X / D0 ABOUT THE KNOWN ZERO CENTER AND THE FROZEN CLEAN FIT MAP"
+  },
+  "alternative": "PERSISTENT RAW SHIFT FROM THE ONSET; ONSETS, SIGNS AND SCHEDULES SHARE NOISE AND TARGET PER BASE",
+  "batch_paths": 16,
+  "cell": {
+    "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+    "reference_j": 0.2231435513142,
+    "stratum": "CLEAN",
+    "target": "RAW_FIXED"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "first_day": 65,
+    "last_day": 375,
+    "onset_reset": false,
+    "onsets": [
+      89,
+      217
+    ],
+    "useful_windows": [
+      [
+        89,
+        213
+      ],
+      [
+        217,
+        341
+      ]
+    ]
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    "GEOMETRIC_16 MINUS UNIFORM_16",
+    "FIXED_DAY_65 MINUS UNIFORM_16",
+    "DAY 217 MINUS DAY 89 OF GEOMETRIC_16 MINUS UNIFORM_16"
+  ],
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 20,
+  "endpoints": {
+    "capped_loss": "DAY - ONSET + 1 FOR A USEFUL FIRST HIT, ELSE 125; ALL PATHS",
+    "classes": "EARLY BEFORE THE ONSET, USEFUL IN ITS 125-DAY WINDOW, LATE AFTER IT, MISSED WITHOUT A HIT",
+    "mean_delay_given_useful": "THE SAME DELAY AVERAGED OVER USEFUL FIRST HITS ONLY"
+  },
+  "factor": {
+    "bounds": [
+      0,
+      2
+    ],
+    "formula": "2 / (1 + EXP(-2U)), U = DIRECTION' SQRT(K) Y / ||Y||",
+    "name": "SPATIAL_JS_SYM",
+    "window": 64
+  },
+  "fit": {
+    "center": "FIT MEAN CENTERS THE FIT PANEL ONLY; MONITORED ROWS USE THE KNOWN ZERO CENTER",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "key": "SOURCE SEED = SEEDSEQUENCE([SEED, SOURCE_NAMESPACE]); IT REPLACES SEED IN THE P0 KEY OF EVERY ROLE",
+  "namespace": 17473,
+  "not_run": [
+    "OTHER_SCHEDULES",
+    "OTHER_ONSETS",
+    "EMPIRICAL_CAL",
+    "SCALE_STEP",
+    "K97",
+    "NATIVE_DATA"
+  ],
+  "null": {
+    "center": "KNOWN AND EQUAL TO ZERO; AN ESTIMATED CENTER WOULD BREAK THE EXACT STATEMENT",
+    "conclusion": "E[F | PAST] = 1 ON EVERY DAY, HENCE THE PRODUCT AND THE MIXTURE ARE TEST MARTINGALES",
+    "direction": "LR-JS MEAN OF STRICTLY EARLIER SPATIAL ROWS",
+    "not_needed": "GAUSSIANITY, INDEPENDENCE OR A CORRECT COVARIANCE",
+    "radius": "THE ROW IS DIVIDED BY ITS OWN NORM, AN EVEN FUNCTION OF THE ROW, SO SYMMETRY IS KEPT",
+    "scale": "D0 AND THE WHITENING MAP ARE FROZEN ON FIT; THE NOISE SCALE IS FIXED GIVEN THE PAST",
+    "symmetry": "GIVEN THE PAST, THE RAW ROW X AND -X HAVE THE SAME LAW; THE GENERATOR IS IID GAUSSIAN"
+  },
+  "numpy": "2.4.4",
+  "role_roots": {
+    "ALT": "255199327325697170702215321263462437622",
+    "FIT": "9190619109567194573161268981523361559",
+    "HOLD": "123267767902673063525192677492784113515"
+  },
+  "schedule_rule": {
+    "access": "CONSTANTS; NO ONSET, SIGN, OUTCOME OR DATA ROLE SETS THEM",
+    "geometric": "WEIGHT J PROPORTIONAL TO 0.85^J, J = 0..15; THE LAST WEIGHT ABSORBS ROUNDING",
+    "unstarted": "MASS OF A START NOT YET REACHED STAYS AT VALUE 1 UNTIL ITS FIRST FACTOR"
+  },
+  "schedules": {
+    "FIXED_DAY_65": {
+      "starts": [
+        65
+      ],
+      "total_capital": 1.0,
+      "weights": [
+        1.0
+      ]
+    },
+    "GEOMETRIC_16": {
+      "starts": [
+        65,
+        81,
+        97,
+        113,
+        129,
+        145,
+        161,
+        177,
+        193,
+        209,
+        225,
+        241,
+        257,
+        273,
+        289,
+        305
+      ],
+      "total_capital": 1.0,
+      "weights": [
+        0.162030975969635,
+        0.13772632957418976,
+        0.11706738013806128,
+        0.09950727311735208,
+        0.08458118214974926,
+        0.07189400482728688,
+        0.06110990410319384,
+        0.05194341848771476,
+        0.04415190571455756,
+        0.037529119857373915,
+        0.031899751878767826,
+        0.027114789096952654,
+        0.023047570732409754,
+        0.01959043512254829,
+        0.016651869854166047,
+        0.014154089376041123
+      ]
+    },
+    "UNIFORM_16": {
+      "starts": [
+        65,
+        81,
+        97,
+        113,
+        129,
+        145,
+        161,
+        177,
+        193,
+        209,
+        225,
+        241,
+        257,
+        273,
+        289,
+        305
+      ],
+      "total_capital": 1.0,
+      "weights": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ]
+    }
+  },
+  "seed": 2026122612,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 256,
+    "n_hold": 1024
+  },
+  "source_namespace": 17712,
+  "stage": "IA_DAY_I12_ONSET_SENSITIVITY",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "test": {
+    "alpha": 0.05,
+    "calibration": "NONE; NO CAL PATH IS DRAWN",
+    "guarantee": "P(SUP M >= 1 / ALPHA) <= ALPHA AT ANY HORIZON UNDER THE STATED NULL",
+    "hit": "FIRST DAY AT OR ABOVE 1 / ALPHA",
+    "threshold": 20.0
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER SCHEDULE, POINTWISE",
+    "paired": "NORMAL 95 OVER PER-BASE DIFFERENCES, NO MULTIPLICITY CORRECTION",
+    "scope": "CONDITIONAL ON ONE FRAME AND ONE FIT; COMMON ANALYTIC BOUND, NOT MATCHED ATTAINED RISK"
+  }
+}
