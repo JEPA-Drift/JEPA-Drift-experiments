@@ -1,0 +1,385 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "ROWS (X - FROZEN CENTRE) / D0 AND THE FROZEN CLEAN FIT MAP"
+  },
+  "arl": "NO ARL STATEMENT IS MADE; AN AVERAGE RUN LENGTH IS NOT A FINITE-EPOCH CROSSING RISK",
+  "batch_paths": 16,
+  "calibration": {
+    "EMPIRICAL_CAL_MAXIMA": "FIRST DAY STRICTLY ABOVE THE CAL CUTOFF; A SEPARATE READING WITHOUT A VILLE BOUND",
+    "UNQUALIFIED_INVERSE_ALPHA": "NO ANALYTIC GUARANTEE; SAME NUMERIC THRESHOLD 1 / ALPHA, DIAGNOSTIC ONLY",
+    "VILLE_INVERSE_ALPHA": "FIRST DAY AT OR ABOVE 1 / ALPHA; KNOWN_ZERO E-PROCESSES ONLY",
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "cutoff_unit": "NATURAL LOG",
+    "families": "ONE STRICT CUTOFF PER CENTRE, STATISTIC AND ALPHA: THE MAXIMUM OF ITS TWO NULL CAL CUTOFFS",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ]
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "centres": {
+    "FIT_MEAN": "COLUMN MEAN OF THE CLEAN FIT PANEL, INDEPENDENT OF EVERY MONITORED BASE",
+    "FIT_MEAN_PLUS_HALF_SD": "THE SAME FIT MEAN PLUS 0.5 FITTED SD ON THE FIRST RAW COORDINATE; PREDECLARED",
+    "KNOWN_ZERO": "GENERATOR ZERO; THE ONLY CENTRE WITH AN ANALYTIC READING"
+  },
+  "classes": "EARLY 65..125, USEFUL 126..250, LATE 251..375, MISSED; ON HOLD THEY ARE CALENDAR WINDOWS ONLY",
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    "FIT_MEAN MINUS KNOWN_ZERO",
+    "FIT_MEAN_PLUS_HALF_SD MINUS KNOWN_ZERO",
+    "FIT_MEAN_PLUS_HALF_SD MINUS FIT_MEAN"
+  ],
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "dimension": 20,
+  "factor": {
+    "bounds": [
+      0,
+      2
+    ],
+    "formula": "2 / (1 + EXP(-2U)), U = DIRECTION' SQRT(K) Y / ||Y||",
+    "name": "SPATIAL_JS_SYM",
+    "window": 64
+  },
+  "fit": {
+    "center": "ZERO, FIT MEAN OR BIASED FIT MEAN; ONE SCALE AND WHITENING MAP FOR ALL",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+  "key": "SOURCE SEED = SEEDSEQUENCE([SEED, SOURCE_NAMESPACE]); IT REPLACES SEED IN THE P0 KEY OF EVERY ROLE",
+  "namespace": 17473,
+  "not_run": [
+    "CONFIDENCE_BALL_CORRECTION",
+    "RAW_TANH_PROJECTION",
+    "SKEWNESS",
+    "DEPENDENCE",
+    "OTHER_BIASES"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "null": {
+    "center": "THE ROWS ARE SYMMETRIC ABOUT ZERO, SO ONLY THE KNOWN CENTRE KEEPS THE STATEMENT",
+    "conclusion": "E[F | PAST] = 1 AND TEST MARTINGALES AT KNOWN_ZERO ONLY; NOT CLAIMED AT THE OTHER CENTRES",
+    "direction": "LR-JS MEAN OF STRICTLY EARLIER SPATIAL ROWS",
+    "not_needed": "GAUSSIANITY, INDEPENDENCE OR A CORRECT COVARIANCE",
+    "radius": "THE ROW IS DIVIDED BY ITS OWN NORM, AN EVEN FUNCTION OF THE ROW, SO SYMMETRY IS KEPT",
+    "scale": "D0 AND THE WHITENING MAP ARE FROZEN ON FIT; THE NOISE SCALE IS FIXED GIVEN THE PAST",
+    "strata": "BOTH STRATA ARE EXACT AT THE KNOWN CENTRE ONLY",
+    "symmetry": "GIVEN THE PAST, THE RAW ROW X AND -X HAVE THE SAME LAW; THE GENERATOR IS IID GAUSSIAN"
+  },
+  "numpy": "2.4.4",
+  "pairing": "CENTRES, STATISTICS, STRATA AND SIGNS SHARE EACH BASE; CAL, HOLD AND ALT USE SEPARATE STREAMS",
+  "readings": [
+    {
+      "analytic_validity": true,
+      "calibration": "VILLE_INVERSE_ALPHA",
+      "centre": "KNOWN_ZERO",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": true,
+      "guarantee": "P(SUP M >= 1 / ALPHA) <= ALPHA AT ANY HORIZON UNDER THE STATED NULL",
+      "kind": "TEST_MARTINGALE",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "KNOWN_ZERO",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": true,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "TEST_MARTINGALE",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": true,
+      "calibration": "VILLE_INVERSE_ALPHA",
+      "centre": "KNOWN_ZERO",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": true,
+      "guarantee": "P(SUP M >= 1 / ALPHA) <= ALPHA AT ANY HORIZON UNDER THE STATED NULL",
+      "kind": "TEST_MARTINGALE",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "KNOWN_ZERO",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": true,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "TEST_MARTINGALE",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "KNOWN_ZERO",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "MAXIMUM_OVER_STARTS",
+      "statistic": "PAGE_MAXIMUM"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "UNQUALIFIED_INVERSE_ALPHA",
+      "centre": "FIT_MEAN",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "NO ANALYTIC GUARANTEE; SAME NUMERIC THRESHOLD 1 / ALPHA, DIAGNOSTIC ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "UNQUALIFIED_INVERSE_ALPHA",
+      "centre": "FIT_MEAN",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "NO ANALYTIC GUARANTEE; SAME NUMERIC THRESHOLD 1 / ALPHA, DIAGNOSTIC ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "MAXIMUM_OVER_STARTS",
+      "statistic": "PAGE_MAXIMUM"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "UNQUALIFIED_INVERSE_ALPHA",
+      "centre": "FIT_MEAN_PLUS_HALF_SD",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "NO ANALYTIC GUARANTEE; SAME NUMERIC THRESHOLD 1 / ALPHA, DIAGNOSTIC ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN_PLUS_HALF_SD",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "FIXED_START_PRODUCT"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "UNQUALIFIED_INVERSE_ALPHA",
+      "centre": "FIT_MEAN_PLUS_HALF_SD",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "NO ANALYTIC GUARANTEE; SAME NUMERIC THRESHOLD 1 / ALPHA, DIAGNOSTIC ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN_PLUS_HALF_SD",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "SAME_FORMULA_WITHOUT_MARTINGALE_PROPERTY",
+      "statistic": "START_MIXTURE"
+    },
+    {
+      "analytic_validity": false,
+      "calibration": "EMPIRICAL_CAL_MAXIMA",
+      "centre": "FIT_MEAN_PLUS_HALF_SD",
+      "conditioning": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS",
+      "e_process": false,
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "kind": "MAXIMUM_OVER_STARTS",
+      "statistic": "PAGE_MAXIMUM"
+    }
+  ],
+  "risk": "HOLD RISK IS THE CROSSING PROBABILITY ON DAYS 65..375, SAVED BEFORE ANY ALT PATH IS DRAWN",
+  "role_roots": {
+    "ALT": "114132933610328690726117640243169524254",
+    "CAL": "126520639722129408973737482295727379360",
+    "FIT": "202316569608317025408533970689574090130",
+    "HOLD": "58274370211000162366742896685173172763"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "NONE; NO DEV OR NORM ROLE IS DRAWN",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "START WEIGHTS ARE CONSTANTS; NO DATA ROLE SETS THEM"
+  },
+  "seed": 2026122608,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "source_namespace": 17712,
+  "stage": "IA_DAY_I08_FITTED_CENTRE",
+  "starts": {
+    "choice": "EVERY 16 DAYS FROM DAY 65, UNIFORM, FIXED IN CODE; THE ONSET IS NOT A START",
+    "days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "inactive": "A START NOT YET REACHED AND ANY UNASSIGNED MASS STAY AT VALUE 1",
+    "weight_sum": 1.0,
+    "weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ]
+  },
+  "statistics": {
+    "FIXED_START_PRODUCT": "PRODUCT OF F FROM DAY 65; TEST MARTINGALE AT KNOWN_ZERO ONLY",
+    "PAGE_MAXIMUM": "UNWEIGHTED MAXIMUM OF THE START PRODUCTS; NOT AN E-PROCESS, EMPIRICAL CUTOFF ONLY",
+    "START_MIXTURE": "WEIGHTED SUM OF THE START PRODUCTS, UNSTARTED MASS AT 1; TEST MARTINGALE AT KNOWN_ZERO ONLY"
+  },
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS",
+    "hold": "WILSON 95 PER STRATUM, POINTWISE",
+    "paired": "NORMAL 95 OVER SHARED BASES, NO MULTIPLICITY CORRECTION",
+    "scope": "ONE_FRAME_ONE_FIT_AND_ITS_CAL_CUTOFFS"
+  }
+}
