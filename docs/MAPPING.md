@@ -423,3 +423,7 @@ The [article decision report](../results/dec26_l4_l25/REPORT.md) uses the [evide
 ### L24 frozen synthetic view interface
 
 The [interface report](../results/dec26_l4_l24/REPORT.md) and [metadata export](../results/dec26_l4_l24/W101_INTERFACE.csv) identify each verified view, its PRETRAIN lineage, and the recorded perturbation checks. The [producer](../experiments/dec26_l4_l24.py) exposes the local callables and writes the metadata.
+
+### L4-ACCESS conditional-score diagnostic
+
+The [L4-ACCESS report](../results/dec26_l4_access/REPORT.md) uses HEAD, CUT, ARM and CONTRAST rows and separate PROBE and CONTROL rows in the [linear aggregate](../results/dec26_l4_access/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_access.py) records the shared fitted head, true-probability and direction access, the exact ALT twin gate and the disjoint offline diagnostic.
