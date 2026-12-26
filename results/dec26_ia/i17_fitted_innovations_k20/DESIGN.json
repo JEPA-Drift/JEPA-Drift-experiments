@@ -1,0 +1,180 @@
+{
+  "arms": {
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "CUTOFF = K-TH SMALLEST CAL MAXIMUM, K = CEIL((N + 1)(1 - ALPHA)); ALARM IF ABOVE",
+    "scope": "ONE CUTOFF PER PHI, REPRESENTATION, ARM AND ALPHA, FROZEN BEFORE HOLD AND ALT",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "contrasts": {
+    "FULL_MINUS_ANCHOR_ON_CENTRED_OBSERVATION": "+1*CENTRED_OBSERVATION/VARIANCE_LR_JS -1*CENTRED_OBSERVATION/RMS_LR_JS",
+    "FULL_MINUS_ANCHOR_ON_FITTED_RESIDUAL": "+1*FITTED_RESIDUAL/VARIANCE_LR_JS -1*FITTED_RESIDUAL/RMS_LR_JS",
+    "FULL_MINUS_ANCHOR_RESIDUAL_MINUS_OBSERVED": "+1*FITTED_RESIDUAL/VARIANCE_LR_JS -1*FITTED_RESIDUAL/RMS_LR_JS -1*CENTRED_OBSERVATION/VARIANCE_LR_JS +1*CENTRED_OBSERVATION/RMS_LR_JS",
+    "RESIDUAL_MINUS_OBSERVED_AT_RMS_LR_JS": "+1*FITTED_RESIDUAL/RMS_LR_JS -1*CENTRED_OBSERVATION/RMS_LR_JS",
+    "RESIDUAL_MINUS_OBSERVED_AT_VARIANCE_LR_JS": "+1*FITTED_RESIDUAL/VARIANCE_LR_JS -1*CENTRED_OBSERVATION/VARIANCE_LR_JS"
+  },
+  "data": {
+    "ar_burn": 64,
+    "ar_coefficients": [
+      0.0,
+      0.3
+    ],
+    "background": "GAUSSIAN",
+    "marginal": "EVERY PHI HAS THE SAME THEORETICAL MARGINAL NULL COVARIANCE SIGMA",
+    "population": "M2 FACTOR SPECTRUM",
+    "recursion": "X_T = PHI X_(T-1) + SQRT(1 - PHI^2) A E_T WITH A A' = SIGMA AND E_T IID N(0, I)",
+    "source": "SYNTHETIC_ONLY",
+    "stratum": "CLEAN"
+  },
+  "fit": {
+    "access": "NO MONITOR READS THE GENERATING COEFFICIENT; FIT.CSV REPORTS THE ESTIMATION ERROR OFFLINE",
+    "coefficient": "POOLED NO-INTERCEPT LAG-ONE COEFFICIENT OF THE G0-WHITENED CANONICAL FIT, FROZEN",
+    "days": 4096,
+    "draws": "ONE CLEAN FIT PER PHI ON ONE SHARED INNOVATION PANEL"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "hypothesis": {
+    "alternative": "A LASTING MEAN SHIFT FROM DAY 126",
+    "control": "PHI 0: BOTH TARGETS COINCIDE AND THE TRUE RESIDUAL IS THE OBSERVATION",
+    "null": "NO MEAN SHIFT IN THE SAME AR(1) SOURCE",
+    "question": "DOES A FITTED RESIDUAL CHANGE THE LOSS OF EITHER R1 SCORE, OR THE FULL-MINUS-ANCHOR EFFECT?"
+  },
+  "keys": {
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "noise_roots": {
+      "ALT": "339085971170873706993827338079615183384",
+      "CAL": "330331823000954562594324862130835807424",
+      "FIT": "306198665220012075820314555907756210804",
+      "FRAME": "70409934564086388259792970711612134914",
+      "HOLD": "71646415579221436939353533878200395030"
+    },
+    "pairing": "PHI, TARGET, SIGN, REPRESENTATION AND ARM ARE ABSENT FROM EVERY KEY AND SHARE EACH BASE",
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+    "target_root": "307274188969501463253541567808465601619"
+  },
+  "not_run": [
+    "ORACLE_ARM",
+    "VOLATILITY_NUISANCE",
+    "KALMAN",
+    "SECOND_GRID",
+    "NATIVE_DATA"
+  ],
+  "numpy": "2.4.4",
+  "operator": {
+    "geometry": "G0",
+    "mean_square_floor": 1e-06,
+    "memory": 64,
+    "name": "DYNAMIC_G0",
+    "rms_window": 32,
+    "source": "dec26_ia_i01.score_arms WITH DIAGONAL AND ORACLE OFF AND NO LAW",
+    "state": "STRICTLY EARLIER ROWS OF THE SAME REPRESENTATION, RMS FIT-PADDED"
+  },
+  "representations": {
+    "CENTRED_OBSERVATION": "RAW X; M0 AND D0 ARE THE FIT MEAN AND SD",
+    "FITTED_RESIDUAL": "V_T - PHI_HAT V_(T-1) WITH V = (X - M0) / D0; ITS OWN M0 IS 0 AND ITS D0 THE FIT RESIDUAL RMS"
+  },
+  "residual": {
+    "first_day": "SQRT(1 - PHI_HAT^2) V_1, EXCLUDED FROM FIT",
+    "reestimation": "NONE",
+    "reset": "NONE",
+    "scaling": "THE FROZEN RESIDUAL RMS IS APPLIED ONCE, INSIDE THE R1 SCORE"
+  },
+  "seed": 2026122617,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I17_OBSERVATION_BY_FITTED_INNOVATION",
+  "status": "EXPLORATORY_PILOT",
+  "targets": {
+    "INNOVATION_MEAN_SHIFT": "SQRT(1 - PHI^2) DELTA BEFORE THE RECURSION; THE OBSERVED MEAN RAMPS",
+    "OBSERVED_MEAN_SHIFT": "DELTA ADDED AFTER THE RECURSION; THE OBSERVED MEAN IS A STEP",
+    "first_shift_day": 126,
+    "information": "EXACT GAUSSIAN PATH KL, OFFLINE; THE TARGETS ARE NOT EQUAL-J AT NONZERO PHI",
+    "j": 0.2231435513142,
+    "raw_shift": "SQRT(J) TIMES A KEYED RESIDUAL UNIT TARGET, BOTH SIGNS"
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "comparison": "COMMON_NOMINAL_ALPHA_NOT_MATCHED_RISK",
+    "hold": "WILSON 95, POINTWISE",
+    "scope": "CONDITIONAL ON THE FRAME, FITS AND CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}

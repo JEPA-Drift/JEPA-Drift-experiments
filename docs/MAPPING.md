@@ -526,3 +526,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA R1 across fresh factor-rank and eigengap worlds (I16)
 
 `DESIGN.json` records the world and role seeds, the paired population spectra and equal-information shift rules. `SPECTRUM.csv` traces population and fitted eigengaps. `CALIBRATION.csv` and `HOLD.csv` trace strict cutoffs and attained risk by world, spectrum and arm. `OUTCOMES.csv` and `PAIRED.csv` trace first hits and within-world full-minus-diagonal effects at common nominal levels. [Runner](../experiments/dec26_ia_i16.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i16.md) [Aggregate tables](../results/dec26_ia/i16_factor_rank_k20/)
+
+## IA centred observations and fitted AR innovations (I17)
+
+`DESIGN.json` traces shared latent paths and separate observed and innovation shift constructions. `FIT.csv` traces the frozen coefficient and scales. `INFORMATION.csv` traces offline Gaussian path information by shift location and coefficient. `CALIBRATION.csv` and `HOLD.csv` trace cutoffs and attained risk, and `OUTCOMES.csv` and `PAIRED.csv` trace first hits and the filtering-by-score contrasts. [Runner](../experiments/dec26_ia_i17.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i17.md) [Aggregate tables](../results/dec26_ia/i17_fitted_innovations_k20/)
