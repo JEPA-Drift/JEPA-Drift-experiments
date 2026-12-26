@@ -16,6 +16,7 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 - S1 code (missing-feature half): `experiments/masked_night_missing_stress.py` and its test (`bc832dce`). 4 passed in 560 s on CPU, of which 555 s of setup, over the 3 minutes asked in its brief.
 - S1 results (GPU, both cells): `S1_LINEAR.csv` `10abf1143c82cbd6cc68be4839afec4276c24646e467d4910f1a113cef97c547`, `S1_NONLINEAR.csv` `20e05b8d8cf6ce891bd3282c827893629302c3f0db279b2385b2a70f2e2e4bfb`. Complete-data rows equal the A3 and CK1 held-out rows textually. With 16 fixed columns absent, the covariance advantage of reconstruction under `TOKEN_PCA` largely disappears; no evidence that training on column masks makes an encoder tolerate their absence better.
 - Predictor-view code (the unmeasured half of the A3 brief): `experiments/masked_night_predictor_view.py` and its test. 5 passed in 274 s on CPU, over the 3 minutes asked in its brief. Views: predictor output of every column, and that output minus the training target, each reduced to 8 principal components fitted on PRETRAIN.
+- Predictor-view results (GPU, both cells): `A3B_LINEAR.csv` `27c281c4…`, `A3B_NONLINEAR.csv` `f235f04a…`, `A3B_HELDOUT_LINEAR.csv` `49d3afb4…`, `A3B_HELDOUT_NONLINEAR.csv` `9b3d1b55…` (full digests in `A3B.md`). `MEAN` and `TOKEN_PCA` rows equal A3 textually. Predictor outputs of epoch-40 JEPA are faster than the masked ridge forecast under all four drifts in both cells at the three alpha levels; the epoch-4 predictor detects neither clean drift; residual views detect little.
 
 ## Errors and Dead Ends
 
@@ -28,15 +29,18 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 
 ## Current State
 
-Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2, A3, T0 and S1 are published in `results/masked_night_l4_resume_20261226T002337Z/`.
+Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2, A3, T0, S1 and the predictor views are published in `results/masked_night_l4_resume_20261226T002337Z/`. The continuation is closed with no further mission. Not run: the AR(1) stress of S1, the REG contrast of A3, conditional-drift delay and private endpoint at epoch 40, F0.
 
 ## Vigilance Points
 
-- CK2, A3, T0 and S1 are post hoc on the screened world 0. CK2 shares its DIAG rows with I0, so the two tables are dependent.
-- The A3, T0 and S1 tests take several minutes each; merged as they are, they would take `make check` over its 5-minute budget.
+- CK2, A3, T0, S1 and the predictor views are post hoc on the screened world 0. CK2 shares its DIAG rows with I0, so the two tables are dependent.
+- The A3, T0, S1 and predictor-view tests take several minutes each; merged as they are, they would take `make check` over its 5-minute budget.
+- Quota recovery of the owner adapter is tested on fake executables only; no real refusal occurred in this continuation.
+- `auto_wake_codex.sh` (PID 218653) is still suspended by SIGSTOP since the first takeover.
 - The owner adapter lives in the private campaign state and is not versioned; its timers do not survive a reboot.
 
 ## Recommendations
 
 - Put an interval on any CK2 difference of a few hundredths, by repeating it on independent DIAG draws, before relying on its sign.
 - Fix the readout, the head and the checkpoint rule before drawing an unused world; on world 0 the order of epoch-40 JEPA and the untrained encoder changes with the first two.
+- The candidate for such a test is the predictor view of epoch-40 JEPA against the masked ridge forecast, with the rule written in `REPORT.md`. It is the researcher's decision.

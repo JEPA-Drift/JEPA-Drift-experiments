@@ -22,5 +22,22 @@ The earlier comparisons read every neural encoder as the mean of its column late
 | The `TOKEN_PCA` advantage of reconstruction survives absent columns | [S1](S1.md): with 16 of 64 columns absent its covariance losses rise by 22 to 60 ticks at alpha 0.05 in both cells. | Not supported for this pattern. |
 | Training on column masks makes an encoder tolerate absent columns better | [S1](S1.md): neither readout separates epoch-40 JEPA from reconstruction consistently; no paired test compares two losses; the untrained and shuffled encoders are often at the cap already. | Not supported on one fixed pattern. |
 | Trained JEPA at epoch 40 beats its shuffled control with absent columns | [S1](S1.md): with `MEAN` it is faster under all four drifts in both cells at alpha 0.05; with `TOKEN_PCA` not under private-scale covariance. | Holds with `MEAN` at alpha 0.05, post hoc. |
+| Predictor outputs of epoch-40 JEPA beat the linear masked forecast | [A3B](A3B.md): faster than the masked ridge under all four drifts in both cells, by 13 to 38 ticks, at three alpha levels; the epoch-4 predictor detects neither clean drift; reconstruction with `TOKEN_PCA` is faster than both in the linear cell. | Holds on world 0, post hoc. A hypothesis for an unused world. |
+| A prediction-error view carries these drifts | [A3B](A3B.md): no residual view has a capped loss below 106 ticks. The drifts move along the loadings, which a predictor forecasts. | Not supported for the drifts of this world. |
 
 Conditional-drift detection delay and the private endpoint at epoch 40 remain unmeasured: Y2 and S0 used selected checkpoints only.
+
+## Closure
+
+Nothing was run on an unused world, on BAF or on financial data, and `main` is untouched. The CK1 confirmation rule failed and is not revised.
+
+Not run: the AR(1) dependence stress of S1; the REG against noREG contrast of A3, which needs new fits; conditional-drift delay and private endpoint at epoch 40; F0.
+
+### Proposed confirmation, not run
+
+One result of this continuation is specific enough to test on an unused world.
+
+- Arm: EMA-JEPA of the CK1 recipe at its final epoch (40), read through 8 principal components of its predictor outputs under the four training-geometry masks, fitted on PRETRAIN.
+- Comparator: the masked ridge forecast, 8 components.
+- Rule, to be fixed before the world is drawn: at alpha 0.05 and KL 0.22314, the paired 95 % interval of the capped-loss difference, JEPA minus ridge, lies below 0 under each of the four drifts in both cells. Any other outcome is a failure.
+- Reported without a rule: reconstruction read with `PREDICTOR` and with `TOKEN_PCA`. On world 0 JEPA is not ahead of these everywhere, so success would not make it the best representation.
