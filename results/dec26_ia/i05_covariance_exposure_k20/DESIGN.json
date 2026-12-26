@@ -1,0 +1,266 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "OBSERVED_R1": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "OBSERVED_R1",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_EARLIER_OBSERVED_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "PRIVILEGED_SHIFT_REMOVED_STATE": {
+      "access": "READS_THE_INJECTED_SHIFT",
+      "arm": "PRIVILEGED_SHIFT_REMOVED_STATE",
+      "covariance_state": "SAME_ESTIMATE_AFTER_REMOVING_THE_INJECTED_SHIFT",
+      "deployable": false,
+      "privileged": true
+    }
+  },
+  "bank": {
+    "cap": 1.0,
+    "estimator": "JS",
+    "memory": 64,
+    "score": "MAX_OVER_WINDOWS_CALIBRATED_JOINTLY",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "THE LARGER OF THE CLEAN AND QUARTER_X2 CAL CUTOFFS AT EACH ALPHA, EQUAL IN BOTH ARMS",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "checks": {
+    "identity_tolerance": 1e-08,
+    "null_tolerance": 0.0,
+    "past_tolerance": 1e-12,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "rule": "ANY FAILED CHECK STOPS THE RUN BEFORE CAL; UNEQUAL NULL ARMS STOP IT AFTER CAL OR HOLD"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "offset_reset": false,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "j_meaning": "GAUSSIAN_REFERENCE_ONLY",
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "diagnostic": {
+    "days": [
+      126,
+      127,
+      134,
+      142,
+      157,
+      158,
+      166,
+      174,
+      190,
+      221,
+      222
+    ],
+    "difference": "A_T' C_T A_T / 2 - A_T' Q_T A_T / 2, SIGNED, PER WINDOW",
+    "role": "DEV_ALT",
+    "use": "DESCRIPTIVE; NOTHING IS TUNED ON IT"
+  },
+  "edges": {
+    "PRIVILEGED_MINUS_OBSERVED": "PRIVILEGED_SHIFT_REMOVED_STATE MINUS OBSERVED_R1"
+  },
+  "endpoints": {
+    "by_offset": "DETECTED_BY_OFFSET: THAT FIRST HIT ON DAYS 126..157; EPISODE_32 ONLY",
+    "capped_loss": "DAY - 125 ON DAYS 126..250, ELSE 125, FOR BOTH DURATIONS",
+    "first_hit": "ONE FIRST STRICT HIT PER PATH FROM DAY 65; A PREALARM STAYS A PREALARM"
+  },
+  "episodes": {
+    "after_offset": "NUISANCE SCALE KEPT; RMS, MEAN, COVARIANCE AND PAGE STATES CARRIED TO DAY 375",
+    "durations": {
+      "EPISODE_32": 32,
+      "PERSISTENT": 250
+    },
+    "transient": "SAME RAW PATH MINUS ITS INJECTED SHIFT FROM DAY 126 + DURATION"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "formula": {
+    "fixed": "R_S, G0, Y_T, M_T, THETA_T AND A_T COME FROM THE OBSERVED PATH, SHIFT INCLUDED",
+    "observed": "L(T, W) = A_T' Y_T - A_T' C_T A_T / 2, THE FULL R1 INCREMENT",
+    "privileged": "L(T, W) = A_T' Y_T - A_T' Q_T A_T / 2 WITH THE SAME A_T AND Y_T",
+    "q": "Q_T = THE S_T, H_T AND C_T FORMULAS ON Y_S - G0 (DELTA_S / (D0 R_S)), S = T - 64 .. T - 1",
+    "r1": {
+      "anchor": "C_T = I",
+      "covariance": "C_T = H_T I + (1 - H_T) S_T",
+      "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+      "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+      "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+      "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+      "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+      "oracle": "C_T = COV(Y_T | PAST) FROM THE GENERATOR, WITH THE SAME M_T, F_T RULE AND BANK",
+      "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+      "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+      "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+      "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+    },
+    "source": "experiments/ia_day_variance_score.py, IMPORTED UNCHANGED"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "not_run": [
+    "OTHER_BACKGROUNDS",
+    "OTHER_AMPLITUDES",
+    "OTHER_DURATIONS",
+    "K97",
+    "NATIVE_DATA",
+    "FIGURES"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "reading": {
+    "deployment": "NO DEPLOYABLE METHOD IS CLAIMED TO REMOVE THE TARGET",
+    "privileged": "A GENERATOR-ONLY SHIFT-REMOVED HISTORICAL STATE, NOT THE TRUE CONDITIONAL COVARIANCE",
+    "retained": "FIT ESTIMATION ERROR, SHIFTED DIVISORS AND THE OBSERVED PREDICTABLE MEAN REMAIN IN BOTH ARMS",
+    "score": "A WORKING SCORE WITH EMPIRICAL CUTOFFS: NO LIKELIHOOD, E-PROCESS OR ARL STATEMENT"
+  },
+  "role_roots": {
+    "ALT": "97491400358129813326622528903171490111",
+    "CAL": "323509569070034690786722046403428822540",
+    "DEV_ALT": "199705921987416965390049792006883329782",
+    "DEV_NULL": "36338460661952734355609926424591875915",
+    "FIT": "336616045988825242777135419780474416808",
+    "FRAME": "33273805697951884578653474563225715616",
+    "HOLD": "256225222381698063483849785848436586708",
+    "NORM": "127705827019223357018296496645292977204"
+  },
+  "roles": {
+    "alternative": "ALT",
+    "calibration": "CAL",
+    "choices": "NONE; NOTHING IS SELECTED ON HOLD OR ALT, AND ONLY CAL SETS CUTOFFS",
+    "diagnostic": "DEV_ALT",
+    "null": "HOLD",
+    "probe": "DEV_NULL",
+    "undrawn": [
+      "NORM"
+    ]
+  },
+  "seconds_limit": 900.0,
+  "seed": 2026122605,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_dev": 32,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I05_COVARIANCE_STATE_EXPOSURE",
+  "status": "EXPLORATORY",
+  "strata": {
+    "CLEAN": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+    "QUARTER_X2": "K20_STRONG_QUARTER_X2_RAW"
+  },
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS; ARMS, EPISODES AND STRATA SHARE BASES"
+  },
+  "width": 20
+}

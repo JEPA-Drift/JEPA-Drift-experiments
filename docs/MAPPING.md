@@ -487,3 +487,7 @@ The runner's `--diagonal` mode adds the diagonal of the historical R1 shrunk cov
 ## IA selected GARCH-t7 covariance comparison at K97 (I04)
 
 The runner's `--selected` mode fixes the K97 family and three deployable arms. `DESIGN.json` records that selection and the fresh seed. `CALIBRATION.csv` and `HOLD.csv` record within-family cutoffs and attained risks. `OUTCOMES.csv` and `PAIRED.csv` preserve first hits and the full-minus-diagonal comparison. `PROFILE.csv` and `COST.csv` trace the selected workload. `unrestricted_dev_profile/` contains the preceding four-arm, three-family profile, which stopped before CAL. [Runner](../experiments/dec26_ia_i01.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i04.md) [Aggregate tables](../results/dec26_ia/i04_selected_garch_k97/)
+
+## IA covariance exposure to the injected mean (I05)
+
+`DESIGN.json` declares the common coefficient and observed rows, privileged shift-removed historical state, and persistent and 32-day episodes. `CHECKS.csv` traces common null paths, historical R1 identities and causal prefixes. `PENALTY.csv` records signed quadratic differences on DEV. `CALIBRATION.csv`, `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` trace common null thresholds and matched first-hit contrasts, including before-offset recall. [Runner](../experiments/dec26_ia_i05.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i05.md) [Aggregate tables](../results/dec26_ia/i05_covariance_exposure_k20/)
