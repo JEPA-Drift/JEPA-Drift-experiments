@@ -2,9 +2,10 @@
 
 Shapes, with n rows, D = OBS_DIM and latent width d:
 fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id, recipe=Recipe(),
-         architecture=None, device="cpu", on_final=None, init_id=0) -> FitResult, from raw x
-         (n, D) where NaN is missing; on_final(model) runs once if the complete budget ends
-         finite, viable or not.
+         architecture=None, device="cpu", on_final=None, init_id=0, on_score=None)
+         -> FitResult, from raw x (n, D) where NaN is missing; on_final(model) runs once if
+         the complete budget ends finite, viable or not. on_score(score, model, updates) runs
+         after each finite epoch score and raw-MSE selection; its inputs are read-only.
 training_batches(recipe, seed, world_id) -> iterator of (rows (batch_size,), ColumnMask).
 fixed_masks(recipe, seed, world_id) -> tuple of n_dev_masks ColumnMask.
 score_checkpoint(model, values, missing, masks, *, epoch, batch_size) -> Score.
@@ -233,7 +234,8 @@ def score_checkpoint(model, values, missing, masks, *, epoch, batch_size):
 
 
 def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
-             recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0):
+             recipe=Recipe(), architecture=None, device="cpu", on_final=None, init_id=0,
+             on_score=None):
     """Fit J0 on PRETRAIN for the whole budget and select one checkpoint on PRE_DEV."""
     started = time.perf_counter()
     device = resolve_device(device)
@@ -289,6 +291,8 @@ def fit_jepa(pretrain, pre_dev, *, pretrain_role, pre_dev_role, seed, world_id,
                 state = {name: tensor.detach().to("cpu", copy=True)
                          for name, tensor in model.state_dict().items()}
                 checkpoint = Checkpoint(score.epoch, updates, architecture, normalizer, state)
+            if on_score is not None:
+                on_score(score, model, updates)
     except KeyboardInterrupt:
         status = INCOMPLETE_INTERRUPTED
     if on_final is not None and status == COMPLETE:

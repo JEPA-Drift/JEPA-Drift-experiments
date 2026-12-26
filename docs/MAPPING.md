@@ -375,3 +375,7 @@ The [L13 report](../results/dec26_l4_supervised_readout/REPORT.md) pairs supervi
 ### L4 L12 compression dimension frontier
 
 The [L12 report](../results/dec26_l4_compression/REPORT.md) uses ARM and CONTRAST rows from the [linear aggregate](../results/dec26_l4_compression/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l12.py) records nested projection identities, CAL thresholds, achieved HOLD risks, ALT first-hit partitions and conditional paired losses at each matched width.
+
+### L4 L14 scale-normalized checkpoint selection
+
+The [L14 report](../results/dec26_l4_normalized_selection/REPORT.md) uses EPOCH and RULE rows from the [world 104](../results/dec26_l4_normalized_selection/W104_LINEAR.csv) and [world 105](../results/dec26_l4_normalized_selection/W105_LINEAR.csv) PRE_DEV aggregates. The [producer](../experiments/dec26_l4_l14.py) records selection and assessment digests, checkpoint rules and state hashes, normalized skill and teacher covariance diagnostics.
