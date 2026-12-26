@@ -530,3 +530,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA centred observations and fitted AR innovations (I17)
 
 `DESIGN.json` traces shared latent paths and separate observed and innovation shift constructions. `FIT.csv` traces the frozen coefficient and scales. `INFORMATION.csv` traces offline Gaussian path information by shift location and coefficient. `CALIBRATION.csv` and `HOLD.csv` trace cutoffs and attained risk, and `OUTCOMES.csv` and `PAIRED.csv` trace first hits and the filtering-by-score contrasts. [Runner](../experiments/dec26_ia_i17.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i17.md) [Aggregate tables](../results/dec26_ia/i17_fitted_innovations_k20/)
+
+## IA off-design scale schedules (I18)
+
+`DESIGN.json` and `SCHEDULE.csv` trace the six raw scale schedules, keyed support and timing, and common raw shift. `CALIBRATION.csv` and `HOLD.csv` trace frozen reference cutoffs and attained risks. `INFORMATION.csv` traces offline Gaussian path information, and `OUTCOMES.csv` and `PAIRED.csv` trace first hits and paired arm, schedule and pulse-timing effects. [Runner](../experiments/dec26_ia_i18.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i18.md) [Aggregate tables](../results/dec26_ia/i18_off_design_scale_k20/)

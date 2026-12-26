@@ -1,0 +1,561 @@
+{
+  "arms": {
+    "DIAGONAL_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DIAGONAL_LR_JS",
+      "covariance_state": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "references": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "rule": "PER ARM AND ALPHA, THE LARGER STRICT CUTOFF OF THE TWO CAL STRATA, WHICH SHARE BASES",
+    "scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+    "tuning": "NONE ON THE FOUR OFF-DESIGN STRATA",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "contrasts": [
+    {
+      "cell": [
+        "CLEAN",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "CLEAN",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "ONE_X2",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "ONE_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_RAMP",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "QUARTER_X2_RAMP",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_BEFORE",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "QUARTER_X2_END_BEFORE",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "QUARTER_X2_END_AFTER",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "CLEAN",
+        "RMS_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "CLEAN",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "CLEAN",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "ONE_X2",
+        "RMS_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "ONE_X2",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "ONE_X2",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_RAMP",
+        "RMS_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_RAMP",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_RAMP",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_BEFORE",
+        "RMS_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_BEFORE",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_BEFORE",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "RMS_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "STRATUM_MINUS_QUARTER_X2",
+      "reference": [
+        "QUARTER_X2",
+        "DIAGONAL_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "RMS_LR_JS"
+      ],
+      "contrast": "END_AFTER_MINUS_END_BEFORE",
+      "reference": [
+        "QUARTER_X2_END_BEFORE",
+        "RMS_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "VARIANCE_LR_JS"
+      ],
+      "contrast": "END_AFTER_MINUS_END_BEFORE",
+      "reference": [
+        "QUARTER_X2_END_BEFORE",
+        "VARIANCE_LR_JS"
+      ]
+    },
+    {
+      "cell": [
+        "QUARTER_X2_END_AFTER",
+        "DIAGONAL_LR_JS"
+      ],
+      "contrast": "END_AFTER_MINUS_END_BEFORE",
+      "reference": [
+        "QUARTER_X2_END_BEFORE",
+        "DIAGONAL_LR_JS"
+      ]
+    }
+  ],
+  "data": {
+    "background": "GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN FIT, INDEPENDENT OF EVERY MONITORED BASE AND NEVER UPDATED"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "diagonal": "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "keys": {
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "noise_roots": {
+      "ALT": "239499470051509855009181401682393562905",
+      "CAL": "305282133346384914450317155045540352786",
+      "FIT": "38025484321769105914434638372714933625",
+      "FRAME": "190218634794623508783063921466200260830",
+      "HOLD": "21438979556219149257377413255362952205"
+    },
+    "pairing": "STRATUM, SIGN AND ARM ARE ABSENT FROM EVERY KEY",
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+    "streams": "STARTS, SUPPORTS, TARGETS AND NOISE ARE DRAWN FROM SEPARATE STREAMS",
+    "target_root": "12648374615407719240977277517093402856"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "numpy": "2.4.4",
+  "reading": {
+    "stratum": "A LOWER LOSS AT A HIGHER HOLD CROSSING RATE IS NOT A GAIN AT MATCHED RISK",
+    "useful": "A USEFUL HIT MAY COME FROM THE SCALE; HOLD count_useful IS ITS SHIFT-FREE COUNT ON THE SAME DAYS"
+  },
+  "scale": {
+    "order": "ZERO-MEAN RAW NOISE TIMES THE SCALE, THEN THE UNSCALED SHIFT IS ADDED",
+    "pulses": "EQUAL 40-DAY LENGTH; BOTH START BEFORE THE SHIFT AND ONLY END_AFTER OVERLAPS IT",
+    "ramp": "SMOOTHSTEP OF nuisance_scale, FULL SCALE ON DAY 189",
+    "support": "ONE KEYED COORDINATE ORDER PER BASE; THE SINGLE COORDINATE IS INSIDE THE QUARTER",
+    "units": "FACTOR_ON_RAW_STANDARD_DEVIATION"
+  },
+  "schedules": [
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": true,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "NONE",
+      "first_full_scale_day_max": null,
+      "first_full_scale_day_min": null,
+      "first_scaled_day_max": null,
+      "first_scaled_day_min": null,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": null,
+      "first_unscaled_day_min": null,
+      "roles": "CAL+HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "CLEAN",
+      "sd_factor": 1.0,
+      "shape": "NONE",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "NONE",
+      "support": "NONE",
+      "support_size": 0,
+      "variance_factor": 1.0,
+      "width": 20
+    },
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": true,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "SUSTAINED THROUGH DAY 375",
+      "first_full_scale_day_max": 126,
+      "first_full_scale_day_min": 126,
+      "first_scaled_day_max": 126,
+      "first_scaled_day_min": 126,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": null,
+      "first_unscaled_day_min": null,
+      "roles": "CAL+HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "QUARTER_X2",
+      "sd_factor": 2.0,
+      "shape": "STEP",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "DAY 126",
+      "support": "QUARTER",
+      "support_size": 5,
+      "variance_factor": 4.0,
+      "width": 20
+    },
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": false,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "SUSTAINED THROUGH DAY 375",
+      "first_full_scale_day_max": 126,
+      "first_full_scale_day_min": 126,
+      "first_scaled_day_max": 126,
+      "first_scaled_day_min": 126,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": null,
+      "first_unscaled_day_min": null,
+      "roles": "HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "ONE_X2",
+      "sd_factor": 2.0,
+      "shape": "STEP",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "DAY 126",
+      "support": "ONE",
+      "support_size": 1,
+      "variance_factor": 4.0,
+      "width": 20
+    },
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": false,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "SUSTAINED THROUGH DAY 375",
+      "first_full_scale_day_max": 189,
+      "first_full_scale_day_min": 189,
+      "first_scaled_day_max": 126,
+      "first_scaled_day_min": 126,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": null,
+      "first_unscaled_day_min": null,
+      "roles": "HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "QUARTER_X2_RAMP",
+      "sd_factor": 2.0,
+      "shape": "SMOOTHSTEP_64_DAYS",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "DAY 126",
+      "support": "QUARTER",
+      "support_size": 5,
+      "variance_factor": 4.0,
+      "width": 20
+    },
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": false,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "SCALE 1 FROM START + 40",
+      "first_full_scale_day_max": 85,
+      "first_full_scale_day_min": 70,
+      "first_scaled_day_max": 85,
+      "first_scaled_day_min": 70,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": 125,
+      "first_unscaled_day_min": 110,
+      "roles": "HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "QUARTER_X2_END_BEFORE",
+      "sd_factor": 2.0,
+      "shape": "PULSE",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "KEYED UNIFORM INTEGER DAY 70..85",
+      "support": "QUARTER",
+      "support_size": 5,
+      "variance_factor": 4.0,
+      "width": 20
+    },
+    {
+      "background": "GAUSSIAN",
+      "calibration_reference": false,
+      "calibration_scope": "MAX_OF_CLEAN_AND_QUARTER_X2_CAL",
+      "end_rule": "SCALE 1 FROM START + 40",
+      "first_full_scale_day_max": 125,
+      "first_full_scale_day_min": 110,
+      "first_scaled_day_max": 125,
+      "first_scaled_day_min": 110,
+      "first_shift_day": 126,
+      "first_unscaled_day_max": 165,
+      "first_unscaled_day_min": 150,
+      "roles": "HOLD+ALT",
+      "scale_units": "FACTOR_ON_RAW_STANDARD_DEVIATION",
+      "scenario": "QUARTER_X2_END_AFTER",
+      "sd_factor": 2.0,
+      "shape": "PULSE",
+      "source": "SYNTHETIC_ONLY",
+      "start_rule": "KEYED UNIFORM INTEGER DAY 70..85 PLUS 40, SAME DRAW AS QUARTER_X2_END_BEFORE",
+      "support": "QUARTER",
+      "support_size": 5,
+      "variance_factor": 4.0,
+      "width": 20
+    }
+  ],
+  "score": {
+    "access": "RAW RETURNS AND FROZEN FIT OPERATORS; NO STRATUM, SUPPORT, START, SCALE OR SHIFT",
+    "source": "dec26_ia_i01.score_arms WITH DIAGONAL ON, ORACLE OFF AND NO LAW"
+  },
+  "seed": 2026122618,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I18_OFF_DESIGN_SCALE_SCHEDULES",
+  "status": "EXPLORATORY",
+  "target": {
+    "first_shift_day": 126,
+    "information": "EXACT GAUSSIAN KL GIVEN THE TRUE SCALE PATH, OFFLINE; NOT EQUALIZED, IT MAY RISE OR FALL",
+    "raw_shift": "SQRT(J) TIMES A KEYED RESIDUAL UNIT TARGET, THE SAME IN EVERY STRATUM",
+    "signs": "BOTH SHARE ONE BASE",
+    "unscaled_daily_j": 0.2231435513142
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "dependence": "STRATA AND ARMS SHARE BASES; THEIR ROWS ARE NEVER POOLED AS INDEPENDENT TRIALS",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES AT A COMMON NOMINAL ALPHA, NOT MATCHED RISK",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
