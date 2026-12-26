@@ -1,0 +1,343 @@
+{
+  "access": "THE SCORER READS RAW ROWS AND FROZEN FIT OPERATORS; THE SHIFT IS USED ONLY TO END AN EPISODE",
+  "arms": {
+    "DIAGONAL_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DIAGONAL_LR_JS",
+      "covariance_state": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER ARM AND ALPHA: THE LARGER OF ITS CLEAN AND QUARTER_X2 CAL CUTOFFS, ANY DURATION",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "early_stopping": false,
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "offset_reset": false,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    {
+      "cell": [
+        "VARIANCE_LR_JS",
+        32
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "DIAGONAL_LR_JS",
+        32
+      ]
+    },
+    {
+      "cell": [
+        "VARIANCE_LR_JS",
+        64
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "DIAGONAL_LR_JS",
+        64
+      ]
+    },
+    {
+      "cell": [
+        "VARIANCE_LR_JS",
+        125
+      ],
+      "contrast": "FULL_MINUS_DIAGONAL",
+      "reference": [
+        "DIAGONAL_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "RMS_LR_JS",
+        32
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "RMS_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "RMS_LR_JS",
+        64
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "RMS_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "VARIANCE_LR_JS",
+        32
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "VARIANCE_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "VARIANCE_LR_JS",
+        64
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "VARIANCE_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "DIAGONAL_LR_JS",
+        32
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "DIAGONAL_LR_JS",
+        125
+      ]
+    },
+    {
+      "cell": [
+        "DIAGONAL_LR_JS",
+        64
+      ],
+      "contrast": "DURATION_MINUS_125",
+      "reference": [
+        "DIAGONAL_LR_JS",
+        125
+      ]
+    }
+  ],
+  "data": {
+    "dataset": null,
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE"
+    },
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "durations": {
+    "days": [
+      32,
+      64,
+      125
+    ],
+    "last_shift_day": {
+      "32": 157,
+      "64": 189,
+      "125": 250
+    },
+    "offset": "RAW SIGNED SHIFT REMOVED FROM DAY 126 + DURATION ON; NOISE, SCALE NUISANCE AND PREFIX KEPT"
+  },
+  "endpoints": {
+    "after_offset": "FIRST HIT FROM DAY 126 + DURATION THROUGH DAY 250; EMPTY FOR DURATION 125",
+    "by_offset": "DETECTED_BY_OFFSET: FIRST HIT ON DAYS 126..125 + DURATION; A PREALARM IS A MISS",
+    "capped_loss": "DAY - 125 ON DAYS 126..250, ELSE 125; THE SAME FOR EVERY DURATION"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "diagonal": "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "generator": {
+    "background": "GARCH_T7",
+    "declared_j": 0.2231435513142,
+    "inputs": "dec26_ia_i01.make_inputs AND deliveries, GARCH_T7 ONLY",
+    "j_meaning": "GAUSSIAN_REFERENCE_ONLY",
+    "noise": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+    "path": "ONE PERSISTENT RAW DELIVERY PER ROLE, STRATUM AND BASE BATCH",
+    "source": "SYNTHETIC_ONLY",
+    "target": "RAW_FIXED"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "pairing": {
+    "arm": "COMMON NOMINAL ALPHA BESIDE BOTH ATTAINED HOLD RISKS, NOT MATCHED RISK",
+    "duration": "32 AND 64 VERSUS 125 ON THE COMMON DAYS 126..250; BY-OFFSET RECALL IS NEVER COMPARED",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS; ARMS, STRATA AND DURATIONS SHARE BASES WITHIN A ROLE"
+  },
+  "reading": "A WORKING SCORE WITH EMPIRICAL CUTOFFS; J IS A GAUSSIAN REFERENCE UNDER GARCH-T7",
+  "risk_windows": {
+    "episode": {
+      "32": [
+        126,
+        157
+      ],
+      "64": [
+        126,
+        189
+      ],
+      "125": [
+        126,
+        250
+      ]
+    },
+    "epoch": [
+      65,
+      375
+    ],
+    "historical_useful": [
+      126,
+      250
+    ],
+    "reading": "FIRST HITS OF THE ONE SHIFT-FREE HOLD COHORT; NO EXTRA DRAW PER DURATION"
+  },
+  "role_roots": {
+    "ALT": "170296209818486786373066931249697638729",
+    "CAL": "244440891086422859414398594581168987949",
+    "FIT": "309133299544343391316383753461626480166",
+    "FRAME": "251318169572831652240592096814646685770",
+    "HOLD": "4243392079246230817019969934999179891"
+  },
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "seed": 2026122619,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I19_DETECTION_BEFORE_OFFSET",
+  "status": "EXPLORATORY",
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION"
+  },
+  "width": 20
+}

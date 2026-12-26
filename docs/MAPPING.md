@@ -534,3 +534,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA off-design scale schedules (I18)
 
 `DESIGN.json` and `SCHEDULE.csv` trace the six raw scale schedules, keyed support and timing, and common raw shift. `CALIBRATION.csv` and `HOLD.csv` trace frozen reference cutoffs and attained risks. `INFORMATION.csv` traces offline Gaussian path information, and `OUTCOMES.csv` and `PAIRED.csv` trace first hits and paired arm, schedule and pulse-timing effects. [Runner](../experiments/dec26_ia_i18.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i18.md) [Aggregate tables](../results/dec26_ia/i18_off_design_scale_k20/)
+
+## IA before-offset detection in short episodes (I19)
+
+`DESIGN.json` traces identical raw shift amplitude and shared paths over episodes of 32, 64 and 125 days. `CALIBRATION.csv` traces the common duration-independent cutoffs. `HOLD.csv` traces attained epoch risk and shift-free first hits in each episode window. `OUTCOMES.csv` and `PAIRED.csv` trace detection before the signal ends, historical useful recall, capped loss and paired arm and duration effects. [Runner](../experiments/dec26_ia_i19.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i19.md) [Aggregate tables](../results/dec26_ia/i19_short_episodes_k20/)
