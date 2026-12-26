@@ -383,3 +383,7 @@ The [L14 report](../results/dec26_l4_normalized_selection/REPORT.md) uses EPOCH 
 ### L4 L15 offline score-probe capacity
 
 The [L15 report](../results/dec26_l4_probe_capacity/REPORT.md) reads the [linear aggregate](../results/dec26_l4_probe_capacity/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l15.py) records probe capacity, independent split provenance, signed score objectives, both analytic controls and paired adjacent-rung differences.
+
+### L4 L16 observed factor recovery
+
+The [L16 report](../results/dec26_l4_factor_recovery/REPORT.md) uses PROBE, CONTROL and family CONTRAST rows from the [linear aggregate](../results/dec26_l4_factor_recovery/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l16.py) records frozen view lineage, diagnostic splits, shared and private recovery, analytic posterior risk and paired conditional SEMs.
