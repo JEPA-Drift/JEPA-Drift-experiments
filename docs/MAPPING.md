@@ -355,3 +355,7 @@ The [L07 report](../results/dec26_l4_private_endpoint/REPORT.md) traces private-
 ### L4 L08 known-mask interactions
 
 The [L08 report](../results/dec26_l4_known_mask/REPORT.md) takes its nominal 5% summaries from `INTERACTION` rows in the [linear](../results/dec26_l4_known_mask/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_known_mask/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l08.py) preserves the paired first hits and all four capped losses in `BASE` rows, the four attained HOLD risks in `INTERACTION` rows and the frozen model and readout lineage in `FIT` rows.
+
+### L4 L09 time-varying mask
+
+The [L09 report](../results/dec26_l4_time_varying_mask/REPORT.md) traces the threshold comparison to `CAL_STRATUM`, `ARM` and paired `BASE` rows in the [linear](../results/dec26_l4_time_varying_mask/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_time_varying_mask/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l09.py) records the first missing tick, paired first hits, alarm phase, attained HOLD risk and capped ALT loss with a continuous score per condition.
