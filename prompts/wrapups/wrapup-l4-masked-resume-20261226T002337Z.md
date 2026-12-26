@@ -13,21 +13,26 @@ Bounded exploratory continuation authorized until 2026-12-26 08:00 UTC, admissio
 - A3 results (GPU, both cells): `A3_LINEAR.csv` `1db3e3ba…`, `A3_NONLINEAR.csv` `68d1a7b1…`, `A3_HELDOUT_LINEAR.csv` `5e0130c3…`, `A3_HELDOUT_NONLINEAR.csv` `af934ec5…` (full digests in `A3.md`). `MEAN` rows equal CK2 and CK1 textually. With 8 principal components of the column latents every neural encoder, frozen random included, keeps 0.56 to 0.62 of the local score; several CK1 detection comparisons depend on the readout.
 - T0 code: `experiments/masked_night_task_transfer.py` and its test (`19d9905c`). 4 passed in 279 s on CPU, over the 3 minutes asked in its brief.
 - T0 results (GPU, both cells): `T0_LINEAR.csv` `849e412b364fdeed501dca252e5ed6db917f9606d5ada1046bc55c5a5464d279`, `T0_NONLINEAR.csv` `4335e5b37d423ab602b5cc5b527c5293358daf83c90aee76df708c873fe6c790`, every status `COMPLETE`. Six held-out smooth tasks, heads at 512 to 8192 labels. With the nonlinear head and the `TOKEN_PCA` readout, the lowest losses of the neural codes come from the untrained and epoch-4 encoders; epoch-40 JEPA is 12 to 19 thousandths of excess log loss above the untrained encoder. With `MEAN`, or with a logistic head, epoch-40 JEPA is below it.
+- S1 code (missing-feature half): `experiments/masked_night_missing_stress.py` and its test (`bc832dce`). 4 passed in 560 s on CPU, of which 555 s of setup, over the 3 minutes asked in its brief.
+- S1 results (GPU, both cells): `S1_LINEAR.csv` `10abf1143c82cbd6cc68be4839afec4276c24646e467d4910f1a113cef97c547`, `S1_NONLINEAR.csv` `20e05b8d8cf6ce891bd3282c827893629302c3f0db279b2385b2a70f2e2e4bfb`. Complete-data rows equal the A3 and CK1 held-out rows textually. With 16 fixed columns absent, the covariance advantage of reconstruction under `TOKEN_PCA` largely disappears; no evidence that training on column masks makes an encoder tolerate their absence better.
 
 ## Errors and Dead Ends
 
 - The expired continuation closed at 00:23:02 UTC, after its 22:00 UTC deadline: a five-hour quota refusal left no scheduled retry.
 - The first CK2 delivery was refused by the same quota and produced no diff.
 - The second CK2 snapshot was built with `git archive` and held 9 tracked non-code files (synthetic fixtures, `population.npz`, R scripts). The worker listed their names once and read none of their contents.
+- The S1 delivery held two diffs: the first announced 144 lines for a 148-line test file. The second, designated by the worker as complete and differing in that header only, was applied unchanged.
+- `bc832dce` was committed without refreshing this file.
+- S1 was first deferred because it does not settle the readout question. That criterion was narrower than the one of the authorization, distinct open questions, and it was admitted afterwards.
 
 ## Current State
 
-Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2, A3 and T0 are published in `results/masked_night_l4_resume_20261226T002337Z/`. S1 stays deferred: a robustness stress does not resolve the readout question. No further mission is admitted.
+Branch `explore/jepa-masked-resume-20261226T002337Z-l4`. CK2, A3, T0 and S1 are published in `results/masked_night_l4_resume_20261226T002337Z/`.
 
 ## Vigilance Points
 
-- CK2, A3 and T0 are post hoc on the screened world 0. CK2 shares its DIAG rows with I0, so the two tables are dependent.
-- The A3 and T0 tests take several minutes each; merged as they are, they would take `make check` over its 5-minute budget.
+- CK2, A3, T0 and S1 are post hoc on the screened world 0. CK2 shares its DIAG rows with I0, so the two tables are dependent.
+- The A3, T0 and S1 tests take several minutes each; merged as they are, they would take `make check` over its 5-minute budget.
 - The owner adapter lives in the private campaign state and is not versioned; its timers do not survive a reboot.
 
 ## Recommendations
