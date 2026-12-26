@@ -538,3 +538,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA before-offset detection in short episodes (I19)
 
 `DESIGN.json` traces identical raw shift amplitude and shared paths over episodes of 32, 64 and 125 days. `CALIBRATION.csv` traces the common duration-independent cutoffs. `HOLD.csv` traces attained epoch risk and shift-free first hits in each episode window. `OUTCOMES.csv` and `PAIRED.csv` trace detection before the signal ends, historical useful recall, capped loss and paired arm and duration effects. [Runner](../experiments/dec26_ia_i19.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i19.md) [Aggregate tables](../results/dec26_ia/i19_short_episodes_k20/)
+
+## IA fresh risk and power of three frozen R1 arms (IA-RISK)
+
+`DESIGN.json` records the fixed arms, separate cohort roles and the strong raw-fixed shift. The DEV and full profiles trace the workload gate. `CALIBRATION.csv` and `HOLD.csv` trace independent composite cutoffs and attained epoch risk. `OUTCOMES.csv` and `PAIRED.csv` trace first hits, capped loss, useful recall and paired risk and power differences at two nominal levels. [Runner](../experiments/dec26_ia_risk.py) [Report](../prompts/wrapups/wrapup-dec26-ia-risk.md) [Aggregate tables](../results/dec26_ia/ia_risk_final_k20/)

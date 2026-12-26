@@ -1,0 +1,251 @@
+{
+  "arms": {
+    "DIAGONAL_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DIAGONAL_LR_JS",
+      "covariance_state": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "cohort": "CAL_NULL",
+    "levels": {
+      "0.025": "SECONDARY",
+      "0.05": "PRIMARY"
+    },
+    "n_cal": 2048,
+    "omitted": "THE 1% RECORD OF THE SHARED HELPER IS DROPPED BEFORE HOLD",
+    "rule": "K = CEIL((N + 1)(1 - ALPHA)), K-TH SMALLEST CAL EPOCH MAXIMUM, ALARM IF SCORE > CUTOFF",
+    "scope": "PER SOURCE, ARM AND ALPHA: THE LARGER OF THE CLEAN AND QUARTER_X2 CUTOFFS, SAME N AND RULE",
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "cohorts": {
+    "ALT_FINAL": {
+      "key_role": "ALT",
+      "planned_bases": 256,
+      "scope": "PER SOURCE AND STRATUM",
+      "signs": 2
+    },
+    "CAL_NULL": {
+      "key_role": "CAL",
+      "planned_bases": 2048,
+      "scope": "PER SOURCE AND STRATUM",
+      "signs": 1
+    },
+    "HOLD_FINAL": {
+      "key_role": "HOLD",
+      "planned_bases": 4096,
+      "scope": "PER SOURCE AND STRATUM",
+      "signs": 1
+    }
+  },
+  "design_profile": "PRESPECIFIED",
+  "edges": {
+    "DIAGONAL_MINUS_ANCHOR": "DIAGONAL_LR_JS MINUS RMS_LR_JS",
+    "VARIANCE_MINUS_ANCHOR": "VARIANCE_LR_JS MINUS RMS_LR_JS",
+    "VARIANCE_MINUS_DIAGONAL": "VARIANCE_LR_JS MINUS DIAGONAL_LR_JS"
+  },
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN FIT PER SOURCE, INDEPENDENT OF EVERY MONITORED BASE, NEVER UPDATED"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "diagonal": "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "invocation": {
+    "max_seconds": 900.0,
+    "mode": "FULL"
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "ARM, STRATUM AND SIGN ARE ABSENT FROM EVERY KEY; BOTH ALT SIGNS ARE ONE BASE",
+    "roots": {
+      "ALT": {
+        "NOISE": "57903093282413385676129970816806734032",
+        "NUISANCE_DAY": "334502682107650649688448211021782588513",
+        "NUISANCE_SUPPORT": "225546727511017142732476709549439122713",
+        "TARGET": "82504795410270345474450976400483800286"
+      },
+      "CAL": {
+        "NOISE": "71175539421615729058672860324170755599",
+        "NUISANCE_DAY": "86827322415840434803313870139668124209",
+        "NUISANCE_SUPPORT": "6583838862265781920579795859259526735",
+        "TARGET": "142207962626704929897900866503776628634"
+      },
+      "DEV_NULL": {
+        "NOISE": "21731842496928861046024388856779266580",
+        "NUISANCE_DAY": "208817484890854614553399449880809058355",
+        "NUISANCE_SUPPORT": "140349909250775576943791636124588754873",
+        "TARGET": "13273373968935504214077246542630924337"
+      },
+      "FIT": {
+        "NOISE": "231712114367385599070209243776843669250",
+        "NUISANCE_DAY": "66145942561506505318390948587206357561",
+        "NUISANCE_SUPPORT": "91275425741858702949002655110360880138",
+        "TARGET": "223449708921998436098795543887925988517"
+      },
+      "FRAME": {
+        "NOISE": "128407488946349596000084141093632385878",
+        "NUISANCE_DAY": "54766701402895214818339805341408957816",
+        "NUISANCE_SUPPORT": "292697658628107585264432897732926521755",
+        "TARGET": "84588441365404421374354712273049639953"
+      },
+      "HOLD": {
+        "NOISE": "114545594315589948935781677735172565870",
+        "NUISANCE_DAY": "66728327744439869707553616159575966089",
+        "NUISANCE_SUPPORT": "281930259812625366994945983517231809271",
+        "TARGET": "160143854873454004897993952181985120693"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "not_run": [
+    "ORACLE_ARM",
+    "FAMILY_CLASSIFIER",
+    "IID_T7",
+    "K97",
+    "EPISODES",
+    "RISK_MATCHING",
+    "WEAK_J"
+  ],
+  "numpy": "2.4.4",
+  "order": "DESIGN, PROFILE, CAL_NULL, CALIBRATION, HOLD_FINAL, HOLD, ALT_FINAL, OUTCOMES, PAIRED",
+  "profile": {
+    "gate": "FULL RUNS STOP BEFORE CAL IF THE PROJECTION EXCEEDS MAX_SECONDS; A STARTED STUDY IS NOT CUT",
+    "probe_batches": 4,
+    "projection": "SETUP, WARM-UP AND PROBE PLUS SECONDS PER DEV BATCH TIMES PLANNED BATCHES OF EVERY SOURCE",
+    "role": "DEV_NULL",
+    "table": "PROFILE.csv",
+    "warmup_batches": 1
+  },
+  "reading": "BOTH NOMINAL LEVELS ARE REPORTED AS THEY FALL; EQUAL ALPHA IS NOT EQUAL ATTAINED RISK",
+  "score": "dec26_ia_i01.score_arms WITH DIAGONAL ON, ORACLE OFF AND NO LAW; RAW ROWS AND FROZEN FIT ONLY",
+  "seed": 2026122620,
+  "selection": "NONE; ONLY CAL_NULL SETS CUTOFFS, AND HOLD_FINAL AND ALT_FINAL SET NOTHING",
+  "sizes": {
+    "n_alt": 256,
+    "n_cal": 2048,
+    "n_hold": 4096
+  },
+  "sources": {
+    "access": "KNOWN_SOURCE_FAMILY_SELECTS_THE_CUTOFF",
+    "coupling": "ONE FACTOR FRAME AND COMMON KEYED STREAMS; SOURCES ARE READ APART AND NEVER CONTRASTED",
+    "families": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+      "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+    },
+    "origin": "SYNTHETIC_ONLY",
+    "population": "M2 FACTOR SPECTRUM"
+  },
+  "stage": "IA_DEC26_RISK_THREE_FROZEN_ARMS",
+  "strata": {
+    "access": "NUISANCE_STRATUM_NEVER_GIVEN_TO_AN_ARM",
+    "cells": {
+      "CLEAN": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+        "nuisance": {
+          "day": 126,
+          "factor": 1.0,
+          "shape": "STEP",
+          "support": "NONE"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "QUARTER_X2": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_QUARTER_X2_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      }
+    }
+  },
+  "target": {
+    "declared_j": 0.2231435513142,
+    "first_shift_day": 126,
+    "j_covariance": "SIGMA",
+    "j_meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL"
+    },
+    "last_shift_day": 375,
+    "name": "STRONG_SPARSE_RAW_FIXED",
+    "nuisance": "THE SHIFT IS NOT RESCALED UNDER QUARTER_X2, SO ITS J THERE IS NOT THE DECLARED J",
+    "support": 8
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT PER SOURCE AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
