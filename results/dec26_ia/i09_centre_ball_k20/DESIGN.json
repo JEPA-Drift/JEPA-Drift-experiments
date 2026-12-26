@@ -1,0 +1,208 @@
+{
+  "alternative": {
+    "coordinate": 1,
+    "persistence": "FROM ONSET TO THE LAST DAY",
+    "scope": "ONE-SIDED POSITIVE CONTROL: THE COEFFICIENT TARGETS THE PLUS SHIFT, SO MINUS IS THE WRONG SIDE",
+    "shifts": [
+      0.5,
+      -0.5
+    ]
+  },
+  "batch_paths": 16,
+  "bounds": {
+    "estimates": "OBSERVED RISKS ARE FINITE-SAMPLE ESTIMATES AND DO NOT ESTABLISH FORMAL VALIDITY",
+    "given_good_fit": "P(CROSS 1 / ALPHA0 | FIT) <= ALPHA0 FOR EACH FIT WITH ||MU - MUHAT|| <= RADIUS",
+    "true_centre": "P(CROSS 1 / ALPHA) <= ALPHA; ORACLE CENTRE",
+    "unconditional": "P(CROSS 1 / ALPHA0) <= ALPHA0 + DELTA = ALPHA OVER FIT AND EPOCH",
+    "uncorrected": "NONE; SAME NUMERIC THRESHOLD AS THE TRUE-CENTRE ARM"
+  },
+  "clock": {
+    "hit": "FIRST DAY AT OR ABOVE THE THRESHOLD, ONCE PER PATH",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "constants": {
+    "adjustment": 0.04788382827140961,
+    "alpha": 0.05,
+    "alpha0": 0.04,
+    "coefficient": [
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "delta": 0.01,
+    "dimension": 20,
+    "radius": 0.19153531308563845,
+    "sigma": 1.0
+  },
+  "contrast": "FIT_MEAN_CORRECTED MINUS FIT_MEAN_UNCORRECTED",
+  "factor": {
+    "coordinates": "RAW; NO SPATIAL NORMALIZATION, WHITENING, MONITORING REFIT OR PLUG-IN COVARIANCE",
+    "formula": "(1 + TANH(A'(X - CENTRE))) / (1 + MIN(1, RADIUS ||A||))"
+  },
+  "not_run": [
+    "ESTIMATED_SIGMA",
+    "PREDICTABLE_DIRECTION",
+    "PAGE",
+    "CAL_CUTOFFS",
+    "HEAVY_TAILS",
+    "NATIVE_DATA"
+  ],
+  "null": {
+    "coefficients": "PREDICTABLE, IN RAW COORDINATES; HERE ONE CONSTANT VECTOR ON A KNOWN COORDINATE",
+    "pilot": "MU = 0 IS READ BY THE GENERATOR, THE TRUE-CENTRE ARM AND THE COVERAGE DIAGNOSTIC ONLY",
+    "radius": "EXACT FOR INDEPENDENT ISOTROPIC GAUSSIAN FIT ROWS WITH KNOWN SIGMA ONLY",
+    "symmetry": "GIVEN THE PAST AND THE INDEPENDENT FIT, EACH RAW ROW IS CENTRALLY SYMMETRIC ABOUT ONE FIXED MU"
+  },
+  "numpy": "2.4.4",
+  "power_cost": {
+    "extra_log_threshold": 0.22314355131420976,
+    "log_penalty_per_active_day": 0.04677272886837734,
+    "reading": "THE CORRECTION CAN ONLY LOWER A PATH AND RAISE ITS THRESHOLD; HITS CAN BE LATER OR LOST"
+  },
+  "readings": [
+    {
+      "arm": "TRUE_CENTRE",
+      "null_bound_given_good_fit": 0.05,
+      "null_bound_unconditional": 0.05,
+      "property": "TEST_MARTINGALE",
+      "radius": 0.0,
+      "statistic": "FIXED_START_PRODUCT",
+      "threshold": 20.0
+    },
+    {
+      "arm": "TRUE_CENTRE",
+      "null_bound_given_good_fit": 0.05,
+      "null_bound_unconditional": 0.05,
+      "property": "TEST_MARTINGALE",
+      "radius": 0.0,
+      "statistic": "START_MIXTURE",
+      "threshold": 20.0
+    },
+    {
+      "arm": "FIT_MEAN_UNCORRECTED",
+      "null_bound_given_good_fit": null,
+      "null_bound_unconditional": null,
+      "property": "NO_GUARANTEE_DIAGNOSTIC_ONLY",
+      "radius": 0.0,
+      "statistic": "FIXED_START_PRODUCT",
+      "threshold": 20.0
+    },
+    {
+      "arm": "FIT_MEAN_UNCORRECTED",
+      "null_bound_given_good_fit": null,
+      "null_bound_unconditional": null,
+      "property": "NO_GUARANTEE_DIAGNOSTIC_ONLY",
+      "radius": 0.0,
+      "statistic": "START_MIXTURE",
+      "threshold": 20.0
+    },
+    {
+      "arm": "FIT_MEAN_CORRECTED",
+      "null_bound_given_good_fit": 0.04,
+      "null_bound_unconditional": 0.05,
+      "property": "TEST_SUPERMARTINGALE_GIVEN_GOOD_FIT",
+      "radius": 0.19153531308563845,
+      "statistic": "FIXED_START_PRODUCT",
+      "threshold": 25.0
+    },
+    {
+      "arm": "FIT_MEAN_CORRECTED",
+      "null_bound_given_good_fit": 0.04,
+      "null_bound_unconditional": 0.05,
+      "property": "TEST_SUPERMARTINGALE_GIVEN_GOOD_FIT",
+      "radius": 0.19153531308563845,
+      "statistic": "START_MIXTURE",
+      "threshold": 25.0
+    }
+  ],
+  "scipy": "1.17.1",
+  "seed": 2026122609,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 512,
+    "n_fit": 1024,
+    "n_hold": 1024
+  },
+  "stage": "IA_DAY_I09_CENTRE_CORRECTION",
+  "starts": {
+    "days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "unstarted": "A START NOT YET REACHED STAYS AT VALUE 1",
+    "weight_sum": 1.0,
+    "weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ]
+  },
+  "status": "EXPLORATORY; ONE PRESPECIFIED GAUSSIAN EXPERIMENT",
+  "streams": {
+    "fit": "ONE DIRECT DRAW OF THE SUFFICIENT FIT MEAN N(MU, SIGMA^2 I / N_FIT) PER BASE",
+    "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(ROLE, STREAM, BASE)); ROLE AND STREAM CODES FROM 1",
+    "namespace": 18745,
+    "pairing": "THE ARMS, STATISTICS AND SIGNS OF A BASE SHARE ITS FIT MEAN AND ROW NOISE",
+    "roles": [
+      "HOLD",
+      "ALT"
+    ],
+    "streams": [
+      "FIT",
+      "NOISE"
+    ]
+  },
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS; SIGN COLUMNS ARE DIAGNOSTICS",
+    "hold": "WILSON 95, POINTWISE, OVER INDEPENDENT FIT/EPOCH BASES; UNDEFINED WHEN THE DENOMINATOR IS ZERO",
+    "paired": "NORMAL 95 OVER BASES, NO MULTIPLICITY CORRECTION; ZERO WIDTH WHEN NO BASE DIFFERS"
+  }
+}

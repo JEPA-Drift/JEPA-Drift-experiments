@@ -494,3 +494,6 @@ The runner's `--selected` mode fixes the K97 family and three deployable arms. `
 ## IA bounded evidence with a fitted or biased centre (I08)
 
 `DESIGN.json` declares a shared frozen map, distinct FIT, CAL, HOLD and ALT roles, and the known, fitted and deliberately offset centre arms. `CENTRES.csv` traces the frozen offsets, `CALIBRATION.csv` traces numeric and empirical thresholds, and `HOLD.csv` records attained risk by stratum and reading. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits and contrasts at common nominal levels. The Page maximum has only an empirical threshold. [Runner](../experiments/dec26_ia_i08.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i08.md) [Aggregate tables](../results/dec26_ia/i08_fitted_centre_k20/)
+## IA conservative raw-tanh centre correction (I09)
+
+`DESIGN.json` traces the exact known-sigma Gaussian FIT radius, raw coefficient, alpha and delta budget, and fixed start mixture. `HOLD.csv` traces total null risk, FIT noncoverage and crossings on covered FIT draws. `OUTCOMES.csv` traces the signed first-hit partition, recall and capped loss, and `PAIRED.csv` compares the corrected and uncorrected fitted-centre arms on common bases. [Runner](../experiments/dec26_ia_i09.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i09.md) [Aggregate tables](../results/dec26_ia/i09_centre_ball_k20/)
