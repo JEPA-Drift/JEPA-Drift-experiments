@@ -1,0 +1,346 @@
+{
+  "access": "EVERY FIT-MEAN ARM READS THE SAME FIT MEAN, KNOWN COVARIANCE AND ROWS; ONLY KNOWN_CENTRE READS MU",
+  "batch_paths": 16,
+  "bounds": {
+    "corrected": "P(CROSS | COVERED FIT) <= ALPHA - DELTA; P(CROSS) <= ALPHA OVER FIT AND EPOCH",
+    "known_centre": "P(CROSS) <= ALPHA - DELTA; ORACLE CENTRE",
+    "observed": "OBSERVED RISKS ARE FINITE-SAMPLE ALARM RATES; THEY NEITHER PROVE NOR REPLACE A BOUND",
+    "uncorrected": "NONE"
+  },
+  "capitals": {
+    "factor": "(1 + TANH(+/-A'(X - CENTRE))) / (1 + CORRECTION)",
+    "not_used": "PER-DAY MEANS OF OPPOSITE FACTORS, SIGN SWITCHES, REFITTED WEIGHTS OR CUTOFFS",
+    "start_days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "start_weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ],
+    "two_sided": "0.5 * PLUS_CAPITAL + 0.5 * MINUS_CAPITAL OVER COMPLETE PATHS, IN CAPITAL SPACE",
+    "unstarted": "A START NOT YET REACHED STAYS AT VALUE 1"
+  },
+  "clock": {
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "prealarm": "FIRST HIT BEFORE ONSET, SHARED BY BOTH SIGNS",
+    "shifts": [
+      0.5,
+      -0.5
+    ],
+    "useful_last": 250,
+    "useful_loss": "DAY - 125"
+  },
+  "constants": {
+    "alpha": 0.05,
+    "coefficient": [
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "corrections": {
+      "FIT_MEAN_PROJECTED_INTERVAL": 0.020123666433975784,
+      "FIT_MEAN_UNCORRECTED": 0.0,
+      "FIT_MEAN_WHOLE_BALL": 0.04788382827140961,
+      "KNOWN_CENTRE": 0.0
+    },
+    "delta": 0.01,
+    "dimension": 20,
+    "level": 0.04,
+    "n_fit": 1024,
+    "sigma": 1.0,
+    "threshold": 25.0
+  },
+  "gate": {
+    "excluded": "TABLES, EXPORT AND THE PROFILE ITSELF",
+    "max_seconds": 30.0,
+    "profile": "DEV_NULL AND DEV_ALT REPEAT THE HOLD AND ALT WORK ON THEIR OWN KEYS; READINGS ARE DISCARDED",
+    "profile_only": false,
+    "rule": "FINAL ROLES START ONLY IF THE PROJECTED HOLD PLUS ALT SECONDS ARE WITHIN MAX_SECONDS"
+  },
+  "historical_i09": {
+    "coefficient": "ONE-SIDED +A ONLY",
+    "hold_crossings": {
+      "FIT_MEAN_CORRECTED": {
+        "FIXED_START_PRODUCT": 0,
+        "START_MIXTURE": 0
+      },
+      "FIT_MEAN_UNCORRECTED": {
+        "FIXED_START_PRODUCT": 48,
+        "START_MIXTURE": 41
+      },
+      "TRUE_CENTRE": {
+        "FIXED_START_PRODUCT": 44,
+        "START_MIXTURE": 35
+      }
+    },
+    "interpretation": "NO USEFUL HIT ON THE MINUS SHIFT REFLECTS THE ONE-SIDED +A COEFFICIENT; IT IS NOT A GENERAL ROBUSTNESS LIMIT",
+    "record": "prompts/wrapups/wrapup-dec26-ia-i09.md",
+    "seed": 2026122609,
+    "sizes": {
+      "n_alt": 512,
+      "n_fit": 1024,
+      "n_hold": 1024
+    },
+    "source": "experiments/dec26_ia_i09.py",
+    "status": "HISTORICAL OBSERVATIONS; NOT RERUN, NOT POOLED AND NOT CONTRASTED WITH THE NEW ARMS",
+    "thresholds": {
+      "FIT_MEAN_CORRECTED": 25.0,
+      "FIT_MEAN_UNCORRECTED": 20.0,
+      "TRUE_CENTRE": 20.0
+    },
+    "useful_minus": {
+      "FIT_MEAN_CORRECTED": {
+        "FIXED_START_PRODUCT": 0,
+        "START_MIXTURE": 0
+      },
+      "FIT_MEAN_UNCORRECTED": {
+        "FIXED_START_PRODUCT": 0,
+        "START_MIXTURE": 0
+      }
+    },
+    "useful_plus": {
+      "FIT_MEAN_CORRECTED": {
+        "FIXED_START_PRODUCT": 136,
+        "START_MIXTURE": 319
+      },
+      "FIT_MEAN_UNCORRECTED": {
+        "FIXED_START_PRODUCT": 488,
+        "START_MIXTURE": 510
+      }
+    }
+  },
+  "numpy": "2.4.4",
+  "primary": {
+    "contrasts": [
+      "FIT_MEAN_PROJECTED_INTERVAL MINUS FIT_MEAN_WHOLE_BALL",
+      "FIT_MEAN_PROJECTED_INTERVAL MINUS FIT_MEAN_UNCORRECTED"
+    ],
+    "reading": "TWO_SIDED_MIXTURE"
+  },
+  "readings": [
+    {
+      "access": "TRUE_CENTRE_ORACLE",
+      "arm": "KNOWN_CENTRE",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.04,
+      "correction": 0.0,
+      "guarantee": "VILLE_AT_THE_TRUE_CENTRE",
+      "multiplier": 1.0,
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "TRUE_CENTRE_ORACLE",
+      "arm": "KNOWN_CENTRE",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.04,
+      "correction": 0.0,
+      "guarantee": "VILLE_AT_THE_TRUE_CENTRE",
+      "multiplier": 1.0,
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "TRUE_CENTRE_ORACLE",
+      "arm": "KNOWN_CENTRE",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.04,
+      "correction": 0.0,
+      "guarantee": "VILLE_AT_THE_TRUE_CENTRE",
+      "multiplier": 1.0,
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_UNCORRECTED",
+      "bound_given_covered_fit": null,
+      "bound_unconditional": null,
+      "correction": 0.0,
+      "guarantee": "NO_THEORETICAL_GUARANTEE",
+      "multiplier": 1.0,
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_UNCORRECTED",
+      "bound_given_covered_fit": null,
+      "bound_unconditional": null,
+      "correction": 0.0,
+      "guarantee": "NO_THEORETICAL_GUARANTEE",
+      "multiplier": 1.0,
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_UNCORRECTED",
+      "bound_given_covered_fit": null,
+      "bound_unconditional": null,
+      "correction": 0.0,
+      "guarantee": "NO_THEORETICAL_GUARANTEE",
+      "multiplier": 1.0,
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_WHOLE_BALL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.04788382827140961,
+      "guarantee": "VILLE_GIVEN_WHOLE_BALL_COVERAGE",
+      "multiplier": 1.0478838282714096,
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_WHOLE_BALL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.04788382827140961,
+      "guarantee": "VILLE_GIVEN_WHOLE_BALL_COVERAGE",
+      "multiplier": 1.0478838282714096,
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_WHOLE_BALL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.04788382827140961,
+      "guarantee": "VILLE_GIVEN_WHOLE_BALL_COVERAGE",
+      "multiplier": 1.0478838282714096,
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_PROJECTED_INTERVAL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.020123666433975784,
+      "guarantee": "VILLE_GIVEN_PROJECTED_COVERAGE",
+      "multiplier": 1.020123666433976,
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_PROJECTED_INTERVAL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.020123666433975784,
+      "guarantee": "VILLE_GIVEN_PROJECTED_COVERAGE",
+      "multiplier": 1.020123666433976,
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "threshold": 25.0
+    },
+    {
+      "access": "ONE_SHARED_FIT_MEAN_AND_KNOWN_COVARIANCE",
+      "arm": "FIT_MEAN_PROJECTED_INTERVAL",
+      "bound_given_covered_fit": 0.04,
+      "bound_unconditional": 0.05,
+      "correction": 0.020123666433975784,
+      "guarantee": "VILLE_GIVEN_PROJECTED_COVERAGE",
+      "multiplier": 1.020123666433976,
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "threshold": 25.0
+    }
+  ],
+  "scipy": "1.17.1",
+  "scope": {
+    "coefficients": "+A AND -A ARE FIXED BEFORE FIT; A DIRECTION CHOSEN FROM THIS FIT IS NOT COVERED",
+    "excluded": "ESTIMATED COVARIANCE, HEAVY-TAILED FIT, GENERAL GARCH, ASYMMETRIC NULLS, DIRECTION BANKS",
+    "fit": "INDEPENDENT GAUSSIAN ROWS, KNOWN COVARIANCE I20; EXACT MEAN LAW OF N_FIT DRAWS, ONE PER BASE",
+    "monitoring": "GIVEN THE PAST AND FIT, EACH ROW IS CENTRALLY SYMMETRIC ABOUT ONE FIXED CENTRE"
+  },
+  "seed": 2026122622,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 512,
+    "n_dev": 64,
+    "n_hold": 4096
+  },
+  "stage": "IA_CENTER_FIXED_DIRECTION",
+  "status": "ONE NARROW SYNTHETIC K20 EXPERIMENT",
+  "streams": {
+    "base": "I09 GENERATOR UNDER THE ROLE ROOT, WITH SEPARATE FIT AND NOISE STREAMS PER BASE",
+    "key": "ROLE ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(ROLE CODE,)); CODES FROM 1",
+    "namespace": 18755,
+    "pairing": "ARMS, READINGS AND BOTH INJECTED SIGNS OF A BASE SHARE ITS FIT MEAN AND NOISE",
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT",
+      "HOLD",
+      "ALT"
+    ]
+  },
+  "uncertainty": {
+    "paired": "NORMAL 95 OVER BASES, ALT SIGNS AVERAGED FIRST; ZERO WIDTH WHEN NO BASE DIFFERS",
+    "rates": "WILSON 95, POINTWISE, OVER INDEPENDENT BASES; UNDEFINED ON AN EMPTY DENOMINATOR"
+  }
+}

@@ -546,3 +546,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA covariance-prefix boundary for market conditioning (IA-SCHUR)
 
 `DESIGN.json` records the covariance-step schedules, common score centre and jointly calibrated banks. DEV and full `PROFILE` tables trace the gate. `CALIBRATION.csv` and `HOLD.csv` trace the strict composite cutoffs and attained null risk. `INFORMATION.csv` traces the piecewise Gaussian split and fixed and rolling deployed directions with shifted and unshifted histories. `OUTCOMES.csv` and `PAIRED.csv` trace first hits, capped loss and paired risk and power differences. [Runner](../experiments/dec26_ia_schur.py) [Report](../prompts/wrapups/wrapup-dec26-ia-schur.md) [Aggregate tables](../results/dec26_ia/ia_schur_final_k20/)
+
+## IA projected centre uncertainty and two-sided evidence (IA-CENTER)
+
+`DESIGN.json` records the frozen coefficients, role streams, complete-capital mixture and historical one-sided comparison. `CONSTANTS.csv` and the DEV and full profile tables trace the theoretical multipliers and workload gate. `HOLD.csv` traces unconditional and FIT-conditional alarm risk and coverage. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits, capped loss, useful recall and paired risk and power contrasts at the common threshold. [Runner](../experiments/dec26_ia_center.py) [Report](../prompts/wrapups/wrapup-dec26-ia-center.md) [Aggregate tables](../results/dec26_ia/ia_center_final_k20/)
