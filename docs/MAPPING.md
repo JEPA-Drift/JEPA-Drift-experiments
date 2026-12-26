@@ -515,3 +515,6 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA conditional-symmetry failure controls (I10)
 
 `DESIGN.json` traces scalar known-centre factor readings on IID fair signs, an IID zero-mean skewed law and a stationary Markov sign chain. `LAW.csv` traces exact moments, particularly the two lag-conditioned Markov branches. `HOLD.csv` traces finite-horizon crossing counts at the common numeric threshold, and `MOMENTS.csv` traces independent-base summaries and descriptive conditional moments. [Runner](../experiments/dec26_ia_i10.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i10.md) [Aggregate tables](../results/dec26_ia/i10_symmetry_controls_scalar/)
+## IA calibration under an unknown background (I14)
+
+`DESIGN.json` traces one shared Gaussian FIT and unchanged R1 score. `GATE.csv` traces the frozen 64-day classifier and DEV offsets, and `CALIBRATION.csv` traces independent calibration of the broad, gated and known-family thresholds. `HOLD.csv` traces attained risk by family and stratum. `OUTCOMES.csv` and `PAIRED.csv` trace signed first hits and power contrasts at common nominal levels. [Runner](../experiments/dec26_ia_i14.py) [Report](../prompts/wrapups/wrapup-dec26-ia-i14.md) [Aggregate tables](../results/dec26_ia/i14_unknown_background_k20/)

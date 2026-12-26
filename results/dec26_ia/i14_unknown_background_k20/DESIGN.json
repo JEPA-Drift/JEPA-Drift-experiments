@@ -1,0 +1,182 @@
+{
+  "alternative": {
+    "j": 0.2231435513142,
+    "meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY",
+      "GAUSSIAN": "EXACT_GAUSSIAN_KL"
+    }
+  },
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "gated": "MAXIMA OF THE TRANSFORMED PATH OF THE WHOLE PROCEDURE; NO KNOWN-FAMILY CUTOFF IS REUSED",
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA PER CELL, THEN THE MAXIMUM OVER THE SCOPE",
+    "scope": {
+      "BROAD_COMPOSITE": "ALL_FOUR_NULL_CELLS",
+      "GATED_COMPOSITE": "ALL_FOUR_NULL_CELLS",
+      "KNOWN_FAMILY_REFERENCE": "BOTH STRATA OF THE TRUE FAMILY"
+    },
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "dependence": {
+    "families": "SAME BASE KEYS, SUPPORTS AND TARGETS; NOT INDEPENDENT SAMPLES OF EACH OTHER",
+    "signs": "SAME UNSHIFTED PREFIX, ONE GATE DECISION PER BASE, COUNTED ONCE",
+    "strata": "SAME BASES AND IDENTICAL ROWS BEFORE DAY 126: BOTH STRATA REPEAT ONE SET OF GATE DECISIONS",
+    "unit": "KEYED BASE WITHIN ONE CELL, AFTER AVERAGING BOTH SIGNS"
+  },
+  "edges": {
+    "GATED_MINUS_BROAD": "GATED_COMPOSITE MINUS BROAD_COMPOSITE",
+    "KNOWN_MINUS_BROAD": "KNOWN_FAMILY_REFERENCE MINUS BROAD_COMPOSITE"
+  },
+  "families": {
+    "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE",
+    "GAUSSIAN": "IID N(0, 1) PER LATENT COORDINATE"
+  },
+  "fit": "ONE CLEAN GAUSSIAN REFERENCE FIT, INDEPENDENT OF EVERY MONITORED BASE; SAME OPERATOR FOR BOTH FAMILIES",
+  "gate": {
+    "cutoff": "MIDPOINT OF THE TWO CLEAN DEV MEDIANS",
+    "feature": "MEAN OVER COORDINATES OF M4 / M2^2 ABOUT THE FIT CENTER, RAW DAYS 1..64 IN CANONICAL FIT UNITS",
+    "fitted_on": "DEV_NULL ONLY, GENERATOR LABELS",
+    "side": "ORDER OF THE TWO DEV MEDIANS",
+    "ties": "A FEATURE AT THE CUTOFF, OR EQUAL DEV MEDIANS, GIVES GAUSSIAN",
+    "zero_second_moment": "THE COORDINATE COUNTS AS 1"
+  },
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "offsets": {
+    "alpha": 0.05,
+    "meaning": "A SCORE ORIGIN CHOSEN ON DEV; NO RISK STATEMENT IS ATTACHED",
+    "rule": "LARGER STRATUM STRICT DEV CUTOFF OF R1 PER TRUE FAMILY"
+  },
+  "order": [
+    "DEV_NULL",
+    "GATE AND OFFSETS",
+    "CAL",
+    "CUTOFFS",
+    "HOLD",
+    "ALT"
+  ],
+  "policies": {
+    "BROAD_COMPOSITE": {
+      "access": "OBSERVED_ROWS_AND_FROZEN_OBJECTS",
+      "policy": "BROAD_COMPOSITE",
+      "privileged": false,
+      "score": "R1"
+    },
+    "GATED_COMPOSITE": {
+      "access": "OBSERVED_ROWS_AND_FROZEN_OBJECTS",
+      "policy": "GATED_COMPOSITE",
+      "privileged": false,
+      "score": "R1_MINUS_DEV_OFFSET_OF_PREDICTED_FAMILY"
+    },
+    "KNOWN_FAMILY_REFERENCE": {
+      "access": "READS_THE_TRUE_BACKGROUND_LABEL",
+      "policy": "KNOWN_FAMILY_REFERENCE",
+      "privileged": true,
+      "score": "R1"
+    }
+  },
+  "reading": {
+    "contrasts": "COMMON NOMINAL ALPHA, NOT MATCHED RISK; EVERY NON-GAIN ROW IS KEPT",
+    "first_hit": "FIRST_HIT_DAY_MISS_AS_376 IS DESCRIPTIVE AND INCLUDES EARLY ALARMS",
+    "scope": "THE FOUR DECLARED NULL CELLS ONLY; NO STATEMENT ABOUT OTHER FAMILIES",
+    "score": "A WORKING SCORE: NO LIKELIHOOD, E-PROCESS OR ARL STATEMENT"
+  },
+  "risk": {
+    "attained": "HOLD FREQUENCY AT THE ONE REALIZED CAL CUTOFF; IT MAY EXCEED ALPHA",
+    "interval": "WILSON 95",
+    "marginal": "P(EPOCH ALARM) <= ALPHA AVERAGED OVER CAL DRAWS, PER DECLARED CELL, GIVEN FRAME, FIT AND DEV"
+  },
+  "role_roots": {
+    "ALT": "136133903835516334793684515053046666759",
+    "CAL": "155817361784903119250779738336317276147",
+    "DEV_NULL": "229369268039832941971601296188335141233",
+    "FIT": "258871042694521500069079927636812632700",
+    "HOLD": "3773087516806458369270697333770707691"
+  },
+  "score": {
+    "formula": {
+      "covariance": "C_T = H_T I + (1 - H_T) S_T",
+      "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+      "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+      "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+      "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+      "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+      "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+      "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+      "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+      "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+    },
+    "operator": "DYNAMIC_G0",
+    "source": "experiments/ia_day_variance_score.py, IMPORTED UNCHANGED"
+  },
+  "seed": 2026122614,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_dev": 128,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I14_UNKNOWN_BACKGROUND_CALIBRATION",
+  "status": "PRESPECIFIED_PILOT",
+  "strata": [
+    "CLEAN",
+    "QUARTER_X2"
+  ],
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "width": 20
+}
