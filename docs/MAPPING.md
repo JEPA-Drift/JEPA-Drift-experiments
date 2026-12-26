@@ -351,3 +351,7 @@ The [L06 report](../results/dec26_l4_conditional/REPORT.md) traces the oracle an
 ### L4 L07 private-endpoint pilot
 
 The [L07 report](../results/dec26_l4_private_endpoint/REPORT.md) traces private-target detection and task-irrelevant shared nuisance flags to the [linear aggregate](../results/dec26_l4_private_endpoint/W101_I0_LINEAR.csv). The [producer](../experiments/dec26_l4_l07.py) uses the frozen L04 fits, adds the privileged coordinate comparator, and reports paired `CONTRAST` rows and attained HOLD risks at all three nominal levels.
+
+### L4 L08 known-mask interactions
+
+The [L08 report](../results/dec26_l4_known_mask/REPORT.md) takes its nominal 5% summaries from `INTERACTION` rows in the [linear](../results/dec26_l4_known_mask/W101_I0_LINEAR.csv) and [nonlinear](../results/dec26_l4_known_mask/W101_I0_NONLINEAR.csv) aggregates. The [producer](../experiments/dec26_l4_l08.py) preserves the paired first hits and all four capped losses in `BASE` rows, the four attained HOLD risks in `INTERACTION` rows and the frozen model and readout lineage in `FIT` rows.
