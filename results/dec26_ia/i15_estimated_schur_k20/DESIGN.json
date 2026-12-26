@@ -1,0 +1,189 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "BANK_CONDITIONAL": {
+      "arm": "BANK_CONDITIONAL",
+      "channel": "BANK",
+      "market_coordinate": "CONDITIONAL",
+      "residual_channel": "RESIDUAL_RAW"
+    },
+    "BANK_MARGINAL": {
+      "arm": "BANK_MARGINAL",
+      "channel": "BANK",
+      "market_coordinate": "MARGINAL",
+      "residual_channel": "RESIDUAL_RAW"
+    },
+    "MARKET_CONDITIONAL": {
+      "arm": "MARKET_CONDITIONAL",
+      "channel": "MARKET",
+      "market_coordinate": "CONDITIONAL",
+      "residual_channel": "NONE"
+    },
+    "MARKET_MARGINAL": {
+      "arm": "MARKET_MARGINAL",
+      "channel": "MARKET",
+      "market_coordinate": "MARGINAL",
+      "residual_channel": "NONE"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA"
+  },
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_DAY1_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_DAY1_RAW",
+      "nuisance": {
+        "day": 1,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  ],
+  "channels": {
+    "bank": "UNWEIGHTED MAXIMUM OF THE TWO CHANNEL PATHS",
+    "market": "C1 TWO-SIGN PAGE PAIR AT FIXED AMPLITUDE 0.316228 ON THE ARM'S MARKET COORDINATE",
+    "residual": "C1 LR_JS ON STATIC_G0 AXES AFTER THE FIRST, COMPUTED ONCE AND SHARED BY BOTH BANKS"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "contrasts": [
+    "MARKET_CONDITIONAL MINUS MARKET_MARGINAL",
+    "BANK_CONDITIONAL MINUS BANK_MARGINAL"
+  ],
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "information": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "coordinates": "STATIC_G0",
+    "deployed": "J OF M - R' BETA WITH MEASURED BETA UNDER THE TRUE COVARIANCE; NOT J_M_GIVEN_R",
+    "gap_tolerance": 1e-08,
+    "identity": "J_FULL = J_R + J_M_GIVEN_R; THE MARGINAL J_M IS NOT ADDITIVE WITH J_R"
+  },
+  "initial": "K20_STRONG_QUARTER_X2_DAY1_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "namespace": 17473,
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "pairing": "STRATA, TARGETS AND SIGNS SHARE BASES WITHIN A ROLE; ROLES HAVE SEPARATE STREAMS",
+  "prefix": {
+    "access": "CANONICAL ROWS AND THE FROZEN FIT; NO ROLE, STRATUM, SUPPORT, ONSET, TARGET OR TRUE COVARIANCE",
+    "beta": "SOLVE(C_RR, C_RM)",
+    "center": "PREFIX COLUMN MEANS",
+    "conditional": "C_MM - C_MR BETA",
+    "covariance": "LEDOIT_WOLF OF THE CENTERED FULL ROWS",
+    "days": 64,
+    "floor": null,
+    "invalid": "RAISE ON NON-FINITE INPUT, FAILED SOLVE OR NONPOSITIVE VARIANCE",
+    "marginal": "C_MM",
+    "updates": false
+  },
+  "reference_j": 0.2231435513142,
+  "roles": {
+    "alt": [
+      "DEV_ALT",
+      "ALT"
+    ],
+    "choices": "DEV ROLES ONLY; NEVER HOLD OR ALT",
+    "norm": "NORM",
+    "null": [
+      "DEV_NULL",
+      "CAL",
+      "HOLD"
+    ],
+    "weights": "FUTURE BANK WEIGHTS FROM NORM ONLY; NEVER FROM CAL"
+  },
+  "scope_cutoff": "PER ARM AND ALPHA, THE LARGER OF THE TWO STRATUM CUTOFFS; NO STRATUM LABEL AT EVALUATION",
+  "seed": 2026122615,
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 256,
+    "n_hold": 512
+  },
+  "stage": "IA_DEC26_I15_ESTIMATED_SCHUR",
+  "status": "EXPLORATORY",
+  "strata": [
+    "CLEAN",
+    "QUARTER_X2_DAY1"
+  ],
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "targets": [
+    "MARKET",
+    "SPARSE_RESIDUAL"
+  ],
+  "uncertainty": "HOLD WILSON 95; ALT NORMAL 95 OVER BASES; CONDITIONAL ON ONE FIT AND THE CUTOFFS"
+}
