@@ -363,3 +363,7 @@ The [L09 report](../results/dec26_l4_time_varying_mask/REPORT.md) traces the thr
 ### L4 L10 observed-X Bayes benchmark
 
 The [L10 report](../results/dec26_l4_observed_bayes/REPORT.md) draws from the [linear DIAG aggregate](../results/dec26_l4_observed_bayes/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l10.py) records observed-X and privileged latent `BAYES_RISK` rows, a paired expected regret per task, and the change in observed probabilities at successive quadrature orders.
+
+### L4 L11 fixed-representation label efficiency
+
+The [L11 report](../results/dec26_l4_sample_efficiency/REPORT.md) uses family `AVERAGE` head rows from the [linear aggregate](../results/dec26_l4_sample_efficiency/W101_LINEAR.csv). The [producer](../experiments/dec26_l4_l11.py) records matched label digests, fit identities, coefficient counts, expected DIAG risks, observed-X excess risk and paired conditional contrasts.
