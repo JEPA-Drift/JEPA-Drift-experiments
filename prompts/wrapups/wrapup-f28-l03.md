@@ -8,13 +8,15 @@ F28-L03 extends B15 with frozen raw and odd W101 encodings and paired fresh coho
 
 The verified effective `claude-opus-5-6` patch has SHA-256 `c4ca2329a809e18758dd55eaf89ecf9c81b20c8367b56b5744e160ef222093d7`. Pyflakes and 87 focused tests passed. The test run reported 99 Pandas round-trip warnings. The tests cover the cohort roles, first-hit partitions at the episode boundaries, causal score prefixes, strict endpoint-specific calibration, and the DEV witness table. The current CLI keeps production CAL, HOLD and ALT closed.
 
+The real W101 DEV job completed in 17.07 seconds. The independent replay matched all 18 cutoffs, 36 DEV null risk cells, and exact score prefixes across all 14 episode and null-twin cells. It independently reconstructed strict first hits and all 216 arm rows and 672 paired contrast point estimates. The [contract](../../results/dec28_l4_f28_l03/CONTRACT.json) has content SHA-256 `4cb346154165271dcfa1adaf6417f3aeec60f3387a0a775ad4a7893f400c4bf4`. The [DEV table](../../results/dec28_l4_f28_l03/DEV.csv) has file SHA-256 `73c65e4834be304cebb19e23bb915f080f32bbe3c4110010e0c64c8ef116b2d7`.
+
 ## Errors and Dead Ends
 
 The historical B15 capped-delay definition allows an after-offset hit to receive a loss below the cap. F28-L03 retains that historical field and separately reports useful loss with the full cap for every prealarm, late alarm or missed valid path. The before-offset endpoint and useful loss are the primary operational readings here.
 
 ## Current State
 
-The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance still starts at tick 126. A nuisance alarm before the later target onset is a prealarm. Independent rank and risk DEV roles and target-role DEV episodes are scheduled for real-encoder qualification. F28-L02 source work is independent.
+The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance still starts at tick 126. A nuisance alarm before the later target onset is a prealarm. The real-encoder DEV qualification is complete. F28-L02 source work is independent.
 
 ## Vigilance Points
 
@@ -22,4 +24,4 @@ Only positive orientation is primary. The historical base-any threshold ranks ea
 
 ## Recommendations
 
-Audit all W101 DEV rows, full-horizon cutoffs, prefix identities and first-hit partitions before authorizing a staged production outcome runner.
+Bind the exact published DEV qualification and locked contract in the staged production outcome runner, with verified CAL and HOLD publication gates before ALT.

@@ -1,0 +1,787 @@
+{
+  "schema": "F28_L03_V1",
+  "scope": "DEV_WITNESS_NOT_EVIDENCE",
+  "contract_sha256": "4cb346154165271dcfa1adaf6417f3aeec60f3387a0a775ad4a7893f400c4bf4",
+  "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+  "cohorts": {
+    "NORM": {
+      "CLEAN": {
+        "role": "NORM",
+        "stratum": "CLEAN",
+        "target": "NONE",
+        "kl_alt_null": null,
+        "target_sha256": null,
+        "base_range": [
+          4400000,
+          4400032
+        ],
+        "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+        "input_sha256": "6b6c8a8637352c26f2767ed1510c2f0f4ae21888ca7945a5458aeb678d548e59",
+        "prefix_sha256": "fd2405bbf436f78c9e2e5f38c0d1ab2ebc7f86776feae0300c25590a3bd322af",
+        "codes_sha256": {
+          "JEPA": "af6d73f53cf84f0a800e095e6f0a35e1470fbab198f06d43dee26dc1d90b9c88",
+          "RECONSTRUCTION": "001567c577a39d3b7ea697b9687477871309424306061465cb613811ca358691",
+          "SHUFFLED_JEPA": "c1fba6522063855a0c5617d3b13eab1e4b148e1018eb5f4f9753d26ca89a61b8",
+          "PCA": "1e2035e4ecab1e0e75f304ef6ca8c97d978bbe954b82948f0e5eef137e3cfa56"
+        },
+        "generator": {
+          "seed": 20261225,
+          "world_id": 101,
+          "role": "NORM",
+          "first": 4400000,
+          "n_base": 32
+        },
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.4.4"
+        }
+      }
+    },
+    "DEV_RANK": {
+      "CLEAN": {
+        "role": "DEV_RANK",
+        "stratum": "CLEAN",
+        "target": "NONE",
+        "kl_alt_null": null,
+        "target_sha256": null,
+        "base_range": [
+          4401000,
+          4401040
+        ],
+        "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+        "input_sha256": "4a6847a7971e4ce34e782f3ef3e7c0963508721b8dc2d90fe9c61a3e06d89812",
+        "prefix_sha256": "28a0c526f620891f70f1afefd03732708847f0529be5f49b3cb6e10593b19a29",
+        "codes_sha256": {
+          "JEPA": "14b806841e01a3a588e7e204c5b5ce1523decb5b158717f1154be49ed4aca244",
+          "RECONSTRUCTION": "f3eb8cee2df27b8099d61b3c72bafd218822a46584e6a076b5b5b18d7d608195",
+          "SHUFFLED_JEPA": "81e20fcb6e1983e085334b6ac5698d52e8ff3213d214e371ea0376ed20e9ce19",
+          "PCA": "aa898ad85dd0371b7192865ec9334755db9f39cef312241cf3f3c4e46e4ebb38"
+        },
+        "generator": {
+          "seed": 20261225,
+          "world_id": 101,
+          "role": "DIAG",
+          "first": 4401000,
+          "n_base": 40
+        },
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.4.4"
+        }
+      },
+      "PRIVATE_SCALE_X2": {
+        "role": "DEV_RANK",
+        "stratum": "PRIVATE_SCALE_X2",
+        "target": "NONE",
+        "kl_alt_null": null,
+        "target_sha256": null,
+        "base_range": [
+          4401000,
+          4401040
+        ],
+        "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+        "input_sha256": "ff7d010c19f3a3c018b06c2af15af6763d03062eda681587ce54034827ef2b13",
+        "prefix_sha256": "28a0c526f620891f70f1afefd03732708847f0529be5f49b3cb6e10593b19a29",
+        "codes_sha256": {
+          "JEPA": "58301fb097275b89ca792390fe47e2e9e1dc1d0d3d017f69b8133512158a35e1",
+          "RECONSTRUCTION": "4ff458ca27935e05aae6ad6f42a392829436d8474f59662811dde27a0eebdd42",
+          "SHUFFLED_JEPA": "40379ebf0ec467cf43e526bef2b5a4fa305ee71ce4b73b51f352cacb91d2e460",
+          "PCA": "762de155b7bd7cfacb9d95cd146acda66a69593155f07548d1cfda25e3696a1c"
+        },
+        "generator": {
+          "seed": 20261225,
+          "world_id": 101,
+          "role": "DIAG",
+          "first": 4401000,
+          "n_base": 40
+        },
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.4.4"
+        }
+      }
+    },
+    "DEV_RISK": {
+      "CLEAN": {
+        "role": "DEV_RISK",
+        "stratum": "CLEAN",
+        "target": "NONE",
+        "kl_alt_null": null,
+        "target_sha256": null,
+        "base_range": [
+          4401100,
+          4401108
+        ],
+        "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+        "input_sha256": "baf652301158b0f25c05daa15ef2e58eff82619a3f6a2b29716d917e58f4feb0",
+        "prefix_sha256": "2b69ed58e8e4a39e802d0a628d3f49a7839cbd600c41d9336e5a4b89ee592598",
+        "codes_sha256": {
+          "JEPA": "ea20cceda0d44687e0241318857a145c72a802695588d8d6a05d37b781395ea1",
+          "RECONSTRUCTION": "3a03d15f65e2fb3259251c52bbe911fe1ef390cde508d05bf22584704dba5dc2",
+          "SHUFFLED_JEPA": "2ca138f900f8cdc2d862388c7cbc2bbae8376c2355e104873ac8dadd3cfe9c82",
+          "PCA": "125c78d66dad89eff3f05f7989e8916219621fc8d87000a65232ea336a63853b"
+        },
+        "generator": {
+          "seed": 20261225,
+          "world_id": 101,
+          "role": "DIAG",
+          "first": 4401100,
+          "n_base": 8
+        },
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.4.4"
+        }
+      },
+      "PRIVATE_SCALE_X2": {
+        "role": "DEV_RISK",
+        "stratum": "PRIVATE_SCALE_X2",
+        "target": "NONE",
+        "kl_alt_null": null,
+        "target_sha256": null,
+        "base_range": [
+          4401100,
+          4401108
+        ],
+        "code_commit": "3bac8675ec9e3f1f0428b546f6fec714349f0bfe",
+        "input_sha256": "63d975fe26c8bc3dd57ce034c29e15ec636c067511fd858d20acf4fe61b06f81",
+        "prefix_sha256": "2b69ed58e8e4a39e802d0a628d3f49a7839cbd600c41d9336e5a4b89ee592598",
+        "codes_sha256": {
+          "JEPA": "a83e6b7d57d792e7587c18701321ec259d5f7b193aab980bf39bb6e951e7a53c",
+          "RECONSTRUCTION": "ebf9b4bfa01ca3958b140de35a0802081f47734bc5b87fc16f74c3755ea99c38",
+          "SHUFFLED_JEPA": "d7171efeae38adffecd5e2508e95d766cc8233e323b1413a98ebd35e105b2e73",
+          "PCA": "b37f2ef0228476b78afb19d022324c3842dc0b2db674f0773c6a7285d360212e"
+        },
+        "generator": {
+          "seed": 20261225,
+          "world_id": 101,
+          "role": "DIAG",
+          "first": 4401100,
+          "n_base": 8
+        },
+        "versions": {
+          "torch": "2.6.0+cu124",
+          "numpy": "2.4.4"
+        }
+      }
+    }
+  },
+  "transforms": {
+    "RAW_JEPA8": "c94f63b87f4e330a6f959b11ef1b281237f7110b90f4745dd622a960bb08e9a9",
+    "ODD_JEPA8": "ed70cf0baa0bee4c9a1835f8c8ba58fa42ce281ce2e71253762804c3a9d83bf1",
+    "RAW_RECONSTRUCTION8": "a68bf040e6e94b040bf8b0beb76cf18f6d3f78388aaa7e71cadbca4a8f813459",
+    "ODD_RECONSTRUCTION8": "9172dc519e9eccb9bb694d14301487b17d5464e224d201f3c7a1d658be8484a7",
+    "ODD_SHUFFLED_JEPA8": "1c84997691900141f8205137a6813400d7a38357542294499ff3b1dbdeaaf79b",
+    "RAW_PCA4": "ea1fa5cbf84e0d8e20182b9e501a5fb3dc7b98ff348753f084521421a9924238",
+    "RAW_PCA8": "7b855e0c46e142fa0303de9320508bb59b6ee8dbe1e11993ea4e60c6016fee35"
+  },
+  "cuts": [
+    {
+      "arm": "RAW_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 53.34554316615552,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.889996132407109,
+          "PRIVATE_SCALE_X2": 53.34554316615552
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 53.34554316615552,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.889996132407109,
+          "PRIVATE_SCALE_X2": 53.34554316615552
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 11.852210529684324,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 10.845925680369715,
+          "PRIVATE_SCALE_X2": 11.852210529684324
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 11.852210529684324,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 10.845925680369715,
+          "PRIVATE_SCALE_X2": 11.852210529684324
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 36.01199038479879,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.463552272042552,
+          "PRIVATE_SCALE_X2": 36.01199038479879
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 35.44828976131264,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.463552272042552,
+          "PRIVATE_SCALE_X2": 35.44828976131264
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 9.279223031424163,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.177319977180998,
+          "PRIVATE_SCALE_X2": 9.279223031424163
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 9.279223031424163,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.177319977180998,
+          "PRIVATE_SCALE_X2": 9.279223031424163
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 5.212195387075855,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.188490752456232,
+          "PRIVATE_SCALE_X2": 5.212195387075855
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 5.212195387075855,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.188490752456232,
+          "PRIVATE_SCALE_X2": 5.212195387075855
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 5.463957479435277,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "CLEAN",
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.463957479435277,
+          "PRIVATE_SCALE_X2": 5.463957479435277
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 5.4639574794352725,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "CLEAN",
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.4639574794352725,
+          "PRIVATE_SCALE_X2": 5.4639574794352725
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 7.660625751576786,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.364512562044217,
+          "PRIVATE_SCALE_X2": 7.660625751576786
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "detector": "DIAGONAL_LR_JS",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 7.660625751576786,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.364512562044217,
+          "PRIVATE_SCALE_X2": 7.660625751576786
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "detector": "MEAN_BANK",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 5.6335517341974555,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 4.507421591483311,
+          "PRIVATE_SCALE_X2": 5.6335517341974555
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "detector": "MEAN_BANK",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 5.6335517341974555,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 4.1510535680050635,
+          "PRIVATE_SCALE_X2": 5.6335517341974555
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "detector": "MEAN_BANK",
+      "endpoint": "BASE_ANY",
+      "cut": {
+        "boundary": 6.847390798129327,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.847390798129327,
+          "PRIVATE_SCALE_X2": 6.461448891157041
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "detector": "MEAN_BANK",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 6.847390798129327,
+        "alpha": 0.05,
+        "rank_level": 0.04878048780487805,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.847390798129327,
+          "PRIVATE_SCALE_X2": 6.461448891157041
+        },
+        "n_base": 40,
+        "ticks": 375
+      }
+    }
+  ],
+  "episodes": {
+    "generator": {
+      "role": "ALT",
+      "first": 4401200,
+      "n_base": 4
+    },
+    "cells": {
+      "NULL_TWIN-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "59a01eae4cbb4a33ed2f6f6d536c31be1f023aed2144cbc6a3f38373f01fee49",
+        "codes_sha256": {
+          "JEPA": "1f87d8ab4da453cb76e9833e5899c07fcc8f8f6aa2f5bd63be02085fd298105f",
+          "RECONSTRUCTION": "aa4d217fe2e2d3bc8d5f20bc44ef1e58644658f46a2813a93fdd52cf9f646365",
+          "SHUFFLED_JEPA": "f82f2c1288d964f01f9cddef6085fd17dd425822f0c4cbf47bc31b81afe3d53d",
+          "PCA": "9ef16a0aa057ac02641599bb800375aa92d48a596e9d30a48c184fdd99271304"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 375
+      },
+      "EPISODE_126_32-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "fbddc68fafdd8d53f5ef9dad2d4ae37ec7af636ae3a5889b6b6af33befa94bc5",
+        "codes_sha256": {
+          "JEPA": "cd5552d4577ae159b3758aec37f211e30bb2185cde56f7cce1ec4e6207d6e1d1",
+          "RECONSTRUCTION": "eed7f920da9c45b8430b9fc5c27641f7f86431a107ee03c2bd0eb2da58c61c60",
+          "SHUFFLED_JEPA": "e760fba973e5d62124efaa29e24293f6498e65a68e4e0fe6af10a3fbd1033cde",
+          "PCA": "95412d4663a39977503b1e442a60fd7ac0da9b31a87f124eea8aab428cc07f74"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_126_64-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "e29e77bd3967af0096be022d07e1b7a0415ef46b0cca5f25be91d94e4a060570",
+        "codes_sha256": {
+          "JEPA": "85f075b886471c3d558ab41469fb7be19fc264a9205aa56b9843b3fcdea2fd6e",
+          "RECONSTRUCTION": "daf8903d9232ba72b30a7687c57882ef0237e1eacb5a360acd3749b4cf466285",
+          "SHUFFLED_JEPA": "c380ee95f02610bd01fda8416bd99a13ccdd85d85bc2f4a3e6f241041a5fa1aa",
+          "PCA": "aed1ac6179d8ca0629d5fe4bacd49a1a8927bc63c3dabfde75bef7525fc955c2"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_126_125-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "806d20f5853692d6d961145f8c55a07e62b86328194f21875af5c01f11a79fcb",
+        "codes_sha256": {
+          "JEPA": "14aa887d3dda5e60082e14c12baa9061c82dbd052d091895cf9f834b72f0a73d",
+          "RECONSTRUCTION": "cd4f9e3e85055b0d255dbdc6f2712affa9f06fc63e2091c4d3c573cb08f8f3c5",
+          "SHUFFLED_JEPA": "495e04765b1eb2798cb4a6c7d0cfdcd70b3e3f013eecf767032565bc4bb4ebaa",
+          "PCA": "d87f266b3e484d286a5468226f6fdc44ec2ee09aca96c0a326f742bc9f86b313"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_189_32-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "18a11895da26db8bf97a59d3ac0de306d4a7cc4138e4118952800b7c7bc623ea",
+        "codes_sha256": {
+          "JEPA": "3873af93ad6680ada63abb318c7a7950e43832968f77665fb67631f5b7730ea8",
+          "RECONSTRUCTION": "d798842a14a1cdb760b71ed25ed9da3cdb0ee7d2fe1484f222f7f6097ef976b6",
+          "SHUFFLED_JEPA": "1084027f8842b2b73c4655764329aaa88f993758573e9da805d465624412eb35",
+          "PCA": "9ccd44758725b16d067a7516a99431512da72b974d431300f3a7f1b98ce158af"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      },
+      "EPISODE_189_64-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "7393f309ae97d76997bbd132eddaf2c3969d2c5ad2918bd594089c2a5cc212e8",
+        "codes_sha256": {
+          "JEPA": "f8baa433e9e1a94ce03ec380b65a802f6652f14e4437f429e4cfd3883f4a1dcf",
+          "RECONSTRUCTION": "2d45180c9ee494b7aad1eaa956ecfcf2aaf82691b5b09193e15e836891e7fc08",
+          "SHUFFLED_JEPA": "d8fc21eea7921b3701676285f527eac0df3ed920141bae1a5eec7fd52bf58d3b",
+          "PCA": "31995eafa620795aeb139e9381906fae3117027d7cb4e50d255770664c0ef582"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      },
+      "EPISODE_189_125-CLEAN": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "2c93a0a6b63ce5995b2b015025abf8c648a051241e079b8ea2b3fb5fea8e7145",
+        "codes_sha256": {
+          "JEPA": "fa053cb5cab2e3b580fd076eec478e9aa732f56e75e0eb9e9c28bf1f54aa9709",
+          "RECONSTRUCTION": "89ff06afbf75a3944cd874212e7f27b8924777b8280a3ebcc32f6f968e81d6f1",
+          "SHUFFLED_JEPA": "147f126741cebc34444f0f83da1569ae7fbdd5730283c2d4d6ed5433b7e1ab55",
+          "PCA": "cba70b464fb5395f1d7c4827ff6b9efbfe35c794d11c8df175aabca8c9a41e24"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      },
+      "NULL_TWIN-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "5560326217d0b1f9b6057e23061b0e60dccbc106e92dd6bb9f0dd13fc062c91f",
+        "codes_sha256": {
+          "JEPA": "1a0787fbce8bbcdceb392732953fcfd0752c378b16944964ff8e29a0087943ac",
+          "RECONSTRUCTION": "67e1cc9f7f7b74129148bf11e47a463a83208cb8199a47cb43168e6636fcc6da",
+          "SHUFFLED_JEPA": "b21064295b12c88d7ab7d7eb306370e03fa92228d99b6e272aca6c0b56633406",
+          "PCA": "9604ff7ff71522ad9289b6554675be80c50d990ac6f2df96f374ba823afb73ca"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_126_32-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "0d14d74cfdd4263cd59929a689328b3bfc84b5d9b56128b95031f6085af76549",
+        "codes_sha256": {
+          "JEPA": "3da2ba95b8128d17da3a5435626b50c640ef5ecbb5e493a654b5fafa5a655cdc",
+          "RECONSTRUCTION": "60e466fb42051ff9cb167263983df8b558aa641184d754c8c397cd165f648237",
+          "SHUFFLED_JEPA": "f14ed1c573cbe78a54092989fe4bd591210a01cb47d50399772f048ee7ae698e",
+          "PCA": "27b45da3d1593cb03c19e9c9f961f8aee3af173937b283085fa1e31598287269"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_126_64-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "2f8722521b7cc1590429819437ab1adcdb45be1d99fdc94248b4a34d25f7e01e",
+        "codes_sha256": {
+          "JEPA": "fc1a7e02cb5b01572944790da6a90bbee84f583efc7e6f81d3c5d9edd8e3519e",
+          "RECONSTRUCTION": "0eaeae87d81f6139e86397f1a78d1ace479096a53de33451168831328218c0b6",
+          "SHUFFLED_JEPA": "8377573a480d9b425d22bbcbd183c7550fc53e5b4ec400ed8c385e5c118f0d10",
+          "PCA": "7efcd5572343cb623d09c1599072ce6014456cb181a726a03128c4956437ba75"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_126_125-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "03edeafe51d763ef64d224018ce88e0ffffd972ad008d418519189e6b823c9a2",
+        "codes_sha256": {
+          "JEPA": "21329da8841bc39e040afc8c27758f03f04a658b020dbdb3bbea9d7e7bba6eef",
+          "RECONSTRUCTION": "a999b14084d328b561b67e59d1e1690bf1d295296c3f55baad832d4c5480d642",
+          "SHUFFLED_JEPA": "3dea9f3f76f7f1a81bd6e7cbec6606080b44434021b9b4d1acd56ecb03c5e647",
+          "PCA": "5925ed43cc2b98622bae6d226848e77234f93668bfcc88a462c47d689ebe645a"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 125
+      },
+      "EPISODE_189_32-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "3ab41c82087a7790077ad52bc058305444f3863187e7989b147e119fce1a331d",
+        "codes_sha256": {
+          "JEPA": "67f739a45a6351f4c2820dc918e938f62903ac3fb7ee471ff301333ea6bc049d",
+          "RECONSTRUCTION": "a6a160aeca408692bf8add1bc621b93f104d4ad5c2354f43f1c0d99e516e8be5",
+          "SHUFFLED_JEPA": "923a38d07abf9b397b153b63e0b100c58f5245f2815df15457e38fca0a68beaf",
+          "PCA": "693fc36a11754af50eaa1b0657f05749f6cc7fc9c0e79fa9b009faa4c4689700"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      },
+      "EPISODE_189_64-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "00a27ef0ceb4d3e65250f64358284b81560448c694cbdceed62dd3da2f803561",
+        "codes_sha256": {
+          "JEPA": "89c6dc8357bd40be4711d7c6c22e1aace3673af1ddbc04dd179f4adfbc97be1e",
+          "RECONSTRUCTION": "12f9de7e0fcf91e4e74c8bf313d18897a3e10a9f6fe76ebcdf3aab036f5d15eb",
+          "SHUFFLED_JEPA": "1f79381476bfdd1fd1c2fd244bd1af7448fa7bb64011102bf05c802dfd9aa35d",
+          "PCA": "887730138c556a79d081538894005d31cb91922b1fffeb31b50180e141caf4c8"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      },
+      "EPISODE_189_125-PRIVATE_SCALE_X2": {
+        "innovation_sha256": "d39e4c038398d7b02ddef181c6ff925b3b665936575e88a4dc506102236d65b5",
+        "prefix_sha256": "c558aa71bf40c9d5209698128ec30ee3a32d67200be1b378090afd009d30f5e9",
+        "input_sha256": "704c59d9d72850b3a81c701e25508a10ded99642da8f4ec8804c56f9355eb64e",
+        "codes_sha256": {
+          "JEPA": "46d353ec94ae9cc1d6c68210dfbb56926f87b559af87accc1914461ede024bfb",
+          "RECONSTRUCTION": "71884f468807729aabfefd9e4f18f69d6273fba6447b31045f7c55f4d0d80dbc",
+          "SHUFFLED_JEPA": "54de01b769ac3b78718e9bf608d5dee7697108b494a25d980ebc8f4738112ced",
+          "PCA": "131dab8c264eb3d743d5f5a844b810f609cafa9945f7afc20073f12d174ab9a2"
+        },
+        "prefix_codes_sha256": {
+          "JEPA": "9aa5a0bbd76490fdb944ee66f0e50f3aec8a8f369a0d5be97cee47238845afb9",
+          "RECONSTRUCTION": "95f4d03ff99807da20978ae4b5e59039d34a9d242aa5cebce4e3b565d5404da5",
+          "SHUFFLED_JEPA": "bb8bbc7bbc503b236a1e783c2fedc52cbf6660d52fceb5a2a2ce4524af67fb5c",
+          "PCA": "e2ac7fb8c2bf20de1f784c574bfbe0dd6aeb66db60876cbd28807efc9d88b7b6"
+        },
+        "equal_score_ticks": 188
+      }
+    }
+  },
+  "csv": "DEV.csv",
+  "csv_sha256": "73c65e4834be304cebb19e23bb915f080f32bbe3c4110010e0c64c8ef116b2d7"
+}
