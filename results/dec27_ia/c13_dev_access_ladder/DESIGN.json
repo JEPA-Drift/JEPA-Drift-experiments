@@ -1,0 +1,115 @@
+{
+  "arms": {
+    "D64_FIT_START_MIXTURE": {
+      "deployable": true,
+      "direction_access": "D64_AT_THE_TARGET_RAW_J",
+      "null_access": "INDEPENDENT_FIT",
+      "reading": "FINITE_PRIOR_WORKING_LOG_CAPITAL",
+      "start_access": "PRESPECIFIED_GRID"
+    },
+    "D64_TRUE_NULL_START_MIXTURE": {
+      "deployable": false,
+      "direction_access": "D64_AT_THE_TARGET_RAW_J",
+      "null_access": "TRUE_NULL",
+      "reading": "FINITE_PRIOR_LOG_CAPITAL",
+      "start_access": "PRESPECIFIED_GRID"
+    },
+    "KNOWN_SHIFT_KNOWN_ONSET": {
+      "deployable": false,
+      "direction_access": "TRUE_SIGNED_SHIFT",
+      "null_access": "TRUE_NULL",
+      "reading": "EXACT_KNOWN_SHIFT_LOG_LR",
+      "start_access": "TRUE_ONSET"
+    },
+    "KNOWN_SHIFT_START_MIXTURE": {
+      "deployable": false,
+      "direction_access": "TRUE_SIGNED_SHIFT",
+      "null_access": "TRUE_NULL",
+      "reading": "EXACT_KNOWN_SHIFT_START_MIXTURE_LOG_LR",
+      "start_access": "PRESPECIFIED_GRID"
+    },
+    "WORKING_IDENTITY_START_MIXTURE": {
+      "deployable": true,
+      "direction_access": "PAST_ROWS_ONLY",
+      "null_access": "INDEPENDENT_FIT",
+      "reading": "WORKING_ADDITIVE_LOG_CAPITAL",
+      "start_access": "PRESPECIFIED_GRID"
+    },
+    "WORKING_ROLLING_START_MIXTURE": {
+      "deployable": true,
+      "direction_access": "PAST_ROWS_ONLY",
+      "null_access": "INDEPENDENT_FIT",
+      "reading": "WORKING_ADDITIVE_LOG_CAPITAL",
+      "start_access": "PRESPECIFIED_GRID"
+    }
+  },
+  "bases": 16,
+  "contrasts": {
+    "DICTIONARY_VS_PAST_ONLY_DIRECTION": "D64_FIT_START_MIXTURE MINUS WORKING_IDENTITY_START_MIXTURE",
+    "DIRECTION_ACCESS": "KNOWN_SHIFT_START_MIXTURE MINUS D64_TRUE_NULL_START_MIXTURE",
+    "NULL_GEOMETRY": "D64_TRUE_NULL_START_MIXTURE MINUS D64_FIT_START_MIXTURE",
+    "ONSET_ACCESS_COST": "KNOWN_SHIFT_KNOWN_ONSET MINUS KNOWN_SHIFT_START_MIXTURE",
+    "WORKING_COVARIANCE": "WORKING_ROLLING_START_MIXTURE MINUS WORKING_IDENTITY_START_MIXTURE"
+  },
+  "data": {
+    "case": "HELD_OUT_65_256",
+    "raw_daily_j": 0.2231435513142,
+    "signs": "BOTH SIGNS SHARE THE NOISE AND ENTRY OF A BASE",
+    "source": "SYNTHETIC_IID_GAUSSIAN",
+    "target": "RAW_FIXED",
+    "width": 20
+  },
+  "domain": "DEC27_IA_C13",
+  "interval": "POINTWISE_NORMAL_95_OVER_BASES_SIGNS_AVERAGED_FIRST",
+  "keys": {
+    "final_roles": "CAL, HOLD AND ALT ARE REFUSED HERE; THEY NEED A SEPARATELY FROZEN FRESH ROOT",
+    "reading": "EXISTING C07 DEV_ALT KEYS AND THE C07 FIT DRAW, NOT FRESH DATA; NO NULL PATH IS DRAWN",
+    "roles": {
+      "DEV_ALT": 3,
+      "FIT": 1
+    },
+    "root": 2026122707,
+    "source": "DEC27_IA_C07"
+  },
+  "numpy": "2.4.4",
+  "reading": {
+    "exact": "THE KNOWN-ONSET EXPECTATION IS DAYS TIMES J; ITS SIGN AVERAGE EQUALS IT ON EVERY BASE",
+    "excluded": "LOG GAIN IS NEITHER A DELAY NOR AN EMPIRICAL RISK; NOTHING IS CALIBRATED OR SELECTED",
+    "prior": "THE HELD-OUT TARGET IS NOT A D64 ENTRY, AND THE D64 NORM IS SET BY THE TARGET RAW J",
+    "working": "PLUG-IN GAUSSIAN INCREMENTS; NO LIKELIHOOD-RATIO OR MEAN-ONE CLAIM"
+  },
+  "starts": {
+    "grid_note": "TICK 126 IS THE TRUE ONSET, WHICH FAVOURS THIS GRID OVER AN OFF-GRID ONSET",
+    "ticks": [
+      65,
+      95,
+      126,
+      158,
+      190,
+      222,
+      254,
+      286,
+      318,
+      350
+    ],
+    "unopened": "FIXED PRODUCT WEIGHTS; AN UNOPENED START KEEPS UNIT CAPITAL; WEIGHTS ARE NEVER RENORMALIZED",
+    "weights": "EQUAL"
+  },
+  "status": "DEV_ONLY_DIAGNOSTIC",
+  "window": {
+    "first_day": 126,
+    "last_day": 250,
+    "use": "MEASUREMENT ONLY; NO DEPLOYED SCORE RECEIVES IT"
+  },
+  "working": {
+    "cap": 1.0,
+    "covariance_memory": 64,
+    "mean_window": 64,
+    "outside": "DYNAMIC RMS AND THE PAGE WINDOW BANK OF THE FULL R1 DETECTOR",
+    "scope": "WORKING-COVARIANCE DIAGNOSTIC UNDER FIXED FIT WHITENING",
+    "states": [
+      "IDENTITY",
+      "SHRUNK_ROLLING"
+    ]
+  }
+}

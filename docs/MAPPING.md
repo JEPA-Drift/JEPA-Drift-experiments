@@ -592,3 +592,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 `DESIGN.json` binds the I04 design and width extension. `SETUP.csv` and `CAUSALITY.csv` record FIT setup and future-perturbation checks. `PROFILE.csv` and `COST.csv` retain the measured role and operator times. `PROJECTION.csv` and `SUMMARY.csv` trace the separate final-role workloads and the observed peak RSS. [Profile driver](../experiments/dec26_ia_c12.py) [Fixtures](../tests/test_dec26_ia_c12.py) [Profile report](sections/dec27_ia_c12_profile.md) [DEV tables](../results/dec27_ia/c12_k239_dev_profile/)
 
 `CALIBRATION.csv` and `HOLD.csv` retain the frozen composite cutoffs, independent false-alarm risks and the first-hit classes. `SIGNED.csv`, `OUTCOMES.csv` and `PAIRED.csv` preserve sign, base and pooled denominators and all full-versus-diagonal contrasts. `RESOURCES.csv` and `COST.csv` trace measured time and memory. [Pilot driver](../experiments/dec26_ia_c12_pilot.py) [Pilot report](sections/dec27_ia_c12_pilot.md) [Pilot tables](../results/dec27_ia/c12_k239_pilot/)
+
+## IA information-access diagnostic (C13)
+
+`DESIGN.json`, `GEOMETRY.csv` and `INPUTS.csv` bind the existing C07 keys and access assumptions. `REFERENCE.csv` traces the exact expectation and closing onset cost. `ARMS.csv` and `CONTRASTS.csv` retain signed and base-average log-capital changes and the working increment sums. [Runner](../experiments/dec27_ia_c13_dev.py) [Report](sections/dec27_ia_c13_dev.md) [DEV tables](../results/dec27_ia/c13_dev_access_ladder/)
