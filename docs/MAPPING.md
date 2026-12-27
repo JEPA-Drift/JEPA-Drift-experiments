@@ -439,3 +439,9 @@ The [L21 report](../results/dec26_l4_l21/REPORT.md) uses TRAINING and FIT rows f
 ### B01 frozen bridge DEV cache
 
 The [B01 report](../results/dec27_l4_b01/REPORT.md) and [public DEV manifest](../results/dec27_l4_b01/READY_DEV.json) link the common input digest, frozen view identities and exact DEV generator keys to the [cache producer](../experiments/dec27_l4_b01.py). The manifest contains metadata for L4-local arrays only.
+
+### B02 fixed geometry checks and B04 conditional accumulation
+
+The [B02 report](../results/dec27_l4_b02/REPORT.md) traces the diagonal and full transforms through the NORM-only role, disjoint DEV prefix fixture and independently audited spectral diagnostics in the [geometry aggregate](../results/dec27_l4_b02/W101_GEOMETRY.csv). The [producer](../experiments/dec27_l4_b02.py) uses verified B01 code identities.
+
+The [B04 report](../results/dec27_l4_b04/REPORT.md) and [pilot aggregate](../results/dec27_l4_b04/W101_LINEAR.csv) record each empirical cutoff, attained HOLD risk, original first-hit endpoint and paired loss contrast. The [producer](../experiments/dec27_l4_b04.py) keeps ACCESS probability modes, conditional twins and clocks paired while changing the accumulation statistic.
