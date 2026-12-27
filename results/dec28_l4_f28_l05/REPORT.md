@@ -30,6 +30,26 @@ The [held-out null table](HOLD.csv) contains 50 rows, including 22 arm and cutof
 | Odd reconstruction8 | 5 | 37 |
 | Privileged known axis | 9 | 42 |
 
-Under X2, evaluating the hybrid at the single-code cutoff gives 146 alarms for JEPA and 102 for reconstruction. Relative to the single-code arms at those same cutoffs, the paired increases are 9.47 [7.68, 11.27] and 6.35 [4.85, 7.84] percentage points, respectively. Using each hybrid's joint cutoff yields the lower counts in the table. These are attained risks in the frozen experiment. Useful detection on shared and private targets remains pending ALT.
+Under X2, evaluating the hybrid at the single-code cutoff gives 146 alarms for JEPA and 102 for reconstruction. Relative to the single-code arms at those same cutoffs, the paired increases are 9.47 [7.68, 11.27] and 6.35 [4.85, 7.84] percentage points, respectively. Using each hybrid's joint cutoff yields the lower counts in the table. These are attained risks in the frozen experiment.
 
 The [HOLD receipt](HOLD.json) links the exact CAL seal and the first-hit digest. File SHA-256 values are `3c8cfab216cf423651085d31a3b86fc3d7e9acf4cb260266e7c10acf7d9a56fb` for the table and `9dfcd6d52d60009f4572a489712945d567e5f35488c224aad7cdf6bde768c206` for the receipt.
+
+## Production ALT
+
+The [ALT table](ALT.csv) contains 44 arm readings, 208 paired contrasts and two unavailable controls. Replay reproduced HOLD and ALT from their receipts and private signed hits. The table below counts useful first alarms before the 64-tick episode ends, using each arm's own composite cutoff. Each cell has 128 independent bases with 256 signed paths. Intervals use the paired base as the unit.
+
+| Arm | Shared CLEAN | Shared X2 | Private CLEAN | Private X2 |
+|---|---:|---:|---:|---:|
+| Odd JEPA8 + sketch8 | 94 | 140 | 6 | 60 |
+| Odd reconstruction8 + sketch8 | 24 | 30 | 12 | 76 |
+| Odd PCA16 | 22 | 66 | 12 | 142 |
+| Odd random16 | 172 | 134 | 2 | 38 |
+| Odd JEPA8 | 162 | 194 | 2 | 0 |
+| Odd reconstruction8 | 70 | 70 | 12 | 46 |
+| Privileged known axis | 0 | 8 | 224 | 248 |
+
+Under X2, adding the sketch increases useful recall on the hidden private target by 23.44 [16.07, 30.80] points for JEPA8 and 11.72 [4.31, 19.13] points for reconstruction8 relative to their single-code arms at their own cutoffs. The corresponding CLEAN differences are 1.56 [−1.50, 4.62] and 0.00 [−3.77, 3.77] points. Under X2, shared-target recall falls by 21.09 and 15.62 points. At the joint cutoff, the sketch itself adds 0.78 and 1.56 shared-recall points, respectively, compared with scoring only the code at that same threshold. The larger decrease comes from applying the higher joint cutoff to the single code.
+
+PCA16 yields more private useful hits under X2 than either hybrid, with 57/1,024 HOLD alarms versus 40 and 38 for the hybrids. JEPA's hybrid yields 140 shared useful hits under X2 versus 66 for PCA16. The known-axis row uses generator support. These comparisons are conditional on the W101 fits and the attained risks at the frozen cutoffs.
+
+The [ALT receipt](ALT.json) links both published gates. The table SHA-256 is `2dd550b706500011f4ad4f49f6462134abe7662c06c9c03b0df786e0977ad446`, and the receipt SHA-256 is `883a70826614429348f6ff059ccb1255c0fc284c9f04bfa1d22aa47cbe29ab32`.

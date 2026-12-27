@@ -18,13 +18,15 @@ Production CAL completed in 39.84 seconds. Independent ranking replay on the res
 
 HOLD completed in 67.77 seconds. Direct replay reconstructed all 50 rows from 45,056 local signed first hits. The [table](../../results/dec28_l4_f28_l05/HOLD.csv) SHA-256 is `3c8cfab216cf423651085d31a3b86fc3d7e9acf4cb260266e7c10acf7d9a56fb`. The [receipt](../../results/dec28_l4_f28_l05/HOLD.json) file SHA-256 is `9dfcd6d52d60009f4572a489712945d567e5f35488c224aad7cdf6bde768c206`. Under X2 the JEPA and reconstruction hybrids had 40/1,024 and 38/1,024 alarms at their own cutoffs and 146/1,024 and 102/1,024 at their single-code cutoffs.
 
+ALT completed in 28.67 seconds. The final direct replay reconstructed all 50 HOLD rows and 254 ALT rows. ALT used 11,264 private signed first-hit entries under the two locked target coordinates. The [ALT table](../../results/dec28_l4_f28_l05/ALT.csv) SHA-256 is `2dd550b706500011f4ad4f49f6462134abe7662c06c9c03b0df786e0977ad446`. The [ALT receipt](../../results/dec28_l4_f28_l05/ALT.json) file SHA-256 is `883a70826614429348f6ff059ccb1255c0fc284c9f04bfa1d22aa47cbe29ab32`. The private target gains under X2 occur for both hybrids. Both lose shared recall at their own joint cutoffs, and PCA16 yields more private useful detections at higher attained X2 HOLD risk.
+
 ## Errors and Dead Ends
 
 No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
 
 ## Current State
 
-CAL and HOLD passed independent verification on the locked W101 keys. The published receipts gate ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
+CAL, HOLD and ALT passed verification on the locked W101 keys. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
 
 ## Vigilance Points
 
@@ -32,4 +34,4 @@ Use the common reference budget, strict crossing rule, fixed scoring clock and p
 
 ## Recommendations
 
-Use the frozen CAL and HOLD gates for both ALT targets. Preserve the nested comparisons and all arm risks.
+Use the frozen F28-L05 comparison for the attribution task and retain both target families, arm risks, and the same-cutoff and own-cutoff contrasts.
