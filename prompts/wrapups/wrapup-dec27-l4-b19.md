@@ -12,7 +12,7 @@ The effective Opus 5.6 plot patches have SHA-256 `a3b039c6cb93087c19af1d5210fe2d
 
 ## Errors and Dead Ends
 
-The first plot delivery ended before the CLI and test tails. Its plotting function rendered locally, and publication waited for the Opus completion and margin fix.
+The first application used the declared hunk lengths and omitted CLI and test tail lines that were already present in the Opus patch. Recounting the archived patch established that the original delivery was complete. The published follow-up still qualifies the CLI, extends the output test and fixes the parity margin. The published figures and numerical tables remain valid.
 
 ## Current State
 
