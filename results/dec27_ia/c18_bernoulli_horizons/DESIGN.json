@@ -1,0 +1,233 @@
+{
+  "alternative": {
+    "first_day": 126,
+    "pairing": "SAME UNIFORMS PER BASE",
+    "prealarms": "BOTH SIGNS SHARE DAYS 1..125, SO THEIR PREALARMS COINCIDE",
+    "scale": "TRUE LOGIT",
+    "tilts": {
+      "MINUS": -0.7,
+      "PLUS": 0.7
+    }
+  },
+  "batch_paths": 128,
+  "calibration": {
+    "alpha": 0.05,
+    "rule": "STRICT CUTOFF AT RANK CEIL((N + 1)(1 - ALPHA)) OF CAL EPOCH MAXIMA"
+  },
+  "contrasts": [
+    [
+      "MIXTURE_LIFETIME_20",
+      "FIXED_LIFETIME_20"
+    ],
+    [
+      "SR_EPOCH_7500",
+      "MIXTURE_LIFETIME_20"
+    ],
+    [
+      "SR_RUN_LENGTH_252",
+      "SR_EPOCH_7500"
+    ],
+    [
+      "MIXTURE_CAL_5PCT",
+      "FIXED_CAL_5PCT"
+    ],
+    [
+      "SR_CAL_5PCT",
+      "MIXTURE_CAL_5PCT"
+    ],
+    [
+      "FIXED_CAL_5PCT",
+      "FIXED_LIFETIME_20"
+    ],
+    [
+      "MIXTURE_CAL_5PCT",
+      "MIXTURE_LIFETIME_20"
+    ],
+    [
+      "SR_CAL_5PCT",
+      "SR_EPOCH_7500"
+    ]
+  ],
+  "days": {
+    "ALT": 375,
+    "CAL": 375,
+    "HOLD": 375,
+    "LONG_HOLD": 1500
+  },
+  "domain": "DEC27_IA_C18",
+  "endpoint": {
+    "cap": 125,
+    "epoch": [
+      1,
+      375
+    ],
+    "loss": "DAY - 125 IF USEFUL, ELSE CAP",
+    "useful": [
+      126,
+      250
+    ]
+  },
+  "environment": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "python": "3.12.9"
+  },
+  "intervals": "POINTWISE 95: WILSON FOR NULL SHARES, NORMAL OVER BASES FOR MEANS",
+  "key": "SEEDSEQUENCE(ROOT, SPAWN_KEY=(ROLE, BASE)); ALL SCORES AND SIGNS SHARE ITS UNIFORMS",
+  "long_hold": {
+    "limit": 1500,
+    "protocols": [
+      "MIXTURE_LIFETIME_20",
+      "SR_RUN_LENGTH_252"
+    ],
+    "reading": "CENSORED DESCRIPTION; NO ARL ESTIMATE"
+  },
+  "null": {
+    "access": "DECLARED PUBLIC CLOCK, EQUAL TO THE NULL GENERATOR LAW; NO ESTIMATED CENTRE",
+    "arrival": "SAME DAY",
+    "block_days": 25,
+    "first_day": 1,
+    "levels": [
+      0.35,
+      0.65
+    ],
+    "state": "NONE"
+  },
+  "order": [
+    "DESIGN",
+    "CAL",
+    "HOLD",
+    "LONG_HOLD",
+    "ALT"
+  ],
+  "protocols": {
+    "FIXED_CAL_5PCT": {
+      "crossing_horizon": "DAYS_1_TO_375",
+      "guarantee": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL; NOTHING BEYOND DAY 375",
+      "operator": ">",
+      "premise": "NEW EPOCH EXCHANGEABLE WITH THE CAL EPOCHS",
+      "protocol": "FIXED_CAL_5PCT",
+      "reading": "EMPIRICAL_CAL",
+      "score": "FIXED_PRODUCT_FROM_DAY_1"
+    },
+    "FIXED_LIFETIME_20": {
+      "crossing_horizon": "LIFETIME",
+      "epoch_risk_bound": 0.05,
+      "guarantee": "P(EVER M >= 20) <= 0.05 FOR THIS TEST MARTINGALE ALONE, NOT JOINTLY WITH THE OTHER ONE",
+      "lifetime_risk_bound": 0.05,
+      "operator": ">=",
+      "premise": "DECLARED CLOCK IS THE TRUE CONDITIONAL LABEL LAW, SUSTAINED OVER THE CROSSING HORIZON; ETA AND H FIXED",
+      "protocol": "FIXED_LIFETIME_20",
+      "reading": "LIFETIME_VILLE",
+      "score": "FIXED_PRODUCT_FROM_DAY_1"
+    },
+    "MIXTURE_CAL_5PCT": {
+      "crossing_horizon": "DAYS_1_TO_375",
+      "guarantee": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL; NOTHING BEYOND DAY 375",
+      "operator": ">",
+      "premise": "NEW EPOCH EXCHANGEABLE WITH THE CAL EPOCHS",
+      "protocol": "MIXTURE_CAL_5PCT",
+      "reading": "EMPIRICAL_CAL",
+      "score": "START_MIXTURE_12"
+    },
+    "MIXTURE_LIFETIME_20": {
+      "crossing_horizon": "LIFETIME",
+      "epoch_risk_bound": 0.05,
+      "guarantee": "P(EVER M >= 20) <= 0.05 FOR THIS TEST MARTINGALE ALONE, NOT JOINTLY WITH THE OTHER ONE",
+      "lifetime_risk_bound": 0.05,
+      "operator": ">=",
+      "premise": "DECLARED CLOCK IS THE TRUE CONDITIONAL LABEL LAW, SUSTAINED OVER THE CROSSING HORIZON; ETA AND H FIXED",
+      "protocol": "MIXTURE_LIFETIME_20",
+      "reading": "LIFETIME_VILLE",
+      "score": "START_MIXTURE_12"
+    },
+    "SR_CAL_5PCT": {
+      "crossing_horizon": "DAYS_1_TO_375",
+      "guarantee": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL; NOTHING BEYOND DAY 375",
+      "operator": ">",
+      "premise": "NEW EPOCH EXCHANGEABLE WITH THE CAL EPOCHS",
+      "protocol": "SR_CAL_5PCT",
+      "reading": "EMPIRICAL_CAL",
+      "score": "SHIRYAEV_ROBERTS_SIGN_AVERAGE"
+    },
+    "SR_EPOCH_7500": {
+      "arl_lower_bound_days": 7500.0,
+      "crossing_horizon": "DAYS_1_TO_375_AND_UNCAPPED_RUN_LENGTH",
+      "epoch_risk_bound": 0.05,
+      "guarantee": "P(T <= 375) <= 375 / 7500 = 0.05; SEPARATELY E[T] >= 7500 DAYS IF NEVER CAPPED",
+      "operator": ">=",
+      "premise": "DECLARED CLOCK IS THE TRUE CONDITIONAL LABEL LAW, SUSTAINED OVER THE CROSSING HORIZON; ETA AND H FIXED",
+      "protocol": "SR_EPOCH_7500",
+      "reading": "EPOCH_SR",
+      "score": "SHIRYAEV_ROBERTS_SIGN_AVERAGE"
+    },
+    "SR_RUN_LENGTH_252": {
+      "arl_lower_bound_days": 252.0,
+      "crossing_horizon": "UNCAPPED_RUN_LENGTH",
+      "guarantee": "E[T] >= 252 DAYS IF NEVER CAPPED; 375 / 252 > 1 GIVES NO NONTRIVIAL 375-DAY RISK BOUND",
+      "operator": ">=",
+      "premise": "DECLARED CLOCK IS THE TRUE CONDITIONAL LABEL LAW, SUSTAINED OVER THE CROSSING HORIZON; ETA AND H FIXED",
+      "protocol": "SR_RUN_LENGTH_252",
+      "reading": "RUN_LENGTH_SR",
+      "score": "SHIRYAEV_ROBERTS_SIGN_AVERAGE"
+    }
+  },
+  "repeats": 3,
+  "roles": {
+    "ALT": 5,
+    "CAL": 2,
+    "DEV": 1,
+    "HOLD": 3,
+    "LONG_HOLD": 4
+  },
+  "root": 2026122718,
+  "scores": {
+    "eta_weight": 0.5,
+    "etas": [
+      -0.7,
+      0.7
+    ],
+    "h": 1,
+    "mixture": "EACH START AND SIGN OWNS 1 / 24; UNOPENED STARTS HOLD ONE; NO START AFTER DAY 353",
+    "names": [
+      "FIXED_PRODUCT_FROM_DAY_1",
+      "START_MIXTURE_12",
+      "SHIRYAEV_ROBERTS_SIGN_AVERAGE"
+    ],
+    "onset_access": "NONE",
+    "shiryaev_roberts": "R = (1 + R) F PER SIGN FROM DAY 1, THEN THE EQUAL-WEIGHT AVERAGE",
+    "starts": [
+      1,
+      33,
+      65,
+      97,
+      129,
+      161,
+      193,
+      225,
+      257,
+      289,
+      321,
+      353
+    ]
+  },
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV": 128,
+    "HOLD": 1024,
+    "LONG_HOLD": 256
+  },
+  "source_sha256": {
+    "audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "bernoulli_tilt.py": "bce2489721b8d53fb77c7233b86666c35b0e1ea1894edf4fe67276b273bd264a",
+    "dec26_ia_i11.py": "aa17dc899223f08e67eca575ebc57d1ac6e8f8d50a63786b7059bdb97ceb8789",
+    "dec26_ia_i13.py": "e2112a871000f17788dad12ca653338eaf37fa2bfeb38ef272a658c62b661e84",
+    "dec27_ia_c16.py": "a57fb54147e03e8613c48831152aa09b8dcbedfee41fffbe0ef889fe5024112a",
+    "dec27_ia_c18.py": "73a0245c801a84e3cdbfeca11bc0282f0d962d7adbafd51a64325c3b20d3a842",
+    "intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921",
+    "pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+    "pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9"
+  }
+}

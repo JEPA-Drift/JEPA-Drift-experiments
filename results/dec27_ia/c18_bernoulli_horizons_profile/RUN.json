@@ -1,0 +1,14 @@
+{
+  "elapsed_seconds": 0.7140778321772814,
+  "fingerprint": "9a448a32a0daca1ae4ce82bf610daab3802c8cbb1a9682970c3761a0e9d60100",
+  "process_peak_rss_mib": 227.93359375,
+  "projected_seconds": 0.66232586838305,
+  "projected_seconds_by_workload": {
+    "ALT": 0.054940519854426384,
+    "CAL": 0.11911448836326599,
+    "HOLD": 0.23529115319252014,
+    "LONG_HOLD": 0.25297970697283745
+  },
+  "stage": "profile",
+  "status": "PROFILE_COMPLETE"
+}
