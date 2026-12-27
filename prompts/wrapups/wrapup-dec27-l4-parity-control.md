@@ -10,13 +10,15 @@ The recovered effective Opus 5.6 delivery has SHA-256 `78991c528cfabf9477c9d5edd
 
 The real separate-key smoke validated all 54 cutoffs, including 12 independent rank checks. The production NORM and CAL caches were verified before sealing. Independent scoring and rank selection reproduced all 54 production cutoff entries. The primary seal body and file hashes are `c4e317b08171d8be77e87a384432c290ab5fa8e67b1f3d627b86004b8730744f` and `9316bd44e4873893a5c2a9f986a29f58e230a541adf314004e186a7bc116aa61`.
 
+The effective Opus 5.6 R patch SHA-256 is `54edf12b5f0bb7e7139b5b67d5189ef6cbdc5e7091125a243488405ea775168a`. Its focused fixture correction SHA-256 is `33bd424c677a72589d8e054d6770a1a9f31c9b7276d8c828cfe9813f74b658b3`. Pyflakes and all 60 focused outcome and gate tests passed. The 140 warnings concern Pandas round-trip conversion.
+
 ## Errors and Dead Ends
 
-Claude's first attempt was refused with a five-hour 429. Its single targeted retry used the identical source snapshot and effective model. A nested JEPA4 readout was unavailable in the verified frozen source.
+Claude's first attempt was refused with a five-hour 429. Its single targeted retry used the identical source snapshot and effective model. A nested JEPA4 readout was unavailable in the verified frozen source. The Opus test-only correction lets Pandas store the fractional HOLD-risk tampering value without changing the outcome code or the refusal assertion.
 
 ## Current State
 
-The fresh CAL seal is complete. HOLD cache generation can start once remote publication is verified. ALT awaits published HOLD risks.
+The fresh CAL seal and both 1,024-base HOLD caches are verified. The R scorer is ready to compute attained HOLD risks. ALT awaits their publication.
 
 ## Vigilance Points
 
