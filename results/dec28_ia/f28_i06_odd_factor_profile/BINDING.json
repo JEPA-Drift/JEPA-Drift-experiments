@@ -1,0 +1,23 @@
+{
+  "design_hash": "12f3113549f52cadf294f44f5f74ecb6c74bba011af435ad83125e11332c00d8",
+  "files": {
+    "DESIGN.json": "844aea709f0f5155fd5f84227a78697d321a1c542393408b52bd838c17c9ea25",
+    "PROFILE.csv": "cc1b1fa1f730a3ff7ec50c3c4c65a027c169024dd2d47269c6e4c786e0e5b897",
+    "WITNESS.csv": "a4606d7733ac55333746e1c7a463953a75135cecc294bfdc883333bef53f179c"
+  },
+  "projected_seconds": 0.8913818560540676,
+  "projected_seconds_by_workload": {
+    "ALT": 0.10803883522748947,
+    "CAL": 0.22797425091266632,
+    "HOLD": 0.45662064850330353
+  },
+  "role_keys": {
+    "ALT": "b7d83cd3bdde1d009dbc86aeefccef80",
+    "CAL": "ba444df7b1842982a93250ee469515ab",
+    "DEV_ALT": "cb51df2d15792d834529d9b34aad1167",
+    "DEV_NULL": "d7da696d8b13fed5b935763cf2f73d6e",
+    "HOLD": "ec1a117b29ee4c755e7a45f7453c2dc8"
+  },
+  "status": "DEV_PROFILE_COMPLETE",
+  "task": "F28-I06"
+}

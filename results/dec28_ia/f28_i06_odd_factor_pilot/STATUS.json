@@ -1,0 +1,24 @@
+{
+  "elapsed_seconds": 0.8345636799931526,
+  "files": {
+    "CALIBRATION.csv": "82c9124de0872487c8ab9cba1810566b8e65aa4890a859e93bf4f3c033175dba",
+    "CAL_MAXIMA.csv": "f0ca40af0806298a7e2d38d78fc34374cf4d301f0a63b170c360c735da4182db",
+    "CAPITAL.csv": "0d334a386965d84c060358b28b1475c55a70edcca8d3f078a5ba5524f307c3fb",
+    "COST.csv": "c69be7939df775e585427bd61441614eecea96321526985db5c272b845094d6c",
+    "DESIGN.json": "5b495dfbbaf17f276231f29a1d7be3618410e99fb5b02743ec304d99afe09120",
+    "HOLD.csv": "435157574899fc0b97270edadda3ac66424eadb3a08a34269f8db4e10c75f3f8",
+    "HOLD_MAXIMA.csv": "6ef8d1e9188e03a0fc0ef7f30b098677089804bb8f18b6f639c0255ba390888f",
+    "HOLD_PAIRED.csv": "8c725127c7d3b4cce3377c6c504dc343bf6499ab6abb871ff5a527e927926992",
+    "OUTCOMES.csv": "bebb27476a135ebbd4c1f517c786dae5bd637669c305e4d0f454baef468bb06d",
+    "PAIRED.csv": "bf6cd2a778db7f5df30480c27f8dc2a4aae8743834681969aaf576d1127f2951",
+    "SEAL.json": "09b9a426e76f3dbad42f5ffbb4b0504812f0b3d1050fb8a81a086971a0f2a036",
+    "WITNESS.csv": "a4606d7733ac55333746e1c7a463953a75135cecc294bfdc883333bef53f179c"
+  },
+  "gate": {
+    "elapsed_seconds": 0.02970876172184944,
+    "limit_seconds": 15.0,
+    "passed": true,
+    "projected_seconds": 0.8913818560540676
+  },
+  "status": "PILOT_COMPLETE"
+}
