@@ -20,6 +20,8 @@ The effective Opus 5.6 B10-R2 patch SHA-256 is `53770ed1af95c44c7eb9ab0e3c2a793f
 
 The W990001 trial produced 32 HOLD and 68 ALT rows through the exact HOLD digest gate. Each production HOLD table has 32 rows. An independent tally matched the base-any counts and both signs across 65,536 private first hits per world. W111 and W112 HOLD file SHA-256 values are `1ba9311f7649aad836891f4da066a7276154d0da313947dbe8ba7d57e3f49902` and `7196a875ebe3300824391d2868ef4b9dda25ced3baf2376027cef6af862dcc03`. At the composite PRIVATE_SCALE_X2 diagonal Page cutoff, W111 JEPA and PCA had 45 and 58 alarms per 1,024 HOLD bases. W112 JEPA and PCA had 53 and 56.
 
+The 68 ALT rows per world were checked against 8,192 local signed first hits. All capped losses, useful recall, prealarm rates, paired differences, pointwise intervals and four-arm HOLD risk links matched. The W111 and W112 ALT file SHA-256 values are `8b49643e1984a4cb9fc8baf3ee7ce0b0b0a33dd551d14c893b77945a325a4535` and `a0c9bfabdcb81f3f8318066b8a5fc8f643e1dff398016c089c023c6a9a4b1b43`. The two PCA capped-loss interactions were +59.90 and +63.89 ticks. The corresponding reconstruction interactions were +1.05 and −18.04 ticks.
+
 ## Errors and Dead Ends
 
 Both worlds completed the fit and DEV stages with exit status 0. The delivered R1 test hunk header claimed 337 lines for 326 additions. Git applied the original content with hunk recounting.
@@ -28,7 +30,7 @@ The first W990001 R2 command requested CPU for a CUDA fit and stopped at device 
 
 ## Current State
 
-The reduced W990001 trial and both production HOLD assessments qualified. The exact HOLD tables are published with the independent risks. Production ALT requires the verified HOLD table digest for its world.
+Both production worlds completed the locked comparison. The exact CAL seals and HOLD tables precede the corresponding ALT outcomes. The report retains the two complete result grids separately and records the four distinct attained risks for each primary interaction.
 
 ## Vigilance Points
 
