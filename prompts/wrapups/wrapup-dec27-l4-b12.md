@@ -12,13 +12,15 @@ An independent raw-whitening calculation reproduced 7.266111889669 nats for the 
 
 The real W101 GPU trial finished in 8.68 seconds. All 36 arm/condition checks and six zero-lag identities passed. The nine monitors have eight active dimensions. Independent verification replayed all raw NORM and DEV identities, checked the frozen W101 view hashes and matched the fitted raw lag of 0.602012702388. The [45-row DEV aggregate](../../results/dec27_l4_b12/DEV.csv) has SHA-256 `cbbf22dd7669d97eb752d87e484b5acf73ddd2def1dc37ce30ff5954aad332a9`.
 
+The effective Opus 5.6 outcome-runner patch SHA-256 is `02807dfce299a78a294d8d53b60ed03e692cd07eaab4b6432b100c35733b391b`. Both counts match the delivered 555 implementation and 429 test lines. Pyflakes and 115 focused tests passed, with 44 Pandas round-trip deprecation warnings. The outcome runner reuses the DEV fits and target lock. The fixed grid has nine CAL cutoffs, nine HOLD arms and six paired risk contrasts, and 27 ALT arms and 108 paired contrasts. Synthetic tests exercised stage order, provenance, both digest gates, strict first hits and all three alternative constructions.
+
 ## Errors and Dead Ends
 
 The initial B12 DEV range reused eight C04 ALT reservoir keys in the same seed, world and DIAG role. The first 64 rows for base 4,130,000 matched exactly in a key-replay audit. The original source candidate was rejected before running the production W101 DEV fixture. C04's published artifacts remain valid.
 
 ## Current State
 
-The corrected source and actual W101 DEV qualification have passed. Scientific AR trajectory CAL and final outcomes remain separate stages.
+The corrected source and actual W101 DEV qualification have passed. The outcome source has passed focused tests. Scientific AR trajectory CAL is the next stage and precedes both final outcomes.
 
 ## Vigilance Points
 
