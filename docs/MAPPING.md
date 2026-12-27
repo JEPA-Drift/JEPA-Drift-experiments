@@ -570,3 +570,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA scored bridge fixture and peer metadata (C09)
 
 `inputs.csv` and `scores.csv` retain the ordered toy paths and scores with validity. The manifest binds the generator, C02 scoring code and analytical day-65 checks. The report pins the peer bridge metadata, CAL seal and HOLD denominators. [Generator](../experiments/dec27_ia_c09.py) [Report](sections/dec27_ia_c09.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c09.md) [Toy fixture](../results/dec27_ia/c09_bridge_fixture/)
+
+## IA lagged Schur adaptation (C06)
+
+`DESIGN.json` traces lagged fit availability and the frozen comparison. `CAL.csv` and `HOLD.csv` trace the strict composite cutoffs and attained risk. `INFORMATION.csv` traces coefficient error and projected information for shifted and unshifted histories. `OUTCOMES.csv` and `PAIRED.csv` trace risk-linked contrasts, prealarms and sign-resolved detections. [Runner](../experiments/dec27_ia_c06.py) [Scientific report](sections/dec27_ia_c06.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c06.md) [Aggregates](../results/dec27_ia/c06_lagged_pilot/)

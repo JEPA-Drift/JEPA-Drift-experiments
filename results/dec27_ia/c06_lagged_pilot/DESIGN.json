@@ -1,0 +1,302 @@
+{
+  "arms": {
+    "BANK_JOINT_FIXED": {
+      "arm": "BANK_JOINT_FIXED",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_FIXED+RESIDUAL_RAW"
+    },
+    "BANK_JOINT_LAG16": {
+      "arm": "BANK_JOINT_LAG16",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_LAG16+RESIDUAL_RAW"
+    },
+    "BANK_JOINT_ROLLING": {
+      "arm": "BANK_JOINT_ROLLING",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_ROLLING+RESIDUAL_RAW"
+    },
+    "BANK_MARGINAL": {
+      "arm": "BANK_MARGINAL",
+      "channel": "BANK",
+      "components": "MARGINAL+RESIDUAL_RAW"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "decision": "ALARM_IF_SCORE_GT_CUTOFF",
+    "levels": {
+      "0.025": "SECONDARY",
+      "0.05": "PRIMARY"
+    },
+    "rule": "PER COMPLETE BANK AND ALPHA, THE LARGEST SCHEDULE CUTOFF; K = CEIL((N + 1)(1 - ALPHA))",
+    "scope": [
+      "CLEAN",
+      "START",
+      "SYNCHRONOUS126"
+    ],
+    "ties": "EQUALITY IS NO ALARM; EVERY SCHEDULE WHOSE CUTOFF EQUALS THE COMPOSITE IS NAMED"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "cohorts": {
+    "ALT_FINAL": {
+      "key_role": "ALT",
+      "planned_bases": 128,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "CAL_NULL": {
+      "key_role": "CAL",
+      "planned_bases": 512,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "HOLD_FINAL": {
+      "key_role": "HOLD",
+      "planned_bases": 1024,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    }
+  },
+  "contrasts": {
+    "BANK_LAG16_MINUS_FIXED": [
+      "BANK_JOINT_LAG16",
+      "BANK_JOINT_FIXED"
+    ],
+    "BANK_LAG16_MINUS_ROLLING": [
+      "BANK_JOINT_LAG16",
+      "BANK_JOINT_ROLLING"
+    ],
+    "BANK_ROLLING_MINUS_FIXED": [
+      "BANK_JOINT_ROLLING",
+      "BANK_JOINT_FIXED"
+    ],
+    "PRICE_OF_FIXED_CONDITIONAL": [
+      "BANK_JOINT_FIXED",
+      "BANK_MARGINAL"
+    ],
+    "PRICE_OF_LAG16_CONDITIONAL": [
+      "BANK_JOINT_LAG16",
+      "BANK_MARGINAL"
+    ],
+    "PRICE_OF_ROLLING_CONDITIONAL": [
+      "BANK_JOINT_ROLLING",
+      "BANK_MARGINAL"
+    ]
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "design_profile": "PRESPECIFIED",
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN PRE-MONITOR FIT, INDEPENDENT OF EVERY BASE AND NEVER UPDATED"
+  },
+  "information": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "chain_rule": "J_FULL = J_R + J_M_GIVEN_R PER DAY UNDER THE TRUE D_T SIGMA D_T, SUMMED OVER DAYS",
+    "coefficient_error": "L2 NORM OF BETA_T - TRUE BETA_T IN STATIC_G0 RESIDUAL COORDINATES",
+    "direction": "J OF M - R' BETA_T UNDER THE TRUE COVARIANCE OF DAY T; NOT J_M_GIVEN_R",
+    "fallback": "FALLBACK DAYS INSIDE THE WINDOW ARE COUNTED IN EACH ROW",
+    "first_day": 126,
+    "isolation": "A SEPARATE PASS REDRAWS THE KEYED ALT ROWS AFTER OUTCOMES ARE SAVED AND FORMS NO BANK OR ALARM",
+    "last_day": 250,
+    "time": "DAILY NORMS AVERAGED OVER DAYS 126..250, THEN OVER BOTH SIGNS OF A BASE",
+    "uncancelled_share": "SUM |D_M - BETA_T' D_R| / SUM (|D_M| + |BETA_T' D_R|); ONE MEANS NO CANCELLATION",
+    "unshifted": "ROLLING BETA OF THE SAME ALT ROWS WITHOUT THE SHIFT; NEVER RETURNED TO A SCORE",
+    "use": "GENERATOR_SIDE_DIAGNOSTIC_NOT_DETECTOR_POWER"
+  },
+  "invocation": {
+    "max_seconds": 180.0,
+    "mode": "FULL"
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "ARM, SCHEDULE, TARGET AND SIGN ARE ABSENT FROM EVERY KEY; BOTH ALT SIGNS ARE ONE BASE",
+    "roots": {
+      "ALT": {
+        "NOISE": "218613212271095448149609312312318441860",
+        "NUISANCE_DAY": "25571272904906029717364484907153677631",
+        "NUISANCE_SUPPORT": "333224460506265912621475335083509956342",
+        "TARGET": "48580091477365723773671788153387943949"
+      },
+      "CAL": {
+        "NOISE": "54236219910142790414780375353451369448",
+        "NUISANCE_DAY": "85951724314076054283380206947325424754",
+        "NUISANCE_SUPPORT": "268192638442439035499774335945702735850",
+        "TARGET": "77410958241713315464370149135831023617"
+      },
+      "DEV_ALT": {
+        "NOISE": "308957145458318366766575311042652532158",
+        "NUISANCE_DAY": "135391908308462785475814334516435805852",
+        "NUISANCE_SUPPORT": "136419891762310790537040578226970672327",
+        "TARGET": "46600117018456181866299719343560193005"
+      },
+      "DEV_NULL": {
+        "NOISE": "127322723204874145663659754746298874174",
+        "NUISANCE_DAY": "210321912612893147617397443185745913356",
+        "NUISANCE_SUPPORT": "6023810712505122023522147933545222212",
+        "TARGET": "328272671192314383390442815703942513453"
+      },
+      "FIT": {
+        "NOISE": "140956617042507643672585474717489016818",
+        "NUISANCE_DAY": "207868089731490486691091366741204734907",
+        "NUISANCE_SUPPORT": "159707521842850035100048858391025418776",
+        "TARGET": "150864237941191850007696268156660713021"
+      },
+      "FRAME": {
+        "NOISE": "244761943828185704114448738389941739300",
+        "NUISANCE_DAY": "208352619586051489318506128384562489325",
+        "NUISANCE_SUPPORT": "73041419809763989377851524078659325255",
+        "TARGET": "47492674798677118347620122912602838262"
+      },
+      "HOLD": {
+        "NOISE": "57280767723816766737592521986331845137",
+        "NUISANCE_DAY": "337416438554274613080586319426607860334",
+        "NUISANCE_SUPPORT": "286324017343044900665147203664944085255",
+        "TARGET": "88144730270425915717809470157298100141"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "lag": {
+    "days": 16,
+    "fallback": "DAYS 65..80 USE THE FIXED DAYS 1..64 STATE",
+    "first_fit_with_a_shifted_row": {
+      "CONDITIONAL_LAG16": 143,
+      "CONDITIONAL_ROLLING": 127
+    },
+    "first_fit_with_only_shifted_rows": {
+      "CONDITIONAL_LAG16": 206,
+      "CONDITIONAL_ROLLING": 190
+    },
+    "first_own_window_day": {
+      "CONDITIONAL_LAG16": 81,
+      "CONDITIONAL_ROLLING": 65
+    },
+    "selection": "PREDECLARED; NO OTHER LAG IS RUN"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "numpy": "2.4.4",
+  "order": "DESIGN, PROFILE, CAL, HOLD, OUTCOMES, PAIRED, INFORMATION",
+  "profile": {
+    "cutoffs": "DEV_NULL CUTOFFS ONLY EXERCISE THE HIT READER AND ARE DISCARDED",
+    "gate": "A FULL RUN STOPS BEFORE CAL IF ELAPSED PLUS ALL PROJECTED WORKLOADS EXCEED MAX_SECONDS",
+    "omitted": "TABLE WRITING IS NOT PROJECTED",
+    "probe_batches": 2,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "warmup": "ONE DEV_NULL BATCH"
+  },
+  "reading": "COMMON NOMINAL ALPHA IS NOT MATCHED RISK; EVERY CONTRAST CARRIES ITS OBSERVED HOLD RISK DIFFERENCE",
+  "schedules": {
+    "access": "NEVER GIVEN TO AN ARM",
+    "cells": {
+      "CLEAN": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_CLEAN_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 1.0,
+          "shape": "STEP",
+          "support": "NONE"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "START": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_START_RAW",
+        "nuisance": {
+          "day": 1,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "SYNCHRONOUS126": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_SYNCHRONOUS126_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      }
+    },
+    "step": "RAW SD TIMES 2 FROM THE START DAY THROUGH DAY 375 ON ONE KEYED QUARTER OF COORDINATES"
+  },
+  "score": {
+    "access": "CANONICAL RAW ROWS AND THE FROZEN FIT; NO SCHEDULE, SCALE, ONSET, TARGET OR TRUE COVARIANCE",
+    "bank": "MAXIMUM OF THE COMPONENT PATHS",
+    "center": "STATIC_G0 COLUMN MEANS OF DAYS 1..64 IN EVERY MARKET SCORE, NEVER UPDATED",
+    "fixed": "I15 LEDOIT_WOLF REGRESSION OF DAYS 1..64",
+    "invalid": "RAISE ON NON-FINITE ROWS OR NONPOSITIVE SCHUR VARIANCE",
+    "lagged": "LEDOIT_WOLF REGRESSION OF DAYS t - 80..t - 17, SCORED ON ROW t",
+    "lagged_bank": "THE ROLLING BANK WITH ONLY ITS CONDITIONAL MEMBER REPLACED",
+    "market": "TWO-SIGN PAGE PAIR AT FIXED AMPLITUDE 0.316228",
+    "residual": "I15 LR_JS PATH ON THE OTHER AXES, COMPUTED ONCE AND SHARED BY EVERY BANK",
+    "rolling": "LEDOIT_WOLF REGRESSION OF THE 64 ROWS BEFORE EACH DAY; SAME ESTIMATE AT DAY 65"
+  },
+  "seed": 2026122706,
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DEC27_C06_LAGGED_SCHUR",
+  "targets": {
+    "check": "EQUAL J AND ZERO PRECISION INNER PRODUCT WITHIN A RELATIVE 1e-09, ELSE RAISE",
+    "clean_daily_j": 0.2231435513142,
+    "definitions": {
+      "MARKET": "FIRST POPULATION EIGENVECTOR",
+      "MIXED": "(MARKET + SPARSE_RESIDUAL) / SQRT(2), THE SAME BASE"
+    },
+    "first_shift_day": 126,
+    "order": "ADDED AFTER THE NUISANCE SCALE, NEVER RESCALED"
+  },
+  "uncertainty": {
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES, POINTWISE",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
