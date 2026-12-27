@@ -1,0 +1,7 @@
+# B05 covariance lift DEV qualification
+
+The three arms share the same frozen L24 views and B02 diagonal-conditioned codes. The historical Frobenius second-moment bank uses the original eight active columns. The two lifted arms apply the approved identity LR-JS Page score to NORM-standardized products. Diagonal lifting emits eight squared coordinates. Full symmetric lifting emits 36 upper-triangular coordinates and weights off-diagonal entries by √2 to preserve the Frobenius product before standardization.
+
+All 24 real DEV rows passed finite-path, clock, exact-prefix and persistent-failure checks. Both lifts retained full active rank in all four views. For eight paths, observed DEV score times ranged from 0.0125 to 0.0133 seconds for the historical bank, 0.0042 to 0.0045 for the diagonal lift, and 0.0068 to 0.0072 for the full lift. These are small-batch profiling observations. The separate toy covariance control exercised all three rules. Real DEV verification used the null and mean caches and supplies no covariance detection estimate.
+
+The [DEV aggregate](DEV.csv) has SHA-256 `d0b2a7873a502e19753a7efcddcde9cc116353e1691c54db22a042a05a6fca8a`. The [producer](../../experiments/dec27_l4_b05.py) and [tests](../../tests/test_dec27_l4_b05.py) were delivered by verified Opus 5.6. Sixty-three focused tests passed. The entire DEV run took 3.44 seconds with 551,540 KiB peak host RSS. Product means and scales use NORM only. A changed mean can shift fixed-reference second moments.

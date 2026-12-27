@@ -449,3 +449,7 @@ The [B04 report](../results/dec27_l4_b04/REPORT.md) and [pilot aggregate](../res
 ### B03 representation by accumulator
 
 The [B03 report](../results/dec27_l4_b03/REPORT.md) and [CAL seal](../results/dec27_l4_b03/SEAL.json) identify the source version, NORM transforms, paired CAL inputs and 24 fixed composite cutoffs. The [runner](../experiments/dec27_l4_b03.py) separately verifies the seal, scores HOLD and requires its verified risk table before reading ALT arrays. Its [R1 adapter](../experiments/dec27_l4_b03_scores.py) records the exact IA input commit and predictable score formulas.
+
+### B05 covariance lift DEV qualification
+
+The [B05 report](../results/dec27_l4_b05/REPORT.md) links the fixed NORM-centred product definitions, active ranks and prefix checks to the [DEV aggregate](../results/dec27_l4_b05/DEV.csv) and [producer](../experiments/dec27_l4_b05.py). The table records the historical Frobenius comparator, both lifted Page scores and small-batch runtime.
