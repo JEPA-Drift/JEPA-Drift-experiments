@@ -1,0 +1,311 @@
+{
+  "batch_bases": 16,
+  "calibration": {
+    "alpha": 0.05,
+    "joint": "ONE CUTOFF ON THE JOINT MAXIMUM; NO ALPHA IS SPLIT OR SPENT PER CHANNEL",
+    "rule": "STRICT RANK CUTOFF OF THE DAY 65..375 MAXIMUM, RANK CEIL((N + 1)(1 - ALPHA))",
+    "unit": "LOG CAPITAL"
+  },
+  "clock": {
+    "cap": 64,
+    "classes": "PREALARM 65..125, USEFUL 126..189, LATE 190..375, ABSENT",
+    "first_scored": 65,
+    "length": 375,
+    "onset": 126,
+    "onset_reset": false,
+    "useful_last": 189
+  },
+  "contrasts": [
+    {
+      "left": "SHARED_ONLY",
+      "name": "SHARED_ONLY_MINUS_JOINT_MAX",
+      "right": "JOINT_MAX"
+    },
+    {
+      "left": "JOINT_MAX",
+      "name": "JOINT_MAX_MINUS_HALF_HALF_AVERAGE",
+      "right": "HALF_HALF_AVERAGE"
+    },
+    {
+      "left": "JOINT_MAX_AT_SHARED_CUTOFF",
+      "name": "NESTED_PRIVATE_SEARCH_AT_SHARED_CUTOFF",
+      "right": "SHARED_ONLY"
+    },
+    {
+      "left": "SHARED_ONLY_AT_JOINT_CUTOFF",
+      "name": "NESTED_CUTOFF_INCREASE_ON_SHARED_CHANNEL",
+      "right": "SHARED_ONLY"
+    },
+    {
+      "left": "JOINT_MAX",
+      "name": "NESTED_PRIVATE_SEARCH_AT_JOINT_CUTOFF",
+      "right": "SHARED_ONLY_AT_JOINT_CUTOFF"
+    }
+  ],
+  "design_sha256": "f29c39ab09dc15391bcbd629fb61f7bee24d64e624213693612119537ce5143c",
+  "dev_fingerprint": "22b2254a2681651c2dd6d19e638c5eb349509a124b13107d0d432d3a6f37a373",
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.4.4",
+    "python": "3.12.9",
+    "scipy": "1.17.1"
+  },
+  "gate": "THE PILOT NEEDS A COMPLETED DEV RUN, THE REVIEWED SHA-256 OF ITS SEAL AND A CEILING IN SECONDS",
+  "max_seconds": 15.0,
+  "mode": "PILOT",
+  "order": [
+    "DESIGN",
+    "DEV",
+    "REVIEW",
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "readouts": [
+    {
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "cutoff_source": "SHARED_ONLY",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "projection_dimension": 1,
+      "reading_class": "EMPIRICAL_CAL_STRICT",
+      "readout": "SHARED_ONLY",
+      "statistic": "SHARED_ONLY",
+      "ville_bound": null
+    },
+    {
+      "capital_property": "MAXIMUM_OF_TWO_TEST_MARTINGALES_NO_MARTINGALE_CLAIM",
+      "cutoff_source": "JOINT_MAX",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "projection_dimension": 2,
+      "reading_class": "EMPIRICAL_CAL_STRICT",
+      "readout": "JOINT_MAX",
+      "statistic": "JOINT_MAX",
+      "ville_bound": null
+    },
+    {
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "cutoff_source": "HALF_HALF_AVERAGE",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "projection_dimension": 2,
+      "reading_class": "EMPIRICAL_CAL_STRICT",
+      "readout": "HALF_HALF_AVERAGE",
+      "statistic": "HALF_HALF_AVERAGE",
+      "ville_bound": null
+    },
+    {
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "cutoff_source": "ANALYTIC_CAPITAL_20",
+      "decision": "CAPITAL_GE_20",
+      "guarantee": "VILLE_GIVEN_FRESH_EXCHANGEABLE_PAIRS",
+      "projection_dimension": 2,
+      "reading_class": "SEPARATE_ANALYTIC_VILLE",
+      "readout": "HALF_HALF_AVERAGE_ANALYTIC",
+      "statistic": "HALF_HALF_AVERAGE",
+      "ville_bound": 0.05
+    },
+    {
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "cutoff_source": "JOINT_MAX",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "guarantee": "NONE_DIAGNOSTIC_ONLY",
+      "projection_dimension": 1,
+      "reading_class": "NESTED_CUTOFF_DIAGNOSTIC",
+      "readout": "SHARED_ONLY_AT_JOINT_CUTOFF",
+      "statistic": "SHARED_ONLY",
+      "ville_bound": null
+    },
+    {
+      "capital_property": "MAXIMUM_OF_TWO_TEST_MARTINGALES_NO_MARTINGALE_CLAIM",
+      "cutoff_source": "SHARED_ONLY",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "guarantee": "NONE_DIAGNOSTIC_ONLY",
+      "projection_dimension": 2,
+      "reading_class": "NESTED_CUTOFF_DIAGNOSTIC",
+      "readout": "JOINT_MAX_AT_SHARED_CUTOFF",
+      "statistic": "JOINT_MAX",
+      "ville_bound": null
+    }
+  ],
+  "references": {
+    "depletion": "EVERY SCORED DAY SPENDS ITS VECTOR, ALSO AFTER AN ALARM",
+    "dev": "DEV_NULL IS REGENERATED FROM THE SAME KEYS FOR WARM-UP AND THE CAL AND HOLD PROBES",
+    "final_distinct_vectors": 517504,
+    "order": "VECTOR J IS REVEALED WITH THE OBSERVATION OF DAY 65 + J AND READ ON THAT DAY ONLY",
+    "roles": {
+      "ALT": {
+        "bases": 128,
+        "distinct_vectors": 39808,
+        "path_reads": 159232
+      },
+      "CAL": {
+        "bases": 512,
+        "distinct_vectors": 159232,
+        "path_reads": 159232
+      },
+      "DEV_ALT": {
+        "bases": 64,
+        "distinct_vectors": 19904,
+        "path_reads": 79616
+      },
+      "DEV_NULL": {
+        "bases": 64,
+        "distinct_vectors": 19904,
+        "path_reads": 19904
+      },
+      "HOLD": {
+        "bases": 1024,
+        "distinct_vectors": 318464,
+        "path_reads": 318464
+      }
+    },
+    "sharing": "ONE VECTOR PER SCORED DAY SERVES BOTH CHANNELS, BOTH SIGN COMPONENTS AND EVERY CELL OF ITS BASE",
+    "total_distinct_vectors": 557312,
+    "vectors_per_base": 311
+  },
+  "score": {
+    "axes": "COORDINATE 0 IS SHARED; A SWAP OF COORDINATES 0 AND 1 GIVES PRIVATE THE SAME COEFFICIENT",
+    "channel_products": "NEVER FORMED",
+    "coefficient": [
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "factor": "1 + TANH(+/-A'(X_T - R_T)), UNCHANGED FROM IA-PAIR",
+    "sign_components": {
+      "MINUS": 0.5,
+      "PLUS": 0.5
+    },
+    "start_days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "start_weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ],
+    "unopened": "A START NOT YET REACHED HOLDS CAPITAL 1",
+    "windows": "NONE; EACH START PRODUCT RUNS FROM ITS START DAY TO DAY 375"
+  },
+  "seed": 2026122717,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 512,
+    "n_dev": 64,
+    "n_hold": 1024
+  },
+  "source": {
+    "hidden": "NO SCORER READS THE TRUE SIGN, TARGET AXIS, ONSET OR OFFSET",
+    "pairing": "BOTH AXES AND BOTH SIGNS OF A BASE SHARE ITS OBSERVATION NOISE AND ITS REFERENCES",
+    "rows": "K20 IID N(0, I) OBSERVATIONS AND REFERENCES, INDEPENDENT OF EACH OTHER",
+    "step": {
+      "amplitude": 0.75,
+      "axes": {
+        "PRIVATE": 1,
+        "SHARED": 0
+      },
+      "days": [
+        126,
+        189
+      ],
+      "signs": {
+        "MINUS": -1.0,
+        "PLUS": 1.0
+      }
+    }
+  },
+  "source_sha256": {
+    "audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "dec26_ia_center.py": "1f8304291ba4d6d85a97af84921f7a1d8627ccbca3ba66cd6c0898995081c78e",
+    "dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "dec26_ia_pair.py": "7114977c4ad5600ea90c37a09149bb6eec8730ea9e3b863f5e15d8da018be832",
+    "dec27_ia_c11.py": "75ebf8b2ca6bdba5ab67919a596451cb221432e619dabd6a80f1421acfe00936",
+    "dec27_ia_c17.py": "e0a7e7770f73244ee6194faa8d6e25db59e89494707838306ff902b72d6ababb",
+    "eprocess.py": "106f25b650f3e906d8884ab06d47a5384a3ead789bdd335cdbbabef75b986e1e",
+    "ia_day_evidence.py": "ef32905c3362deec825283f11603e5a8abc2c5fb8b965f25353e9e2501f8e045",
+    "intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921",
+    "pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+    "pca_info_direction.py": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+    "pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "pca_info_direction_transfer.py": "d7382948403e983f25938b8b646117e6fb0606fca4723dc62f103b6885c37c3f",
+    "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9"
+  },
+  "stage": "IA_DEC27_C17_RESCUE_CHANNEL",
+  "statistics": {
+    "HALF_HALF_AVERAGE": "0.5 * SHARED CAPITAL + 0.5 * PRIVATE CAPITAL, WEIGHTS FIXED IN CODE",
+    "JOINT_MAX": "MAXIMUM OF THE TWO COMPLETE CHANNEL CAPITALS",
+    "SHARED_ONLY": "SHARED CAPITAL; ONE-CHANNEL DIAGNOSTIC"
+  },
+  "status": "ONE BOUNDED SYNTHETIC GAUSSIAN K20 EXPERIMENT",
+  "streams": {
+    "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(ROLE, STREAM, BASE)); CODES FROM 1",
+    "namespace": 4403511,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT",
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "streams": [
+      "OBSERVATION",
+      "REFERENCE"
+    ]
+  },
+  "uncertainty": "WILSON 95 FOR HOLD RATES; NORMAL 95 OVER BASES, SIGNS AVERAGED FIRST; NO MULTIPLICITY CORRECTION",
+  "validity": {
+    "analytic": "P(AVERAGE CAPITAL EVER >= 20) <= 0.05; SEPARATE FROM EVERY CAL CUTOFF",
+    "average": "CONDITIONAL MEANS ARE LINEAR: FIXED AVERAGES KEEP MEAN 1 UNDER ANY DEPENDENCE OF CHANNELS OR SIGNS",
+    "empirical": "EACH CAL CUTOFF IS MARGINAL OVER EXCHANGEABLE CAL AND HOLD EPOCHS OF ITS OWN STATISTIC",
+    "maximum": "THE MAXIMUM CAN HAVE CONDITIONAL MEAN ABOVE 1; IT HAS NO VILLE READING HERE",
+    "null": "GIVEN THE PAST, (X_T, R_T) IS EXCHANGEABLE AND R_T IS UNSEEN BEFORE DAY T"
+  }
+}

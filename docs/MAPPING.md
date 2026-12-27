@@ -628,3 +628,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA conditional Bernoulli crossing horizons (C18)
 
 `CAPITAL.csv` records start-mixture deposits and SR capital. `CUTOFFS.csv` and `HOLD.csv` separate lifetime, epoch and uncapped ARL readings and their attained risks. `LONG_HOLD.csv` retains first events, censoring and path-day exposure. `OUTCOMES.csv` and `PAIRED.csv` preserve the signed and paired denominators. [Runner](../experiments/dec27_ia_c18.py) [Report](sections/dec27_ia_c18.md) [DEV profile](../results/dec27_ia/c18_bernoulli_horizons_profile/) [Pilot tables](../results/dec27_ia/c18_bernoulli_horizons/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c18.md)
+
+## IA matched private rescue channel (C17)
+
+`CALIBRATION.csv`, `SEARCH_COST.csv` and `HOLD_PAIRED.csv` locate the joint maximum's null search cost at matched thresholds. `OUTCOMES.csv`, `PAIRED.csv` and the HOLD and ALT first-hit tables preserve signed and paired denominators under the before-offset rule. `COST.csv` records the independent reference budget. [Runner](../experiments/dec27_ia_c17.py) [Report](sections/dec27_ia_c17.md) [DEV profile](../results/dec27_ia/c17_private_rescue_profile/) [Pilot tables](../results/dec27_ia/c17_private_rescue/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c17.md)

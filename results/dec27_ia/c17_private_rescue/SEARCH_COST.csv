@@ -1,0 +1,2 @@
+shared_cutoff,joint_cutoff,log_cutoff_increase,capital_cutoff_ratio,n_cal,cal_events_shared_only_at_shared_only_cutoff,cal_events_shared_only_at_joint_max_cutoff,cal_events_joint_max_at_shared_only_cutoff,cal_events_joint_max_at_joint_max_cutoff,order
+2.6465210327755115,3.4192011094651527,0.77268007668964112,2.165562356507297,512,24,14,53,24,"JOINT_MAX IS AT LEAST SHARED_ONLY ON EVERY DAY, SO ITS CUTOFF AT THE SAME RANK IS NO SMALLER"
