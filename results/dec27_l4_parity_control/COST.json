@@ -1,0 +1,44 @@
+{
+  "schema": "B_PARITY_2_COST_PROBE_V1",
+  "use": "TIMING_CONTEXT_ONLY",
+  "role": "NORM",
+  "replicate": 3808000,
+  "rows_per_batch": 1024,
+  "repeats": 20,
+  "dropped_warmup_repeats": 1,
+  "statistic": "MEDIAN",
+  "timed": "VIEW_CALLS_WITH_HOST_TRANSFER",
+  "encoder_passes_per_raw_row": {
+    "RAW": 1,
+    "ODD": 2
+  },
+  "device": "cuda:0",
+  "synchronized": true,
+  "device_name": "NVIDIA L4",
+  "views": {
+    "JEPA": {
+      "raw_seconds": 0.011187717318534851,
+      "odd_seconds": 0.022348804399371147,
+      "odd_over_raw": 1.9976196897954834
+    },
+    "RECONSTRUCTION": {
+      "raw_seconds": 0.011283712461590767,
+      "odd_seconds": 0.022688591852784157,
+      "odd_over_raw": 2.010738214928382
+    },
+    "SHUFFLED_JEPA": {
+      "raw_seconds": 0.011566616594791412,
+      "odd_seconds": 0.02321479842066765,
+      "odd_over_raw": 2.0070517796121603
+    },
+    "PCA": {
+      "raw_seconds": 0.0003550685942173004,
+      "odd_seconds": 0.0006997212767601013,
+      "odd_over_raw": 1.9706650719209342
+    }
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}
