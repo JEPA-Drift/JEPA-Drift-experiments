@@ -18,13 +18,15 @@ The 192 production W113 ALT rows include 72 arm outcomes and 120 paired contrast
 
 The effective Opus 5.6 asymmetric-null patch SHA-256 is `96fa22b79f35672b1263253d43a0ece2998aada0389dd44aec246479e993f5f8`. Pyflakes and 89 focused tests passed with 92 Pandas round-trip warnings. The stress uses only the four locked private coordinates and the original W113 marginal scales. It applies the transform before reflecting the path, reuses both symmetric-W113 endpoint cutoffs for all nine arms, and verifies the symmetric HOLD comparator from its exact digest.
 
+All 36 production stress outcomes matched 9,216 signed path rows, the original cutoff identities and symmetric HOLD count links. The asymmetric aggregate SHA-256 is `eb4dcff4f4878f29a212264e1544e5794c2a02f3b70a48b9fcdad0de0c307052`. Positive-orientation composite odd shuffled JEPA8 had 47/512 alarms under the stress and 33/1,024 on independent symmetric CLEAN HOLD. Odd JEPA8 had 18/512 and 46/1,024. The four odd arms retained exactly equal paired sign scores.
+
 ## Errors and Dead Ends
 
 Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
 
 ## Current State
 
-The reduced trial and the primary production W113 comparison qualified. The asymmetric CLEAN source passed focused checks and is ready for its separate-key trial. The estimated-center implementation is independently admitted.
+The reduced trial, primary W113 comparison and asymmetric CLEAN stress qualified. The estimated-center implementation is independently admitted.
 
 ## Vigilance Points
 
