@@ -1,0 +1,1838 @@
+{
+  "design": {
+    "schema": "B_PARITY_2_SEAL_V1",
+    "design": "RAW_VERSUS_ODD_AT_TWO_ENDPOINTS",
+    "profile": "PRIMARY",
+    "cache_schema": "BRIDGE_V1",
+    "ia_commit": "b7cbfc8d0a2aa582f9338a0e747c2e5c63e1251c",
+    "radial_cap": 1.0,
+    "geometry": "DIAGONAL",
+    "clock": {
+      "ticks": 375,
+      "first_score_tick": 65,
+      "generator_onset": 125,
+      "onset_tick": 126,
+      "useful_last_tick": 250,
+      "loss_cap": 125
+    },
+    "strata": [
+      "CLEAN",
+      "PRIVATE_SCALE_X2"
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "risk_equivalence": "NOT_ESTABLISHED",
+    "anytime_validity": "NOT_ESTABLISHED",
+    "detector": "DIAGONAL_LR_JS",
+    "metric": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "arms": {
+      "RAW_JEPA8": {
+        "view": "JEPA",
+        "component": "RAW",
+        "width": 8
+      },
+      "RAW_RECONSTRUCTION8": {
+        "view": "RECONSTRUCTION",
+        "component": "RAW",
+        "width": 8
+      },
+      "RAW_SHUFFLED_JEPA8": {
+        "view": "SHUFFLED_JEPA",
+        "component": "RAW",
+        "width": 8
+      },
+      "RAW_PCA8": {
+        "view": "PCA",
+        "component": "RAW",
+        "width": 8
+      },
+      "ODD_JEPA8": {
+        "view": "JEPA",
+        "component": "ODD",
+        "width": 8
+      },
+      "ODD_RECONSTRUCTION8": {
+        "view": "RECONSTRUCTION",
+        "component": "ODD",
+        "width": 8
+      },
+      "ODD_SHUFFLED_JEPA8": {
+        "view": "SHUFFLED_JEPA",
+        "component": "ODD",
+        "width": 8
+      },
+      "ODD_PCA8": {
+        "view": "PCA",
+        "component": "ODD",
+        "width": 8
+      },
+      "RAW_PCA4": {
+        "view": "PCA",
+        "component": "RAW",
+        "width": 4
+      }
+    },
+    "centers": {
+      "RAW": "NORM_MEAN",
+      "ODD": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC"
+    },
+    "jepa4": "ABSENT_NO_VERIFIED_READOUT",
+    "estimated_center": "DEFERRED_TO_SEPARATE_CONTROL",
+    "endpoints": {
+      "BASE_ANY": "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_BOTH_SIGNS",
+      "ORIENTATION_PLUS": "BASE_MAXIMUM_OVER_WINDOWS_AND_TICKS_OF_SIGN_COLUMN_0"
+    },
+    "policies": {
+      "KNOWN_REGIME": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "COMPOSITE": "NO_REGIME_INPUT"
+    },
+    "alpha": 0.05,
+    "rank": 25,
+    "n_cal_bases": 512,
+    "n_cal_signed_paths": 1024,
+    "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+    "margin": "BASE_MAXIMUM_OF_ENDPOINT_MINUS_BOUNDARY_ALARM_IF_POSITIVE",
+    "inflation": "BOUNDARY_OVER_CLEAN_BOUNDARY_OF_THE_SAME_ARM_AND_ENDPOINT",
+    "reflection_rtol": 1e-09,
+    "kl_alt_null": 0.2231435513142,
+    "roles": {
+      "norm": [
+        "NORM",
+        "CLEAN",
+        "NONE",
+        "NORM",
+        3800000,
+        32
+      ],
+      "cal-clean": [
+        "CAL",
+        "CLEAN",
+        "NONE",
+        "CAL",
+        3810000,
+        512
+      ],
+      "cal-x2": [
+        "CAL",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "CAL",
+        3810000,
+        512
+      ],
+      "hold-clean": [
+        "HOLD",
+        "CLEAN",
+        "NONE",
+        "HOLD",
+        3820000,
+        1024
+      ],
+      "hold-x2": [
+        "HOLD",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "HOLD",
+        3820000,
+        1024
+      ],
+      "alt-mean-clean": [
+        "ALT",
+        "CLEAN",
+        "MEAN",
+        "ALT",
+        3830000,
+        128
+      ],
+      "alt-mean-x2": [
+        "ALT",
+        "PRIVATE_SCALE_X2",
+        "MEAN",
+        "ALT",
+        3830000,
+        128
+      ]
+    },
+    "cache_bytes": 645120000,
+    "sources": {
+      "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+      "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+      "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+      "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+      "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+      "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+      "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+      "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+      "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+      "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+      "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+      "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+      "dec27_l4_parity.py": "91975bdd55ad16b30a24d5f831c2f86986deb997e668f11c18edc425385419bf",
+      "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef"
+    }
+  },
+  "lineage": {
+    "source": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "array": "JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "array": "RECONSTRUCTION.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "SHUFFLED_JEPA": {
+        "array": "SHUFFLED_JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+        "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+        "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+      },
+      "PCA": {
+        "array": "PCA.npy",
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    }
+  },
+  "norm": {
+    "role": "NORM",
+    "stratum": "CLEAN",
+    "target": "NONE",
+    "kl_alt_null": null,
+    "target_sha256": null,
+    "base_range": [
+      3800000,
+      3800032
+    ],
+    "code_commit": "d2d4ae0402060d10bd629793745858e020db6cb2",
+    "input_sha256": "46bad3ccaf56b0df135610e9fc6d29dada7a7a114cd8273e0d90e6e7c58cfdac",
+    "prefix_sha256": "d61f2547faf34ff903ac0b252bb260c4135931f79fb0f26e4c1840915a6ca94c",
+    "codes_sha256": {
+      "JEPA": "ea9d4ec0a1bc3aab1867797ac64994826d4e2e5a5cecb57d551b83a7772326f8",
+      "RECONSTRUCTION": "05ca661f3cdf2a06574e351705e89129ef76cdac23fbe5bb44f9bab742706368",
+      "SHUFFLED_JEPA": "7ba8affa47fa53c370ea1c8a71f16e043c89a49b05453e6ea4fd0b329b050987",
+      "PCA": "ae1286f528ffc51c0fd888203e1f43244c0ec52c48dab4b42b53196c646f263e"
+    },
+    "generator": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "NORM",
+      "first": 3800000,
+      "n_base": 32
+    },
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "numpy": "2.4.4"
+    }
+  },
+  "transforms": {
+    "RAW_JEPA8": {
+      "view": "JEPA",
+      "component": "RAW",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "center": "NORM_MEAN",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "d8445813ae28ad1eeb03bb79051ff38e9ce7c8036059147c6d6ccb0ead3f3e53",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "276ac474ca9882080c06ffabfa958d7560edd99e778c33a2d066ba209a79a4ce"
+    },
+    "RAW_RECONSTRUCTION8": {
+      "view": "RECONSTRUCTION",
+      "component": "RAW",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "center": "NORM_MEAN",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "fcaf23d22fb0e90677d6b48944a99dffc7732cc5cc90a8c0b3143c3f8b2c2f70",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "cfc897485037fd56d160194a166c92bb7ff81d777763baef114929126e3ecb2d"
+    },
+    "RAW_SHUFFLED_JEPA8": {
+      "view": "SHUFFLED_JEPA",
+      "component": "RAW",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+      "center": "NORM_MEAN",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "3cf87208115b1823daed416e5299e0534b23b1d32e1326b9cf8bac3694756dc5",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "14b3058136312a53cf3aa91c4d85e83cb3b72adf92e37a88d21c19efd9bcb786"
+    },
+    "RAW_PCA8": {
+      "view": "PCA",
+      "component": "RAW",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+      "center": "NORM_MEAN",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "0d256bc68a252be540cd8801a256026d79536192951cb35d759d88d01974b64a",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "2e1531b98bf3d52a7fdf4445c597c600b1cc0b639fa3701c397b84b2f3c03932"
+    },
+    "ODD_JEPA8": {
+      "view": "JEPA",
+      "component": "ODD",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "03834db9e3d99cda1cc3996e831fb1f27b9c0f7a91ab5cc6df81f9ee7aa256d0",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "848fdcd818c96970311d02e450caaecca4f5d2fc2f2bbdd736a34716fe3c8c38"
+    },
+    "ODD_RECONSTRUCTION8": {
+      "view": "RECONSTRUCTION",
+      "component": "ODD",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "8a08dbf84d801051019a1e965f4866a437baacfc88cb206ff7d181caea8ffadd",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "f6612c11b3919028c50d62c0186b7c2eb14019822b2722b3054a46d8a9f48428"
+    },
+    "ODD_SHUFFLED_JEPA8": {
+      "view": "SHUFFLED_JEPA",
+      "component": "ODD",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "0bd9790c2f6b61c65ad2f2fb1e474bf6b5e6b256165d107a4a9a7ffef16a3f3c",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "0e328034ff104dde032d60187a529d2e5320e5a73bb35c6f69aea7f3fb4c0a92"
+    },
+    "ODD_PCA8": {
+      "view": "PCA",
+      "component": "ODD",
+      "width": 8,
+      "columns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "view_state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "82ee61db7b7bfa893ab9abf25e3b5257db50ab8a7d7816c9f3ab873dd0c81dc6",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "5c1043b7dd79414019432d0df7524846bc1e9756df6283b811452fd160730406"
+    },
+    "RAW_PCA4": {
+      "view": "PCA",
+      "component": "RAW",
+      "width": 4,
+      "columns": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "view_state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+      "center": "NORM_MEAN",
+      "scale": "NORM_POPULATION_SD_OF_THE_ARM_CODES",
+      "geometry": "DIAGONAL",
+      "transform_sha256": "7d6d043a94a5d9d885af0159cbdad3f949bc88117f50eb061c74e54d575d33d2",
+      "n_active": 4,
+      "n_rows": 24000,
+      "norm_rows_sha256": "fd7af91d362a339d7345a0af4d17eb4bcaaf2e106f672379afb5cd7faef26574"
+    }
+  },
+  "cal": {
+    "CLEAN": {
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3810000,
+        3810512
+      ],
+      "code_commit": "d2d4ae0402060d10bd629793745858e020db6cb2",
+      "input_sha256": "de0846d4a2b8c7b1c8ca072fd4f689f404ef7968397882332b53201936190f79",
+      "prefix_sha256": "ce90315172d83266a0c64eda24deb9c05322c1802ceecead970aa73b564ffbc6",
+      "codes_sha256": {
+        "JEPA": "83a34af32b32253d8a389a8dcdfab3726d9bd075da493967c85d0ce7cddd8df3",
+        "RECONSTRUCTION": "0e37910d1f8691d6d03bf6652f60b657d4c54c0622b953944abebc9a827d2fa3",
+        "SHUFFLED_JEPA": "a964033365003e5142f23e146ab68d4fa1e622495b0f5e05fa197b00524bbeae",
+        "PCA": "efd03e7c55229dd7fd544cb64eae456552546f6d0ff7738e97f4be9b7c402e91"
+      },
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "CAL",
+        "first": 3810000,
+        "n_base": 512
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.4"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "CAL",
+      "stratum": "PRIVATE_SCALE_X2",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3810000,
+        3810512
+      ],
+      "code_commit": "d2d4ae0402060d10bd629793745858e020db6cb2",
+      "input_sha256": "52b0c5fff0f774b009deef0037df62b0f1cb7c53c954c826fe8a4ddb2cf96806",
+      "prefix_sha256": "ce90315172d83266a0c64eda24deb9c05322c1802ceecead970aa73b564ffbc6",
+      "codes_sha256": {
+        "JEPA": "2a6a9c72b9bbc5f20d015a08e44a1cef92424659a54f5008220c1cb5fe4658e3",
+        "RECONSTRUCTION": "20534669d142005387520088f0a80e8b1ceb59b5fb0f28c649eccf06977d86ac",
+        "SHUFFLED_JEPA": "6e307bef40d578efadabfb4da77e417203540e07be783a7ac34cc37bac7386a1",
+        "PCA": "c6989a817addb24ec7d4f6b780fad0cf5d5486a8d0a67d506006193833a81600"
+      },
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "CAL",
+        "first": 3810000,
+        "n_base": 512
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.4"
+      }
+    }
+  },
+  "reflection": {
+    "RAW_JEPA8": {
+      "CLEAN": {
+        "largest_sign_gap": 4.57119107599665,
+        "largest_score": 10.365944979418147
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 17.070637487932828,
+        "largest_score": 77.1117673306523
+      }
+    },
+    "RAW_RECONSTRUCTION8": {
+      "CLEAN": {
+        "largest_sign_gap": 4.1353883992636025,
+        "largest_score": 11.874643008477188
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 15.754025254074456,
+        "largest_score": 47.762876444052516
+      }
+    },
+    "RAW_SHUFFLED_JEPA8": {
+      "CLEAN": {
+        "largest_sign_gap": 6.21192824268865,
+        "largest_score": 9.49548059627054
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 31.071567975118498,
+        "largest_score": 33.17378257143381
+      }
+    },
+    "RAW_PCA8": {
+      "CLEAN": {
+        "largest_sign_gap": 2.4868995751603507e-14,
+        "largest_score": 9.144481007722439
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 3.2862601528904634e-14,
+        "largest_score": 15.970617654730054
+      }
+    },
+    "ODD_JEPA8": {
+      "CLEAN": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 12.75575649746673
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 13.924166350897252
+      }
+    },
+    "ODD_RECONSTRUCTION8": {
+      "CLEAN": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 8.817582681178298
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 16.24163740227238
+      }
+    },
+    "ODD_SHUFFLED_JEPA8": {
+      "CLEAN": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 9.19839015261487
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 12.182657124469356
+      }
+    },
+    "ODD_PCA8": {
+      "CLEAN": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 9.144481007722437
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 0.0,
+        "largest_score": 15.970617654730056
+      }
+    },
+    "RAW_PCA4": {
+      "CLEAN": {
+        "largest_sign_gap": 2.1760371282653068e-14,
+        "largest_score": 7.684898702638444
+      },
+      "PRIVATE_SCALE_X2": {
+        "largest_sign_gap": 2.220446049250313e-14,
+        "largest_score": 7.713287641832479
+      }
+    }
+  },
+  "cuts": [
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.581732701652446,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.581732701652446
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 10.0113814242559,
+      "cut": {
+        "boundary": 55.880855084485,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 55.880855084485
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 10.0113814242559,
+      "cut": {
+        "boundary": 55.880855084485,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.581732701652446,
+          "PRIVATE_SCALE_X2": 55.880855084485
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.28024243823711,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.28024243823711
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 10.02802893938214,
+      "cut": {
+        "boundary": 52.95042397759545,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 52.95042397759545
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 10.02802893938214,
+      "cut": {
+        "boundary": 52.95042397759545,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.28024243823711,
+          "PRIVATE_SCALE_X2": 52.95042397759545
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.804152204587552,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.804152204587552
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 6.579400249902476,
+      "cut": {
+        "boundary": 38.18784046533535,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 38.18784046533535
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 6.579400249902476,
+      "cut": {
+        "boundary": 38.18784046533535,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.804152204587552,
+          "PRIVATE_SCALE_X2": 38.18784046533535
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.37015647491306,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.37015647491306
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 6.912221232214648,
+      "cut": {
+        "boundary": 37.11970960620902,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 37.11970960620902
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 6.912221232214648,
+      "cut": {
+        "boundary": 37.11970960620902,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.37015647491306,
+          "PRIVATE_SCALE_X2": 37.11970960620902
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.668542391113423,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.668542391113423
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 4.112554429418253,
+      "cut": {
+        "boundary": 23.312189118918642,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 23.312189118918642
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 4.112554429418253,
+      "cut": {
+        "boundary": 23.312189118918642,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.668542391113423,
+          "PRIVATE_SCALE_X2": 23.312189118918642
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.297576281639309,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.297576281639309
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 4.039467779453532,
+      "cut": {
+        "boundary": 21.399388698879235,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 21.399388698879235
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 4.039467779453532,
+      "cut": {
+        "boundary": 21.399388698879235,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.297576281639309,
+          "PRIVATE_SCALE_X2": 21.399388698879235
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.3607707287223425,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.3607707287223425
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972218,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972218,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.3607707287223425,
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.360770728722339,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722339
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972229,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972229,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722339,
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 8.308937546059962,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.308937546059962
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0678207767513932,
+      "cut": {
+        "boundary": 8.872456144412563,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.872456144412563
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.0678207767513932,
+      "cut": {
+        "boundary": 8.872456144412563,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.308937546059962,
+          "PRIVATE_SCALE_X2": 8.872456144412563
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 8.308937546059962,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.308937546059962
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0678207767513932,
+      "cut": {
+        "boundary": 8.872456144412563,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.872456144412563
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.0678207767513932,
+      "cut": {
+        "boundary": 8.872456144412563,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.308937546059962,
+          "PRIVATE_SCALE_X2": 8.872456144412563
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 6.185749031214232,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.185749031214232
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.4781634257886347,
+      "cut": {
+        "boundary": 9.143547979048357,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 9.143547979048357
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.4781634257886347,
+      "cut": {
+        "boundary": 9.143547979048357,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.185749031214232,
+          "PRIVATE_SCALE_X2": 9.143547979048357
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 6.185749031214232,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.185749031214232
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.4781634257886347,
+      "cut": {
+        "boundary": 9.143547979048357,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 9.143547979048357
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.4781634257886347,
+      "cut": {
+        "boundary": 9.143547979048357,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.185749031214232,
+          "PRIVATE_SCALE_X2": 9.143547979048357
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.363735467793311,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.363735467793311
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.2088880163300766,
+      "cut": {
+        "boundary": 6.4841555297799305,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 6.4841555297799305
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.2088880163300766,
+      "cut": {
+        "boundary": 6.4841555297799305,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.363735467793311,
+          "PRIVATE_SCALE_X2": 6.4841555297799305
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.363735467793311,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.363735467793311
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.2088880163300766,
+      "cut": {
+        "boundary": 6.4841555297799305,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 6.4841555297799305
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.2088880163300766,
+      "cut": {
+        "boundary": 6.4841555297799305,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.363735467793311,
+          "PRIVATE_SCALE_X2": 6.4841555297799305
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.360770728722343,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722343
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972215,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972215,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722343,
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.360770728722343,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722343
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972215,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_PCA8",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.5622136081972215,
+      "cut": {
+        "boundary": 8.37466898283538,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.360770728722343,
+          "PRIVATE_SCALE_X2": 8.37466898283538
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "BASE_ANY",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "BASE_ANY",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN",
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.289642563884978,
+          "PRIVATE_SCALE_X2": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "CLEAN",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "KNOWN_REGIME",
+      "regime": "PRIVATE_SCALE_X2",
+      "regime_access": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "endpoint": "ORIENTATION_PLUS",
+      "policy": "COMPOSITE",
+      "regime": null,
+      "regime_access": "NO_REGIME_INPUT",
+      "rank": 25,
+      "cutoff_over_clean": 1.0,
+      "cut": {
+        "boundary": 5.289642563884978,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN",
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.289642563884978,
+          "PRIVATE_SCALE_X2": 5.289642563884978
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "seal_sha256": "c4e317b08171d8be77e87a384432c290ab5fa8e67b1f3d627b86004b8730744f"
+}
