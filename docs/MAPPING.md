@@ -445,3 +445,7 @@ The [B01 report](../results/dec27_l4_b01/REPORT.md) and [public DEV manifest](..
 The [B02 report](../results/dec27_l4_b02/REPORT.md) traces the diagonal and full transforms through the NORM-only role, disjoint DEV prefix fixture and independently audited spectral diagnostics in the [geometry aggregate](../results/dec27_l4_b02/W101_GEOMETRY.csv). The [producer](../experiments/dec27_l4_b02.py) uses verified B01 code identities.
 
 The [B04 report](../results/dec27_l4_b04/REPORT.md) and [pilot aggregate](../results/dec27_l4_b04/W101_LINEAR.csv) record each empirical cutoff, attained HOLD risk, original first-hit endpoint and paired loss contrast. The [producer](../experiments/dec27_l4_b04.py) keeps ACCESS probability modes, conditional twins and clocks paired while changing the accumulation statistic.
+
+### B03 representation by accumulator
+
+The [B03 report](../results/dec27_l4_b03/REPORT.md) and [CAL seal](../results/dec27_l4_b03/SEAL.json) identify the source version, NORM transforms, paired CAL inputs and 24 fixed composite cutoffs. The [runner](../experiments/dec27_l4_b03.py) separately verifies the seal, scores HOLD and requires its verified risk table before reading ALT arrays. Its [R1 adapter](../experiments/dec27_l4_b03_scores.py) records the exact IA input commit and predictable score formulas.
