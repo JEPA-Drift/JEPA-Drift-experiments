@@ -578,3 +578,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA finite-prior direction bank (C07)
 
 `DESIGN.json` and `GEOMETRY.csv` bind the onset and whitening inputs. `PROFILE.csv` and `GATE.csv` retain the pilot gate, with separate standalone DEV artifacts. `CUTOFFS.csv` and `HOLD.csv` retain the empirical cutoffs, prealarms and attained risk. `SELECTIONS.csv` preserves signed direction membership. `OUTCOMES.csv`, `ESTIMATES.csv` and `PAIRED.csv` retain signed and pooled denominators and base-paired contrasts. [Runner](../experiments/dec27_ia_c07_run.py) [Scientific report](sections/dec27_ia_c07_pilot.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c07-run.md) [Aggregates](../results/dec27_ia/c07_finite_prior_pilot/)
+
+## IA author-source kernel scan (C08)
+
+The exact binary fixture and direct Gaussian test trace the author normalization, fixed reference indices and both monitored outputs. [NumPy score](../jepadrift/monitors/online_kernel_cusum.py) [Fixtures](../tests/test_online_kernel_cusum.py) [Provenance and scope](sections/dec27_ia_c08.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c08.md)
