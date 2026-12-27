@@ -28,6 +28,8 @@ The production sensitivity seal verified all 12 rank-25 CAL cutoffs and preserve
 
 The 48 sensitivity HOLD rows include 32 arm outcomes and 16 paired contrasts. All matched a separate replay of the first hits, strict cutoffs, paired counts and primary reference risks. The file SHA-256 is `24704fa01b93a1774556f98d36af87eb30cdaabca1593273166216f023499451`. At the PRIVATE_SCALE_X2 composite positive-orientation cutoff, estimated versus known-zero centering gave 33 versus 36 HOLD alarms per 1,024 for JEPA8 and 49 versus 43 for PCA8.
 
+All 80 sensitivity ALT rows matched a separate first-hit replay, recalculated paired intervals and published HOLD risks. File SHA-256 `1eb6c257e2deb70a830a8890e9b7ecabb079b2212f1298ef31caf55ee1d0debc`. The nuisance composite paired loss change was +0.72 and +1.88 ticks for JEPA8 at base-any and positive orientation, and +1.47 and −3.14 for PCA8. The estimated-center arms yielded unequal signed scores despite the exact observed reflections. Both sign readings, the CLEAN cells and every adverse result remain in the table.
+
 ## Errors and Dead Ends
 
 Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
@@ -36,7 +38,7 @@ The initial estimated-center smoke stopped at a CSV round-trip mismatch after pr
 
 ## Current State
 
-The reduced trial, primary W113 comparison and asymmetric CLEAN stress qualified. The corrected estimated-center smoke qualified and the 32 production center NORM bases are verified. Production CAL precedes sensitivity HOLD, then publication of the exact sensitivity HOLD table precedes ALT.
+The primary W113 comparison, asymmetric CLEAN stress and estimated-center sensitivity qualified. The 12 sensitivity cutoffs and exact HOLD risks were published before the ALT comparison. All results and their limits are in the W113 report.
 
 ## Vigilance Points
 
