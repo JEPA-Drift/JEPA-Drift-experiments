@@ -1,0 +1,707 @@
+{
+  "schema": "F28_L02_LOCK_V1",
+  "design": "INPUT_CENTER_RISK_AND_POWER",
+  "status": "LOCKED_BEFORE_CAL_HOLD_AND_ALT",
+  "profile": "PRIMARY",
+  "parent": {
+    "lock_sha256": "c02b3e4fcabbdf3d56dac04e0f4af281a2b3aa4fe434440188429b3168d054a2",
+    "file_sha256": "a8eafc735f73a58b1e2a4a88bb566cc7f669b2b0c214cdbf6646326bc7bbb1a7",
+    "commit": "083957062b4404ac3cffc9b43da5e33e5900fe24"
+  },
+  "world": {
+    "seed": 20261225,
+    "world_id": 101,
+    "cell": "LINEAR_SHARED"
+  },
+  "roles": {
+    "A CENTER_FIT": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "DIAG",
+      "first": 4300000,
+      "n_base": 1,
+      "base_range": [
+        4300000,
+        4300001
+      ],
+      "rows_per_base": 1024
+    },
+    "A NORM": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "NORM",
+      "first": 4303000,
+      "n_base": 32,
+      "base_range": [
+        4303000,
+        4303032
+      ],
+      "rows_per_base": 375
+    },
+    "A CAL": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "CAL",
+      "first": 4310000,
+      "n_base": 512,
+      "base_range": [
+        4310000,
+        4310512
+      ],
+      "rows_per_base": 375
+    },
+    "A HOLD": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "HOLD",
+      "first": 4320000,
+      "n_base": 1024,
+      "base_range": [
+        4320000,
+        4321024
+      ],
+      "rows_per_base": 375
+    },
+    "A ALT": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "ALT",
+      "first": 4330000,
+      "n_base": 128,
+      "base_range": [
+        4330000,
+        4330128
+      ],
+      "rows_per_base": 375
+    },
+    "B CENTER_FIT": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "DIAG",
+      "first": 4340000,
+      "n_base": 1,
+      "base_range": [
+        4340000,
+        4340001
+      ],
+      "rows_per_base": 1024
+    },
+    "B NORM": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "NORM",
+      "first": 4341000,
+      "n_base": 32,
+      "base_range": [
+        4341000,
+        4341032
+      ],
+      "rows_per_base": 375
+    },
+    "B CAL": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "CAL",
+      "first": 4350000,
+      "n_base": 512,
+      "base_range": [
+        4350000,
+        4350512
+      ],
+      "rows_per_base": 375
+    },
+    "B HOLD": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "HOLD",
+      "first": 4360000,
+      "n_base": 1024,
+      "base_range": [
+        4360000,
+        4361024
+      ],
+      "rows_per_base": 375
+    },
+    "B ALT": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "ALT",
+      "first": 4370000,
+      "n_base": 128,
+      "base_range": [
+        4370000,
+        4370128
+      ],
+      "rows_per_base": 375
+    },
+    "SHARED DEV": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "DIAG",
+      "first": 4304000,
+      "n_base": 4,
+      "base_range": [
+        4304000,
+        4304004
+      ],
+      "rows_per_base": 375
+    },
+    "SKEWED CAL": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "CAL",
+      "first": 4380000,
+      "n_base": 512,
+      "base_range": [
+        4380000,
+        4380512
+      ],
+      "rows_per_base": 375
+    },
+    "SKEWED HOLD": {
+      "seed": 20261225,
+      "world_id": 101,
+      "role": "HOLD",
+      "first": 4390000,
+      "n_base": 1024,
+      "base_range": [
+        4390000,
+        4391024
+      ],
+      "rows_per_base": 375
+    }
+  },
+  "cohorts": {
+    "a-norm": {
+      "panel": "A",
+      "role": "NORM",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-cal-clean": {
+      "panel": "A",
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-cal-x2": {
+      "panel": "A",
+      "role": "CAL",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-hold-clean": {
+      "panel": "A",
+      "role": "HOLD",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-hold-x2": {
+      "panel": "A",
+      "role": "HOLD",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-alt-clean": {
+      "panel": "A",
+      "role": "ALT",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-alt-x2": {
+      "panel": "A",
+      "role": "ALT",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-skew-cal": {
+      "panel": "A",
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "skewed": true,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "a-skew-hold": {
+      "panel": "A",
+      "role": "HOLD",
+      "stratum": "CLEAN",
+      "skewed": true,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-norm": {
+      "panel": "B",
+      "role": "NORM",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-cal-clean": {
+      "panel": "B",
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-cal-x2": {
+      "panel": "B",
+      "role": "CAL",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-hold-clean": {
+      "panel": "B",
+      "role": "HOLD",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-hold-x2": {
+      "panel": "B",
+      "role": "HOLD",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-alt-clean": {
+      "panel": "B",
+      "role": "ALT",
+      "stratum": "CLEAN",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-alt-x2": {
+      "panel": "B",
+      "role": "ALT",
+      "stratum": "PRIVATE_SCALE_X2",
+      "skewed": false,
+      "signs": [
+        1,
+        -1
+      ],
+      "endpoints": [
+        "TRUE_CENTER",
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-skew-cal": {
+      "panel": "B",
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "skewed": true,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "FIT128",
+        "FIT1024"
+      ]
+    },
+    "b-skew-hold": {
+      "panel": "B",
+      "role": "HOLD",
+      "stratum": "CLEAN",
+      "skewed": true,
+      "signs": [
+        1
+      ],
+      "endpoints": [
+        "FIT128",
+        "FIT1024"
+      ]
+    }
+  },
+  "panels": "INDEPENDENT_CENTER_FITS_SUMMARIZED_SEPARATELY_NEVER_POOLED",
+  "independent_unit": "BASE",
+  "signed_inputs": "EACH_OBSERVED_SIGN_AND_ITS_OWN_2C_MINUS_X_ENCODED",
+  "arms": {
+    "RAW": {
+      "center": null,
+      "latent": "SEPARATE_NORM_MEAN",
+      "access": "NO_TRUE_CENTER",
+      "encoder_passes": 1
+    },
+    "ODD_KNOWN": {
+      "center": "TRUE_CENTER",
+      "latent": "NOMINAL_ZERO",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "encoder_passes": 2
+    },
+    "ODD_FIT128": {
+      "center": "FIT128",
+      "latent": "NOMINAL_ZERO",
+      "access": "NO_TRUE_CENTER",
+      "encoder_passes": 2
+    },
+    "ODD_FIT128_RECENTERED": {
+      "center": "FIT128",
+      "latent": "SEPARATE_NORM_MEAN",
+      "access": "NO_TRUE_CENTER",
+      "encoder_passes": 2
+    },
+    "ODD_FIT1024": {
+      "center": "FIT1024",
+      "latent": "NOMINAL_ZERO",
+      "access": "NO_TRUE_CENTER",
+      "encoder_passes": 2
+    },
+    "ODD_FIT1024_RECENTERED": {
+      "center": "FIT1024",
+      "latent": "SEPARATE_NORM_MEAN",
+      "access": "NO_TRUE_CENTER",
+      "encoder_passes": 2
+    }
+  },
+  "views": [
+    "JEPA",
+    "RECONSTRUCTION",
+    "SHUFFLED_JEPA",
+    "PCA"
+  ],
+  "pairs": [
+    [
+      "ODD_KNOWN",
+      "RAW"
+    ],
+    [
+      "ODD_FIT128",
+      "RAW"
+    ],
+    [
+      "ODD_FIT128_RECENTERED",
+      "RAW"
+    ],
+    [
+      "ODD_FIT1024",
+      "RAW"
+    ],
+    [
+      "ODD_FIT1024_RECENTERED",
+      "RAW"
+    ],
+    [
+      "ODD_FIT128",
+      "ODD_KNOWN"
+    ],
+    [
+      "ODD_FIT128_RECENTERED",
+      "ODD_KNOWN"
+    ],
+    [
+      "ODD_FIT1024",
+      "ODD_KNOWN"
+    ],
+    [
+      "ODD_FIT1024_RECENTERED",
+      "ODD_KNOWN"
+    ]
+  ],
+  "normalization": "NORM_SIGN_PLUS_OF_THE_SAME_PANEL",
+  "centers": {
+    "A": {
+      "FIT128": {
+        "n_rows": 128,
+        "rows_sha256": "0eda745bedd0190c75d5cc3c53fca88a8d2b53e87e98a0a42edf40516a552035",
+        "center_sha256": "d027c9d936744fd22e88845766f76b5c5e814e62cc3651ccc356dd944e9611e8",
+        "noise_floor": 0.7683942136382816
+      },
+      "FIT1024": {
+        "n_rows": 1024,
+        "rows_sha256": "8daf62327b7df8f684f60b2a726f3ff256660c7c89049471b4ccd17a79f9ad62",
+        "center_sha256": "caf48671498743b12dcfa2b82a525cf5244214aa80e68917b26b84edbf72bcfc",
+        "noise_floor": 0.27502971913521035
+      }
+    },
+    "B": {
+      "FIT128": {
+        "n_rows": 128,
+        "rows_sha256": "cad1893778b9363bdc7d948bc96cafb8071f18cba2ab0fdc1e4fb9749ee99df6",
+        "center_sha256": "bf924eaf4c259287df4522127a09440ebc457d16042b646bf4d9d92ce31a901f",
+        "noise_floor": 0.7591768444224055
+      },
+      "FIT1024": {
+        "n_rows": 1024,
+        "rows_sha256": "27b071e136fe72f67e2731874b50f92186c98b23a45f9d2fe1c4ba9b3809d54a",
+        "center_sha256": "597b15df11233a7b4ac6b2e7542947eb29a3b175d35fdbe7c1f1ab5e0de4c155",
+        "noise_floor": 0.27102763961855686
+      }
+    }
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "clock": {
+    "ticks": 375,
+    "first_score_tick": 65,
+    "generator_onset": 125,
+    "onset_tick": 126,
+    "useful_last_tick": 250,
+    "loss_cap": 125
+  },
+  "alpha": 0.05,
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "primary_endpoint": "ORIENTATION_PLUS",
+  "endpoints": {
+    "BASE_ANY": "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_BOTH_SIGNS",
+    "ORIENTATION_PLUS": "BASE_MAXIMUM_OVER_WINDOWS_AND_TICKS_OF_SIGN_COLUMN_0"
+  },
+  "policies": {
+    "KNOWN_REGIME": "DECLARED_REGIME_AS_DIAGNOSTIC_PRIVILEGE",
+    "COMPOSITE": "NO_REGIME_INPUT"
+  },
+  "alternative": {
+    "target": "MEAN",
+    "kl_alt_null": 0.2231435513142
+  },
+  "skew": {
+    "schema": "B_PARITY_3_CENTERED_QUADRATIC_V1",
+    "coefficient": 0.25,
+    "columns": [
+      48,
+      49,
+      50,
+      51
+    ],
+    "of_columns": 64,
+    "input_scales": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "ticks": "ALL",
+    "stratum": "CLEAN",
+    "mean_shift": 0.0,
+    "variance_ratio": 1.0,
+    "skewness": 1.3618352822852031,
+    "excess_kurtosis": 2.5185185185185195,
+    "rms_change_in_sd": 0.3382039574515252,
+    "center_scope": "SYMMETRIC_FIT_MEAN_KEPT_NO_REFLECTION_CENTER_EXISTS",
+    "transforms": "SYMMETRIC_NORM_UNCHANGED",
+    "signs": [
+      1
+    ],
+    "arms": [
+      "RAW",
+      "ODD_FIT128",
+      "ODD_FIT128_RECENTERED",
+      "ODD_FIT1024",
+      "ODD_FIT1024_RECENTERED"
+    ],
+    "policies": {
+      "TRANSPORTED_KNOWN_REGIME": "SYMMETRIC_CLEAN_CUTOFF_UNCHANGED",
+      "TRANSPORTED_COMPOSITE": "SYMMETRIC_COMPOSITE_CUTOFF_UNCHANGED",
+      "MATCHED_SKEW_NULL": "SKEWED_NULL_LAW_AS_DIAGNOSTIC_PRIVILEGE"
+    },
+    "pairs": [
+      [
+        "MATCHED_SKEW_NULL",
+        "TRANSPORTED_KNOWN_REGIME"
+      ],
+      [
+        "MATCHED_SKEW_NULL",
+        "TRANSPORTED_COMPOSITE"
+      ]
+    ]
+  },
+  "encode_rows": 1024,
+  "encoders": {
+    "source": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "array": "JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "array": "RECONSTRUCTION.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "SHUFFLED_JEPA": {
+        "array": "SHUFFLED_JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+        "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+        "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+      },
+      "PCA": {
+        "array": "PCA.npy",
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    }
+  },
+  "sources": {
+    "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_asymmetric.py": "1cff426a7e64bf8865a596f036b070bb3af435fde9fc7c89c751d709f302227a",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec27_l4_parity_transfer.py": "ac881a176dbe376acd028674e23d96c9fd4a6b1c1422f5831841a1fc42acf289",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430"
+  },
+  "lock_sha256": "4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116"
+}

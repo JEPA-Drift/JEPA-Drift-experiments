@@ -1,0 +1,14 @@
+# F28-L02 — W101 input-center DEV qualification
+
+The qualification reuses the four frozen W101 encoders and the exact published F28-L01 lock. Two distinct unreflected FIT streams supply the raw centers for panels A and B. Each panel keeps nested FIT128 and FIT1024 estimates and its own fresh NORM bases. Each symmetric sign is encoded as an actual observation and with its own reflected inputs. The skew witness uses one orientation and excludes the known-center arm.
+
+| Qualification | Audited result |
+|---|---|
+| FIT domains | Both 1,024-row FIT streams and all four center digests were independently replayed. The calibration and evaluation roles remain disjoint and were closed during the DEV trial. |
+| Encoder and causal inputs | The independent replay matched the frozen source, four encoder identities, actual signed-input score readings and exact score prefixes under future-row changes. |
+| Access | All 136 rows passed. The 16 known-center rows are explicitly privileged. The 40 skew rows use a single orientation and no privileged center. |
+| NORM cache profile | Panel A encodes 32 fresh bases at one sign, four input endpoints, 375 ticks and eight coordinates per view. The independent replay matched the raw input and prefix digests and all four code arrays byte for byte. The profiled A-NORM stage took 5.9 seconds. |
+
+The complete trial took 27.56 seconds on the L4. The retained [cache manifest](A_NORM.json) records digest evidence for the ephemeral local arrays. These checks qualify the source and lock. Risk and power remain to be estimated on separately staged CAL, HOLD and ALT. The [prospective decision rule](DECISION.md) was published before constructing this lock.
+
+The [lock](LOCK.json) has content SHA-256 `4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116` and file SHA-256 `0aab91df2f84b0c70dd87a4e8431d5781aadaa8bab93dfead46b5ac1a82e94eb`. The [DEV table](DEV.csv) has file SHA-256 `b5122e6600737fa8b245bc42aa3a86c4456f089e77fe1048774128da13c42a14`. The A-NORM manifest has file SHA-256 `aba2badc102c96dc04ce7add41a5d85e301c36cd83d59bcd7d656422d3edd8cc`. The [source](../../experiments/dec28_l4_center_risk.py) is pinned at `606a0f7921d8b1e6d6656721d547e65dab1b769f`.

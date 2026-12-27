@@ -1,0 +1,63 @@
+{
+  "schema": "F28_L02_CACHE_V1",
+  "status": "READY",
+  "lock_sha256": "4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116",
+  "cohort": "a-norm",
+  "panel": "A",
+  "role": "NORM",
+  "stratum": "CLEAN",
+  "skewed": false,
+  "signs": [
+    1
+  ],
+  "endpoints": [
+    "TRUE_CENTER",
+    "FIT128",
+    "FIT1024"
+  ],
+  "center_sha256": {
+    "TRUE_CENTER": "28e78bac662a05848bac4cd3b1f1ba86317e3048c8db016176156d0b9e78778d",
+    "FIT128": "d027c9d936744fd22e88845766f76b5c5e814e62cc3651ccc356dd944e9611e8",
+    "FIT1024": "caf48671498743b12dcfa2b82a525cf5244214aa80e68917b26b84edbf72bcfc"
+  },
+  "generator": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "NORM",
+    "first": 4303000,
+    "n_base": 32,
+    "base_range": [
+      4303000,
+      4303032
+    ],
+    "rows_per_base": 375
+  },
+  "axes": [
+    "base",
+    "sign",
+    "endpoint",
+    "tick",
+    "dim"
+  ],
+  "dtype": "<f8",
+  "shape": [
+    32,
+    1,
+    4,
+    375,
+    8
+  ],
+  "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+  "input_sha256": "2ec930ce9da3e8236a249e1bd846ce1f8287a7de3dcd6cbcea94a89a7e3e1a54",
+  "prefix_sha256": "48bc44571aec084ba982f266462ab91e78a007e4fd1488a95ad74892fa435dcb",
+  "codes_sha256": {
+    "JEPA": "c0e76f0b8e2cc125e68ceae82c23760b9c3af9665aa1bd19ec06afdf7d274c8d",
+    "RECONSTRUCTION": "e1cf58605b72f403968c5789e71dd68fb5a9d4dd45c53a08de976299b5ca90ae",
+    "SHUFFLED_JEPA": "94c309cb9054aa8eaf972b3b22c59d7ab62ea1f548551e7cf94e2eaf74c47ace",
+    "PCA": "21ccad25144e9ca3f4fc9783c879fea12877eae3d9ae1e71e28a78dff0286c27"
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}
