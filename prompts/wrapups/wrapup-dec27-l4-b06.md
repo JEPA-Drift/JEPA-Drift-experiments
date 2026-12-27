@@ -12,13 +12,15 @@ B06-R was authored by effective Claude Opus 5.6. Patch SHA-256 `5f71d148ccfe9ae8
 
 The real HOLD job completed successfully in 182.57 seconds with 2,433,612 KiB peak host RSS. All 96 HOLD rows passed seal, cutoff, provenance and paired risk checks. The CLEAN JEPA and PCA diagonal Page counts were reproduced directly from scored codes. HOLD SHA-256 `29d41fff40a9f055fa2f2fcaf8b7e93addbe0a50ef8293ea8a7a9b7a6e6270e9`.
 
+Fresh paired MEAN ALT completed in 12.67 seconds at 640,244 KiB peak host RSS. All 120 ALT rows reproduced from independent first-hit aggregation at the frozen cutoffs with the exact HOLD risks. ALT SHA-256 `e31db2542f03a09682f4a4893e9bdeb7619c52a8a96b72c155194b156a5e3c26`. CLEAN diagonal Page composite-minus-known-regime loss was +68.97 ticks for JEPA and +21.40 for PCA at distinct attained risks.
+
 ## Errors and Dead Ends
 
 The initial three-view delivery required a scoped fourth-view correction before production cohort generation.
 
 ## Current State
 
-Paired CAL and HOLD are complete. The exact HOLD artifact is the gate for the fresh paired MEAN ALT.
+Paired CAL, HOLD and ALT are complete. Both policies use the same fixed score paths.
 
 ## Vigilance Points
 
