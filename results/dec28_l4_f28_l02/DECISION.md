@@ -1,0 +1,7 @@
+# F28-L02 decision rule before outcome access
+
+The practical decision uses the primary positive orientation and composite cutoff. Compare each estimated-center variant against RAW on the same frozen representation and paired bases within each independent FIT panel. The tolerable increase in final HOLD alarm probability is **one absolute percentage point** at the nominal 5% operating point. For example, an increase from 4% to 5% is one point. This is a practical criterion for these finite synthetic comparisons.
+
+A variant advances only if the upper endpoint of the reported pointwise paired 95% interval for its HOLD risk difference is at most one percentage point in both CLEAN and PRIVATE_SCALE_X2, within each of the two FIT panels. Require a positive lower endpoint for the useful-recall difference under PRIVATE_SCALE_X2 in both panels. Report the observed risks, all pointwise paired intervals, and capped-loss contrasts. If intervals fail to resolve the criterion, retain the result as inconclusive. Keep an observed adverse risk or power result visible even when the interval is inconclusive. Width and control comparisons, separate known-regime calibration, historical base-any readings and skew stress have their own labeled interpretation. They do not enter this decision.
+
+The distinction between two FIT realizations is part of the design. This rule does not pool their bases or turn pointwise intervals into joint coverage or equal-risk evidence. It is fixed before lock construction and before any production CAL, HOLD or ALT was generated or scored.
