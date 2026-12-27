@@ -10,13 +10,15 @@ The effective Opus 5.6 original patch had SHA-256 `4acd294fee6efce5163606c2a595a
 
 An independent raw-whitening calculation reproduced 7.266111889669 nats for the level step, 27.892943914275 for the original innovation shift and 7.266111889669 for its matched version. The matched innovation amplitude multiplier is 0.510392006207.
 
+The real W101 GPU trial finished in 8.68 seconds. All 36 arm/condition checks and six zero-lag identities passed. The nine monitors have eight active dimensions. Independent verification replayed all raw NORM and DEV identities, checked the frozen W101 view hashes and matched the fitted raw lag of 0.602012702388. The [45-row DEV aggregate](../../results/dec27_l4_b12/DEV.csv) has SHA-256 `cbbf22dd7669d97eb752d87e484b5acf73ddd2def1dc37ce30ff5954aad332a9`.
+
 ## Errors and Dead Ends
 
 The initial B12 DEV range reused eight C04 ALT reservoir keys in the same seed, world and DIAG role. The first 64 rows for base 4,130,000 matched exactly in a key-replay audit. The original source candidate was rejected before running the production W101 DEV fixture. C04's published artifacts remain valid.
 
 ## Current State
 
-The corrected source has passed focused tests. The real W101 DEV qualification precedes any scientific trajectory CAL and final outcomes.
+The corrected source and actual W101 DEV qualification have passed. Scientific AR trajectory CAL and final outcomes remain separate stages.
 
 ## Vigilance Points
 
