@@ -574,3 +574,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA lagged Schur adaptation (C06)
 
 `DESIGN.json` traces lagged fit availability and the frozen comparison. `CAL.csv` and `HOLD.csv` trace the strict composite cutoffs and attained risk. `INFORMATION.csv` traces coefficient error and projected information for shifted and unshifted histories. `OUTCOMES.csv` and `PAIRED.csv` trace risk-linked contrasts, prealarms and sign-resolved detections. [Runner](../experiments/dec27_ia_c06.py) [Scientific report](sections/dec27_ia_c06.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c06.md) [Aggregates](../results/dec27_ia/c06_lagged_pilot/)
+
+## IA finite-prior direction bank (C07)
+
+`DESIGN.json` and `GEOMETRY.csv` bind the onset and whitening inputs. `PROFILE.csv` and `GATE.csv` retain the pilot gate, with separate standalone DEV artifacts. `CUTOFFS.csv` and `HOLD.csv` retain the empirical cutoffs, prealarms and attained risk. `SELECTIONS.csv` preserves signed direction membership. `OUTCOMES.csv`, `ESTIMATES.csv` and `PAIRED.csv` retain signed and pooled denominators and base-paired contrasts. [Runner](../experiments/dec27_ia_c07_run.py) [Scientific report](sections/dec27_ia_c07_pilot.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c07-run.md) [Aggregates](../results/dec27_ia/c07_finite_prior_pilot/)

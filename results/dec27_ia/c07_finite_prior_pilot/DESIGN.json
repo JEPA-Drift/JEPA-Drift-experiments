@@ -1,0 +1,249 @@
+{
+  "alternative": {
+    "cases": {
+      "HELD_OUT_65_256": "ENTRIES 65..256",
+      "IN_16": "ENTRIES 1..16, ONE DRAW PER BASE SHARED BY BOTH PRIORS"
+    },
+    "membership": "MAX_COSINE_D16 AND MAX_COSINE_D64 IN SELECTIONS; ONE MEANS A MEMBER; SUPPORT AXES FROM ZERO",
+    "pairing": "BOTH CASES AND ALL ARMS SHARE THE BACKGROUND OF EACH BASE, SO CASES ARE DEPENDENT",
+    "signs": "BOTH SIGNS SHARE BACKGROUND AND ENTRY; MINUS IS THE ANTIPODE AND NEED NOT BE A DICTIONARY ENTRY"
+  },
+  "arms": [
+    {
+      "access": "COMPARATOR: ONSET-PRIVILEGED WHEN SET TO THE TRUE ONSET; NEVER THE TRUE DIRECTION",
+      "arm": "D16_KNOWN_NULL_WHITENED_FIXED_START",
+      "dictionary_size": 16,
+      "geometry": "MATCHED: TRUE NULL CENTRE AND COVARIANCE",
+      "input_tag": "KNOWN_NULL_WHITENED",
+      "onset_access": "TRUE_ONSET_PRIVILEGED",
+      "start_rule": "FIXED_START",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "ONLINE: DIRECTION AND START PRIORS FIXED IN ADVANCE; NEVER THE TRUE ONSET OR DIRECTION",
+      "arm": "D16_KNOWN_NULL_WHITENED_START_MIXTURE",
+      "dictionary_size": 16,
+      "geometry": "MATCHED: TRUE NULL CENTRE AND COVARIANCE",
+      "input_tag": "KNOWN_NULL_WHITENED",
+      "onset_access": "ONLINE_NO_ONSET_ACCESS",
+      "start_rule": "START_MIXTURE",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "COMPARATOR: ONSET-PRIVILEGED WHEN SET TO THE TRUE ONSET; NEVER THE TRUE DIRECTION",
+      "arm": "D16_INDEPENDENT_FIT_WHITENED_FIXED_START",
+      "dictionary_size": 16,
+      "geometry": "MISMATCHED: ROWS IN ESTIMATED COORDINATES, DICTIONARY LEFT IN TRUE-NULL UNITS",
+      "input_tag": "INDEPENDENT_FIT_WHITENED",
+      "onset_access": "TRUE_ONSET_PRIVILEGED",
+      "start_rule": "FIXED_START",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "ONLINE: DIRECTION AND START PRIORS FIXED IN ADVANCE; NEVER THE TRUE ONSET OR DIRECTION",
+      "arm": "D16_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+      "dictionary_size": 16,
+      "geometry": "MISMATCHED: ROWS IN ESTIMATED COORDINATES, DICTIONARY LEFT IN TRUE-NULL UNITS",
+      "input_tag": "INDEPENDENT_FIT_WHITENED",
+      "onset_access": "ONLINE_NO_ONSET_ACCESS",
+      "start_rule": "START_MIXTURE",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "COMPARATOR: ONSET-PRIVILEGED WHEN SET TO THE TRUE ONSET; NEVER THE TRUE DIRECTION",
+      "arm": "D64_KNOWN_NULL_WHITENED_FIXED_START",
+      "dictionary_size": 64,
+      "geometry": "MATCHED: TRUE NULL CENTRE AND COVARIANCE",
+      "input_tag": "KNOWN_NULL_WHITENED",
+      "onset_access": "TRUE_ONSET_PRIVILEGED",
+      "start_rule": "FIXED_START",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "ONLINE: DIRECTION AND START PRIORS FIXED IN ADVANCE; NEVER THE TRUE ONSET OR DIRECTION",
+      "arm": "D64_KNOWN_NULL_WHITENED_START_MIXTURE",
+      "dictionary_size": 64,
+      "geometry": "MATCHED: TRUE NULL CENTRE AND COVARIANCE",
+      "input_tag": "KNOWN_NULL_WHITENED",
+      "onset_access": "ONLINE_NO_ONSET_ACCESS",
+      "start_rule": "START_MIXTURE",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "COMPARATOR: ONSET-PRIVILEGED WHEN SET TO THE TRUE ONSET; NEVER THE TRUE DIRECTION",
+      "arm": "D64_INDEPENDENT_FIT_WHITENED_FIXED_START",
+      "dictionary_size": 64,
+      "geometry": "MISMATCHED: ROWS IN ESTIMATED COORDINATES, DICTIONARY LEFT IN TRUE-NULL UNITS",
+      "input_tag": "INDEPENDENT_FIT_WHITENED",
+      "onset_access": "TRUE_ONSET_PRIVILEGED",
+      "start_rule": "FIXED_START",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    },
+    {
+      "access": "ONLINE: DIRECTION AND START PRIORS FIXED IN ADVANCE; NEVER THE TRUE ONSET OR DIRECTION",
+      "arm": "D64_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+      "dictionary_size": 64,
+      "geometry": "MISMATCHED: ROWS IN ESTIMATED COORDINATES, DICTIONARY LEFT IN TRUE-NULL UNITS",
+      "input_tag": "INDEPENDENT_FIT_WHITENED",
+      "onset_access": "ONLINE_NO_ONSET_ACCESS",
+      "start_rule": "START_MIXTURE",
+      "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+    }
+  ],
+  "batch_paths": 32,
+  "calibration": {
+    "alphas": [
+      0.05,
+      0.025
+    ],
+    "refit": false,
+    "rule": "STRICT RANK CUTOFF OF CAL PATH MAXIMA",
+    "use": "EMPIRICAL_CAL_CUTOFF_ALL_ARMS_NO_VILLE_CLAIM"
+  },
+  "clock": {
+    "count_early": "PREALARMS ON DAYS 65..125",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "contrasts": {
+    "comparison": "COMMON_NOMINAL_ALPHA_NOT_MATCHED_RISK",
+    "interval": "POINTWISE_NORMAL_95_OVER_BASES_SIGNS_AVERAGED_FIRST",
+    "pairs": [
+      [
+        "DICTIONARY_SIZE",
+        "D64_KNOWN_NULL_WHITENED_FIXED_START",
+        "D16_KNOWN_NULL_WHITENED_FIXED_START"
+      ],
+      [
+        "DICTIONARY_SIZE",
+        "D64_KNOWN_NULL_WHITENED_START_MIXTURE",
+        "D16_KNOWN_NULL_WHITENED_START_MIXTURE"
+      ],
+      [
+        "DICTIONARY_SIZE",
+        "D64_INDEPENDENT_FIT_WHITENED_FIXED_START",
+        "D16_INDEPENDENT_FIT_WHITENED_FIXED_START"
+      ],
+      [
+        "DICTIONARY_SIZE",
+        "D64_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+        "D16_INDEPENDENT_FIT_WHITENED_START_MIXTURE"
+      ],
+      [
+        "ONSET_ACCESS",
+        "D16_KNOWN_NULL_WHITENED_START_MIXTURE",
+        "D16_KNOWN_NULL_WHITENED_FIXED_START"
+      ],
+      [
+        "ONSET_ACCESS",
+        "D16_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+        "D16_INDEPENDENT_FIT_WHITENED_FIXED_START"
+      ],
+      [
+        "ONSET_ACCESS",
+        "D64_KNOWN_NULL_WHITENED_START_MIXTURE",
+        "D64_KNOWN_NULL_WHITENED_FIXED_START"
+      ],
+      [
+        "ONSET_ACCESS",
+        "D64_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+        "D64_INDEPENDENT_FIT_WHITENED_FIXED_START"
+      ],
+      [
+        "COVARIANCE",
+        "D16_INDEPENDENT_FIT_WHITENED_FIXED_START",
+        "D16_KNOWN_NULL_WHITENED_FIXED_START"
+      ],
+      [
+        "COVARIANCE",
+        "D16_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+        "D16_KNOWN_NULL_WHITENED_START_MIXTURE"
+      ],
+      [
+        "COVARIANCE",
+        "D64_INDEPENDENT_FIT_WHITENED_FIXED_START",
+        "D64_KNOWN_NULL_WHITENED_FIXED_START"
+      ],
+      [
+        "COVARIANCE",
+        "D64_INDEPENDENT_FIT_WHITENED_START_MIXTURE",
+        "D64_KNOWN_NULL_WHITENED_START_MIXTURE"
+      ]
+    ]
+  },
+  "data": {
+    "null_centre": "ZERO",
+    "null_covariance": "IDENTITY",
+    "raw_daily_j": 0.2231435513142,
+    "shifted_days": [
+      126,
+      375
+    ],
+    "source": "SYNTHETIC_IID_GAUSSIAN",
+    "width": 20
+  },
+  "domain": "DEC27_IA_C07",
+  "excluded": {
+    "historical_max": "IA_DAY_INFORMATION_RUN.SCAN_PATH IS A SEPARATE EMPIRICAL DIAGNOSTIC, NOT A CAPITAL",
+    "k97": "NOT RUN",
+    "tuning": "NONE ON OUTCOMES"
+  },
+  "fit": {
+    "estimator": "MEAN AND LEDOIT-WOLF COVARIANCE",
+    "geometry": {
+      "INDEPENDENT_FIT_WHITENED": "MISMATCHED: ROWS IN ESTIMATED COORDINATES, DICTIONARY LEFT IN TRUE-NULL UNITS",
+      "KNOWN_NULL_WHITENED": "MATCHED: TRUE NULL CENTRE AND COVARIANCE"
+    },
+    "profile": "TIMING USES A DISCARDED STAND-IN FIT ON DEV_NULL ROWS, NEVER THE FIT ROLE",
+    "root": "SYMMETRIC INVERSE ROOT, NO PCA ROTATION",
+    "scope": "ONE FIT DRAW; CAL, HOLD AND ALT ARE CONDITIONAL ON IT"
+  },
+  "fit_rows": 512,
+  "key": "SEEDSEQUENCE(ROOT, SPAWN_KEY=(ROLE, BASE, STREAM)); SIMULATION AND EACH TARGET CASE HAVE OWN STREAMS",
+  "numpy": "2.4.4",
+  "online": {
+    "grid_note": "TICK 126 IS ALSO THE TRUE ONSET, WHICH FAVOURS THIS GRID OVER AN OFF-GRID ONSET",
+    "ticks": [
+      65,
+      95,
+      126,
+      158,
+      190,
+      222,
+      254,
+      286,
+      318,
+      350
+    ],
+    "unstarted_capital": "FIXED PRODUCT WEIGHTS; AN UNOPENED START KEEPS UNIT CAPITAL; WEIGHTS ARE NEVER RENORMALIZED",
+    "weights": "EQUAL"
+  },
+  "roles": {
+    "ALT": 6,
+    "CAL": 4,
+    "DEV_ALT": 3,
+    "DEV_NULL": 2,
+    "FIT": 1,
+    "HOLD": 5
+  },
+  "root": 2026122707,
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV_ALT": 16,
+    "DEV_NULL": 32,
+    "HOLD": 1024
+  },
+  "stage": "pilot",
+  "status": "EXPLORATORY_SYNTHETIC_PILOT",
+  "streams": {
+    "HELD_OUT_65_256": 3,
+    "IN_16": 2,
+    "SIMULATION": 1
+  },
+  "wall_ceiling_seconds": 180.0
+}

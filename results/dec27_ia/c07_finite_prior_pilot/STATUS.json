@@ -1,0 +1,10 @@
+{
+  "gate": {
+    "elapsed_seconds": 0.42862459644675255,
+    "limit_seconds": 180.0,
+    "passed": true,
+    "projected_seconds": 8.720989242196083
+  },
+  "seconds": 8.800761301070452,
+  "status": "PILOT_COMPLETE"
+}
