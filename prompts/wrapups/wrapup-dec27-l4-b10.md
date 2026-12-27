@@ -12,9 +12,11 @@ W111 completed in 91.96 seconds. Four width-eight views completed fit and passed
 
 W112 completed in 91.86 seconds with the same four qualified views and fixed training budget. The recipe digest matches W111. PRETRAIN, PRE_DEV and each learned state have distinct digests. The stage SHA-256 is `653da927e1ef0d8e794f44708ab1160cdf192bb0c8f0a7be0c26ed385553c6be`. The two table hashes and three private checkpoint hashes passed independent verification.
 
+The effective Opus 5.6 B10-R1 patch has SHA-256 `d399e814cee847176887b4bfc437aae2ed823ee2bcb01d0a9f467b78f3d82f72`. Pyflakes and 76 focused B10-R1, B10-K and B03 tests passed. Sixty-eight warnings concern the Pandas round-trip option. Tests cover closed final roles, foreign worlds and publications, paired rank calculations and real reduced-fit cache loading.
+
 ## Errors and Dead Ends
 
-Both worlds completed the fit and DEV stages with exit status 0.
+Both worlds completed the fit and DEV stages with exit status 0. The delivered R1 test hunk header claimed 337 lines for 326 additions. Git applied the original content with hunk recounting.
 
 ## Current State
 
