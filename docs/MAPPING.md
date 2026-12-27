@@ -586,3 +586,7 @@ The exact binary fixture and direct Gaussian test trace the author normalization
 ## IA simultaneous projected-centre corrections (C10)
 
 The fixtures trace the IA-CENTER single-direction limit, general known-covariance half-widths and ellipsoid, and the complete sign, direction and start capital. The regression fixtures trace the unsigned start boundary and direct survival tails. [Implementation](../experiments/dec27_ia_c10.py) [Fixtures](../tests/test_dec27_ia_c10.py) [Assumptions and scope](sections/dec27_ia_c10.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c10.md)
+
+## IA exact K239 R1 workload (C12)
+
+`DESIGN.json` binds the I04 design and width extension. `SETUP.csv` and `CAUSALITY.csv` record FIT setup and future-perturbation checks. `PROFILE.csv` and `COST.csv` retain the measured role and operator times. `PROJECTION.csv` and `SUMMARY.csv` trace the separate final-role workloads and the observed peak RSS. [Profile driver](../experiments/dec26_ia_c12.py) [Fixtures](../tests/test_dec26_ia_c12.py) [Profile report](sections/dec27_ia_c12_profile.md) [DEV tables](../results/dec27_ia/c12_k239_dev_profile/)

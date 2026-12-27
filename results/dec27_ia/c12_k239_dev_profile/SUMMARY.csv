@@ -1,0 +1,2 @@
+width,setup_seconds,cal_projected_seconds,hold_projected_seconds,alt_projected_seconds,total_projected_seconds,slowest_total_projected_seconds,planned_stratum_batches,peak_rss_mib,pilot_admission
+239,0.5860516931861639,440.37068320810795,880.7413664162159,425.5841128975153,1747.2822142150253,1749.9726182427257,128,1096.48828125,SEPARATE_DECISION
