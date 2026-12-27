@@ -12,3 +12,11 @@ The qualification reuses the four frozen W101 encoders and the exact published F
 The complete trial took 27.56 seconds on the L4. The retained [cache manifest](A_NORM.json) records digest evidence for the ephemeral local arrays. These checks qualify the source and lock. Risk and power remain to be estimated on separately staged CAL, HOLD and ALT. The [prospective decision rule](DECISION.md) was published before constructing this lock.
 
 The [lock](LOCK.json) has content SHA-256 `4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116` and file SHA-256 `0aab91df2f84b0c70dd87a4e8431d5781aadaa8bab93dfead46b5ac1a82e94eb`. The [DEV table](DEV.csv) has file SHA-256 `b5122e6600737fa8b245bc42aa3a86c4456f089e77fe1048774128da13c42a14`. The A-NORM manifest has file SHA-256 `aba2badc102c96dc04ce7add41a5d85e301c36cd83d59bcd7d656422d3edd8cc`. The [source](../../experiments/dec28_l4_center_risk.py) is pinned at `606a0f7921d8b1e6d6656721d547e65dab1b769f`.
+
+## Production calibration
+
+The audit replayed all eight NORM/CAL cohort digests, 48 fitted transforms, 288 symmetric cutoff rows and 120 skew cutoff rows. Each condition cutoff is the 25th highest of 512 complete-horizon base maxima and uses a strict exceedance. Positive orientation contributes its own maximum. Historical base-any contributes the maximum over its two signs. The composite policy uses the larger of CLEAN and PRIVATE_SCALE_X2's condition cutoffs. The nuisance binds 93 of the 96 symmetric composite rows, and CLEAN binds the other three. This is a property of the realized CAL sample.
+
+The skew grid compares transported CLEAN and composite thresholds with matched skew thresholds on the prespecified positive orientation. The same skew raw paths are shared by the two FIT panels. The panels retain their own centers and NORM transforms. The seal contains the exact regime and endpoint metadata for each row.
+
+The [calibration seal](SEAL.json) has content SHA-256 `e5ebe064db6480522a943cb21542244c976e84d5c75c13f72e26280a5a93699b` and file SHA-256 `020c6d120944263e0c115327faf7039c418caff3cddab55afb8cf39650fc2a44`. The GPU cache stage completed in 305.79 seconds and the CPU seal in 78.16 seconds. HOLD and ALT remained closed through the independent cutoff replay. HOLD evaluates the frozen cutoffs after this publication.
