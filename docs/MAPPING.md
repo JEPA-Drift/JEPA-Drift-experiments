@@ -566,3 +566,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA simultaneous covariance and mean step (C05)
 
 `DESIGN.json` traces the day-126 step and the two CAL scopes. `CALIBRATION.csv` and `HOLD.csv` trace the scope-specific strict cutoffs, binding schedules and attained risk. `OUTCOMES.csv` and `PAIRED.csv` retain the sign-resolved prealarms and first hits, and `INFORMATION.csv` reports the separate generator-side diagnostic. [Runner](../experiments/dec27_ia_c05.py) [Scientific report](sections/dec27_ia_c05.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c05.md) [Aggregates](../results/dec27_ia/c05_synchronous_pilot/)
+
+## IA scored bridge fixture and peer metadata (C09)
+
+`inputs.csv` and `scores.csv` retain the ordered toy paths and scores with validity. The manifest binds the generator, C02 scoring code and analytical day-65 checks. The report pins the peer bridge metadata, CAL seal and HOLD denominators. [Generator](../experiments/dec27_ia_c09.py) [Report](sections/dec27_ia_c09.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c09.md) [Toy fixture](../results/dec27_ia/c09_bridge_fixture/)

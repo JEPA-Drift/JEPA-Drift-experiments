@@ -1,0 +1,136 @@
+{
+  "schema": "BRIDGE_V1_TOY_FIXTURE",
+  "source": "IA_C09_SYNTHETIC_TOY",
+  "role": "TOY_FIXTURE",
+  "generator": {
+    "path": "experiments/dec27_ia_c09.py",
+    "sha256": "3c8c6dfbdfe25ef56895949e91cb958c2d0d7283345c2910c58d3d181e08fd18"
+  },
+  "scorer_pin": {
+    "path": "jepadrift/monitors/bridge_scores.py",
+    "sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1"
+  },
+  "row_order": [
+    "source",
+    "base",
+    "sign",
+    "tick",
+    "metric"
+  ],
+  "codes": {
+    "axes": [
+      "base",
+      "tick",
+      "dim"
+    ],
+    "shape": [
+      2,
+      72,
+      8
+    ],
+    "dtype": "float64",
+    "values": "RAW",
+    "signs": [
+      1
+    ],
+    "signed_pairing": "NONE"
+  },
+  "normalizer": {
+    "rule": "(code - centre) / scale",
+    "origin": "ANALYTIC_FROZEN",
+    "dtype": "float64",
+    "centre": [
+      -1.0,
+      -0.75,
+      -0.5,
+      -0.25,
+      0.0,
+      0.25,
+      0.5,
+      0.75
+    ],
+    "scale": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ]
+  },
+  "metrics": [
+    "identity",
+    "diagonal",
+    "full"
+  ],
+  "validity": {
+    "first_tick": 1,
+    "first_valid_tick": 65,
+    "invalid_score": 0.0
+  },
+  "access": {
+    "mode": "CUTOFF_FREE",
+    "cutoff": null
+  },
+  "comparison": {
+    "rtol": 1e-10,
+    "atol": 1e-10
+  },
+  "witnesses": [
+    {
+      "base": 0,
+      "kind": "IDENTITY_COVARIANCE",
+      "tick": 65,
+      "scores": {
+        "identity": 0.49560546875,
+        "diagonal": 0.49560546875,
+        "full": 0.49560546875
+      }
+    },
+    {
+      "base": 1,
+      "kind": "NONIDENTITY_COVARIANCE",
+      "tick": 65,
+      "scores": {
+        "identity": 5.15685424949238,
+        "diagonal": 2.345147036636077,
+        "full": 0.5033566677517151
+      }
+    }
+  ],
+  "files": {
+    "inputs.csv": {
+      "bytes": 9312,
+      "sha256": "63e382fbd3515f329755981bed1bed2aeae45e8d3fe97e2012da20809c55f960",
+      "dtypes": {
+        "source": "str",
+        "base": "int64",
+        "sign": "int64",
+        "tick": "int64",
+        "code_0": "float64",
+        "code_1": "float64",
+        "code_2": "float64",
+        "code_3": "float64",
+        "code_4": "float64",
+        "code_5": "float64",
+        "code_6": "float64",
+        "code_7": "float64"
+      }
+    },
+    "scores.csv": {
+      "bytes": 19475,
+      "sha256": "af1b4a93cccc735b9e57b1762ed9b69174fa99a7d940bcdeecebc129bc50e801",
+      "dtypes": {
+        "source": "str",
+        "base": "int64",
+        "sign": "int64",
+        "tick": "int64",
+        "metric": "str",
+        "score": "float64",
+        "valid": "bool"
+      }
+    }
+  }
+}
