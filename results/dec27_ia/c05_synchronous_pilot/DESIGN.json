@@ -1,0 +1,414 @@
+{
+  "arms": {
+    "BANK_JOINT_FIXED": {
+      "arm": "BANK_JOINT_FIXED",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_FIXED+RESIDUAL_RAW"
+    },
+    "BANK_JOINT_ROLLING": {
+      "arm": "BANK_JOINT_ROLLING",
+      "channel": "BANK",
+      "components": "MARGINAL+CONDITIONAL_ROLLING+RESIDUAL_RAW"
+    },
+    "BANK_MARGINAL": {
+      "arm": "BANK_MARGINAL",
+      "channel": "BANK",
+      "components": "MARGINAL+RESIDUAL_RAW"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "decision": "ALARM_IF_SCORE_GT_CUTOFF",
+    "levels": {
+      "0.025": "SECONDARY",
+      "0.05": "PRIMARY"
+    },
+    "policies": {
+      "LEGACY4": [
+        "CLEAN",
+        "START",
+        "BEFORE",
+        "AFTER"
+      ],
+      "WITH_SYNCHRONOUS126": [
+        "CLEAN",
+        "START",
+        "BEFORE",
+        "AFTER",
+        "SYNCHRONOUS126"
+      ]
+    },
+    "rule": "PER BANK, ALPHA AND POLICY, THE LARGEST SCHEDULE CUTOFF IN SCOPE; K = CEIL((N + 1)(1 - ALPHA))",
+    "ties": "EVERY SCHEDULE WHOSE CUTOFF EQUALS THE COMPOSITE IS NAMED; ALL ARE NAMED IF IT IS INFINITE",
+    "use": "BOTH POLICIES READ THE SAME HOLD AND ALT PATHS ON ALL FIVE SCHEDULES"
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "cohorts": {
+    "ALT_FINAL": {
+      "key_role": "ALT",
+      "planned_bases": 128,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "CAL_NULL": {
+      "key_role": "CAL",
+      "planned_bases": 512,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "HOLD_FINAL": {
+      "key_role": "HOLD",
+      "planned_bases": 1024,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    }
+  },
+  "components": "MARKET-ONLY PATHS ARE BANK COMPONENTS; THEY GET NO CUTOFF, RISK OR OUTCOME ROW",
+  "contrasts": [
+    {
+      "arm": [
+        "LEGACY4",
+        "BANK_JOINT_FIXED"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "PRICE_OF_FIXED_CONDITIONAL",
+      "reference": [
+        "LEGACY4",
+        "BANK_MARGINAL"
+      ]
+    },
+    {
+      "arm": [
+        "LEGACY4",
+        "BANK_JOINT_ROLLING"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "PRICE_OF_ROLLING_CONDITIONAL",
+      "reference": [
+        "LEGACY4",
+        "BANK_MARGINAL"
+      ]
+    },
+    {
+      "arm": [
+        "LEGACY4",
+        "BANK_JOINT_ROLLING"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "BANK_ROLLING_MINUS_FIXED",
+      "reference": [
+        "LEGACY4",
+        "BANK_JOINT_FIXED"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_FIXED"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "PRICE_OF_FIXED_CONDITIONAL",
+      "reference": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_MARGINAL"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_ROLLING"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "PRICE_OF_ROLLING_CONDITIONAL",
+      "reference": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_MARGINAL"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_ROLLING"
+      ],
+      "group": "BANK_WITHIN_POLICY",
+      "name": "BANK_ROLLING_MINUS_FIXED",
+      "reference": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_FIXED"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_MARGINAL"
+      ],
+      "group": "POLICY_WITHIN_BANK",
+      "name": "PRICE_OF_SYNCHRONOUS_SCOPE",
+      "reference": [
+        "LEGACY4",
+        "BANK_MARGINAL"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_FIXED"
+      ],
+      "group": "POLICY_WITHIN_BANK",
+      "name": "PRICE_OF_SYNCHRONOUS_SCOPE",
+      "reference": [
+        "LEGACY4",
+        "BANK_JOINT_FIXED"
+      ]
+    },
+    {
+      "arm": [
+        "WITH_SYNCHRONOUS126",
+        "BANK_JOINT_ROLLING"
+      ],
+      "group": "POLICY_WITHIN_BANK",
+      "name": "PRICE_OF_SYNCHRONOUS_SCOPE",
+      "reference": [
+        "LEGACY4",
+        "BANK_JOINT_ROLLING"
+      ]
+    }
+  ],
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "design_profile": "PRESPECIFIED",
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN PRE-MONITOR FIT, INDEPENDENT OF EVERY BASE AND NEVER UPDATED"
+  },
+  "information": {
+    "access": "GENERATOR_TRUTH_OFFLINE",
+    "chain_rule": "J_FULL = J_R + J_M_GIVEN_R PER DAY UNDER THE TRUE D_T SIGMA D_T, SUMMED OVER DAYS",
+    "direction": "J OF M - R' BETA_T UNDER THE TRUE COVARIANCE OF DAY T; NOT J_M_GIVEN_R",
+    "first_day": 126,
+    "last_day": 250,
+    "uncancelled_share": "SUM |D_M - BETA_T' D_R| / SUM (|D_M| + |BETA_T' D_R|); ONE MEANS NO CANCELLATION",
+    "unshifted": "ROLLING BETA OF THE SAME ALT ROWS WITHOUT THE SHIFT; NEVER RETURNED TO A SCORE",
+    "use": "GENERATOR_SIDE_DIAGNOSTIC_NOT_DETECTOR_POWER"
+  },
+  "invocation": {
+    "max_seconds": 180.0,
+    "mode": "FULL"
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "ARM, SCHEDULE, TARGET AND SIGN ARE ABSENT FROM EVERY KEY; BOTH ALT SIGNS ARE ONE BASE",
+    "roots": {
+      "ALT": {
+        "NOISE": "57553939336943244620549146847738820156",
+        "NUISANCE_DAY": "291634298187941177698460256959627387120",
+        "NUISANCE_SUPPORT": "242840725225520886704239292336356221466",
+        "TARGET": "294529261462310806382924626182068459243"
+      },
+      "CAL": {
+        "NOISE": "299691259212303989087735806217912437482",
+        "NUISANCE_DAY": "277818920774125636660882143043399598",
+        "NUISANCE_SUPPORT": "179481927368661797626965612820238357234",
+        "TARGET": "1501232117790943425789511372858438925"
+      },
+      "DEV_ALT": {
+        "NOISE": "160737450165527925026473241801224195709",
+        "NUISANCE_DAY": "54835358662288753774994530874954042171",
+        "NUISANCE_SUPPORT": "252907644960017130273738310594220272139",
+        "TARGET": "289777738586201368317961985484032597029"
+      },
+      "DEV_NULL": {
+        "NOISE": "153383195553593702102888147392374022240",
+        "NUISANCE_DAY": "332997041750392790970456695882524577757",
+        "NUISANCE_SUPPORT": "16148013956259216254796819800990266836",
+        "TARGET": "172030757771674248578515307489060920585"
+      },
+      "FIT": {
+        "NOISE": "288897411627169523926289011444498400898",
+        "NUISANCE_DAY": "25256208627338663648165401413960715291",
+        "NUISANCE_SUPPORT": "332413053303372247558310037456653483332",
+        "TARGET": "287621558187501846044457229364603776594"
+      },
+      "FRAME": {
+        "NOISE": "103039230943649007366464867385266362715",
+        "NUISANCE_DAY": "47786853235732028798468139398027882774",
+        "NUISANCE_SUPPORT": "302724681327598664069579287134928496905",
+        "TARGET": "62927925177957449280673420987380431856"
+      },
+      "HOLD": {
+        "NOISE": "102663196800114008645423413375140636039",
+        "NUISANCE_DAY": "44923635890576398670964544197293699306",
+        "NUISANCE_SUPPORT": "68270967968502930171356212190144095001",
+        "TARGET": "140209922849855409371681883019036856439"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "meaning": {
+    "evidence": "BANK SCORES ARE WORKING-MODEL EVIDENCE FROM OBSERVED ROWS",
+    "information": "PATH J IS GENERATOR-SIDE GAUSSIAN KL; IT FEEDS NO SCORE AND IS NOT DETECTOR POWER"
+  },
+  "numpy": "2.4.4",
+  "order": "DESIGN, PROFILE, CAL, CALIBRATION, HOLD, ALT, INFORMATION, OUTCOMES, PAIRED",
+  "profile": {
+    "cutoffs": "DEV_NULL CUTOFFS ONLY EXERCISE THE HIT READER AND ARE DISCARDED",
+    "gate": "A FULL RUN STOPS BEFORE CAL IF ELAPSED PLUS NULL AND ALT PROJECTIONS EXCEED MAX_SECONDS",
+    "omitted": "TABLE WRITING IS NOT PROJECTED",
+    "parts": [
+      "CONDITIONAL_ROLLING",
+      "RESIDUAL_RAW",
+      "ALT_UNSHIFTED_ROLLING",
+      "ALT_INFORMATION"
+    ],
+    "probe_batches": 2,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "warmup": "ONE DEV_NULL BATCH"
+  },
+  "reading": "COMMON NOMINAL ALPHA IS NOT MATCHED RISK; COMPARISONS WITH HISTORICAL PRICES ARE DESCRIPTIVE",
+  "schedules": {
+    "access": "NEVER GIVEN TO AN ARM",
+    "cells": {
+      "AFTER": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_AFTER_RAW",
+        "nuisance": {
+          "day": 158,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "BEFORE": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_BEFORE_RAW",
+        "nuisance": {
+          "day": 96,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "CLEAN": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_CLEAN_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 1.0,
+          "shape": "STEP",
+          "support": "NONE"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "START": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_START_RAW",
+        "nuisance": {
+          "day": 1,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "SYNCHRONOUS126": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_SYNCHRONOUS126_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      }
+    },
+    "step": "RAW SD TIMES 2 FROM THE START DAY THROUGH DAY 375 ON ONE KEYED QUARTER OF COORDINATES"
+  },
+  "score": {
+    "access": "CANONICAL RAW ROWS AND THE FROZEN FIT; NO SCHEDULE, SCALE, ONSET, TARGET OR TRUE COVARIANCE",
+    "bank": "MAXIMUM OF THE COMPONENT PATHS",
+    "center": "STATIC_G0 COLUMN MEANS OF DAYS 1..64 IN EVERY MARKET SCORE, NEVER UPDATED",
+    "fixed": "I15 LEDOIT_WOLF REGRESSION OF DAYS 1..64",
+    "invalid": "RAISE ON NON-FINITE ROWS OR NONPOSITIVE SCHUR VARIANCE",
+    "market": "TWO-SIGN PAGE PAIR AT FIXED AMPLITUDE 0.316228",
+    "residual": "I15 LR_JS PATH ON THE OTHER AXES, COMPUTED ONCE AND SHARED BY EVERY BANK",
+    "rolling": "LEDOIT_WOLF REGRESSION OF THE 64 ROWS BEFORE EACH DAY; SAME ESTIMATE AT DAY 65"
+  },
+  "seed": 2026122705,
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DEC27_C05_SYNCHRONOUS_STEP",
+  "synchronous": {
+    "first_scaled_day": 126,
+    "first_shifted_day": 126,
+    "order": "ROW 126 IS SCALED FIRST, THEN THE RAW SHIFT IS ADDED",
+    "rolling": "THE DAY-126 FIT READS DAYS 62..125; ROW 126 FIRST ENTERS THE DAY-127 FIT",
+    "schedule": "SYNCHRONOUS126"
+  },
+  "targets": {
+    "check": "EQUAL J AND ZERO PRECISION INNER PRODUCT WITHIN A RELATIVE 1e-09, ELSE RAISE",
+    "clean_daily_j": 0.2231435513142,
+    "definitions": {
+      "MARKET": "FIRST POPULATION EIGENVECTOR",
+      "MIXED": "(MARKET + SPARSE_RESIDUAL) / SQRT(2), THE SAME BASE",
+      "SPARSE_RESIDUAL": "8 KEYED RESIDUAL EIGENVECTORS PER BASE"
+    },
+    "first_shift_day": 126,
+    "order": "ADDED AFTER THE NUISANCE SCALE, NEVER RESCALED"
+  },
+  "uncertainty": {
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES, POINTWISE",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
