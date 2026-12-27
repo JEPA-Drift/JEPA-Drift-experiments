@@ -6,7 +6,7 @@ The B03 amendment sets JEPA8, reconstruction8, shuffled-label JEPA8 and PCA8 as 
 
 ## Validated Results
 
-B06-K and its four-view correction were authored by effective Claude Opus 5.6. Patch SHA-256 digests are `71546c41f4ee684445cf2f1f9bfcf9d28f729674f631e986e10e2c4e109a2d08` and `28b96bd2e8b4d210e664d01253c23b50cebb8c36ee4d7d3221d08542755b5a89`. Pyflakes and 23 focused tests passed on the combined delivery. The prospective seal covers 36 cutoffs across four views, three detectors and three cutoff readings.
+B06-K and its four-view correction were authored by effective Claude Opus 5.6. Patch SHA-256 digests are `71546c41f4ee684445cf2f1f9bfcf9d28f729674f631e986e10e2c4e109a2d08` and `28b96bd2e8b4d210e664d01253c23b50cebb8c36ee4d7d3221d08542755b5a89`. Pyflakes and 23 focused tests passed on the combined delivery. Both CAL strata contain 2,048 paired bases and share the raw and per-view code prefixes. The 36-cutoff seal has body SHA-256 `3e4ee613d237ca24b22ed1f67781387140e6fb3b3645f5d9722d5f3737857808` and file SHA-256 `4344ea817517b19ed595a4c3dc326ce6c64ab544a47355be46ae2239bcbea5c2`. Independent sorted-maxima indexing reproduced the diagonal Page cutoffs for JEPA and PCA in both strata.
 
 ## Errors and Dead Ends
 
@@ -14,7 +14,7 @@ The initial three-view delivery required a scoped fourth-view correction before 
 
 ## Current State
 
-Source and tests are ready for the first fresh CAL cohort. Outcome tables are pending.
+Paired CAL is complete and sealed. Outcome tables are pending.
 
 ## Vigilance Points
 
