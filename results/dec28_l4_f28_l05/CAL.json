@@ -1,0 +1,276 @@
+{
+  "schema": "F28_L05_OUTCOMES_V1",
+  "stage": "CAL",
+  "contract_sha256": "defd3b09bc8899d2586b029e348b7125ca307d9a414484a7a14ba4033d55ab7a",
+  "published": {
+    "CONTRACT.json": "eead48121ac91ee89b92b91d9b9f5dd278d8ad7dbf0839c9911c2cf083ec1aa4",
+    "DEV.json": "d1add2e68897de102d2a06a52b72bbc4eb579af55833dbe5ddfd69e7633836c3"
+  },
+  "design": {
+    "keys": {
+      "CAL NONE": [
+        "CAL",
+        7110000,
+        512
+      ],
+      "HOLD NONE": [
+        "HOLD",
+        7120000,
+        1024
+      ],
+      "ALT SHARED_MEAN": [
+        "ALT",
+        7130000,
+        128
+      ],
+      "ALT PRIVATE_MEAN": [
+        "ALT",
+        7140000,
+        128
+      ]
+    },
+    "rank_level": 0.04873294346978557,
+    "cutoffs": "POSITIVE_FINITE_COMPOSITE_PER_COMPLETE_ARM",
+    "invalid_paths": "COUNTED_AND_WITHHELD_NEVER_CAPPED",
+    "records": {
+      "HOLD": [
+        "RISK",
+        "RISK_CONTRAST",
+        "UNAVAILABLE"
+      ],
+      "ALT": [
+        "ARM",
+        "CONTRAST",
+        "UNAVAILABLE"
+      ]
+    },
+    "sources": {
+      "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+      "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+      "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38",
+      "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+      "dec28_l4_f28_l05_outcomes.py": "8969eb11dc12201ba273c6f132a00674e02a62f649915eeb6a0e2267c16d13bb"
+    }
+  },
+  "code_commit": "30e799785231b5e411ded35def345946b38789b8",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "study": {
+    "JEPA8": {
+      "checkpoint_epoch": 40,
+      "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+    },
+    "RECONSTRUCTION8": {
+      "checkpoint_epoch": 40,
+      "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+    },
+    "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+    "n_pretrain": 8192,
+    "pca8_state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+    "maps": {
+      "PCA16": {
+        "state_sha256": "b9713f18bfefa5adc7d45ab7b86d322a25acbad1c329f8e6fa108103ef6e4725",
+        "private_energy": [
+          0.5831059740212385,
+          0.9204491154688479
+        ]
+      },
+      "SKETCH8": {
+        "state_sha256": "12f38c97f93229cb69bb2701d24b8b81b184b6a7f7cf6b4d71bcbbc62baa0a36",
+        "private_energy": [
+          0.030447996932101144,
+          0.28338901375991354
+        ]
+      },
+      "RANDOM16": {
+        "state_sha256": "0c57039c2bbbf1ef83a96bceb6a18cca4b0bb63a32b7cf174f8caf48205e0ae8",
+        "private_energy": [
+          0.15841488473789547,
+          0.3840997704364758
+        ]
+      },
+      "PRIVATE16": {
+        "state_sha256": "7b0556cf93f19625ba328cb2b1a2b3dec8eb383360a90453cae2df1219e1db10",
+        "private_energy": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "norm": {
+    "innovation_sha256": "d17779039e9ca39191e6dd7765ee4d57d906e37a39c1b4036e8f349b6208d366",
+    "prefix_sha256": "42b274a610866342c0bd4e71cf291d8276e05c3d4f74077cd02556005e529ae2",
+    "input_sha256": "ef80895473bc34cb47c33fb3a816f327ef05468c5a0c049c6c843f6ea3e6ab08"
+  },
+  "transforms": {
+    "JEPA8": "e0221d569675c6c3aa6788404e3dbc964f656d86e3441758dd075dcfa5bb2b2a",
+    "RECONSTRUCTION8": "1cd9b7e0c0d3213d113868ed270b3565160833f6bf4c4893a854b8a6a61c0918",
+    "PCA16": "009152f747da879523e62ef80428446820702c17ef1b277f1b15058bd7fa4b07",
+    "SKETCH8": "b701268115e00a2788f7bd2008cc14f13b697975362546626727dc10e14cd567",
+    "RANDOM16": "6432391ba0b6993327d411ba3184ccc1566ca984f016c1db21a19480b1fa22fb",
+    "PRIVATE16": "9b49d5e1b728e1fef199a822c09439882a5f91c44336e23faa80135d47dfef3d"
+  },
+  "cells": {
+    "CAL NONE": {
+      "CLEAN": {
+        "innovation_sha256": "eecf9c22011bb17b0016faf7aafb9956a7217999e732a708254c67414702b916",
+        "prefix_sha256": "a96d1740dcb19f255554ea058b3a0cba40ecc3a993c6493907ad276897a58ac2",
+        "input_sha256": "d54fd220315ea8cc598f4980a85e3d0eedf9f4adb60b6e9f24e100c04bdd072c",
+        "score_prefix_sha256": {
+          "ODD_JEPA8_PLUS_SKETCH8": "f3151a0768d545b0d6691aae9e2a49beb55a5fa7129a4f76d998b199b02675de",
+          "ODD_RECONSTRUCTION8_PLUS_SKETCH8": "ab61d6a3bfa3d134593774e801cee4d5f745ea8e1253e1d6c6354e6b2ded638f",
+          "ODD_PCA16": "6a668e1dd155945ac4229552d61c662b3fdeb40ce6703b10abdaf1af71631796",
+          "ODD_RANDOM16": "2e34fd6548d4f18f47ab04faf0ee6fdc7a8d0f32d88028190888442b0d46f8a0",
+          "ODD_JEPA8": "331dd2185460189d2ca5cbc4456555d0d4a8a6786c475b83a99e0be145953955",
+          "ODD_RECONSTRUCTION8": "38cd1e5882adffd5d7c0fe3e95d884bccf63738a3b1694d8d8f39d372db60fee",
+          "PRIVILEGED_KNOWN_AXIS": "8fb315a972af23aede2091b8775239fb25863180902d66093d370341f3e6865d"
+        },
+        "axes_sha256": "1d6af5ef6c2b292e7e7d3bff6c0aac4247625fa05565b44b954c4a3bb16fd307"
+      },
+      "PRIVATE_SCALE_X2": {
+        "innovation_sha256": "eecf9c22011bb17b0016faf7aafb9956a7217999e732a708254c67414702b916",
+        "prefix_sha256": "a96d1740dcb19f255554ea058b3a0cba40ecc3a993c6493907ad276897a58ac2",
+        "input_sha256": "3de7d9c30a3c082088de73611504df656b1ba558bdc8d900dfb36d199cd9ad12",
+        "score_prefix_sha256": {
+          "ODD_JEPA8_PLUS_SKETCH8": "f3151a0768d545b0d6691aae9e2a49beb55a5fa7129a4f76d998b199b02675de",
+          "ODD_RECONSTRUCTION8_PLUS_SKETCH8": "ab61d6a3bfa3d134593774e801cee4d5f745ea8e1253e1d6c6354e6b2ded638f",
+          "ODD_PCA16": "6a668e1dd155945ac4229552d61c662b3fdeb40ce6703b10abdaf1af71631796",
+          "ODD_RANDOM16": "2e34fd6548d4f18f47ab04faf0ee6fdc7a8d0f32d88028190888442b0d46f8a0",
+          "ODD_JEPA8": "331dd2185460189d2ca5cbc4456555d0d4a8a6786c475b83a99e0be145953955",
+          "ODD_RECONSTRUCTION8": "38cd1e5882adffd5d7c0fe3e95d884bccf63738a3b1694d8d8f39d372db60fee",
+          "PRIVILEGED_KNOWN_AXIS": "8fb315a972af23aede2091b8775239fb25863180902d66093d370341f3e6865d"
+        },
+        "axes_sha256": "1d6af5ef6c2b292e7e7d3bff6c0aac4247625fa05565b44b954c4a3bb16fd307"
+      }
+    }
+  },
+  "cuts": {
+    "ODD_JEPA8_PLUS_SKETCH8": {
+      "boundary": 11.652989070306344,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 8.952611178700158,
+        "PRIVATE_SCALE_X2": 11.652989070306344
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "ODD_RECONSTRUCTION8_PLUS_SKETCH8": {
+      "boundary": 12.153921055726501,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 7.3500872455086785,
+        "PRIVATE_SCALE_X2": 12.153921055726501
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "ODD_PCA16": {
+      "boundary": 10.712291589247844,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 5.217469365569993,
+        "PRIVATE_SCALE_X2": 10.712291589247844
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "ODD_RANDOM16": {
+      "boundary": 12.171724519487553,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "CLEAN"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 12.171724519487553,
+        "PRIVATE_SCALE_X2": 11.773515510652146
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "ODD_JEPA8": {
+      "boundary": 8.92652044235673,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 8.875100435663137,
+        "PRIVATE_SCALE_X2": 8.92652044235673
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "ODD_RECONSTRUCTION8": {
+      "boundary": 9.93630486127324,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 6.7909938679074635,
+        "PRIVATE_SCALE_X2": 9.93630486127324
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    "PRIVILEGED_KNOWN_AXIS": {
+      "boundary": 5.282005246503653,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.068936240247664,
+        "PRIVATE_SCALE_X2": 5.282005246503653
+      },
+      "n_base": 512,
+      "ticks": 375
+    }
+  },
+  "search_cost": {
+    "ODD_JEPA8_PLUS_SKETCH8": {
+      "code_arm": "ODD_JEPA8",
+      "composite": 1.3054346478626095,
+      "CLEAN": 1.0087335060148228,
+      "PRIVATE_SCALE_X2": 1.3054346478626095
+    },
+    "ODD_RECONSTRUCTION8_PLUS_SKETCH8": {
+      "code_arm": "ODD_RECONSTRUCTION8",
+      "composite": 1.2231831878565265,
+      "CLEAN": 1.0823286529889757,
+      "PRIVATE_SCALE_X2": 1.2231831878565265
+    }
+  },
+  "content_sha256": "ddd1caec17f5e68b5ec4761dac187fb394b41f197db0fff3d7b1f0492444b8f7",
+  "profile": {
+    "seconds_after_requalification": 27.888109736144543,
+    "scored_base_cells": 1024,
+    "peak_rss_kib": 1093764,
+    "peak_cuda_bytes": 184021504
+  }
+}

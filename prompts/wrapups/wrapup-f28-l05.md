@@ -14,13 +14,15 @@ The frozen W101 DEV job completed in 12.99 seconds. Replay reproduced six NORM t
 
 The staged outcome delivery from verified effective `claude-opus-5-6` has patch SHA-256 `99d14eb9b10e7f9b24f5165a46d05d33c3e002371d01800cc177e2404aa9b3c4`. Pyflakes and 44 scoped tests passed in 20.28 seconds. Pandas emitted 72 warnings for the deprecated round-trip parser parameter. The synthetic lifecycle covered all stages and the direct and private-hit replay checks. Reviewed gates pin the audited contract and DEV files, reproduce the frozen maps and transforms before scoring, and require the published CAL and HOLD digests before subsequent roles.
 
+Production CAL completed in 39.84 seconds. Independent ranking replay on the rescored maxima matched all 14 condition cutoffs, seven composites, both search-cost ratios and the raw/scored-prefix identities. Every condition has 24 strict crossings at its own 25th highest cutoff of 512 bases. The [CAL seal](../../results/dec28_l4_f28_l05/CAL.json) has content SHA-256 `ddd1caec17f5e68b5ec4761dac187fb394b41f197db0fff3d7b1f0492444b8f7` and file SHA-256 `952201265374771dacd960ddaacd0a15d47237f80abc16473573744b056ec2bd`.
+
 ## Errors and Dead Ends
 
 No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
 
 ## Current State
 
-The locked design and DEV witness precede the staged outcome runner. CAL ranks the complete hybrid rules on fresh locked keys. The approved CAL seal gates HOLD, and the approved HOLD receipt gates ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
+CAL has been independently verified on the locked W101 keys. The published seal gates HOLD, and the approved HOLD receipt gates ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
 
 ## Vigilance Points
 
@@ -28,4 +30,4 @@ Use the common reference budget, strict crossing rule, fixed scoring clock and p
 
 ## Recommendations
 
-Verify the seven composite cutoffs, exact rank and search costs before publishing CAL and opening HOLD.
+Carry the frozen joint and single-channel cutoffs into HOLD. Preserve the nested comparisons and all arm risks.
