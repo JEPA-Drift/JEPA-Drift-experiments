@@ -1,0 +1,170 @@
+{
+  "calls": {
+    "fit": "jepadrift.monitors.online_kernel_cusum.fit_kernel_cusum",
+    "fit_arguments": {
+      "bandwidth": null,
+      "block_sizes": [
+        4,
+        8,
+        16
+      ],
+      "reference_blocks": 3
+    },
+    "score": "jepadrift.monitors.online_kernel_cusum.score_kernel_cusum"
+  },
+  "clock": {
+    "access": "FIT AND MONITOR ROWS THROUGH THE SCORED DAY",
+    "alarm": "FIRST DAY WITH SCORE STRICTLY ABOVE THE CUTOFF",
+    "horizon": 375,
+    "output_index_0_is_day": 65,
+    "reset": "NONE",
+    "warm_start": "SCORES BEFORE DAY 80 STILL READ CLEAN FIT ROWS"
+  },
+  "consumer": "L4",
+  "data": "SYNTHETIC_ONLY",
+  "frozen": {
+    "bandwidth": 3.9427730499340625,
+    "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+    "cutoffs": {
+      "C08_AUTHOR_MAXIMUM": 3.526499227260872,
+      "PAGE_MOMENT_MAXIMUM": 61.73366517254235
+    },
+    "fit_key": {
+      "entropy": [
+        2026122801,
+        4600376
+      ],
+      "spawn_key": [
+        4,
+        0
+      ]
+    },
+    "fit_sha256": "10b344c73bc903481d4ab4a181517d80ce8f85fc21c363137df8204cba0e5d82",
+    "moment_center": [
+      0.0909298458200518,
+      -0.06338510999088114,
+      0.03688241778640056,
+      0.21637726452461628,
+      0.08319128508839636,
+      -0.034315990231609535,
+      0.059523480813193336,
+      -0.07544410318996417
+    ],
+    "moment_drifts": {
+      "raw": 0.125,
+      "square": 0.25
+    },
+    "moment_scale": [
+      0.9929220633518546,
+      1.175742193810737,
+      0.9442492990781236,
+      1.016374051559404,
+      0.947236769056121,
+      0.964751372787873,
+      1.0269790507143888,
+      1.037855993735338
+    ],
+    "variance": [
+      0.005667423466655865,
+      0.0012144478857119712,
+      0.0002833711733327933
+    ]
+  },
+  "hold_risk": {
+    "C08_AUTHOR_MAXIMUM": {
+      "hold_risk_estimate": 0.048828125,
+      "hold_risk_events": 50,
+      "hold_risk_lower": 0.03723190173798175,
+      "hold_risk_n": 1024,
+      "hold_risk_upper": 0.06379677143875295
+    },
+    "PAGE_MOMENT_MAXIMUM": {
+      "hold_risk_estimate": 0.0498046875,
+      "hold_risk_events": 51,
+      "hold_risk_lower": 0.038082004115288476,
+      "hold_risk_n": 1024,
+      "hold_risk_upper": 0.06489249444418058
+    }
+  },
+  "inputs": {
+    "fit": {
+      "dtype": "float64",
+      "rows": "INDEPENDENT CLEAN FIT ROWS IN TIME ORDER",
+      "shape": [
+        128,
+        8
+      ],
+      "type": "numpy.ndarray"
+    },
+    "monitor": {
+      "dtype": "float64",
+      "rows": "ONE ROW PER DAY FROM DAY 65, WITHOUT GAPS",
+      "shape": [
+        "T",
+        8
+      ],
+      "type": "numpy.ndarray"
+    }
+  },
+  "limits": "CUTOFFS HOLD FOR THIS FIT, K, HORIZON AND INDEPENDENT NULL; ANOTHER STREAM NEEDS ITS OWN FIT AND CAL",
+  "lineage": {
+    "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+    "design_fingerprint": "173deb44a9c90bc7e99eaeb7e07748f792d27c4d1b747d7a6e1c3b724dcb2caa",
+    "files": {
+      "CALIBRATION.csv": "7f0654856c4fe017fab9c9cee15e0b2dac674e83bfc14e20b26051c9535af736",
+      "COST.csv": "6bc9cce4a6e7dd6bcf867d6c13bd7cafcc31da8b4d2050939871f6dd94e5e00b",
+      "DESIGN.json": "25697a5e36606f8463d550d7fbfae0e9af2983a93e28af994299451d62c29ab9",
+      "FIT.csv": "d2aaa23a950edb9f44b57089428dbaa11daf23e433a73e5e36a631e26b8abf7c",
+      "HOLD.csv": "377c6e5f96d9bf8cb79738549d7f6967e39051e1277176322152e23e6e32df74",
+      "HOLD_PAIRED.csv": "438d7a61ac8ca51d5c8acef64475421a65f3177d320f457535d08a6483781927",
+      "OUTCOMES.csv": "f6271fcf49b9eceeb07d43a500971ef2291a35fe917442c830d15ff2a1b2794a",
+      "PAIRED.csv": "5ac9950f1a59f97396e708749683803ee4675b134c7bf3b12700f1436ea9b39e"
+    },
+    "profile_sha256": "da43e4fd5ed0f042cd697831e4f2ca2ea07fdbfe39e8211973ae9421f6440158",
+    "source_sha256": {
+      "experiments/audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+      "experiments/dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+      "experiments/dec27_ia_c16.py": "a57fb54147e03e8613c48831152aa09b8dcbedfee41fffbe0ef889fe5024112a",
+      "experiments/dec27_ia_c17.py": "e0a7e7770f73244ee6194faa8d6e25db59e89494707838306ff902b72d6ababb",
+      "experiments/dec28_ia_f28_i01.py": "da65d2805511913fd9b089fce5f77127829b5b51a61c2d908482fa94f902ab83",
+      "experiments/pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+      "experiments/pca_info_direction.py": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+      "experiments/pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+      "jepadrift/monitors/cusum.py": "ac1444fa8006471fb4aab9f827ca4986f133fc7dd49b3f7ee9b4aa69f65d9b53",
+      "jepadrift/monitors/online_kernel_cusum.LICENSE": "8a3bae20f1af97b6f73eaf8b13624152baf61ea5a6236981da9a05cb7dde9d86",
+      "jepadrift/monitors/online_kernel_cusum.py": "5d85326c3d17b7fe1ef27656436f0c909d1e28189bf0c769bea5c7a852d47a08",
+      "jepadrift/pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+      "jepadrift/stats/intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921"
+    }
+  },
+  "outputs": [
+    {
+      "dtype": "float64",
+      "index": 0,
+      "name": "author_maximum",
+      "shape": [
+        "T"
+      ],
+      "type": "numpy.ndarray",
+      "unit": "RBF U-STATISTIC OVER ITS AUTHOR STANDARD DEVIATION, MAXIMUM OVER BLOCK SIZES; DIMENSIONLESS",
+      "use": "ALARM SCORE HERE"
+    },
+    {
+      "dtype": "float64",
+      "index": 1,
+      "name": "last_block_size_statistic",
+      "shape": [
+        "T"
+      ],
+      "type": "numpy.ndarray",
+      "use": "NOT USED HERE"
+    }
+  ],
+  "preprocessing": {
+    "C08_AUTHOR_MAXIMUM": "NONE; FIT AND MONITOR ROWS SHARE THE SAME RAW UNITS",
+    "PAGE_MOMENT_MAXIMUM": "(X - MOMENT_CENTER) / MOMENT_SCALE, AND ITS SQUARE MINUS ONE"
+  },
+  "scope": "EMPIRICAL_EPOCH_CONDITIONAL_ON_THE_REALIZED_FIT",
+  "status": "READY",
+  "task": "F28-I01"
+}

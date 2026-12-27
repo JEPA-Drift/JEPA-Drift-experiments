@@ -632,3 +632,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA matched private rescue channel (C17)
 
 `CALIBRATION.csv`, `SEARCH_COST.csv` and `HOLD_PAIRED.csv` locate the joint maximum's null search cost at matched thresholds. `OUTCOMES.csv`, `PAIRED.csv` and the HOLD and ALT first-hit tables preserve signed and paired denominators under the before-offset rule. `COST.csv` records the independent reference budget. [Runner](../experiments/dec27_ia_c17.py) [Report](sections/dec27_ia_c17.md) [DEV profile](../results/dec27_ia/c17_private_rescue_profile/) [Pilot tables](../results/dec27_ia/c17_private_rescue/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c17.md)
+
+## IA C08 empirical operating points (F28-I01)
+
+`FIT.csv` records the frozen C08 bandwidth, reference budget and active clock. `CALIBRATION.csv`, `HOLD.csv` and `HOLD_PAIRED.csv` trace the strict empirical operating points. `OUTCOMES.csv` and `PAIRED.csv` retain the signed and pooled first-hit endpoints. `READY.json` binds the L4 typed contract to the source, FIT, reviewed DEV profile and aggregate outputs. [Runner](../experiments/dec28_ia_f28_i01.py) [Report](sections/dec28_ia_f28_i01.md) [DEV profile](../results/dec28_ia/f28_i01_c08_profile/) [Pilot tables](../results/dec28_ia/f28_i01_c08_pilot/) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i01.md)

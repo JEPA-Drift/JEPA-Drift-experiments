@@ -1,0 +1,5 @@
+source,witness,final,attempt,n_fit,reference_blocks,disposition,reason,bandwidth,bandwidth_source,variance_b4,variance_b8,variance_b16,reference_rows,warm_start_rows,active_memory_days,active_state_floats,first_day_without_warm_start,fit_pairs,fit_pair_bytes,fit_peak_bytes_estimate
+DEV_ONLY_DETERMINISTIC,THREE_BLOCKS_INVALID_ONE_BLOCK_VALID,ACCEPTED,1,128,3,REFUSED,the author variance estimate is not strictly positive on this FIT,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN
+DEV_ONLY_DETERMINISTIC,THREE_BLOCKS_INVALID_ONE_BLOCK_VALID,ACCEPTED,2,128,1,ACCEPTED,NONE,1,"median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",0.0064507550727573122,0.0013823046584479953,0.00032253775363786562,16,15,16,1024,80,8128,65024,195072
+DEV_ONLY_DETERMINISTIC,BOTH_BLOCK_BUDGETS_INVALID,REFUSED,1,128,3,REFUSED,the author variance estimate is not strictly positive on this FIT,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN
+DEV_ONLY_DETERMINISTIC,BOTH_BLOCK_BUDGETS_INVALID,REFUSED,2,128,1,REFUSED,the author variance estimate is not strictly positive on this FIT,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN,NaN

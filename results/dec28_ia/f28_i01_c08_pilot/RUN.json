@@ -1,0 +1,25 @@
+{
+  "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+  "c08_commit_check": "MATCH",
+  "ceiling_seconds": 90.0,
+  "elapsed_seconds": 33.7809399086982,
+  "files": {
+    "CALIBRATION.csv": "7f0654856c4fe017fab9c9cee15e0b2dac674e83bfc14e20b26051c9535af736",
+    "COST.csv": "6bc9cce4a6e7dd6bcf867d6c13bd7cafcc31da8b4d2050939871f6dd94e5e00b",
+    "DESIGN.json": "25697a5e36606f8463d550d7fbfae0e9af2983a93e28af994299451d62c29ab9",
+    "FIT.csv": "d2aaa23a950edb9f44b57089428dbaa11daf23e433a73e5e36a631e26b8abf7c",
+    "HOLD.csv": "377c6e5f96d9bf8cb79738549d7f6967e39051e1277176322152e23e6e32df74",
+    "HOLD_PAIRED.csv": "438d7a61ac8ca51d5c8acef64475421a65f3177d320f457535d08a6483781927",
+    "OUTCOMES.csv": "f6271fcf49b9eceeb07d43a500971ef2291a35fe917442c830d15ff2a1b2794a",
+    "PAIRED.csv": "5ac9950f1a59f97396e708749683803ee4675b134c7bf3b12700f1436ea9b39e",
+    "READY.json": "c10cb06b6b4303b861497e35244446f399f0ad4f4dbd274ffab851a2c00c12cd"
+  },
+  "fingerprint": "173deb44a9c90bc7e99eaeb7e07748f792d27c4d1b747d7a6e1c3b724dcb2caa",
+  "process_peak_rss_mib": 211.8828125,
+  "profile_sha256": "da43e4fd5ed0f042cd697831e4f2ca2ea07fdbfe39e8211973ae9421f6440158",
+  "reference_blocks": 3,
+  "refusal": null,
+  "stage": "pilot",
+  "status": "PILOT_COMPLETE",
+  "task": "F28-I01"
+}

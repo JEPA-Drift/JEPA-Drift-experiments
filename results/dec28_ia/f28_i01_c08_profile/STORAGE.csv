@@ -1,0 +1,4 @@
+role,n_fit,used_by_design,disposition,fit_pairs,fit_pair_bytes,fit_peak_bytes_estimate,traced_peak_bytes,peak_rss_mib_before,peak_rss_mib_after
+DEV_FIT,128,True,ACCEPTED,8128,65024,195072,222320,210.0390625,210.0390625
+DEV_FIT,256,False,ACCEPTED,32640,261120,783360,834272,210.0390625,210.0390625
+DEV_FIT,512,False,ACCEPTED,130816,1046528,3139584,3237580,210.0390625,210.0390625

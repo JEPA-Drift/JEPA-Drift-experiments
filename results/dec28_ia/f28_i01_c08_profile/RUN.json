@@ -1,0 +1,24 @@
+{
+  "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+  "c08_commit_check": "UNAVAILABLE",
+  "elapsed_seconds": 4.996594415977597,
+  "files": {
+    "DESIGN.json": "25697a5e36606f8463d550d7fbfae0e9af2983a93e28af994299451d62c29ab9",
+    "DEV_FIT.csv": "46e0c17cc5d35c56768896df64cf5192e40197fd2a26c5a970ec4854f42a0432",
+    "PROFILE.csv": "782a9c2fce6779a533cad1b302de1e774113717f967b17e5159b42a5fb8b4c3a",
+    "PROJECTION.csv": "db01397c44e4c152c6cb32b44f3cfacf9f2a3cfafcfb966266c712cc93f853a8",
+    "STORAGE.csv": "4823a050e70f6cc96579e568f1f508d59af777c3894a1ec5f96464a13f033c7e",
+    "WITNESS.csv": "255aed7d437dba58714b471d993e9b673b03af766e27ee1e4de54af6cc0df289"
+  },
+  "fingerprint": "173deb44a9c90bc7e99eaeb7e07748f792d27c4d1b747d7a6e1c3b724dcb2caa",
+  "process_peak_rss_mib": 210.0390625,
+  "projected_seconds": 33.50992755591869,
+  "projected_seconds_by_workload": {
+    "ALT": 8.376263484358788,
+    "CAL": 8.373074114322662,
+    "HOLD": 16.760589957237244
+  },
+  "stage": "profile",
+  "status": "PROFILE_COMPLETE",
+  "task": "F28-I01"
+}
