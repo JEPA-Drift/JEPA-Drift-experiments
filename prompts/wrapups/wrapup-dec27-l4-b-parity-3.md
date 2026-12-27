@@ -14,13 +14,15 @@ The effective Opus 5.6 outcome patch SHA-256 is `7ab2bcfbe299916667a4df47175e339
 
 The reduced trial produced 112 HOLD and 192 ALT rows through the exact HOLD digest gate. Production W113 HOLD produced 112 rows, including 72 attained risks and 40 base-level paired comparisons. Counts, sealed cutoffs, paired differences and both world identities passed verification. File SHA-256 is `e8b706a472d86a468b75a9da9b274fa0aa85ea5338bfd6232385af98d83a3356`. Under PRIVATE_SCALE_X2 composite calibration, the raw-to-odd JEPA8 comparison gave 60 versus 36 HOLD alarms per 1,024 bases for base-any and 57 versus 36 for positive orientation. Raw and odd PCA8 each gave 43 alarms per 1,024 under both endpoints.
 
+The 192 production W113 ALT rows include 72 arm outcomes and 120 paired contrasts. The audit matched each against 4,608 signed paths, the published HOLD risks, and the exact CAL and HOLD digests. The ALT file SHA-256 is `b22c7cca2afeaef7f4e8905a1799ac446896b1aeb0f7781d3cb76d754007d1c9`. Under the composite PRIVATE_SCALE_X2 positive-orientation endpoint, odd-minus-raw capped loss was −32.01 ticks for JEPA8, −29.52 for reconstruction8 and −31.78 for shuffled JEPA8, at lower attained HOLD risk in each. The PCA8 paired effect was constant at zero. The report retains adverse CLEAN matched-regime contrasts and the PCA4 comparison at distinct risk.
+
 ## Errors and Dead Ends
 
 The focused checks completed successfully.
 
 ## Current State
 
-The reduced W113 trial and the production NORM/CAL and HOLD stages qualified. Production ALT is gated by the exact published HOLD table and its file digest.
+The reduced trial and the primary production W113 comparison qualified. The exact CAL seal and HOLD risks preceded production ALT. The asymmetric CLEAN and estimated-center sensitivity assays remain pending.
 
 ## Vigilance Points
 
