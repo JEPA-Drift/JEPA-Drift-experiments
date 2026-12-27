@@ -660,3 +660,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA useful-window information (F28-I09)
 
 `INFORMATION.csv` reconciles cumulative raw Gaussian KL at onset, the last useful day and full follow-up using the pinned C16 and B12 sources. The report traces the different matching endpoints and summarizes the corresponding attained risks and capped loss. [Endpoint audit](../results/dec28_ia/f28_i09_useful_window/INFORMATION.csv) [Report](sections/dec28_ia_f28_i09.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i09.md)
+
+## IA independent local bridge review (F28-I10)
+
+`SIGN_RISK.csv` traces selected signed ALT counts, base-any and sign-average HOLD risk, useful endpoints and capped loss to the frozen B03 tables. The report traces B07 interactions to the four sealed B03 terms and records the local scope of I21. [Selected rows](../results/dec28_ia/f28_i10_bridge_review/SIGN_RISK.csv) [Report](sections/dec28_ia_f28_i10.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i10.md)
