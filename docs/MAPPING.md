@@ -457,3 +457,5 @@ The B03 [HOLD](../results/dec27_l4_b03/HOLD.csv) and [ALT](../results/dec27_l4_b
 The [B05 report](../results/dec27_l4_b05/REPORT.md) links the fixed NORM-centred product definitions, active ranks and prefix checks to the [DEV aggregate](../results/dec27_l4_b05/DEV.csv) and [producer](../experiments/dec27_l4_b05.py). The table records the historical Frobenius comparator, both lifted Page scores and small-batch runtime.
 
 The B05 [CAL seal](../results/dec27_l4_b05/SEAL.json) and [HOLD aggregate](../results/dec27_l4_b05/HOLD.csv) link the three fixed arms to their separately validated cutoffs and both attained null risks. The [runner](../experiments/dec27_l4_b05_run.py) checks this conditioning before opening covariance alternatives.
+
+The B05 [ALT aggregate](../results/dec27_l4_b05/ALT.csv) contains all sign-level first-hit counts, base-paired contrasts and the associated seal and HOLD digest for the fixed strong covariance alternative.
