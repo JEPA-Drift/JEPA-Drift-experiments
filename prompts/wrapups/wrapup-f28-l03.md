@@ -12,6 +12,8 @@ The real W101 DEV job completed in 17.07 seconds. The independent replay matched
 
 The production outcome runner and tests were delivered by verified effective `claude-opus-5-6` after targeted quota recovery. Patch SHA-256 `30998ede5ee6f930a4a8293acf76faf72258eba7af21e6b0e4ed59c6581f7327`. Pyflakes and 55 focused tests passed, with 29 Pandas round-trip warnings. The toy end-to-end checks verified the staged publication gates, strict first hits, invalid-path withholding and local replay.
 
+Production CAL completed on the L4 in 48.54 seconds. Independent replay reproduced all 18 composite and 36 constituent cutoffs at strict rank 25 / 513, both raw cohort identities, all eight CAL code hashes and all seven locked NORM transforms. The [calibration seal](../../results/dec28_l4_f28_l03_outcomes/CAL.json) has file SHA-256 `6d720ec18f50bb121144472a5618c1c599cc53c3be9da84abfa865df85d88a5c`.
+
 ## Errors and Dead Ends
 
 The historical B15 capped-delay definition allows an after-offset hit to receive a loss below the cap. F28-L03 retains that historical field and separately reports useful loss with the full cap for every prealarm, late alarm or missed valid path. The before-offset endpoint and useful loss are the primary operational readings here.
@@ -20,7 +22,7 @@ The first production source admission received a provider HTTP 429 before a patc
 
 ## Current State
 
-The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance still starts at tick 126. A nuisance alarm before the later target onset is a prealarm. The real-encoder DEV qualification is complete. The production CAL stage will reuse its locked NORM transforms. F28-L02 source work is independent.
+The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance still starts at tick 126. A nuisance alarm before the later target onset is a prealarm. The production CAL stage reused the real-encoder DEV's locked NORM transforms and passed independent audit. F28-L02 source work is independent.
 
 ## Vigilance Points
 
@@ -28,4 +30,4 @@ Only positive orientation is primary. The historical base-any threshold ranks ea
 
 ## Recommendations
 
-Audit and publish the exact 18-row CAL seal before HOLD, then publish the independently replayed HOLD table before ALT.
+Use the approved CAL seal for the independent HOLD stage. Publish the independently replayed HOLD table before ALT.
