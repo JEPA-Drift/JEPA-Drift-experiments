@@ -24,7 +24,7 @@ The first outcome delivery failed the shared toy fixture on an integer-versus-fl
 
 ## Current State
 
-The [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded W101 qualification and A-NORM profiling. The production calibration and HOLD outcomes passed independent replay. All symmetric and skew results are retained. The published HOLD hashes gate ALT encoding on fresh paired trajectories.
+The [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded W101 qualification and A-NORM profiling. The production calibration and HOLD outcomes passed independent replay. All symmetric and skew results are retained. The published HOLD hashes gated ALT encoding on fresh paired trajectories. Production ALT completed in 16.9 seconds. Independent replay in 93.9 seconds matched all 2,112 ALT rows, 192 decision rows and 98,304 signed entries. The first-hit content SHA-256 is `62fa6193d0e038439b9c3dd6f50e9f9d9839ac45eddf0692850a800cd155cbeb`. The table, decision, receipt and replay file SHA-256 values are `c4b7b0f04cba6bfc4bec99f9f9ad287529da7cabaca83ecd378b9165a4934c14`, `53e008f87002885ced5a69a781b493ac99837fe191b6d79788c1a6ff1512f09a`, `24036df0120d5180f191dfeec5f64eb8ab898b7a06cb8fd8c6a447250834796f` and `7e06970edd3ab927b3ede32fcc40d10a6986ed5df8f22874b1aec5445935db90`, respectively.
 
 ## Vigilance Points
 
@@ -32,4 +32,4 @@ The two panels share the skew trajectories and have separate FIT and symmetric o
 
 ## Recommendations
 
-Use the frozen published CAL and HOLD evidence for the four ALT caches and replay the final comparison under the original decision rule.
+Carry both the useful-recall gain under the tested nuisance and the resolved CLEAN risk penalty for JEPA8. The original decision advances zero variants, with eight failures and eight inconclusive comparisons.

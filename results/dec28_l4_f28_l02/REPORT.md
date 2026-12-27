@@ -34,4 +34,12 @@ These are JEPA8 positive-orientation alarms per 1,024 bases at the composite cut
 | B, CLEAN | 0 | 46 | 43 | 45 | 44 | 36 |
 | B, PRIVATE_SCALE_X2 | 44 | 49 | 43 | 48 | 54 | 43 |
 
-Every estimated-center JEPA8 variant has an observed CLEAN risk increase larger than one percentage point in both FIT panels. The X2 differences vary with the center fit and recentering. The complete table retains the paired intervals and all endpoint, representation, cutoff-policy and skew controls. The usefulness component of the prospective decision remains pending ALT.
+Every estimated-center JEPA8 variant has an observed CLEAN risk increase larger than one percentage point in both FIT panels. The X2 differences vary with the center fit and recentering. The complete table retains the paired intervals and all endpoint, representation, cutoff-policy and skew controls.
+
+## Production ALT and prospective decision
+
+The [ALT table](ALT.csv) contains 2,112 complete rows on four fresh cohorts. Each FIT panel uses the same 128 bases across its two nuisance conditions, with a predesignated positive orientation and a separate historical base-any endpoint. The [ALT replay](ALT_REPLAY.json) reproduced all outcome rows, the 192 [decision rows](ALT_DECISION.csv) and the digest of 98,304 private signed first-hit entries from the [receipt](ALT_RECEIPT.json).
+
+On PRIVATE_SCALE_X2 at the composite cutoff, raw JEPA8 records 12/128 and 8/128 useful positive-orientation alarms in panels A and B. Each of the four estimated-center variants reaches 127/128 in A and 126–127/128 in B. The pointwise paired useful-recall interval has a positive lower endpoint in both panels for all four variants. Mean capped first-hit loss falls from 124.14 and 124.55 ticks to 43.06–48.45 in A and 47.49–55.35 in B.
+
+The same four JEPA8 variants exceed the prospective CLEAN risk allowance in both panels. Their observed increases range from 3.52 to 5.76 percentage points, with pointwise paired 95% lower endpoints ranging from 2.39 to 4.33 points. Across all four representations and four estimated-center variants, eight comparisons fail the prospective rule and eight are inconclusive. None advances. The differing attained risks limit the interpretation of the recall and loss gains.

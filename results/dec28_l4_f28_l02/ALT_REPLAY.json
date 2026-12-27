@@ -1,0 +1,29 @@
+{
+  "schema": "F28_L02_REPLAY_V1",
+  "stage": "ALT",
+  "status": "REPLAYED",
+  "profile": "PRIMARY",
+  "lock_sha256": "4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116",
+  "lock_file_sha256": "0aab91df2f84b0c70dd87a4e8431d5781aadaa8bab93dfead46b5ac1a82e94eb",
+  "seal_sha256": "e5ebe064db6480522a943cb21542244c976e84d5c75c13f72e26280a5a93699b",
+  "seal_file_sha256": "020c6d120944263e0c115327faf7039c418caff3cddab55afb8cf39650fc2a44",
+  "decision_sha256": "8517b89c0e7ab38a0f5beca459f0033eb73a9965d380bf6cae85af5d7d124d04",
+  "hold_csv_sha256": "63439a059c7efeff8a954fb595203807027311a04593580dac59d253e9c5f775",
+  "hold_receipt_sha256": "7391af6a6711067dcbe68b5cc273a1ea173fde3d753124361a815dc52511f6c0",
+  "csv_sha256": "c4b7b0f04cba6bfc4bec99f9f9ad287529da7cabaca83ecd378b9165a4934c14",
+  "receipt_sha256": "24036df0120d5180f191dfeec5f64eb8ab898b7a06cb8fd8c6a447250834796f",
+  "first_hits_sha256": "62fa6193d0e038439b9c3dd6f50e9f9d9839ac45eddf0692850a800cd155cbeb",
+  "rows": {
+    "ALT.csv": 2112,
+    "ALT_DECISION.csv": 192
+  },
+  "sources": {
+    "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c"
+  },
+  "declared_code_commit": "130cf63329c747937970e96d34489636dab89aac",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}
