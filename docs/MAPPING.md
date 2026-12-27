@@ -656,3 +656,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA conditional-symmetry boundary (F28-I07)
 
 `WITNESS.csv`, `INFORMATION.csv` and `SCOPES.csv` preserve the reflection and mean-zero controls, equal conditional Gaussian KL and procedure-specific validity. `FIT.csv`, `RESPONSE.csv` and `SEAL.json` bind the estimated center and the clock to the strict CAL rules. `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` retain the attained risks, signed counts, prealarms and loss contrasts at matched innovation information. [Runner](../experiments/dec28_ia_f28_i07.py) [Report](sections/dec28_ia_f28_i07.md) [DEV profile](../results/dec28_ia/f28_i07_conditional_boundary_profile/) [Pilot tables](../results/dec28_ia/f28_i07_conditional_boundary_pilot/) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i07.md)
+
+## IA useful-window information (F28-I09)
+
+`INFORMATION.csv` reconciles cumulative raw Gaussian KL at onset, the last useful day and full follow-up using the pinned C16 and B12 sources. The report traces the different matching endpoints and summarizes the corresponding attained risks and capped loss. [Endpoint audit](../results/dec28_ia/f28_i09_useful_window/INFORMATION.csv) [Report](sections/dec28_ia_f28_i09.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i09.md)
