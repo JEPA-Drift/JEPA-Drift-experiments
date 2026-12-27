@@ -10,13 +10,15 @@ B06-K and its four-view correction were authored by effective Claude Opus 5.6. P
 
 B06-R was authored by effective Claude Opus 5.6. Patch SHA-256 `5f71d148ccfe9ae823ac7f139d489cab052a52c4377bf4b20875644a658001a8`. Pyflakes and 60 focused tests passed. Tests cover a complete reduced four-view flow, common scores, the sealed 48 policy-specific arms, and the HOLD count and digest gates for ALT. Sixty-five warnings concern the Pandas round-trip option.
 
+The real HOLD job completed successfully in 182.57 seconds with 2,433,612 KiB peak host RSS. All 96 HOLD rows passed seal, cutoff, provenance and paired risk checks. The CLEAN JEPA and PCA diagonal Page counts were reproduced directly from scored codes. HOLD SHA-256 `29d41fff40a9f055fa2f2fcaf8b7e93addbe0a50ef8293ea8a7a9b7a6e6270e9`.
+
 ## Errors and Dead Ends
 
 The initial three-view delivery required a scoped fourth-view correction before production cohort generation.
 
 ## Current State
 
-Paired CAL is complete and sealed. Both 4,096-base HOLD caches are verified. The HOLD outcome computation is active at the published seal.
+Paired CAL and HOLD are complete. The exact HOLD artifact is the gate for the fresh paired MEAN ALT.
 
 ## Vigilance Points
 
