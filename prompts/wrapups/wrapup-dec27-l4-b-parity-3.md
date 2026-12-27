@@ -24,6 +24,8 @@ The effective Opus 5.6 estimated-center patch SHA-256 is `f39fdc34ce9f5ce3b63c8d
 
 The effective Opus 5.6 HOLD round-trip correction SHA-256 is `12ddb100b07aacd1dadfaa42600c42e236e6af56f4c63146d60890441ce3c4c7`. Pyflakes and 35 focused tests passed, including a real FAIR CSV with all-zero HOLD risks and modified-value and digest rejections. The reduced rerun preserved all 12 numeric cutoffs and 48 HOLD outcomes. It completed 80 ALT rows using the repaired exact HOLD gate. Reduced ALT file SHA-256 `5a68c40672de3b0083cc46bce78f5eaffc8f26fbc0602f4a149e9325de507ca5`.
 
+The production sensitivity seal verified all 12 rank-25 CAL cutoffs and preserved the original NORM scales and active columns. The JEPA8 and PCA8 center norms in original NORM scale were 0.01683 and 0.02668. Both centers used only the predesignated orientation of 32 separate W113 NORM bases. Estimated-center CAL scores differed by sign for both arms. Internal seal SHA-256 `e6270d5aae33acdbb85c0fd6ab1c67d3b36fbb68c1cee8d212a1a4a0bea7897d`, file SHA-256 `c01d7e2b2a8c9c0e3c8f381b3ffc705cf71bf137438cbc0375676f3a09a9f62f`.
+
 ## Errors and Dead Ends
 
 Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
