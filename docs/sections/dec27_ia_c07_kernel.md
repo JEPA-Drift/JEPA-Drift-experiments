@@ -1,0 +1,5 @@
+# C07 | Finite Gaussian direction and start priors
+
+`fixed_start_score` computes the finite-direction log likelihood ratio from a supplied first tick. It is an onset-privileged comparator at the true onset. `start_mixture_score` averages the capital for each start and direction with the fixed product weights. Each unopened start contributes unit capital until its first update. The two functions accept explicit input provenance for known Gaussian null whitening or independent FIT whitening. The exact Gaussian reading requires the specified true null. FIT-whitened outputs are working scores for empirical calibration. [Kernel](../../experiments/dec27_ia_c07.py)
+
+The nested 16- and 64-entry dictionaries share their first entries and daily J. The held-out directions use entries 65–256 of the historical construction and are checked for physical nonoverlap. The focused tests cover K20 and K97 support construction, analytic mean one, the finite-mixture enumeration, boundary ticks and causal prefixes. The separate K20 empirical pilot is pending. [Tests](../../tests/test_dec27_ia_c07.py)
