@@ -14,13 +14,15 @@ The real W101 GPU trial finished in 8.68 seconds. All 36 arm/condition checks an
 
 The effective Opus 5.6 outcome-runner patch SHA-256 is `02807dfce299a78a294d8d53b60ed03e692cd07eaab4b6432b100c35733b391b`. Both counts match the delivered 555 implementation and 429 test lines. Pyflakes and 115 focused tests passed, with 44 Pandas round-trip deprecation warnings. The outcome runner reuses the DEV fits and target lock. The fixed grid has nine CAL cutoffs, nine HOLD arms and six paired risk contrasts, and 27 ALT arms and 108 paired contrasts. Synthetic tests exercised stage order, provenance, both digest gates, strict first hits and all three alternative constructions.
 
+The production AR CAL job completed in 19.37 seconds. A separate GPU replay regenerated the published DEV fits, both CAL raw digests and all nine cutoffs exactly from sorted complete path maxima. Each strict boundary uses rank 25 on 512 independent AR(1) paths, giving 25/513. The [CAL seal](../../results/dec27_l4_b12/SEAL.json) has content digest `6967d007c75a2b109833011189c2d7ff5980cc04dca54d3708582cf7b9b39b68` and file SHA-256 `e3eb430c7952038a9ef29a9d8a669662adf0861fe513ec30f9aefe9ee17d28f3`.
+
 ## Errors and Dead Ends
 
 The initial B12 DEV range reused eight C04 ALT reservoir keys in the same seed, world and DIAG role. The first 64 rows for base 4,130,000 matched exactly in a key-replay audit. The original source candidate was rejected before running the production W101 DEV fixture. C04's published artifacts remain valid.
 
 ## Current State
 
-The corrected source and actual W101 DEV qualification have passed. The outcome source has passed focused tests. Scientific AR trajectory CAL is the next stage and precedes both final outcomes.
+The real W101 DEV and the scientific AR calibration are verified. Next is the HOLD risk evaluation with the published CAL seal as a gate.
 
 ## Vigilance Points
 

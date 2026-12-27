@@ -11,3 +11,7 @@ The W101 Gaussian AR(1) fixture qualified the unfiltered, fitted raw-prefiltered
 The conditional match leaves the level trajectories different and makes no claim about encoded KL. The fixture used 32 FILTER_FIT paths, 16 separate NORM paths and eight DEV bases, with the three alternatives sharing each DEV innovation draw. The declared lag is one and the initial row is retained. The nine monitors use the historical B03 diagonal Page score and 16/32/64/128 bank.
 
 The real GPU check finished in 8.68 seconds. The [45-row DEV aggregate](DEV.csv) records the source identities, target lock, filter and NORM provenance, and check outcomes. File SHA-256 `cbbf22dd7669d97eb752d87e484b5acf73ddd2def1dc37ce30ff5954aad332a9`. This is a feasibility check ahead of trajectory calibration and final first-hit outcomes. [Producer](../../experiments/dec27_l4_b12.py), [focused tests](../../tests/test_dec27_l4_b12.py).
+
+## AR trajectory calibration
+
+The nine fixed arms were separately calibrated on 512 new null W101 AR(1) paths at nominal 0.05. Every fixed strict cutoff uses rank 25, with level 25/513. The replay matched the frozen DEV fits, the CAL input digests and every boundary. The [CAL seal](SEAL.json) records the frozen target lock, geometry and thresholds. [Staged outcome runner](../../experiments/dec27_l4_b12_outcomes.py).
