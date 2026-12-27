@@ -15,3 +15,15 @@ The real GPU check finished in 8.68 seconds. The [45-row DEV aggregate](DEV.csv)
 ## AR trajectory calibration
 
 The nine fixed arms were separately calibrated on 512 new null W101 AR(1) paths at nominal 0.05. Every fixed strict cutoff uses rank 25, with level 25/513. The replay matched the frozen DEV fits, the CAL input digests and every boundary. The [CAL seal](SEAL.json) records the frozen target lock, geometry and thresholds. [Staged outcome runner](../../experiments/dec27_l4_b12_outcomes.py).
+
+## Attained HOLD risks
+
+Counts are alarms per 1,024 new AR null trajectories at the sealed cutoffs.
+
+| Frozen view | Unfiltered | Fitted raw prefilter | Fitted latent postfilter |
+|---|---:|---:|---:|
+| JEPA8 | 48 | 54 | 46 |
+| Reconstruction8 | 60 | 64 | 77 |
+| PCA8 | 52 | 38 | 39 |
+
+The six paired filtered-minus-unfiltered risk intervals include zero. All 9,216 first-hit traces were valid. The [HOLD aggregate](HOLD.csv) records both risks for every contrast and links to the private first-hit digest. [Stage manifest](HOLD.json).
