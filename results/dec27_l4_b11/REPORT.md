@@ -14,3 +14,16 @@ The real CPU freeze completed in 2.94 seconds. The 12 checks covered finiteness,
 ## Joint calibration
 
 Each joint cutoff uses one maximum over the two scaled members, the eligible clock and the paired signs. The strict rank is 25 on 512 independent bases per condition. For all four views, PRIVATE_SCALE_X2 binds the composite cutoff. The joint thresholds are 11.2244 for JEPA8, 11.3408 for reconstruction8, 5.1012 for shuffled JEPA8 and 15.3023 for PCA8. The original, separately calibrated B03 and B05 cutoffs are retained for the type-aware references. The joint calibration does not use either reference's cutoff. [CAL seal](SEAL.json), [staged outcome runner](../../experiments/dec27_l4_b11_run.py).
+
+## Attained HOLD risks
+
+The joint statistic recorded zero base-any alarms on 1,024 CLEAN bases per view. Under PRIVATE_SCALE_X2 the counts below use 1,024 paired bases. A base counts once if either sign alarms.
+
+| Frozen view | Type-blind joint | Location reference | Second-moment reference |
+|---|---:|---:|---:|
+| JEPA8 | 37 | 37 | 17 |
+| Reconstruction8 | 44 | 44 | 48 |
+| Shuffled JEPA8 | 40 | 40 | 58 |
+| PCA8 | 33 | 41 | 33 |
+
+The two reference columns reproduce their exact published B03 and B05 risks. The [HOLD aggregate](HOLD.csv) includes both conditions, sign-mean risk and all paired risk contrasts.

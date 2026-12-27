@@ -14,6 +14,8 @@ The Opus 5.6 outcome-runner patch SHA-256 is `7cd24be02737c4a09d4deec1e0da4d47c3
 
 Production CAL finished in 20.81 seconds. An independent replay computed the two accepted member scores, joint maximum and eight sorted rank-25 statistics and reproduced all four composite cutoffs exactly. PRIVATE_SCALE_X2 binds for every view. The [CAL seal](../../results/dec27_l4_b11/SEAL.json) has content digest `c4213b5a7d85c9766e05191a5335ec4264e701b58bf852f02895f1a3f7280594` and file SHA-256 `94541a79b5891b0ee3df54fa2ef5473df2714dc7223832fb661a87fe7e5213cc`.
 
+The [56 HOLD rows](../../results/dec27_l4_b11/HOLD.csv) match independent counts, paired contrasts and 49,152 private first hits. All paths were valid. Each original member repeats its published reference risks. The file SHA-256 is `f400c2a930550550f7496bdd09fda3af303e805f1c3b1e1d9cd61d2d7ba8a0a8`. At the four fixed joint cutoffs, CLEAN has zero base-any alarms, and PRIVATE_SCALE_X2 counts are 37, 44, 40 and 33 per 1,024 bases in JEPA, reconstruction, shuffled JEPA and PCA order.
+
 ## Errors and Dead Ends
 
 The revision-2 B11 attempt was refused with a five-hour HTTP 429 before source delivery. Revision 3 admitted the exact preserved brief and snapshot after the stated reset, and effective Opus 5.6 returned the patch.
@@ -22,7 +24,7 @@ The first outcome candidate inferred a digit-only Git object ID as a number when
 
 ## Current State
 
-The source, DEV scales and scientific CAL are qualified. The next stage is the joint and legacy-reference HOLD evaluation. ALT also requires its exact published aggregate.
+The source, DEV scales, scientific CAL and HOLD are qualified. The final paired ALT evaluation uses the published CAL and HOLD artifacts as gates.
 
 ## Vigilance Points
 
