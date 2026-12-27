@@ -16,13 +16,15 @@ The reduced trial produced 112 HOLD and 192 ALT rows through the exact HOLD dige
 
 The 192 production W113 ALT rows include 72 arm outcomes and 120 paired contrasts. The audit matched each against 4,608 signed paths, the published HOLD risks, and the exact CAL and HOLD digests. The ALT file SHA-256 is `b22c7cca2afeaef7f4e8905a1799ac446896b1aeb0f7781d3cb76d754007d1c9`. Under the composite PRIVATE_SCALE_X2 positive-orientation endpoint, odd-minus-raw capped loss was −32.01 ticks for JEPA8, −29.52 for reconstruction8 and −31.78 for shuffled JEPA8, at lower attained HOLD risk in each. The PCA8 paired effect was constant at zero. The report retains adverse CLEAN matched-regime contrasts and the PCA4 comparison at distinct risk.
 
+The effective Opus 5.6 asymmetric-null patch SHA-256 is `96fa22b79f35672b1263253d43a0ece2998aada0389dd44aec246479e993f5f8`. Pyflakes and 89 focused tests passed with 92 Pandas round-trip warnings. The stress uses only the four locked private coordinates and the original W113 marginal scales. It applies the transform before reflecting the path, reuses both symmetric-W113 endpoint cutoffs for all nine arms, and verifies the symmetric HOLD comparator from its exact digest.
+
 ## Errors and Dead Ends
 
-The focused checks completed successfully.
+Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
 
 ## Current State
 
-The reduced trial and the primary production W113 comparison qualified. The exact CAL seal and HOLD risks preceded production ALT. The asymmetric CLEAN and estimated-center sensitivity assays remain pending.
+The reduced trial and the primary production W113 comparison qualified. The asymmetric CLEAN source passed focused checks and is ready for its separate-key trial. The estimated-center implementation is independently admitted.
 
 ## Vigilance Points
 
