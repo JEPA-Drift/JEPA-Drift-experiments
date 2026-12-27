@@ -1,0 +1,200 @@
+{
+  "arms": {
+    "C02_DIAGONAL": "diagonal",
+    "C02_FULL": "full",
+    "C02_IDENTITY": "identity"
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "cells": "FAMILY BY STRATUM, SAME N AND RANK RULE",
+    "composite": "MAXIMUM CELL CUTOFF OF THE SCOPE; EVERY TIED BINDING CELL IS KEPT",
+    "levels": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "rule": "K = CEIL((N + 1)(1 - ALPHA)), K-TH SMALLEST CAL EPOCH MAXIMUM, ALARM IF SCORE > CUTOFF",
+    "scopes": {
+      "BROAD": "NO_SOURCE_LABEL",
+      "KNOWN_FAMILY": "SOURCE_FAMILY_SELECTS_THE_CUTOFF_ONLY"
+    },
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "code": {
+    "bridge_scores.py": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "dec27_ia_c14_calibration_scope.py": "78b6b80a574269a9201afe123f5b9f5737e95f627500339ebdc5ab7b85b73185"
+  },
+  "design_hash": "d07dbfe2f96d51787f5c1eb2d0ed6c58ae56781d893c9ab102c2d391b01e1f06",
+  "families": {
+    "GARCH_T7": {
+      "j_meaning": "GAUSSIAN_REFERENCE_ONLY",
+      "noise": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE"
+    },
+    "GAUSSIAN": {
+      "j_meaning": "EXACT_GAUSSIAN_KL",
+      "noise": "IID N(0, 1) PER LATENT COORDINATE"
+    }
+  },
+  "fit": {
+    "days": 4096,
+    "draw": "ONE CLEAN GAUSSIAN FIT ON ITS OWN ROLE KEY, USED BY BOTH FAMILIES AND NEVER UPDATED",
+    "map": "COORDINATE CENTRE AND SCALE ONLY; NO PCA, WHITENING OR CAUSAL RMS"
+  },
+  "invocation": {
+    "mode": "profile"
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "FAMILY, STRATUM, ARM, SCOPE AND SIGN ARE ABSENT FROM EVERY KEY; FAMILIES ARE NOT CONTRASTED",
+    "roots": {
+      "ALT": {
+        "NOISE": "308448064571719778385787760265186686323",
+        "NUISANCE_DAY": "303763833954141462581955945269865993701",
+        "NUISANCE_SUPPORT": "335431846745033694049054856112175408145",
+        "TARGET": "115794117826253124914638602696834957821"
+      },
+      "CAL": {
+        "NOISE": "148060863549915938463168017366496540386",
+        "NUISANCE_DAY": "328710593813374754570113262111122052898",
+        "NUISANCE_SUPPORT": "100224385793783125172204764827607990413",
+        "TARGET": "313356280560356389546252946681363732509"
+      },
+      "DEV_ALT": {
+        "NOISE": "218234399940100902048455270675533927785",
+        "NUISANCE_DAY": "60049735746098812966244988300547086678",
+        "NUISANCE_SUPPORT": "186466290240900727115021510739319694737",
+        "TARGET": "112382697596679654560270749699302898832"
+      },
+      "DEV_NULL": {
+        "NOISE": "61132989264339696058564737829821432239",
+        "NUISANCE_DAY": "260525016467573465428187253030987475443",
+        "NUISANCE_SUPPORT": "232878480208844287974946666952240687999",
+        "TARGET": "183166362782296568553271849958064752278"
+      },
+      "FIT": {
+        "NOISE": "262649723704035061714972921696000347202",
+        "NUISANCE_DAY": "158353369136430958364094315564729721498",
+        "NUISANCE_SUPPORT": "11109463346281342948608713420229586394",
+        "TARGET": "102246063057240404619467788197782056403"
+      },
+      "FRAME": {
+        "NOISE": "303270248775266573614872505282612107420",
+        "NUISANCE_DAY": "97987806452921946653825141000835087354",
+        "NUISANCE_SUPPORT": "38101467792582090066990064149082838144",
+        "TARGET": "241494296075980351398109955231854992405"
+      },
+      "HOLD": {
+        "NOISE": "323812647927360080276464169856112768648",
+        "NUISANCE_DAY": "249998796452153651860359317128639618997",
+        "NUISANCE_SUPPORT": "88417408798252233728706180968920932213",
+        "TARGET": "270852194176762059454285297832677900211"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "not_run": [
+    "IID_T7",
+    "K97",
+    "WEAK_J",
+    "EQUAL_J",
+    "FAMILY_CLASSIFIER",
+    "RISK_MATCHING"
+  ],
+  "numpy": "2.4.4",
+  "order": "CAL, CALIBRATION, HOLD, HOLD TABLES, ALT, ALT TABLES, COST",
+  "profile": {
+    "probe_batches": 4,
+    "probe_cutoff": 1.0,
+    "roles": {
+      "ALT": "DEV_ALT",
+      "CAL": "DEV_NULL",
+      "HOLD": "DEV_NULL"
+    },
+    "warmup_batches": 1
+  },
+  "score": "C02 lr_js_scores ON CANONICAL ROWS ALONE, ONCE PER ARM AND PATH",
+  "seed": 2026122714,
+  "selection": "NONE; NO ARM, LEVEL OR CUTOFF IS CHOSEN OR INTERPOLATED FROM HOLD OR ALT",
+  "size_profile": "PRESPECIFIED",
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "HOLD": 1024
+  },
+  "stage": "IA_DEC27_C14_CALIBRATION_SCOPE",
+  "status": "EXPLORATORY_PILOT",
+  "strata": {
+    "CLEAN": {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    },
+    "QUARTER_X2": {
+      "j": 0.2231435513142,
+      "name": "K20_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "FINALIST_ONLY",
+      "width": 20
+    }
+  },
+  "target": {
+    "first_day": 126,
+    "j": 0.2231435513142,
+    "j_under_nuisance": "THE SHIFT IS NOT RESCALED; ITS J UNDER THE TRUE SCALE IS REPORTED APART",
+    "last_day": 375,
+    "nuisance_first_day": 126,
+    "rule": "RAW_FIXED"
+  },
+  "uncertainty": {
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES; ZERO WIDTH WHEN NO PATH CHANGES IS NOT CERTAINTY",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}

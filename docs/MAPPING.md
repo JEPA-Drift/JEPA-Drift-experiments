@@ -596,3 +596,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA information-access diagnostic (C13)
 
 `DESIGN.json`, `GEOMETRY.csv` and `INPUTS.csv` bind the existing C07 keys and access assumptions. `REFERENCE.csv` traces the exact expectation and closing onset cost. `ARMS.csv` and `CONTRASTS.csv` retain signed and base-average log-capital changes and the working increment sums. [Runner](../experiments/dec27_ia_c13_dev.py) [Report](sections/dec27_ia_c13_dev.md) [DEV tables](../results/dec27_ia/c13_dev_access_ladder/)
+
+## IA calibration scope and noise families (C14)
+
+`DESIGN.json` binds the common FIT, the C02 code hash, fresh role keys and the frozen CAL grid. `PROFILE.csv` traces the DEV references and projected sizes and times by final role, background and stratum. [Runner](../experiments/dec27_ia_c14_calibration_scope.py) [Profile report](sections/dec27_ia_c14_profile.md) [DEV tables](../results/dec27_ia/c14_calibration_scope_profile/)
