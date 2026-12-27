@@ -450,6 +450,10 @@ The [B04 report](../results/dec27_l4_b04/REPORT.md) and [pilot aggregate](../res
 
 The [B03 report](../results/dec27_l4_b03/REPORT.md) and [CAL seal](../results/dec27_l4_b03/SEAL.json) identify the source version, NORM transforms, paired CAL inputs and 24 fixed composite cutoffs. The [runner](../experiments/dec27_l4_b03.py) separately verifies the seal, scores HOLD and requires its verified risk table before reading ALT arrays. Its [R1 adapter](../experiments/dec27_l4_b03_scores.py) records the exact IA input commit and predictable score formulas.
 
+The B03 [HOLD](../results/dec27_l4_b03/HOLD.csv) and [ALT](../results/dec27_l4_b03/ALT.csv) aggregates retain the absolute and paired risks and first-hit outcomes for all fixed scores, views and levels. The ALT rows carry the checked HOLD and local base-hit digests.
+
 ### B05 covariance lift DEV qualification
 
 The [B05 report](../results/dec27_l4_b05/REPORT.md) links the fixed NORM-centred product definitions, active ranks and prefix checks to the [DEV aggregate](../results/dec27_l4_b05/DEV.csv) and [producer](../experiments/dec27_l4_b05.py). The table records the historical Frobenius comparator, both lifted Page scores and small-batch runtime.
+
+The B05 [CAL seal](../results/dec27_l4_b05/SEAL.json) and [HOLD aggregate](../results/dec27_l4_b05/HOLD.csv) link the three fixed arms to their separately validated cutoffs and both attained null risks. The [runner](../experiments/dec27_l4_b05_run.py) checks this conditioning before opening covariance alternatives.

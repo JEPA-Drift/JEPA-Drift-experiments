@@ -1,0 +1,882 @@
+{
+  "design": {
+    "cache_schema": "BRIDGE_V1",
+    "ia_commit": "b7cbfc8d0a2aa582f9338a0e747c2e5c63e1251c",
+    "radial_cap": 1.0,
+    "views": [
+      "JEPA",
+      "RECONSTRUCTION",
+      "SHUFFLED_JEPA",
+      "PCA"
+    ],
+    "geometry": "DIAGONAL",
+    "alphas": [
+      0.05,
+      0.025
+    ],
+    "clock": {
+      "ticks": 375,
+      "first_score_tick": 65,
+      "generator_onset": 125,
+      "onset_tick": 126,
+      "useful_last_tick": 250,
+      "loss_cap": 125
+    },
+    "strata": [
+      "CLEAN",
+      "PRIVATE_SCALE_X2"
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "cal_unit": "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_SIGNS",
+    "evidence_scope": "ONE_WORLD_FINITE_SAMPLE",
+    "sign_axis": "PAIRED_LAYOUT_AXIS",
+    "cutoff_rule": "LARGEST_STRATUM_CUTOFF",
+    "rank_level_reading": "NOMINAL_BASE_ANY_SIGN_ALARM_WITHIN_375_TICKS",
+    "risk_equivalence": "NOT_ESTABLISHED",
+    "anytime_validity": "NOT_ESTABLISHED",
+    "covariance_only_mechanism": "NOT_ESTABLISHED",
+    "schema": "B05_SEAL_V1",
+    "design": "COVARIANCE_LIFT_PILOT",
+    "arms": {
+      "SECOND_MOMENT_BANK": [
+        "SECOND_MOMENT_BANK",
+        [
+          16,
+          32,
+          64
+        ]
+      ],
+      "DIAG_LIFT": [
+        "RAW_LR_JS",
+        [
+          16,
+          32,
+          64,
+          128
+        ]
+      ],
+      "FULL_LIFT": [
+        "RAW_LR_JS",
+        [
+          16,
+          32,
+          64,
+          128
+        ]
+      ]
+    },
+    "kl_alt_null": 0.2231435513142,
+    "target_sha256": "300cf9f48c3ac7c3a1c0e1817a54aad1a6a7ae5c4b58e99c43d7227242854588",
+    "sources": {
+      "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+      "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+      "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+      "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+      "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+      "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+      "dec27_l4_b05_run.py": "61b27db56250ee742ec8e479a77bedd0cde776c0a43d784f84d90af7ce325ff0",
+      "dec27_l4_b05.py": "3c1a23d56e38276fc2fcf38c2dbaac531b024704a04e3131a2fc449d8ca8421e"
+    },
+    "cohorts": {
+      "norm": [
+        "NORM",
+        "CLEAN",
+        "NONE",
+        "NORM",
+        3290000,
+        32
+      ],
+      "cal-clean": [
+        "CAL",
+        "CLEAN",
+        "NONE",
+        "CAL",
+        3300000,
+        512
+      ],
+      "cal-x2": [
+        "CAL",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "CAL",
+        3300000,
+        512
+      ],
+      "hold-clean": [
+        "HOLD",
+        "CLEAN",
+        "NONE",
+        "HOLD",
+        3310000,
+        1024
+      ],
+      "hold-x2": [
+        "HOLD",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "HOLD",
+        3310000,
+        1024
+      ],
+      "alt-cov-clean": [
+        "ALT",
+        "CLEAN",
+        "COVARIANCE",
+        "ALT",
+        3320000,
+        128
+      ],
+      "alt-cov-x2": [
+        "ALT",
+        "PRIVATE_SCALE_X2",
+        "COVARIANCE",
+        "ALT",
+        3320000,
+        128
+      ]
+    }
+  },
+  "lineage": {
+    "source": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "array": "JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "array": "RECONSTRUCTION.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "SHUFFLED_JEPA": {
+        "array": "SHUFFLED_JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+        "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+        "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+      },
+      "PCA": {
+        "array": "PCA.npy",
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    }
+  },
+  "norm": {
+    "role": "NORM",
+    "stratum": "CLEAN",
+    "target": "NONE",
+    "kl_alt_null": null,
+    "target_sha256": null,
+    "base_range": [
+      3290000,
+      3290032
+    ],
+    "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+    "input_sha256": "7514c076bbd35acb738de938a73e704cb9ecd88053349edf7aec596b1aa06052",
+    "prefix_sha256": "89348b64c40efa8fd1d4287ef35c4df011909fc11a6da0c8f734dcdac7388412",
+    "codes_sha256": {
+      "JEPA": "f61859c240cd7cdbe0e9df4a2c276c56f71d8c2f53329b9eabb7e0a26cef891f",
+      "RECONSTRUCTION": "6fc085099d463f02c0eb7e4c3158a4b9644442aa59a7ec9c87d14b5abee7554b",
+      "SHUFFLED_JEPA": "ded9e7e466660dd84f927474faa1d993edb7df519d1330edb786fa5b8b8d49bd",
+      "PCA": "a3c0b7b782bd25e8527ba3e8c5251dd34df740d3ce14c490248bf62b00f26c24"
+    }
+  },
+  "transforms": {
+    "JEPA": {
+      "n_norm_rows": 24000,
+      "norm_rows_sha256": "1b49e9f9ccffe5caf409908ec21faa4770ae0636de37b4a37713e0d366b23922",
+      "arms": {
+        "SECOND_MOMENT_BANK": {
+          "arm": "SECOND_MOMENT_BANK",
+          "score_rule": "SECOND_MOMENT_BANK",
+          "windows": "16 32 64",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "760d8040bc98739a0618057247eed47a6a25d47219b2a40625772153b7ae7381"
+        },
+        "DIAG_LIFT": {
+          "arm": "DIAG_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "760d8040bc98739a0618057247eed47a6a25d47219b2a40625772153b7ae7381",
+          "lift_dim": 8,
+          "lift_rank": 8,
+          "lift_active": 8,
+          "lift_transform_sha256": "da0ff9c31e462e93683cacddc1740fa6cc5933ae36a725abdb661ffaa99a762e"
+        },
+        "FULL_LIFT": {
+          "arm": "FULL_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "760d8040bc98739a0618057247eed47a6a25d47219b2a40625772153b7ae7381",
+          "lift_dim": 36,
+          "lift_rank": 36,
+          "lift_active": 36,
+          "lift_transform_sha256": "c5cec9be3fedaff73d72d77aa277099a579c1a05b5251335eadf062bc9733830"
+        }
+      }
+    },
+    "RECONSTRUCTION": {
+      "n_norm_rows": 24000,
+      "norm_rows_sha256": "47f453d95d4b3fde5ff1fba5a2a61823840c0a26988ff4bb4327bc0b70d18d3e",
+      "arms": {
+        "SECOND_MOMENT_BANK": {
+          "arm": "SECOND_MOMENT_BANK",
+          "score_rule": "SECOND_MOMENT_BANK",
+          "windows": "16 32 64",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "f10e77be42e88efc8754af526b4fd0cfe7f0db331101175a324bc70daad0640c"
+        },
+        "DIAG_LIFT": {
+          "arm": "DIAG_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "f10e77be42e88efc8754af526b4fd0cfe7f0db331101175a324bc70daad0640c",
+          "lift_dim": 8,
+          "lift_rank": 8,
+          "lift_active": 8,
+          "lift_transform_sha256": "8620a6b8024287c30ac5d576ca4da3f2900c305138d3b76f309bd8f91354ad47"
+        },
+        "FULL_LIFT": {
+          "arm": "FULL_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "f10e77be42e88efc8754af526b4fd0cfe7f0db331101175a324bc70daad0640c",
+          "lift_dim": 36,
+          "lift_rank": 36,
+          "lift_active": 36,
+          "lift_transform_sha256": "2e395bb4ec57d761dd3e1d9c1c87eb644d28ee8c3844a605c3174f80cf16a1d5"
+        }
+      }
+    },
+    "SHUFFLED_JEPA": {
+      "n_norm_rows": 24000,
+      "norm_rows_sha256": "833816ca38ddf8ee6a4dea50fa189c3ab79664d411b4658ab00fb1dabec27d78",
+      "arms": {
+        "SECOND_MOMENT_BANK": {
+          "arm": "SECOND_MOMENT_BANK",
+          "score_rule": "SECOND_MOMENT_BANK",
+          "windows": "16 32 64",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "2d08f4c26ce094d98de1926a194d32514682a21693b738e2af2cf1e588cd218d"
+        },
+        "DIAG_LIFT": {
+          "arm": "DIAG_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "2d08f4c26ce094d98de1926a194d32514682a21693b738e2af2cf1e588cd218d",
+          "lift_dim": 8,
+          "lift_rank": 8,
+          "lift_active": 8,
+          "lift_transform_sha256": "c8c52747aad12e0ca3bd5efa97cb998c0b2b0655ace2eab59ad3b4b1150cf200"
+        },
+        "FULL_LIFT": {
+          "arm": "FULL_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "2d08f4c26ce094d98de1926a194d32514682a21693b738e2af2cf1e588cd218d",
+          "lift_dim": 36,
+          "lift_rank": 36,
+          "lift_active": 36,
+          "lift_transform_sha256": "b57ce73890b111113ef22d7e9a84233e91b1e68db838e36a6921f59c556b0217"
+        }
+      }
+    },
+    "PCA": {
+      "n_norm_rows": 24000,
+      "norm_rows_sha256": "40e30717ad1a7d263d97b970d23776c079b2d39b13d4cb153a318757b0d29763",
+      "arms": {
+        "SECOND_MOMENT_BANK": {
+          "arm": "SECOND_MOMENT_BANK",
+          "score_rule": "SECOND_MOMENT_BANK",
+          "windows": "16 32 64",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "abe6320655934c153159dcc21d25382a29151be53b187c4b643d2706b05ff370"
+        },
+        "DIAG_LIFT": {
+          "arm": "DIAG_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "abe6320655934c153159dcc21d25382a29151be53b187c4b643d2706b05ff370",
+          "lift_dim": 8,
+          "lift_rank": 8,
+          "lift_active": 8,
+          "lift_transform_sha256": "f68e647c08e3593e9a36a5670d55909ebaf1be07ee8d90b9c4b2dba19946d554"
+        },
+        "FULL_LIFT": {
+          "arm": "FULL_LIFT",
+          "score_rule": "RAW_LR_JS",
+          "windows": "16 32 64 128",
+          "input_dim": 8,
+          "input_rank": 8,
+          "input_active": 8,
+          "input_transform_sha256": "abe6320655934c153159dcc21d25382a29151be53b187c4b643d2706b05ff370",
+          "lift_dim": 36,
+          "lift_rank": 36,
+          "lift_active": 36,
+          "lift_transform_sha256": "f856f50676dc19ef1d11c181eb138434c02dcfb0540b8d915a86d814104cf728"
+        }
+      }
+    }
+  },
+  "cal": {
+    "CLEAN": {
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3300000,
+        3300512
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "9673f4f3690096e175a4925085bb19ec35c264efdf1ef2bf74a4b8f70a7d5a6a",
+      "prefix_sha256": "71a5f428d59015c78ab9596b60b0db9214f5e25e40253464bab18a6418353864",
+      "codes_sha256": {
+        "JEPA": "d9512b2fbdbfabddae3bfaca0453ce1210c198b4f3b8ae44191e0e25ee5ca373",
+        "RECONSTRUCTION": "b4dae2f4e33408dd94ba54ab7360986bfac9b8dd8f0f09a2aa61653dd7f29d6b",
+        "SHUFFLED_JEPA": "a48004fada0b8a67d3c522c3d7ded7eab2d66e7af6ad801f2cb161d9db26a01a",
+        "PCA": "1146b894d0ce9ec8c4c25c66558f2e7901bc54e9ebd3979e244db42bddae421a"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "CAL",
+      "stratum": "PRIVATE_SCALE_X2",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3300000,
+        3300512
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "c08880fe5c393a5a7b0642c236fde85d852ea88ef10094b20d374fd8fe3bba22",
+      "prefix_sha256": "71a5f428d59015c78ab9596b60b0db9214f5e25e40253464bab18a6418353864",
+      "codes_sha256": {
+        "JEPA": "b9b85151133052e7cf17c3a62f1fefcf308dbc4165c0831dbf9d7a9591764330",
+        "RECONSTRUCTION": "9428a4732da926821745edbba922a828a21d1245cb186152cb1b0a5e1ff53f72",
+        "SHUFFLED_JEPA": "184dc64d70c77644c3408811c8a8737c93f0aafc2207ac558e5cfd3dbdfd845c",
+        "PCA": "d893db8d8551bc4ee1b96d08d729f56cc034374b335ea7244eeb4be5a2b93919"
+      }
+    }
+  },
+  "cuts": [
+    {
+      "view": "JEPA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 25,
+      "cut": {
+        "boundary": 3.1559238909780984,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 3.1559238909780984,
+          "PRIVATE_SCALE_X2": 2.938238429003914
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "JEPA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 12,
+      "cut": {
+        "boundary": 3.3158441905272613,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 3.3158441905272613,
+          "PRIVATE_SCALE_X2": 3.090611050991356
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "JEPA",
+      "arm": "DIAG_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 13.24119111278831,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.849298282888887,
+          "PRIVATE_SCALE_X2": 13.24119111278831
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "JEPA",
+      "arm": "DIAG_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 14.81193765501533,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.17101594066412,
+          "PRIVATE_SCALE_X2": 14.81193765501533
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "JEPA",
+      "arm": "FULL_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 17.003315071372594,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 10.886276475097658,
+          "PRIVATE_SCALE_X2": 17.003315071372594
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "JEPA",
+      "arm": "FULL_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 19.330622140497322,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 12.347983692594514,
+          "PRIVATE_SCALE_X2": 19.330622140497322
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 25,
+      "cut": {
+        "boundary": 11.229706105902181,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 4.51207029398726,
+          "PRIVATE_SCALE_X2": 11.229706105902181
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 12,
+      "cut": {
+        "boundary": 12.326222977406562,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.068476933915665,
+          "PRIVATE_SCALE_X2": 12.326222977406562
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "DIAG_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 450.42956019143634,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.716548858178195,
+          "PRIVATE_SCALE_X2": 450.42956019143634
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "DIAG_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 475.65620256225407,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 11.957295470646555,
+          "PRIVATE_SCALE_X2": 475.65620256225407
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "FULL_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 410.25535895654235,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 13.075376071007623,
+          "PRIVATE_SCALE_X2": 410.25535895654235
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "arm": "FULL_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 437.4433249208937,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 16.299496317225014,
+          "PRIVATE_SCALE_X2": 437.4433249208937
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 25,
+      "cut": {
+        "boundary": 3.960556522003218,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 2.2619069790718465,
+          "PRIVATE_SCALE_X2": 3.960556522003218
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 12,
+      "cut": {
+        "boundary": 4.1682603176733055,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 2.3579945244915117,
+          "PRIVATE_SCALE_X2": 4.1682603176733055
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "DIAG_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 128.57932273551503,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.046685752296522,
+          "PRIVATE_SCALE_X2": 128.57932273551503
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "DIAG_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 135.23612093591214,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.723628319156951,
+          "PRIVATE_SCALE_X2": 135.23612093591214
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "FULL_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 95.11421152290178,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.430795921081487,
+          "PRIVATE_SCALE_X2": 95.11421152290178
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "SHUFFLED_JEPA",
+      "arm": "FULL_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 101.88275212143527,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.304425421578811,
+          "PRIVATE_SCALE_X2": 101.88275212143527
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 25,
+      "cut": {
+        "boundary": 29.756539965308523,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 2.500280019235179,
+          "PRIVATE_SCALE_X2": 29.756539965308523
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "SECOND_MOMENT_BANK",
+      "rank": 12,
+      "cut": {
+        "boundary": 31.684701804422176,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 2.6266968938817,
+          "PRIVATE_SCALE_X2": 31.684701804422176
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "DIAG_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 991.1981234259594,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.70402935534923,
+          "PRIVATE_SCALE_X2": 991.1981234259594
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "DIAG_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 1016.5828415815322,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.987531895307805,
+          "PRIVATE_SCALE_X2": 1016.5828415815322
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "FULL_LIFT",
+      "rank": 25,
+      "cut": {
+        "boundary": 915.7533340068965,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.151476993474992,
+          "PRIVATE_SCALE_X2": 915.7533340068965
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "view": "PCA",
+      "arm": "FULL_LIFT",
+      "rank": 12,
+      "cut": {
+        "boundary": 941.4990440810966,
+        "alpha": 0.025,
+        "rank_level": 0.023391812865497075,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.617092752992594,
+          "PRIVATE_SCALE_X2": 941.4990440810966
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "seal_sha256": "ff73bfe50d5cf6043fc8440766d49dc5a22a5e3dd544d9a3b4b0eef1107829c7"
+}

@@ -6,7 +6,7 @@ Qualify the historical Frobenius bank and two NORM-centred product spaces on the
 
 ## Validated Results
 
-Sixty-three focused tests and Pyflakes passed. Diagonal and full lift width and rank are 8 and 36 in each view. All 24 real DEV rows passed finite, prefix, clock and validity checks. The DEV aggregate digest is `d0b2a7873a502e19753a7efcddcde9cc116353e1691c54db22a042a05a6fca8a`.
+Sixty-three focused tests and Pyflakes passed for B05-K, and 43 focused tests and Pyflakes passed for B05-R. Diagonal and full lift width and rank are 8 and 36 in each view. All 24 real DEV rows passed finite, prefix, clock and validity checks. DEV digest is `d0b2a7873a502e19753a7efcddcde9cc116353e1691c54db22a042a05a6fca8a`. The CAL seal digest is `ff73bfe50d5cf6043fc8440766d49dc5a22a5e3dd544d9a3b4b0eef1107829c7`. All 112 absolute and paired HOLD rows passed audit, digest `0e8a8c83ec0a6e6f4669490c4a70831d176cf4e46e86c01bc933e103e8a03633`.
 
 ## Errors and Dead Ends
 
@@ -14,7 +14,7 @@ The real DEV inputs are null and mean. The covariance check in this stage is a c
 
 ## Current State
 
-The unchanged effective Opus 5.6 delivery and verified DEV profile are ready for publication. The distinct B05 evaluation runner is in implementation.
+The unchanged effective Opus 5.6 DEV delivery is published. The unchanged runner, seal and verified HOLD aggregate are ready for publication. The predeclared covariance ALT follows the HOLD gate.
 
 ## Vigilance Points
 
@@ -22,4 +22,4 @@ The fixed-reference products can also respond to a mean change. Each complete st
 
 ## Recommendations
 
-Seal the three B05 arms before comparing their first hits on the fixed covariance alternative.
+Score the fixed covariance alternative at the published cutoffs and retain both HOLD risk readings.
