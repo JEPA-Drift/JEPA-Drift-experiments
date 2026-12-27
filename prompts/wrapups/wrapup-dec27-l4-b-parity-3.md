@@ -12,13 +12,15 @@ The reduced trial checked 54 cutoffs on independent smoke keys. Production W113 
 
 The effective Opus 5.6 outcome patch SHA-256 is `7ab2bcfbe299916667a4df47175e339fc14f1c0bd35bd1f5f8b74a804c89f34a`. Pyflakes and 92 focused tests passed with 166 Pandas round-trip warnings. The suite checks signed count identities, paired contrasts, world and role provenance, and refusal to open ALT with a foreign or incomplete HOLD table. The two W113 HOLD caches contain 1,024 paired bases. Their shared raw and code prefixes, W101 fit lineage and code hashes match the sealed design.
 
+The reduced trial produced 112 HOLD and 192 ALT rows through the exact HOLD digest gate. Production W113 HOLD produced 112 rows, including 72 attained risks and 40 base-level paired comparisons. Counts, sealed cutoffs, paired differences and both world identities passed verification. File SHA-256 is `e8b706a472d86a468b75a9da9b274fa0aa85ea5338bfd6232385af98d83a3356`. Under PRIVATE_SCALE_X2 composite calibration, the raw-to-odd JEPA8 comparison gave 60 versus 36 HOLD alarms per 1,024 bases for base-any and 57 versus 36 for positive orientation. Raw and odd PCA8 each gave 43 alarms per 1,024 under both endpoints.
+
 ## Errors and Dead Ends
 
 The focused checks completed successfully.
 
 ## Current State
 
-The reduced W113 CAL trial and the production NORM/CAL stages qualified. The production HOLD caches are ready for assessment with the verified seal. The reported cutoff ratios are calibration quantities.
+The reduced W113 trial and the production NORM/CAL and HOLD stages qualified. Production ALT is gated by the exact published HOLD table and its file digest.
 
 ## Vigilance Points
 
