@@ -32,4 +32,4 @@ The two panels share the skew trajectories and have separate FIT and symmetric o
 
 ## Recommendations
 
-Carry both the useful-recall gain under the tested nuisance and the resolved CLEAN risk penalty for JEPA8. The original decision advances zero variants, with eight failures and eight inconclusive comparisons.
+Carry both the useful-recall gain under the tested nuisance and the CLEAN risk difference versus the conservative composite raw baseline. The known-zero odd reference yields 45/1,024 and 46/1,024 CLEAN alarms versus zero for raw. The published paired contrasts against the known-zero odd reference show smaller and mixed changes across FIT panels. The original raw-comparator decision advances zero variants, with eight failures and eight inconclusive comparisons.
