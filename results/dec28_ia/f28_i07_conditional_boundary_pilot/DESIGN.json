@@ -1,0 +1,405 @@
+{
+  "alpha": 0.05,
+  "alternative": {
+    "access": "GENERATOR ONLY",
+    "first_day": 126,
+    "information": {
+      "MARTINGALE_DIFFERENCE": {
+        "alt_conditional_daily_kl": 0.10666666666666672,
+        "alt_full_path_kl": 13.333333333333334
+      },
+      "STATIONARY_AR": {
+        "alt_conditional_daily_kl": 0.1066666666666667,
+        "alt_full_path_kl": 13.333333333333334
+      }
+    },
+    "last_day": 250,
+    "pulse": [
+      0.4,
+      0.4
+    ],
+    "signs": {
+      "MINUS": -1.0,
+      "PLUS": 1.0
+    },
+    "unit": "SHIFT OF THE STANDARDIZED INNOVATION MEAN IN BOTH PROCESSES"
+  },
+  "arl": "NOT ASSESSED IN THIS BOUNDED DESIGN; C18 CLAIMS STAY WITH THE C18 PROCEDURE",
+  "arms": {
+    "AR_ABOUT_FROZEN_FIT_CENTRE": "INTERCEPT AND SLOPE OF ONE CLEAN FIT, FROZEN BEFORE CAL; DECLARED SCALES",
+    "AR_ABOUT_TRUE_CENTRE": "TRUE CONDITIONAL CENTRE RHO TIMES THE PREVIOUS NORMALIZED ROW, WITH DECLARED SCALES",
+    "AR_UNFILTERED_ABOUT_ZERO": "MARGINAL CENTRE ZERO AND MARGINAL SCALE; THE DISCLOSED PAST IS IGNORED",
+    "MDS_ABOUT_TRUE_ZERO": "TRUE CONDITIONAL CENTRE ZERO AND DECLARED SCALE"
+  },
+  "batch_paths": 64,
+  "calibration": "EACH ARM AND SCORE: K = CEIL((N + 1)(1 - ALPHA)) OF ITS OWN CAL MAXIMA, STRICT >",
+  "code": {
+    "experiments/audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "experiments/dec26_ia_center.py": "1f8304291ba4d6d85a97af84921f7a1d8627ccbca3ba66cd6c0898995081c78e",
+    "experiments/dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "experiments/dec27_ia_c07_run.py": "6f7bf4be7a1be455ee6dd097c3df0df5b06068fa26c27ce2cd003f16a53a4920",
+    "experiments/dec27_ia_c14_calibration_scope.py": "78b6b80a574269a9201afe123f5b9f5737e95f627500339ebdc5ab7b85b73185",
+    "experiments/dec28_ia_f28_i05.py": "592020e98ac5d25a04750baf207cfd5f29e968f1c66f7100f92bc0b380835139",
+    "experiments/dec28_ia_f28_i06.py": "fe096f3036d5d431ace23405b62bbd00c8991b5193baea623118687a1148b5e2",
+    "experiments/dec28_ia_f28_i07.py": "404847cb8e30660b9a58cafd573474da2948a5f3b1a7b091b6f3bd3512f9c17a",
+    "experiments/ia_day_design.py": "017c078e040937c690c4c7fdb80d02d55ef74f9685a735a305ff715a9bad17d2",
+    "experiments/ia_day_evidence.py": "ef32905c3362deec825283f11603e5a8abc2c5fb8b965f25353e9e2501f8e045",
+    "experiments/pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+    "experiments/pca_info_direction.py": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+    "experiments/pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "jepadrift/monitors/eprocess.py": "106f25b650f3e906d8884ab06d47a5384a3ead789bdd335cdbbabef75b986e1e",
+    "jepadrift/monitors/odd_feature_bet.py": "096dae3351c18364d5bcf56c258d68b0af809d7b07aa209001ebbdf93d12b7d4",
+    "jepadrift/pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+    "jepadrift/stats/intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921"
+  },
+  "comparisons": {
+    "default": "MATCHED_CONDITIONAL_INFORMATION_AT_UNMATCHED_ATTAINED_HOLD_RISK",
+    "true_centre_ar_minus_mds": "SAME_INNOVATIONS_AND_SCORES_UP_TO_ROUNDOFF_AN_IDENTITY_CHECK_NOT_A_REPLICATION"
+  },
+  "contrasts": [
+    [
+      "UNFILTERED_MINUS_TRUE_CENTRE",
+      [
+        "AR_UNFILTERED_ABOUT_ZERO",
+        "CAPITAL_LIFETIME_20"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_LIFETIME_20"
+      ]
+    ],
+    [
+      "UNFILTERED_MINUS_TRUE_CENTRE",
+      [
+        "AR_UNFILTERED_ABOUT_ZERO",
+        "CAPITAL_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "UNFILTERED_MINUS_TRUE_CENTRE",
+      [
+        "AR_UNFILTERED_ABOUT_ZERO",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ]
+    ],
+    [
+      "FROZEN_FIT_MINUS_TRUE_CENTRE",
+      [
+        "AR_ABOUT_FROZEN_FIT_CENTRE",
+        "CAPITAL_LIFETIME_20"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_LIFETIME_20"
+      ]
+    ],
+    [
+      "FROZEN_FIT_MINUS_TRUE_CENTRE",
+      [
+        "AR_ABOUT_FROZEN_FIT_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "FROZEN_FIT_MINUS_TRUE_CENTRE",
+      [
+        "AR_ABOUT_FROZEN_FIT_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ]
+    ],
+    [
+      "TRUE_CENTRE_AR_MINUS_MDS",
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_LIFETIME_20"
+      ],
+      [
+        "MDS_ABOUT_TRUE_ZERO",
+        "CAPITAL_LIFETIME_20"
+      ]
+    ],
+    [
+      "TRUE_CENTRE_AR_MINUS_MDS",
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ],
+      [
+        "MDS_ABOUT_TRUE_ZERO",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "TRUE_CENTRE_AR_MINUS_MDS",
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "MDS_ABOUT_TRUE_ZERO",
+        "PAGE_EPOCH_CAL"
+      ]
+    ],
+    [
+      "PAGE_MINUS_CAPITAL_EPOCH",
+      [
+        "MDS_ABOUT_TRUE_ZERO",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "MDS_ABOUT_TRUE_ZERO",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "PAGE_MINUS_CAPITAL_EPOCH",
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_TRUE_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "PAGE_MINUS_CAPITAL_EPOCH",
+      [
+        "AR_UNFILTERED_ABOUT_ZERO",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "AR_UNFILTERED_ABOUT_ZERO",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ],
+    [
+      "PAGE_MINUS_CAPITAL_EPOCH",
+      [
+        "AR_ABOUT_FROZEN_FIT_CENTRE",
+        "PAGE_EPOCH_CAL"
+      ],
+      [
+        "AR_ABOUT_FROZEN_FIT_CENTRE",
+        "CAPITAL_EPOCH_CAL"
+      ]
+    ]
+  ],
+  "design_hash": "22ca6070363d5e2cb106c8b9bf6b9df2fcd4cf3ef2af8d0ff2e2805637b37e1d",
+  "endpoint": {
+    "cap": 125,
+    "length": 375,
+    "score_start": 65,
+    "useful": [
+      126,
+      250
+    ]
+  },
+  "environment": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "python": "3.12.9"
+  },
+  "fit": {
+    "estimator": "LEAST SQUARES PER COORDINATE",
+    "fixed": "SCALES AND AR_GAIN",
+    "frozen": "BEFORE CAL; EVERY FITTED-ARM RESULT IS CONDITIONAL ON THIS DRAW",
+    "pairs": 375,
+    "rows": "ONE CLEAN AR EPOCH OF ITS OWN ROLE"
+  },
+  "intervals": {
+    "means": "NORMAL_95_OVER_BASES_SIGNS_AVERAGED_FIRST_GIVEN_THE_CUTOFFS",
+    "multiplicity": "NONE",
+    "rates": "WILSON_95"
+  },
+  "invocation": {
+    "binding_sha256": "5bbf43bd03dbd738bf6447d9538c8186c5df9b3733bffaae1eb4aa6c5c0bd3ac",
+    "max_seconds": 30.0,
+    "mode": "pilot"
+  },
+  "key": "SEEDSEQUENCE([ROOT, NAMESPACE], SPAWN_KEY=(ROLE, BASE, STREAM)); PROCESSES, ARMS AND SIGNS SHARE A DRAW",
+  "namespace": 1177696311,
+  "order": [
+    "DESIGN",
+    "WITNESS",
+    "INFORMATION",
+    "SCOPES",
+    "FIT",
+    "CAL",
+    "SEAL",
+    "HOLD",
+    "ALT"
+  ],
+  "processes": {
+    "ar": 0.4,
+    "ar_gain": 0.916515138991168,
+    "correlation": 0.5,
+    "initial": "Y(0) ~ N(0, R) FROM ITS OWN STREAM, DISCLOSED BEFORE DAY 1, SAME LAW UNDER NULL AND PULSE",
+    "innovation": "IID N(0, R), UNIT VARIANCES",
+    "marginal": "N(0, SCALE R SCALE) ON EVERY DAY UNDER BOTH NULLS; THE JOINT LAWS DIFFER",
+    "rows": {
+      "MARTINGALE_DIFFERENCE": "SCALE * E(T)",
+      "STATIONARY_AR": "SCALE * Y(T), Y(T) = AR * Y(T - 1) + AR_GAIN * E(T)"
+    },
+    "scale": "BASE * (1 + SWING * SIN(2 PI DAY / PERIOD))",
+    "scale_base": [
+      1.0,
+      2.0
+    ],
+    "scale_period": 25,
+    "scale_swing": 0.5
+  },
+  "readouts": {
+    "bet": {
+      "clock": "column t - 1 holds one-based tick t in every array; nothing is lagged, shifted or accumulated here",
+      "directions": "(K,), (ticks, K) or (paths, ticks, K); entry t is fixed before feature t is seen",
+      "features": "(paths, ticks, K) odd features of innovations about the TRUE conditional centre",
+      "output": "(paths, ticks) natural-log factors",
+      "stakes": "scalar, (ticks,) or (paths, ticks) in [-1, 1]; entry t is fixed before feature t is seen",
+      "unverified": "oddness, conditional symmetry, the centre and predictability are caller assumptions, never inferred"
+    },
+    "direction": [
+      0.6,
+      0.8
+    ],
+    "source": "EXPERIMENTS.DEC28_IA_F28_I06, UNCHANGED",
+    "stake_floor": 0.4,
+    "stake_span": 0.4,
+    "start_days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "start_weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ],
+    "working_shift": [
+      0.24,
+      0.32
+    ]
+  },
+  "repeats": 3,
+  "role_keys": {
+    "ALT": {
+      "INITIAL": "65364b34fe0a5a49491684f3d81a608a",
+      "NOISE": "b7e94a37449ac9dc251d4959be79c085"
+    },
+    "CAL": {
+      "INITIAL": "9422aa2eae719dfbaa9dac35cfbb2d48",
+      "NOISE": "633637b87bffd2daea4f0b95b9fb75aa"
+    },
+    "DEV_ALT": {
+      "INITIAL": "4f677014f66e224c9cfccf3c61c4ffab",
+      "NOISE": "68759ade0c73b86aa5991d9b84b8884e"
+    },
+    "DEV_FIT": {
+      "INITIAL": "be174f9070e8e53de8ce61d939542145",
+      "NOISE": "1734fecd921655d4c997e928b61da0e9"
+    },
+    "DEV_NULL": {
+      "INITIAL": "5d9f408319a24bf9e9b6b45de395a87d",
+      "NOISE": "a810566ea45762b99e1552ed6755f028"
+    },
+    "FIT": {
+      "INITIAL": "8b2a3f72848e71fce8a605c98f362aee",
+      "NOISE": "3516b2c06a24e6529e9a52a0f581201c"
+    },
+    "HOLD": {
+      "INITIAL": "e4c04bab8506a6d4a473da43aafdbde4",
+      "NOISE": "1cba1e70867ca3a70073d988745ca7ea"
+    }
+  },
+  "roles": {
+    "ALT": 7,
+    "CAL": 5,
+    "DEV_ALT": 3,
+    "DEV_FIT": 1,
+    "DEV_NULL": 2,
+    "FIT": 4,
+    "HOLD": 6
+  },
+  "root": 2026122807,
+  "scopes": {
+    "AR_ABOUT_FROZEN_FIT_CENTRE": {
+      "CAPITAL_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY",
+      "CAPITAL_LIFETIME_20": "DESCRIPTIVE COUNTERFACTUAL AT CAPITAL 20; NO LIFETIME, EPOCH OR ANYTIME BOUND",
+      "PAGE_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY"
+    },
+    "AR_ABOUT_TRUE_CENTRE": {
+      "CAPITAL_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY",
+      "CAPITAL_LIFETIME_20": "P(EVER CAPITAL >= 20) <= 0.05",
+      "PAGE_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY"
+    },
+    "AR_UNFILTERED_ABOUT_ZERO": {
+      "CAPITAL_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY",
+      "CAPITAL_LIFETIME_20": "DESCRIPTIVE COUNTERFACTUAL AT CAPITAL 20; NO LIFETIME, EPOCH OR ANYTIME BOUND",
+      "PAGE_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY"
+    },
+    "MDS_ABOUT_TRUE_ZERO": {
+      "CAPITAL_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY",
+      "CAPITAL_LIFETIME_20": "P(EVER CAPITAL >= 20) <= 0.05",
+      "PAGE_EPOCH_CAL": "P(EPOCH MAXIMUM > CUTOFF) <= 0.05 MARGINALLY OVER CAL, DAYS 1..375 ONLY"
+    }
+  },
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV_ALT": 64,
+    "DEV_NULL": 128,
+    "HOLD": 1024
+  },
+  "status": "ONE_BOUNDED_SYNTHETIC_PILOT",
+  "streams": {
+    "INITIAL": 1,
+    "NOISE": 2
+  },
+  "task": "F28-I07",
+  "valid_mean_one_arms": [
+    "MDS_ABOUT_TRUE_ZERO",
+    "AR_ABOUT_TRUE_CENTRE"
+  ]
+}

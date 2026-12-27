@@ -1,0 +1,27 @@
+{
+  "elapsed_seconds": 2.927611354738474,
+  "files": {
+    "CALIBRATION.csv": "72bb5affbb63f93058afa711740b3a0bfdd898b6a86ce4e4ba026131813c6b32",
+    "CAL_MAXIMA.csv": "6df90168e66ebc66b049ae9da997c00d7d57a680f55cb96c23871d0672673735",
+    "COST.csv": "79e3d8657774f40b60a18da7f910b3621d3e80c2ad1a03bcea8cc6f2ebb78738",
+    "DESIGN.json": "420059c0c981ef2451b00d8200c37969419051820d14e52456acac61f0eb164f",
+    "FIT.csv": "04e40fb8bd2fb7c9a484d52c4faeb358e564a346f00fd1a42877900b18f33ea3",
+    "HOLD.csv": "f930b904c24aef1b45a3dc937fce68331bebbe22e81366466d8897de239c84fb",
+    "HOLD_MAXIMA.csv": "383fbe28b020e91ef3152f2bd605cb1ffd63560d54c507eebe635332dc6fa862",
+    "HOLD_PAIRED.csv": "f78a98f1897a618c07cb45b557bdc3a34d17ff0189b3f01fcc2075ec5c6f810b",
+    "INFORMATION.csv": "a0f032aa1dd22124b5b1dcd60d098d32bd3e1a340883b003186bd87888c8cdb8",
+    "OUTCOMES.csv": "50983b1b01ffc7732ced94467f274094c8b4834e5443fa378d1cffb8237ba5b4",
+    "PAIRED.csv": "0fa144fbaa08f4c6bea5821a601c7b3b05d64d4ae2febed4d1dc530ab268c694",
+    "RESPONSE.csv": "01133d69042b8d0dc92805cc26c57d7c747d01c7073450a05cbb83348a0e11c0",
+    "SCOPES.csv": "2ede6540c995e3e9e96d1affeaf175b33faf00d1b9cbe9778e4862b458143d92",
+    "SEAL.json": "ebfd816f2bffc8b3bfb9b3fd522e2e14935a88b7ec59644ce1176ee28abc80d7",
+    "WITNESS.csv": "bb0dc8bcf4cc25b6110ceba843aa11e502bfda9c3cb04405d695da0e33eb09b2"
+  },
+  "gate": {
+    "elapsed_seconds": 0.002908147871494293,
+    "limit_seconds": 30.0,
+    "passed": true,
+    "projected_seconds": 3.03734820894897
+  },
+  "status": "PILOT_COMPLETE"
+}
