@@ -16,6 +16,8 @@ Production CAL completed on the L4 in 48.54 seconds. Independent replay reproduc
 
 Production HOLD completed in 91.87 seconds. Independent replay matched 73,728 signed first-hit entries and 36 risk rows, with zero invalid bases. At the primary positive orientation the odd versus raw JEPA8 Page cells have 57 versus 0 CLEAN alarms and 67 versus 52 X2 alarms per 1,024 bases. The [HOLD receipt](../../results/dec28_l4_f28_l03_outcomes/HOLD.json) has file SHA-256 `7a212b0839930065d4354e99839ec490f12549c7ac984bc734c9eca99a91aaa3`; the [aggregate](../../results/dec28_l4_f28_l03_outcomes/HOLD.csv) has SHA-256 `c8a5b87bd30a569a39343b667972fe31bebf93e9feb747a8f9674a3187f11b3b`.
 
+Production ALT finished in 79.86 seconds. Independent replay matched the 14 raw and encoded identities and every checked causal prefix, 55,296 signed first-hit entries, all 216 arm rows and 672 paired contrasts, their intervals and the HOLD links. In X2 and the primary positive orientation, odd versus raw Page JEPA8 yields 34 versus 0 and 102 versus 0 useful hits per 128 bases at onset 126 and durations 32 and 64. At onset 189, it yields 37 versus 0 and 93 versus 0. HOLD counts are 67 versus 52 per 1,024. The [ALT receipt](../../results/dec28_l4_f28_l03_outcomes/ALT.json) has file SHA-256 `c0b0991d2bdd6e6312a775cb4283bac9d25804a8ec360d6ee5ef82c193e1e35a`; the [aggregate](../../results/dec28_l4_f28_l03_outcomes/ALT.csv) has SHA-256 `8e6ddd830eec6be88df4eb01439622ad04a87f98213286d9bd73454c73ffd5a1`.
+
 ## Errors and Dead Ends
 
 The historical B15 capped-delay definition allows an after-offset hit to receive a loss below the cap. F28-L03 retains that historical field and separately reports useful loss with the full cap for every prealarm, late alarm or missed valid path. The before-offset endpoint and useful loss are the primary operational readings here.
@@ -24,7 +26,7 @@ The first production source admission received a provider HTTP 429 before a patc
 
 ## Current State
 
-The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance still starts at tick 126. A nuisance alarm before the later target onset is a prealarm. Production CAL and HOLD passed independent audit. ALT is opened only after the HOLD receipt and aggregate are published. F28-L02 source work is independent.
+The frozen onsets are 126 and 189, with primary durations of 32 and 64 ticks and a 125-tick diagnostic at both onsets. The PRIVATE_SCALE_X2 nuisance starts at tick 126, so a nuisance alarm before the later target onset is a prealarm. Production CAL, HOLD and ALT passed independent replay. The full F28-L03 comparison is complete.
 
 ## Vigilance Points
 
@@ -32,4 +34,4 @@ Only positive orientation is primary. The historical base-any threshold ranks ea
 
 ## Recommendations
 
-Use the approved CAL and HOLD digests for ALT. Report before-offset hits and useful loss at the attained risks above.
+Carry the observed risk trade-off, dimension-unmatched PCA4 reference and adverse adjacent-window 64-tick result into the manuscript. Keep the known-zero reflection scope separate from the F28-L02 estimated input-center results.

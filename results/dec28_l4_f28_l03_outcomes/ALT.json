@@ -1,0 +1,267 @@
+{
+  "schema": "F28_L03_OUTCOMES_V1",
+  "stage": "ALT",
+  "contract_sha256": "4cb346154165271dcfa1adaf6417f3aeec60f3387a0a775ad4a7893f400c4bf4",
+  "seal_sha256": "6d720ec18f50bb121144472a5618c1c599cc53c3be9da84abfa865df85d88a5c",
+  "hold_sha256": "7a212b0839930065d4354e99839ec490f12549c7ac984bc734c9eca99a91aaa3",
+  "target_sha256": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+  "code_commit": "6d372290c7ca91fafeb0da73d6fb15cc9dbeb614",
+  "cohorts": {
+    "NULL_TWIN-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "36248f0f6f0d3ce4576e1ca67fccd3a4145001b7f5a3d0fd6da9509add103132",
+      "codes_sha256": {
+        "JEPA": "dff0fc89eecda579003373de653af8dd57f4552f3d47e67f422d694d504863b6",
+        "RECONSTRUCTION": "52d5b09ed33150cc4d3f85683734cc77ee54a2f9019964578edfc19d5e6e082d",
+        "SHUFFLED_JEPA": "69b8093fdbbdc3705014284ef546fd28bd134000b7b69d69d5005e31b58540df",
+        "PCA": "07d5549614ab3e422bdef18f112240bb4af48c03a792390fa581312279c04175"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 375
+    },
+    "EPISODE_126_32-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "b2661fe75eaa55dd160a40492def156113d1b0f5ccd7bc9f8e799d2d238bcfab",
+      "codes_sha256": {
+        "JEPA": "53b098bc6d8a31be037138b7f3c45ab5db88b4d40a7a1b671548e563334793dd",
+        "RECONSTRUCTION": "fe1c2cf22dc0e9b93d65097a3692ad2b5cbe0b325360016868e58b9e92f6b0dc",
+        "SHUFFLED_JEPA": "35e5cccfdcea377eacb8eb2671c834ab923506f390237f6dbbb6728e37986406",
+        "PCA": "066290012777bd5cc0d96816a994702c07672888d786eba1d2949db8ca301802"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_126_64-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "37fa9f48cb2360ecca3969a5b93135815d9732aa905c3d7bff15ec76e619c35d",
+      "codes_sha256": {
+        "JEPA": "bc4731b796bbc8ee04ffce0f74b60a672867444522ddc20bfafc895d765d54a8",
+        "RECONSTRUCTION": "7af6e2c5bcf26da46fec3c78c27758c09418298fc6e3bf6e0a9e6c8982d16a1b",
+        "SHUFFLED_JEPA": "6ae56360bcbd64bc1ba4d0d49b11d6664f5adaff9e411a02fffea767ce1543d6",
+        "PCA": "f4fcad5c64a274977b09952439f81a03e9bfbc1db9d0e79057cc3d1f484a6d71"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_126_125-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "0b0c94dfd8c038e86fae667a14e6dbf074027a346306766feb85dec9f32eb624",
+      "codes_sha256": {
+        "JEPA": "fa040dddb6809d06e45402bc62ac5f3d56bb28f72b7c014fa43259a15d0d5a31",
+        "RECONSTRUCTION": "599daf5c38cde6d70a70aaf48e73e7a2be43221ed2416cc15033c73160ccfb1a",
+        "SHUFFLED_JEPA": "bb8603ab483563339038791a0e04a468210f2192b6e4809ab04cd94ed830ba92",
+        "PCA": "02d3a77189728341196984ce0f9befb83250a4f2895e7d6a9ac83b987f00a5a3"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_189_32-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "faaa10bff3c92466364eaae976ff61dfb43fd47d0d013677dbeb367934dfdf0a",
+      "codes_sha256": {
+        "JEPA": "43b566195014bef4eaaab99b729dd617d1ac8b7bf58a08e656d09428292ed517",
+        "RECONSTRUCTION": "eb59fd9c6d708540eb93fb1d5878c7d48d46bc444030884c7ba81b5ab52234a7",
+        "SHUFFLED_JEPA": "07fe9b70b3747990f27fe3cda9c67542515fc96e4f74226ecbf3fad492917761",
+        "PCA": "dcfa4a6dc92098ab6a1e047a2431c6e05173ba7f34a957eb7c87936d3bff131f"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    },
+    "EPISODE_189_64-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "a11e44368dd03b8b2f9bdf84c1544a44d9675bb86608d37cbd588a3009cbb4b4",
+      "codes_sha256": {
+        "JEPA": "ed075bb47b4b6e0b080956f0ecede60e09d8633976b70cc7662f2e6b35e28d48",
+        "RECONSTRUCTION": "0c59f70739f52b7ba83775e6c06813eff11b2ea238a6fb5ff6b0ab3701d54683",
+        "SHUFFLED_JEPA": "8f5f1d0d83462ec4f1299db0d7eeb6fe111137e662af2538ed9bdfe511876c5a",
+        "PCA": "27f290452ef92de01e2c70b33d4709f2eca02a915e8ee917475cfabb862ecfca"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    },
+    "EPISODE_189_125-CLEAN": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "b1156e4d8b054a3acff5caf7566be820dfd1a37f6ceae94ac33540afa56f8787",
+      "codes_sha256": {
+        "JEPA": "7ab6419a722658044d0e84d23819d51a18d8e234f0006af2389906aa8b1c0b73",
+        "RECONSTRUCTION": "996e091d263345c5cfe8158257e8d78a9328ab59efc92113d47500270f5f9d5f",
+        "SHUFFLED_JEPA": "855356fc713800767a00311c9ae54d012bc7aa31a14a317ad3b9975c88c07c20",
+        "PCA": "77ab41fb5b2da22174e862e46fb17cb3af1bc0d1efb0d8aa96caf772b9e0ab91"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    },
+    "NULL_TWIN-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "620455bc04e2dc975506197c4ce0bb6927af4ff4357bde01c0b67da317ac3da0",
+      "codes_sha256": {
+        "JEPA": "2dd63b607b5daf6a4360f7285c06c0b3c5650abe2348539761394c91d890ad11",
+        "RECONSTRUCTION": "4e5532c5d71949fc0f03b08e473d65e20ec660e47d12aab0caf0fea2166d924f",
+        "SHUFFLED_JEPA": "78cb89d1aa8d74e8c395a8d02059e82d001ef355753a8718aff8d3c570764446",
+        "PCA": "385afd0c181c7094bb82b6e69746bc6a3ae3c327cfa96b892f91439b615e07fd"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_126_32-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "79e3297785c62bc7c136f3385ef3681a58e95779abb04633ed14113bae35ea48",
+      "codes_sha256": {
+        "JEPA": "5b19ca7c6ae9305ee289b52e6071c072a0d8fd4e79daee877fb4655b742b539b",
+        "RECONSTRUCTION": "d4ac64ab11c344e5275f45df24fada9eee8eaaf2a734c38d9156eb2fb8fb38a9",
+        "SHUFFLED_JEPA": "6d7f3a506a8b3dfd76ff1111fbff971d9fd01b67dfaba59acfc9ad4e342b8afa",
+        "PCA": "2107502b7a9ae99545f9a04000a7f392ae9ebc3a7adaa83d0524d0849a6646d8"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_126_64-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "73f3e7e068fa4de7d2f8bdf576102d1b0954c375d5b773bc2a883eef0ad80e92",
+      "codes_sha256": {
+        "JEPA": "062bfe20687c9266a537f3b07e751b48c9ba0cc6e191d54a54649914a3396b09",
+        "RECONSTRUCTION": "70be807da5f30c055f16528efe9e34fa1b8bcb5f1a37e03ade67746fb2608569",
+        "SHUFFLED_JEPA": "c44efc2ce1921b35f53e10e27f4ca4928c77df085d2ec64e8267e9eadb714a8e",
+        "PCA": "fbde745386b7cd5835d71e98005ba82a959602dea9577a45b624b6c8d104216e"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_126_125-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "427bc51311a8ad82c47d989179da782d148d844d644da32ffa4cbbe64582191e",
+      "codes_sha256": {
+        "JEPA": "742e09c6b52bc13ffcedb87b20847ff29bceaef98f017da3bd8a5ab956b49bce",
+        "RECONSTRUCTION": "8d226fefdc498f09b21109c065a77286da58a06b2437850cc537e827e1ed6eba",
+        "SHUFFLED_JEPA": "3afec9778d3602a513eb94c74eef3c541b40832f4302d4bcf3f6ea6e3541e8b7",
+        "PCA": "639bedcda9fa6079f2843a789ae907d421540f41d936b605bee61e0a749e75a9"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 125
+    },
+    "EPISODE_189_32-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "fc28b8aaf1f6a557e29ed0553790d52dff3e5a564743cd1f6b563c1a685d6d97",
+      "codes_sha256": {
+        "JEPA": "afa1ade7a7031df65f60272e87ec216e3ba40709e73c9a9886b7a6b8b99c97b6",
+        "RECONSTRUCTION": "852aeeb2d2e98ec8b4ef250d8c752043995e5098fb1656c32b7803622bef4475",
+        "SHUFFLED_JEPA": "ef439c2da72009ec322409718d58c347a6dcdb0818d495ca07f083748e419089",
+        "PCA": "08a17361887f89a5ee3bc0b60d7a28cadba52dc89886f7abc1ceac847cb97d03"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    },
+    "EPISODE_189_64-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "f6fd5e42119f78cec1841ac56bf4ef4c9ed10fa97e3aaf99ba0a53782a2c7852",
+      "codes_sha256": {
+        "JEPA": "2685dcf7f601d48976461267991491e5121a7c688e2045b18e9be8036891d98b",
+        "RECONSTRUCTION": "0247552f66351fff020e29ce1b429efbb838e4428c485aa36608bf86bc65250d",
+        "SHUFFLED_JEPA": "944c45bc536cb98265482b472b5dbd9f8f926c765e0e29e73d2146ddaa8136dc",
+        "PCA": "8d82c7780a6df6d26954c157d59deeb3fcacf3c6035c0d7278729c3bed8816a5"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    },
+    "EPISODE_189_125-PRIVATE_SCALE_X2": {
+      "innovation_sha256": "3aab0674854c5e0b52317b46ea005305f59621d057ed1457a4e5288dfc905933",
+      "prefix_sha256": "2bd8112053c2401718e49a131c253b1114072795baa1464298b2145c064d4c71",
+      "input_sha256": "6e452ff8612cc75a73a027468da925133b9e4a21595f74390e617c05011866d9",
+      "codes_sha256": {
+        "JEPA": "852128c8f392df68bf3d95863beec6a1a55c2e9658ab37b7f5454501660955f0",
+        "RECONSTRUCTION": "3abf2083f9ad2ede854011a91457d73fd07a2b4ba6d1fb544216d591533b80fe",
+        "SHUFFLED_JEPA": "5e069c54bca641fed472634b37016441c1b8cf8ac8bc2c5972227b9e6759593b",
+        "PCA": "7636476305293bc4807c633785978c2d9701e6223c60a78245756397920253f2"
+      },
+      "prefix_codes_sha256": {
+        "JEPA": "9ba02001ae8c128c07d97fd21e8414d297f00af4210e75c34b4bb402da06a277",
+        "RECONSTRUCTION": "855adf0bb23123f8552aaf0bf938111094aa434d58b5f6161e358652a3d0940f",
+        "SHUFFLED_JEPA": "2163dfa54cf7d45a0b3e7df13e982f06f88dd37fb088712ba782557b5cef8838",
+        "PCA": "2f40d9336f2bf0a8164ec3f7ac7424806de5fc379a89e3ad66ccd9d756c87a52"
+      },
+      "equal_score_ticks": 188
+    }
+  },
+  "first_hits_sha256": "3dce4992760ad1963ffc0f1299e291ef8fa6fae05f38b87feafe3aa7fe1d4627",
+  "csv": "ALT.csv",
+  "csv_sha256": "8e6ddd830eec6be88df4eb01439622ad04a87f98213286d9bd73454c73ffd5a1",
+  "rows": 888
+}
