@@ -26,6 +26,8 @@ The effective Opus 5.6 HOLD round-trip correction SHA-256 is `12ddb100b07aacd1da
 
 The production sensitivity seal verified all 12 rank-25 CAL cutoffs and preserved the original NORM scales and active columns. The JEPA8 and PCA8 center norms in original NORM scale were 0.01683 and 0.02668. Both centers used only the predesignated orientation of 32 separate W113 NORM bases. Estimated-center CAL scores differed by sign for both arms. Internal seal SHA-256 `e6270d5aae33acdbb85c0fd6ab1c67d3b36fbb68c1cee8d212a1a4a0bea7897d`, file SHA-256 `c01d7e2b2a8c9c0e3c8f381b3ffc705cf71bf137438cbc0375676f3a09a9f62f`.
 
+The 48 sensitivity HOLD rows include 32 arm outcomes and 16 paired contrasts. All matched a separate replay of the first hits, strict cutoffs, paired counts and primary reference risks. The file SHA-256 is `24704fa01b93a1774556f98d36af87eb30cdaabca1593273166216f023499451`. At the PRIVATE_SCALE_X2 composite positive-orientation cutoff, estimated versus known-zero centering gave 33 versus 36 HOLD alarms per 1,024 for JEPA8 and 49 versus 43 for PCA8.
+
 ## Errors and Dead Ends
 
 Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
