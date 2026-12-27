@@ -10,13 +10,15 @@ The verified effective `claude-opus-5-6` delivery has patch SHA-256 `58f6964c1c5
 
 The [locked design](../../results/dec28_l4_f28_l04/DESIGN.json) has content SHA-256 `a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98` and file SHA-256 `93b3a4303c26d3d094929da16934a04aed54c55878e45d4164b9450a7832b83f`. It fixes the two worlds, fit recipe, distinct role keys, transport scale readings, width and center-access controls before either world is drawn.
 
+The W121 fit and qualification took 99.30 seconds on one L4 with peak host RSS of 1,489,188 KiB. An independent reload and DEV replay reproduced all five probe and 72 diagnostic rows byte for byte and verified epochs 40/40/40/0 and updates 1,280/1,280/1,280/0. The [stage receipt](../../results/dec28_l4_f28_l04/w121/stage.json) SHA-256 is `17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc`. The fit, probe and comparison CSV SHA-256 values are `51f6ef3c07c3d17a69e78458a4c35c0c548429778406ffbf623bb1490d682a69`, `25b00a12ae25f1c796ecbbf5c510ea633259c54a638c928d8da9f7cb2701e928` and `2e9ea7de6a6c0bdb987df6e3bd7c820879855faa0e18b7302eeb8dad141336ff`, respectively.
+
 ## Errors and Dead Ends
 
 The combined regression command reached its 240-second limit after the 28 F28-L04 cases and the first B10 case passed. The remaining inherited checks have no result from this run.
 
 ## Current State
 
-Production world fits and downstream outcome roles remain unopened at design publication. Each real-world fit must verify the design digest and publish fit, reload, DEV and comparison identities. Keep all neural weights and generated rows local.
+W121 is qualified. W122 will use the same locked design. Downstream outcome roles remain closed. Keep all neural weights and generated rows local.
 
 ## Vigilance Points
 
@@ -24,4 +26,4 @@ Report both worlds with their own bases and attained risks. Preserve the F28-L03
 
 ## Recommendations
 
-Run W121 and W122 sequentially on the L4. Review the first world's fit, resources and diagnostic controls before the second admission.
+Run W122 on the L4 with the same design digest and review its fit, resources and diagnostic controls before admitting later stages.

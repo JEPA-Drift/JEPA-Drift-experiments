@@ -1,0 +1,68 @@
+{
+  "closed_roles_drawn": false,
+  "code_commit": "df2d678adcf3e0526ff2b36393383874fa3c2667",
+  "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+  "device": "cuda:0",
+  "error": null,
+  "files": {
+    "comparison.csv": "2e9ea7de6a6c0bdb987df6e3bd7c820879855faa0e18b7302eeb8dad141336ff",
+    "dev.csv": "25b00a12ae25f1c796ecbbf5c510ea633259c54a638c928d8da9f7cb2701e928",
+    "fit.csv": "51f6ef3c07c3d17a69e78458a4c35c0c548429778406ffbf623bb1490d682a69"
+  },
+  "fit_status": {
+    "FROZEN_RANDOM": "COMPLETE",
+    "JEPA": "COMPLETE",
+    "PCA": "COMPLETE",
+    "RECONSTRUCTION": "COMPLETE",
+    "SHUFFLED_JEPA": "COMPLETE"
+  },
+  "init_id": 0,
+  "manifest_sha256": "37b3d3d81cf7069d70c69fcfc123393ed9c3a110a5adfb2957ca6fa756946581",
+  "probe_status": {
+    "FROZEN_RANDOM": "PASS",
+    "JEPA": "PASS",
+    "PCA": "PASS",
+    "RECONSTRUCTION": "PASS",
+    "SHUFFLED_JEPA": "PASS"
+  },
+  "profile": {
+    "encode_rows": 1024,
+    "encode_seconds": {
+      "FROZEN_RANDOM": 0.01132,
+      "JEPA": 0.010325,
+      "PCA": 0.000368,
+      "RECONSTRUCTION": 0.01046,
+      "SHUFFLED_JEPA": 0.010769
+    },
+    "fit_seconds": {
+      "FROZEN_RANDOM": 0.004,
+      "JEPA": 31.867,
+      "RECONSTRUCTION": 21.473,
+      "SHUFFLED_JEPA": 30.184
+    },
+    "peak_cuda_bytes": 225755136,
+    "peak_rss_kib": 1489188,
+    "seconds": {
+      "COMPARISON": 6.076,
+      "DEV": 0.467,
+      "FIT": 86.69,
+      "RELOAD": 3.091
+    }
+  },
+  "schema": "F28_L04_STAGE_V1",
+  "scope": "LOCKED_INDEPENDENT_WORLD",
+  "seed": 20261225,
+  "selected_epoch": {
+    "FROZEN_RANDOM": 0,
+    "JEPA": 40,
+    "RECONSTRUCTION": 40,
+    "SHUFFLED_JEPA": 40
+  },
+  "stage": "COMPARISON",
+  "status": "QUALIFIED",
+  "versions": {
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124"
+  },
+  "world_id": 121
+}
