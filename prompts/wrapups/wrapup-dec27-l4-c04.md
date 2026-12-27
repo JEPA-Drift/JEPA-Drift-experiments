@@ -20,6 +20,8 @@ Production scientific CAL completed in 39.59 seconds. A separate sorted-rank rep
 
 The [HOLD table](../../results/dec27_l4_c04/HOLD.csv) has 39 arm rows and 56 paired contrasts, independently checked against 79,872 signed first hits. All paths were valid. A separate 16-base-chunk score replay obtained identical first hits in all 36 view/arm/condition groups. Under composite PRIVATE_SCALE_X2, the base-any counts per 1,024 were 44/50/40 for JEPA and 54/51/69 for PCA, in adjacent/independent/prefix order. Under CLEAN-only calibration the common-clock cumulative and 64-increment bounded Page counts were 44/43 for JEPA, 36/35 for reconstruction and 29/28 for PCA. These are attained HOLD risks at fixed cutoffs. The HOLD table SHA-256 is `889c3654a473633438f7c3c4d15a3ed9a2b4bcb5f64ce043818cc9c7e7a10a3d`.
 
+The [ALT table](../../results/dec27_l4_c04/ALT.csv) has 39 arm outcomes and 84 paired contrasts, reconciled against 9,984 private first hits and all published HOLD risk links. A separate score replay reproduced every hit in all 36 groups. Its file SHA-256 is `a6b6d7b3715a97c5f9beefb44cd635da4af96f0479b343efd45dc0ece82e761f`. Independent-reference composite nuisance loss changed by +13.07 ticks for JEPA, −4.08 for reconstruction, +2.71 for shuffled JEPA and −3.95 for PCA relative to adjacent. In the CLEAN-only grid with the common clock, changing Page from cumulative to a 64-increment suffix increased loss by 0.30, 0.21 and 0.03 ticks for JEPA, reconstruction and PCA. [Complete report](../../results/dec27_l4_c04/REPORT.md).
+
 ## Errors and Dead Ends
 
 The first application used the declared hunk lengths, which omitted the final two added lines in each file. Recounting the original delivered patch restored the complete source and tests without changing their content.
@@ -28,7 +30,7 @@ The focused outcome suite reported 55 Pandas warnings for the repository's requi
 
 ## Current State
 
-The CAL seal and HOLD outcome table are verified. Next is the independent ALT reference cache and evaluation with both published artifacts as gates.
+The C04 comparison is complete. CAL, HOLD and ALT aggregates and the source-linked report are present.
 
 ## Vigilance Points
 

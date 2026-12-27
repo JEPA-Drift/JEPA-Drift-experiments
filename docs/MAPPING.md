@@ -459,3 +459,7 @@ The [B05 report](../results/dec27_l4_b05/REPORT.md) links the fixed NORM-centred
 The B05 [CAL seal](../results/dec27_l4_b05/SEAL.json) and [HOLD aggregate](../results/dec27_l4_b05/HOLD.csv) link the three fixed arms to their separately validated cutoffs and both attained null risks. The [runner](../experiments/dec27_l4_b05_run.py) checks this conditioning before opening covariance alternatives.
 
 The B05 [ALT aggregate](../results/dec27_l4_b05/ALT.csv) contains all sign-level first-hit counts, base-paired contrasts and the associated seal and HOLD digest for the fixed strong covariance alternative.
+
+### C04 reference access and matched memory on W101
+
+The [report](../results/dec27_l4_c04/REPORT.md) and [CAL seal](../results/dec27_l4_c04/SEAL.json) trace the fixed windows, score clocks and extra reference budgets to the [score adapter](../experiments/dec27_l4_c04_scores.py) and [reservoir writer](../experiments/dec27_l4_c04_reference.py). The [outcome runner](../experiments/dec27_l4_c04_outcomes.py) carries attained risks, first-hit counts, capped loss and paired contrasts in the [HOLD](../results/dec27_l4_c04/HOLD.csv) and [ALT](../results/dec27_l4_c04/ALT.csv) tables. Both aggregates link to their private paired first-hit digests.
