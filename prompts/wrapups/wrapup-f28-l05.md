@@ -16,13 +16,15 @@ The staged outcome delivery from verified effective `claude-opus-5-6` has patch 
 
 Production CAL completed in 39.84 seconds. Independent ranking replay on the rescored maxima matched all 14 condition cutoffs, seven composites, both search-cost ratios and the raw/scored-prefix identities. Every condition has 24 strict crossings at its own 25th highest cutoff of 512 bases. The [CAL seal](../../results/dec28_l4_f28_l05/CAL.json) has content SHA-256 `ddd1caec17f5e68b5ec4761dac187fb394b41f197db0fff3d7b1f0492444b8f7` and file SHA-256 `952201265374771dacd960ddaacd0a15d47237f80abc16473573744b056ec2bd`.
 
+HOLD completed in 67.77 seconds. Direct replay reconstructed all 50 rows from 45,056 local signed first hits. The [table](../../results/dec28_l4_f28_l05/HOLD.csv) SHA-256 is `3c8cfab216cf423651085d31a3b86fc3d7e9acf4cb260266e7c10acf7d9a56fb`. The [receipt](../../results/dec28_l4_f28_l05/HOLD.json) file SHA-256 is `9dfcd6d52d60009f4572a489712945d567e5f35488c224aad7cdf6bde768c206`. Under X2 the JEPA and reconstruction hybrids had 40/1,024 and 38/1,024 alarms at their own cutoffs and 146/1,024 and 102/1,024 at their single-code cutoffs.
+
 ## Errors and Dead Ends
 
 No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
 
 ## Current State
 
-CAL has been independently verified on the locked W101 keys. The published seal gates HOLD, and the approved HOLD receipt gates ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
+CAL and HOLD passed independent verification on the locked W101 keys. The published receipts gate ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
 
 ## Vigilance Points
 
@@ -30,4 +32,4 @@ Use the common reference budget, strict crossing rule, fixed scoring clock and p
 
 ## Recommendations
 
-Carry the frozen joint and single-channel cutoffs into HOLD. Preserve the nested comparisons and all arm risks.
+Use the frozen CAL and HOLD gates for both ALT targets. Preserve the nested comparisons and all arm risks.
