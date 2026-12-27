@@ -600,3 +600,5 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA calibration scope and noise families (C14)
 
 `DESIGN.json` binds the common FIT, the C02 code hash, fresh role keys and the frozen CAL grid. `PROFILE.csv` traces the DEV references and projected sizes and times by final role, background and stratum. [Runner](../experiments/dec27_ia_c14_calibration_scope.py) [Profile report](sections/dec27_ia_c14_profile.md) [DEV tables](../results/dec27_ia/c14_calibration_scope_profile/)
+
+`CALIBRATION.csv` retains strict CAL ranks, cell cutoffs and all binding cells. `HOLD.csv` and `ALT.csv` preserve observed risk and first hits with their original base and sign denominators. The scope and ordering tables trace paired calibration-scope effects and descriptive arm orders. [Pilot report](sections/dec27_ia_c14_pilot.md) [Pilot tables](../results/dec27_ia/c14_calibration_scope_pilot/)
