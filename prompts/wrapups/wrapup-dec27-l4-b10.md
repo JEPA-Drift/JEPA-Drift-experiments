@@ -18,13 +18,17 @@ W111 and W112 each used 32 NORM bases and 512 CAL bases paired across CLEAN and 
 
 The effective Opus 5.6 B10-R2 patch SHA-256 is `53770ed1af95c44c7eb9ab0e3c2a793fe788320a74016533bfe5059b3961d9cb`. Pyflakes and 79 focused R2, R1 and B07 tests passed with 306 Pandas round-trip warnings. The suite checks the exact published HOLD gate, wrong worlds and roles, both signed paths per base, and all four attained risks in each interaction.
 
+The W990001 trial produced 32 HOLD and 68 ALT rows through the exact HOLD digest gate. Each production HOLD table has 32 rows. An independent tally matched the base-any counts and both signs across 65,536 private first hits per world. W111 and W112 HOLD file SHA-256 values are `1ba9311f7649aad836891f4da066a7276154d0da313947dbe8ba7d57e3f49902` and `7196a875ebe3300824391d2868ef4b9dda25ced3baf2376027cef6af862dcc03`. At the composite PRIVATE_SCALE_X2 diagonal Page cutoff, W111 JEPA and PCA had 45 and 58 alarms per 1,024 HOLD bases. W112 JEPA and PCA had 53 and 56.
+
 ## Errors and Dead Ends
 
 Both worlds completed the fit and DEV stages with exit status 0. The delivered R1 test hunk header claimed 337 lines for 326 additions. Git applied the original content with hunk recounting.
 
+The first W990001 R2 command requested CPU for a CUDA fit and stopped at device verification. The retry produced the complete HOLD table. The first ALT invocation passed short cohort labels and stopped before caching. The corrected command reused the qualified HOLD table and completed the reduced ALT trial.
+
 ## Current State
 
-The reduced W990001 CAL smoke and both full fit/DEV stages qualified. NORM and CAL are complete for each world. W111 finished the paired HOLD caches after its CAL seal was published. W112 HOLD caching is admitted. Production ALT remains gated by each world's exact published HOLD table.
+The reduced W990001 trial and both production HOLD assessments qualified. The exact HOLD tables are published with the independent risks. Production ALT requires the verified HOLD table digest for its world.
 
 ## Vigilance Points
 
