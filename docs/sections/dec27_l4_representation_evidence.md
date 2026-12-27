@@ -22,4 +22,10 @@ The accumulation evidence has distinct observation budgets. The conditional benc
 
 Generator KL describes the injected synthetic change, and the true-p0 conditional likelihood uses generator probabilities. The neural-code Gaussian scores and finite-sample linear-accessible information are working quantities. They supply no estimate of exact encoded KL. Capped loss differs from mean delay among useful detections. Attained HOLD rates are finite-horizon, and the paired intervals describe the sampled bases. Equal-population-risk dominance, anytime validity and transfer to native financial panels remain unestablished.
 
-The pending figures use the complete primary comparator grids. The detector figure covers W101, W111 and W112 with reconstruction, shuffled-label JEPA and PCA references and links all four HOLD risks. The parity figure covers W101 and W113, both endpoint calibrations and all fixed raw-versus-odd contrasts, including the PCA4 width control. The C04-style independent-reference comparison on frozen views, matched-memory ablation and W113 estimated-center assay remain pending in this section.
+## Evidence figures
+
+The detector figure covers W101, W111 and W112 with reconstruction, shuffled-label JEPA and PCA references and shows all four attained HOLD risks beside each conditional interval. [PNG](../../figures/dec27_l4_b19/articlec_interaction.png), [PDF](../../figures/dec27_l4_b19/articlec_interaction.pdf), [source rows](../../results/dec27_l4_b19/articlec_interaction.csv).
+
+The parity figure covers W101 and W113, both separately calibrated endpoints, all four raw-versus-odd pairs and the PCA4 width control. The panels show nuisance composite and privileged CLEAN known-regime results, including the adverse cases. The CSV also records the other policy and regime combinations. [PNG](../../figures/dec27_l4_b19/articlec_parity.png), [PDF](../../figures/dec27_l4_b19/articlec_parity.pdf), [source rows](../../results/dec27_l4_b19/articlec_parity.csv), [figure provenance](../../results/dec27_l4_b19/metadata.json).
+
+The C04-style independent-reference comparison on frozen views, matched-memory ablation and W113 estimated-center assay remain pending in this section.

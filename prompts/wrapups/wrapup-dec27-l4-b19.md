@@ -8,13 +8,15 @@ B19 separates the Article C prose and evidence matrix from the two figure source
 
 The section cites the published W101 factorial, B06 calibration, B02 FULL, B05 lift, B15 duration, B10 replication and W101/W113 parity aggregates. The primary numerical claims were checked against the corresponding exact tables. The section labels conditioning, attained HOLD risk, matched dimensions, privilege, working scores and the distinction between synthetic and native-data evidence.
 
+The effective Opus 5.6 plot patches have SHA-256 `a3b039c6cb93087c19af1d5210fe2dd779ce696e0b80f5710bd02946533ab656` and `559d0e31768cd593a27ce4c0d9ba0b57b4aac896f02067cd5e8d81bf6578292f`. Pyflakes and eight focused tests passed with 24 Pandas round-trip warnings. The CLI rendered both PNG and PDF formats. The interaction figure displays nine estimates and four attained risks per row. The parity figure displays 40 estimates from an 80-row traceable table. All seven input hashes and six output hashes were checked. The parity right margin measured 10.8 pixels at base resolution.
+
 ## Errors and Dead Ends
 
-Claude Code five-hour quota recovery for the independently admitted W113 asymmetric-null task is pending. The provider refused this attempt with HTTP 429 at 07:20:36 UTC and reported a reset at 10:30:00 UTC.
+The first plot delivery ended before the CLI and test tails. Its plotting function rendered locally, and publication waited for the Opus completion and margin fix.
 
 ## Current State
 
-The B19 prose and claim-to-source matrix are ready for publication. The two figure sources and their output files are pending effective Opus 5.6. The W113 sensitivity and C04-style frozen-view memory extensions remain separate.
+The B19 section, evidence matrix, plotting source, two figures and source-linked tables are complete. W113 estimated-center and C04-style frozen-view memory extensions remain separate.
 
 ## Vigilance Points
 
@@ -22,4 +24,4 @@ Preserve all locked comparator rows, condition-specific attained risks, negative
 
 ## Recommendations
 
-After quota recovery, use the fixed evidence grid to implement and render the two bounded figures and verify their table provenance before linking them into the section.
+Use the exact published tables and figure provenance when citing the two plots in Article C.
