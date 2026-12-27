@@ -402,6 +402,29 @@ def test_a_changed_hold_table_is_refused(study, tmp_path, message):
         ce.check_hold(path, e0._sha256(path.read_bytes()), expected)
 
 
+def test_an_all_zero_risk_column_keeps_its_published_form(study, tmp_path):
+    """Paths scored again without an alarm agree with their own file; a changed risk does not."""
+    primary, sealed = (part._replace(cuts={
+        place: replace(cut, boundary=1e6 * cut.boundary) for place, cut in part.cuts.items()})
+        for part in (study.verified.primary, study.verified.sealed))
+    silent = study.verified._replace(primary=primary, sealed=sealed)
+    (table, risks), (again, _) = (ce.hold(study.cache, SMOKE, silent, {}) for _ in range(2))
+    path = tmp_path / "hold.csv"
+    digest = e0.publish(table, path)
+    # The writer drops the point of 0.0, so pandas reads the float risks back as integers.
+    assert set(risks.values()) == {0.0} and table["hold_risk"].dtype.kind == "f"
+    assert read(path)["hold_risk"].dtype.kind == "i"
+    ce.check_hold(path, digest, again)
+    for value in (0.25, 1.0):
+        changed = tmp_path / f"{value}.csv"
+        renewed = e0.publish(
+            table.assign(hold_risk=table["hold_risk"].where(table.index != 5, value)), changed)
+        with pytest.raises(ValueError, match="^sensitivity HOLD hold_risk agreement is False"):
+            ce.check_hold(changed, renewed, again)
+        with pytest.raises(ValueError, match="^sensitivity HOLD file sha256 is"):
+            ce.check_hold(changed, digest, again)
+
+
 def test_primary_files_stay_and_nothing_is_replaced(study):
     """The four stages change no primary file, and a second run writes nothing."""
     assert tree(study) == study.before

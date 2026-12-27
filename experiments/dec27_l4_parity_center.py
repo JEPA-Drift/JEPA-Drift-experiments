@@ -72,6 +72,7 @@ from experiments import masked_night_monitor_run as r0
 from experiments import masked_night_run as e0
 from experiments.masked_night_data import ALT, CAL, CLEAN, HOLD, NORM, OBS_DIM, ONSET, TICKS
 from experiments.masked_night_reconstruction import array_sha256
+from jepadrift.pipelines import save_fair_csv
 
 SCHEMA, DESIGN = "B_PARITY_3_CENTER_V1", "ESTIMATED_CENTER_SENSITIVITY"
 PRIMARY, SMOKE, NAME = pt.PRIMARY, pt.SMOKE, "norm-center"
@@ -369,11 +370,16 @@ def hold(root, profile, study, published):
 
 
 def check_hold(path, digest, expected):
-    """Raise unless the file has the published digest and holds the HOLD table scored again."""
+    """Raise unless the file has the published digest and holds the HOLD table scored again.
+
+    Both sides take the published CSV form, in which a column of whole floats reads as integers.
+    """
     data = Path(path).read_bytes()
     l12._match("sensitivity HOLD file sha256", e0._sha256(data), digest)
+    text = io.StringIO()
+    save_fair_csv(expected, text)
     table, again = (pd.read_csv(io.BytesIO(part), float_precision="round_trip")
-                    for part in (data, expected.to_csv(index=False).encode()))
+                    for part in (data, text.getvalue().encode()))
     l12._match("sensitivity HOLD columns", list(table), list(COLUMNS))
     l12._match("sensitivity HOLD rows", len(table), len(again))
     for name in COLUMNS:

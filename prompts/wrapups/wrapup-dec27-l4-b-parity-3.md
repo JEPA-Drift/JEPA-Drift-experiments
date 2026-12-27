@@ -22,13 +22,17 @@ All 36 production stress outcomes matched 9,216 signed path rows, the original c
 
 The effective Opus 5.6 estimated-center patch SHA-256 is `f39fdc34ce9f5ce3b63c8d78dbe72315acae4897e82202d514c38ee8ff4fd5cf`. Pyflakes and 103 focused tests passed with 133 Pandas round-trip warnings. The two arms use dedicated positive-orientation NORM means, the original per-coordinate NORM scales and independently calibrated endpoints. The tests verify cutoff and HOLD digests, role access, the locked comparison with the known-zero references, and retention of adverse and null outcomes.
 
+The effective Opus 5.6 HOLD round-trip correction SHA-256 is `12ddb100b07aacd1dadfaa42600c42e236e6af56f4c63146d60890441ce3c4c7`. Pyflakes and 35 focused tests passed, including a real FAIR CSV with all-zero HOLD risks and modified-value and digest rejections. The reduced rerun preserved all 12 numeric cutoffs and 48 HOLD outcomes. It completed 80 ALT rows using the repaired exact HOLD gate. Reduced ALT file SHA-256 `5a68c40672de3b0083cc46bce78f5eaffc8f26fbc0602f4a149e9325de507ca5`.
+
 ## Errors and Dead Ends
 
 Claude Code refused the initial asymmetric-null attempt with HTTP 429 at 07:20:36 UTC. The existing wake fired at 10:31:30 UTC and enabled the byte-identical single retry. The retry delivered the qualified patch on effective Opus 5.6.
 
+The initial estimated-center smoke stopped at a CSV round-trip mismatch after producing HOLD. Independent replay reproduced all 6,720 values. The FAIR serialization inferred integer type for an all-zero risk column. The correction uses the same serializer for both sides of the comparison and preserves the external digest check.
+
 ## Current State
 
-The reduced trial, primary W113 comparison and asymmetric CLEAN stress qualified. Estimated-center source passed focused tests and is ready for its separate-key trial.
+The reduced trial, primary W113 comparison and asymmetric CLEAN stress qualified. The corrected estimated-center smoke qualified and the 32 production center NORM bases are verified. Production CAL precedes sensitivity HOLD, then publication of the exact sensitivity HOLD table precedes ALT.
 
 ## Vigilance Points
 
