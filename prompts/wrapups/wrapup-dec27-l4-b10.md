@@ -14,13 +14,15 @@ W112 completed in 91.86 seconds with the same four qualified views and fixed tra
 
 The effective Opus 5.6 B10-R1 patch has SHA-256 `d399e814cee847176887b4bfc437aae2ed823ee2bcb01d0a9f467b78f3d82f72`. Pyflakes and 76 focused B10-R1, B10-K and B03 tests passed. Sixty-eight warnings concern the Pandas round-trip option. Tests cover closed final roles, foreign worlds and publications, paired rank calculations and real reduced-fit cache loading.
 
+W111 and W112 each used 32 NORM bases and 512 CAL bases paired across CLEAN and PRIVATE_SCALE_X2. The 24 cutoffs per world passed the strict-rank and fit lineage audit. The nominal level is 0.05, with rank 25 in each regime. The internal seal digests are `36dc36cefb99df567fe54ddbed1cc5516bc96d0343597ae557ed9ca817e61ec0` for W111 and `dde073690de3acdf3280d8ac2f438171d95c9a7781271edd7551d4f175f1722e` for W112. The corresponding file SHA-256 values are `e31a8657239bf3c7f6616b14193089696cf183504a369f4286f64a4e934c3451` and `d25eea721bff70f504415506f2054abc5ff1f793a4b4e3f862ba0876511ff57a`.
+
 ## Errors and Dead Ends
 
 Both worlds completed the fit and DEV stages with exit status 0. The delivered R1 test hunk header claimed 337 lines for 326 additions. Git applied the original content with hunk recounting.
 
 ## Current State
 
-The reduced W990001 GPU smoke and both full fit/DEV stages qualified. The reserved monitoring-role cohorts have not been opened. Each world proceeds to its own NORM and CAL stages.
+The reduced W990001 smoke and both full fit/DEV stages qualified. NORM and CAL are complete for each world. The two verified CAL seals precede any HOLD or ALT cache. Their cutoffs are calibration quantities. Attained risks require independent HOLD.
 
 ## Vigilance Points
 
