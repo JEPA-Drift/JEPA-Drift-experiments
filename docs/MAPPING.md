@@ -606,3 +606,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA Article C detector evidence (C19)
 
 `EVIDENCE.csv` retains source pins, timing and privileges, HOLD counts, signed first-hit denominators, and empirical risk and outcome measures for C05, C14 and B03. The two figures draw their points and intervals from the matrix. [Matrix](../results/dec27_ia/c19_evidence/EVIDENCE.csv) [Figures](../figures/dec27_ia/c19_evidence/) [Exporter](../experiments/dec27_ia_c19.py) [Article section](sections/dec27_ia_c19.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c19.md)
+
+## IA physical RMS and fixed Schur factorial (C15)
+
+`DESIGN.json` binds the fresh role keys, fixed FIT centre, causal RMS and nuisance clock. `CENTRE.csv` traces the C05 prefix-centre replay and the current centre configuration. `PROFILE.csv` retains the separate DEV-based CAL, HOLD and ALT projections. [Runner](../experiments/dec27_ia_c15.py) [Profile report](sections/dec27_ia_c15_profile.md) [DEV tables](../results/dec27_ia/c15_rms_schur_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c15-profile.md)
