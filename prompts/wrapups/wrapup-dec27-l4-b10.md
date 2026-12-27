@@ -10,13 +10,15 @@ The effective Opus 5.6 delivery has SHA-256 `f35a9734c3d11b29ddada4b4c0071bd3571
 
 W111 completed in 91.96 seconds. Four width-eight views completed fit and passed the current-row DEV probes after frozen reload. The three learned arms each used 40 epochs and 1,280 updates with 8,192 PRETRAIN and 2,048 PRE_DEV rows. Independent checks matched all three private checkpoint digests, the manifest and both public tables. W111 SHA-256 values are `b324c128dc7b242f5947276c7803dc2566099b46bc7e4dd19d859d349a35b90f` for the stage, `75297df083053fd233d6272b71e0411c123b6e25af866e33553699673dbed7d4` for fit and `8c7db4f26b20fa421b72e05410b70d0bb5b9de170b76229524b15d8890c1b7a4` for DEV.
 
+W112 completed in 91.86 seconds with the same four qualified views and fixed training budget. The recipe digest matches W111. PRETRAIN, PRE_DEV and each learned state have distinct digests. The stage SHA-256 is `653da927e1ef0d8e794f44708ab1160cdf192bb0c8f0a7be0c26ed385553c6be`. The two table hashes and three private checkpoint hashes passed independent verification.
+
 ## Errors and Dead Ends
 
-W111 completed the fit and DEV stages with exit status 0.
+Both worlds completed the fit and DEV stages with exit status 0.
 
 ## Current State
 
-The reduced W990001 GPU smoke and the full W111 fit/DEV stage qualified. W112 was admitted with the same locked recipe. W111 has drawn none of the reserved monitoring-role cohorts. Calibration requires both worlds' published fit/DEV lineage.
+The reduced W990001 GPU smoke and both full fit/DEV stages qualified. The reserved monitoring-role cohorts have not been opened. Each world proceeds to its own NORM and CAL stages.
 
 ## Vigilance Points
 

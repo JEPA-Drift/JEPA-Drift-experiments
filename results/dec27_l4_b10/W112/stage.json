@@ -1,0 +1,77 @@
+{
+  "code_commit": "5d43d1a2295add4eb9bc43e61112ddec0978ff08",
+  "device": "cuda:0",
+  "error": null,
+  "files": {
+    "dev.csv": "3d4b0504dda00894af0692de4052a0508d5b5337fe5cac10f34c81dc1778ec7d",
+    "fit.csv": "be384d4f9bd7dc32881bce308b5859ecaf56b270d7d8db8b97b4a186f8598081"
+  },
+  "fit_status": {
+    "JEPA": "COMPLETE",
+    "PCA": "COMPLETE",
+    "RECONSTRUCTION": "COMPLETE",
+    "SHUFFLED_JEPA": "COMPLETE"
+  },
+  "init_id": 0,
+  "locked_keys": {
+    "ALT": {
+      "first": 3930000,
+      "n_base": 128,
+      "role": "ALT"
+    },
+    "CAL": {
+      "first": 3910000,
+      "n_base": 512,
+      "role": "CAL"
+    },
+    "HOLD": {
+      "first": 3920000,
+      "n_base": 1024,
+      "role": "HOLD"
+    },
+    "NORM": {
+      "first": 3900000,
+      "n_base": 32,
+      "role": "NORM"
+    }
+  },
+  "locked_keys_drawn": false,
+  "manifest_sha256": "f756568a197ae46972d6bbb7ef62bd6ae760d2a904d466c36ba01c13f70a51e9",
+  "probe_status": {
+    "JEPA": "PASS",
+    "PCA": "PASS",
+    "RECONSTRUCTION": "PASS",
+    "SHUFFLED_JEPA": "PASS"
+  },
+  "profile": {
+    "encode_rows": 1024,
+    "encode_seconds": {
+      "JEPA": 0.010194,
+      "PCA": 0.000227,
+      "RECONSTRUCTION": 0.010552,
+      "SHUFFLED_JEPA": 0.01068
+    },
+    "fit_seconds": {
+      "JEPA": 31.582,
+      "RECONSTRUCTION": 21.592,
+      "SHUFFLED_JEPA": 30.435
+    },
+    "peak_cuda_bytes": 225755136,
+    "peak_rss_kib": 1480852,
+    "seconds": {
+      "DEV": 0.36,
+      "FIT": 86.268,
+      "RELOAD": 2.392
+    }
+  },
+  "schema": "B10_K_STAGE_V1",
+  "scope": "LOCKED_NEW_WORLD",
+  "seed": 20261225,
+  "stage": "DEV",
+  "status": "QUALIFIED",
+  "versions": {
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124"
+  },
+  "world_id": 112
+}
