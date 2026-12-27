@@ -1,0 +1,10 @@
+{
+  "elapsed_seconds": 3.3911415059119463,
+  "files": {
+    "BINDING.json": "64b73acc88d87bd3b1a703ecc9a4d1785c77e7cf4f3bacea6dc7e1ecd1e36d17",
+    "DESIGN.json": "6260280cf8bce331d82455fcba61931128deea6b40cec82e541bf22213750711",
+    "PROFILE.csv": "245fbf0119bc574196ccdba3d2cbeffd5cc578fd390e3022b40cecd7e3f25946"
+  },
+  "gate": null,
+  "status": "DEV_PROFILE_COMPLETE"
+}

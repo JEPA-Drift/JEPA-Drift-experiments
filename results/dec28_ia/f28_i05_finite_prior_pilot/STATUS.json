@@ -1,0 +1,22 @@
+{
+  "elapsed_seconds": 15.070586362853646,
+  "files": {
+    "CAL_RULES.json": "1c86670792969fd597d61af5c2f5d5cbf0bfd627c87db35058fa3d9e6abe9aab",
+    "COST.csv": "0b1ea5a91e197a12c819fdd11b0301ecd81f0c8cc4c5cb5438cda0fcdd0127e0",
+    "CUTOFFS.csv": "9a9870734796b9fb1144bd609d67e899eeb53c1929e425525f1eecf29a6d3686",
+    "DESIGN.json": "a3e2fcea8a5d9496725e7973500bc7f32420437bbef3849b52413cccba3913cc",
+    "GEOMETRY.csv": "36c23afd6dafe1da95049d95f67df73decb3fdfb5a000ff41ed7c4403a4c289e",
+    "HOLD.csv": "11a2b1b5ec500fed7743e406db4b2d2db905a784094484b8542f4f442fb79519",
+    "OUTCOMES.csv": "c5a22be86b1adc8a00952319f7b27f71da23790707e2d7b35f786dd21331d838",
+    "PAIRED_ACCESS.csv": "62b431f2a2d843415e6cd213f8982423bd8db3814ddd35beff796630f71f823b",
+    "PAIRED_MAIN.csv": "16f4d90bcff2acc05f64d432d0fdf34c1457aa3cc5297de499959f7095043044",
+    "TARGETS.csv": "48f228ac5d1a628bfaf16bc8c13fabef58a8e77e106979f69af8a70bdf2ad58f"
+  },
+  "gate": {
+    "elapsed_seconds": 0.0052140504121780396,
+    "limit_seconds": 60.0,
+    "passed": true,
+    "projected_seconds": 15.255483588203788
+  },
+  "status": "PILOT_COMPLETE"
+}

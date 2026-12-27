@@ -1,0 +1,73 @@
+{
+  "crossing": "SCORE > CUTOFF",
+  "cutoffs": {
+    "DIFFUSE": {
+      "D16_FIT_DIAGONAL": {
+        "cutoff": 21.238471422675765,
+        "rank_k": 488
+      },
+      "D16_FIT_LEDOIT_WOLF": {
+        "cutoff": 3.1830507037580156,
+        "rank_k": 488
+      },
+      "D16_KNOWN_NULL": {
+        "cutoff": 2.7000257820828373,
+        "rank_k": 488
+      },
+      "D64_FIT_DIAGONAL": {
+        "cutoff": 22.519108164515647,
+        "rank_k": 488
+      },
+      "D64_FIT_LEDOIT_WOLF": {
+        "cutoff": 3.446366149529765,
+        "rank_k": 488
+      },
+      "D64_KNOWN_NULL": {
+        "cutoff": 2.823836570905467,
+        "rank_k": 488
+      },
+      "TRUE_DIRECTION_SIGN_BLIND_KNOWN_NULL": {
+        "cutoff": 2.599530417040293,
+        "rank_k": 488
+      }
+    },
+    "SPARSE_UNKNOWN": {
+      "D16_FIT_DIAGONAL": {
+        "cutoff": 18.894188623180288,
+        "rank_k": 488
+      },
+      "D16_FIT_LEDOIT_WOLF": {
+        "cutoff": 3.1186888887350093,
+        "rank_k": 488
+      },
+      "D16_KNOWN_NULL": {
+        "cutoff": 3.021188553338061,
+        "rank_k": 488
+      },
+      "D64_FIT_DIAGONAL": {
+        "cutoff": 22.19087668976419,
+        "rank_k": 488
+      },
+      "D64_FIT_LEDOIT_WOLF": {
+        "cutoff": 3.5383231405742666,
+        "rank_k": 488
+      },
+      "D64_KNOWN_NULL": {
+        "cutoff": 2.5951068114822,
+        "rank_k": 488
+      },
+      "TRUE_DIRECTION_SIGN_BLIND_KNOWN_NULL": {
+        "cutoff": 2.4387596692641837,
+        "rank_k": 488
+      }
+    }
+  },
+  "design_hash": "47fef38c399b2b7fe35602377a40be2b1eca44ec9407cd8a579c3ab0a0820d3c",
+  "geometry_sha256": {
+    "FIT_DIAGONAL": "5d4bf649a8217f4d0d66e565efac2b7c5d4029383b74d5e47d3b9f8b137f5a29",
+    "FIT_LEDOIT_WOLF": "c6627b056fd1eff3d51994dbb74c155d790345ddc2b3d6705593ace5fe3282dc",
+    "KNOWN_NULL": "13726fdf76876b873a3266b4dcb450be63f858eebf8ede4c74b293f63182b99e"
+  },
+  "nominal_alpha": 0.05,
+  "status": "FROZEN_BEFORE_HOLD"
+}

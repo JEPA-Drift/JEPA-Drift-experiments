@@ -1,0 +1,288 @@
+{
+  "alternative": {
+    "coordinates": "RAW RETURN COORDINATES X, BEFORE ANY CENTRING OR WHITENING",
+    "independence": "TARGETS, DIRECTIONS AND NOISE HAVE SEPARATE KEYS; NO BANK OR FIT ENTERS A TARGET",
+    "laws": {
+      "DIFFUSE": "ISOTROPIC UNIT VECTOR OVER ALL 20 RAW COORDINATES, DRAWN PER BASE",
+      "SPARSE_UNKNOWN": "5 OF 20 RAW COORDINATES DRAWN UNIFORMLY PER BASE, EQUAL MAGNITUDES, RANDOM SIGNS"
+    },
+    "normalization": "0.5 D' SIGMA^-1 D = J FOR EVERY BASE; AN INVERTIBLE WORKING MAP KEEPS THIS KL",
+    "shifted_days": [
+      126,
+      375
+    ],
+    "signs": "BOTH SIGNS SHARE THE INNOVATIONS AND DIRECTION OF THEIR BASE"
+  },
+  "arms": {
+    "D16_FIT_DIAGONAL": {
+      "access": "ROWS, ONE CLEAN FIT, FIXED DIRECTIONS, START GRID AND J; NO TARGET, SIGN, ONSET OR TRUE COVARIANCE",
+      "arm": "D16_FIT_DIAGONAL",
+      "geometry": "FIT_DIAGONAL",
+      "nominal_alpha": 0.05,
+      "prior": "D16",
+      "scope": "MAIN_ESTIMATED_GEOMETRY",
+      "score_reading": "WORKING SCORE ON ROWS WHITENED BY AN INDEPENDENT FIT; NO MEAN-ONE CLAIM; NEEDS EMPIRICAL CAL",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "D16_FIT_LEDOIT_WOLF": {
+      "access": "ROWS, ONE CLEAN FIT, FIXED DIRECTIONS, START GRID AND J; NO TARGET, SIGN, ONSET OR TRUE COVARIANCE",
+      "arm": "D16_FIT_LEDOIT_WOLF",
+      "geometry": "FIT_LEDOIT_WOLF",
+      "nominal_alpha": 0.05,
+      "prior": "D16",
+      "scope": "MAIN_ESTIMATED_GEOMETRY",
+      "score_reading": "WORKING SCORE ON ROWS WHITENED BY AN INDEPENDENT FIT; NO MEAN-ONE CLAIM; NEEDS EMPIRICAL CAL",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "D16_KNOWN_NULL": {
+      "access": "AS MAIN, WITH THE TRUE NULL CENTRE AND COVARIANCE IN PLACE OF THE FIT",
+      "arm": "D16_KNOWN_NULL",
+      "geometry": "KNOWN_NULL",
+      "nominal_alpha": 0.05,
+      "prior": "D16",
+      "scope": "ACCESS_REFERENCE_KNOWN_NULL",
+      "score_reading": "EXACT LOG LR ONLY IF ROWS ARE TRULY IID N(0, I) UNDER THE NULL; THE TAG DOES NOT VERIFY IT",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "D64_FIT_DIAGONAL": {
+      "access": "ROWS, ONE CLEAN FIT, FIXED DIRECTIONS, START GRID AND J; NO TARGET, SIGN, ONSET OR TRUE COVARIANCE",
+      "arm": "D64_FIT_DIAGONAL",
+      "geometry": "FIT_DIAGONAL",
+      "nominal_alpha": 0.05,
+      "prior": "D64",
+      "scope": "MAIN_ESTIMATED_GEOMETRY",
+      "score_reading": "WORKING SCORE ON ROWS WHITENED BY AN INDEPENDENT FIT; NO MEAN-ONE CLAIM; NEEDS EMPIRICAL CAL",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "D64_FIT_LEDOIT_WOLF": {
+      "access": "ROWS, ONE CLEAN FIT, FIXED DIRECTIONS, START GRID AND J; NO TARGET, SIGN, ONSET OR TRUE COVARIANCE",
+      "arm": "D64_FIT_LEDOIT_WOLF",
+      "geometry": "FIT_LEDOIT_WOLF",
+      "nominal_alpha": 0.05,
+      "prior": "D64",
+      "scope": "MAIN_ESTIMATED_GEOMETRY",
+      "score_reading": "WORKING SCORE ON ROWS WHITENED BY AN INDEPENDENT FIT; NO MEAN-ONE CLAIM; NEEDS EMPIRICAL CAL",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "D64_KNOWN_NULL": {
+      "access": "AS MAIN, WITH THE TRUE NULL CENTRE AND COVARIANCE IN PLACE OF THE FIT",
+      "arm": "D64_KNOWN_NULL",
+      "geometry": "KNOWN_NULL",
+      "nominal_alpha": 0.05,
+      "prior": "D64",
+      "scope": "ACCESS_REFERENCE_KNOWN_NULL",
+      "score_reading": "EXACT LOG LR ONLY IF ROWS ARE TRULY IID N(0, I) UNDER THE NULL; THE TAG DOES NOT VERIFY IT",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    },
+    "TRUE_DIRECTION_SIGN_BLIND_KNOWN_NULL": {
+      "access": "TRUE NULL GEOMETRY, J AND THE TARGET DIRECTION UP TO SIGN; NOT THE SIGN OR THE ONSET",
+      "arm": "TRUE_DIRECTION_SIGN_BLIND_KNOWN_NULL",
+      "geometry": "KNOWN_NULL",
+      "nominal_alpha": 0.05,
+      "prior": "TRUE_DIRECTION_SIGN_BLIND",
+      "scope": "PRIVILEGED_TRUE_DIRECTION",
+      "score_reading": "EXACT LOG LR ONLY IF ROWS ARE TRULY IID N(0, I) UNDER THE NULL; THE TAG DOES NOT VERIFY IT",
+      "target": "EACH_TARGET",
+      "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+    }
+  },
+  "calibration": {
+    "alpha": 0.05,
+    "panels": "A BANK HAS TWO CUTOFFS BECAUSE EACH TARGET HAS ITS OWN NULL PANEL; NO BANK READS THE TARGET",
+    "rule": "K = CEIL((N + 1)(1 - ALPHA)) OF CAL PATH MAXIMA, PER TARGET PANEL AND ARM",
+    "use": "EMPIRICAL STRICT CAL CUTOFF; NO MEAN-ONE, VILLE OR ANYTIME CLAIM"
+  },
+  "clock": {
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "prealarm": "DAYS 65..125",
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "code": {
+    "experiments/audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "experiments/dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "experiments/dec27_ia_c07.py": "4193142d355fab6a79ae5ba693c5129820d0cb14c66f9734d827b9fafae41628",
+    "experiments/dec27_ia_c07_run.py": "6f7bf4be7a1be455ee6dd097c3df0df5b06068fa26c27ce2cd003f16a53a4920",
+    "experiments/dec28_ia_f28_i05.py": "592020e98ac5d25a04750baf207cfd5f29e968f1c66f7100f92bc0b380835139",
+    "experiments/ia_day_design.py": "017c078e040937c690c4c7fdb80d02d55ef74f9685a735a305ff715a9bad17d2",
+    "experiments/ia_day_prior_lr.py": "126e270f4f900e54bfac82a8d08f0ab950467a270410f901baf051afe30eed34",
+    "experiments/pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+    "experiments/pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "experiments/pca_info_direction_transfer.py": "d7382948403e983f25938b8b646117e6fb0606fca4723dc62f103b6885c37c3f",
+    "jepadrift/sim.py": "0d7d45068f85a3dd64f25caeee9e5aa079c61bb8bbf30dc847dea0ba18bc383d",
+    "jepadrift/stats/covariance.py": "0af9e66ce8e32dd45b148c37b789cbd20393febbd22c4544407de627e75cda47",
+    "jepadrift/stats/intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921"
+  },
+  "contrasts": {
+    "access": [
+      [
+        "D64_MINUS_D16",
+        "D64_KNOWN_NULL",
+        "D16_KNOWN_NULL"
+      ],
+      [
+        "FIT_MINUS_KNOWN_NULL",
+        "D16_FIT_DIAGONAL",
+        "D16_KNOWN_NULL"
+      ],
+      [
+        "FIT_MINUS_KNOWN_NULL",
+        "D64_FIT_DIAGONAL",
+        "D64_KNOWN_NULL"
+      ],
+      [
+        "FIT_MINUS_KNOWN_NULL",
+        "D16_FIT_LEDOIT_WOLF",
+        "D16_KNOWN_NULL"
+      ],
+      [
+        "FIT_MINUS_KNOWN_NULL",
+        "D64_FIT_LEDOIT_WOLF",
+        "D64_KNOWN_NULL"
+      ]
+    ],
+    "comparison": "COMMON_NOMINAL_ALPHA_NOT_MATCHED_RISK",
+    "interval": "NORMAL_95_OVER_BASES_GIVEN_THE_FRAME_THE_FIT_AND_THE_CUTOFFS",
+    "main": [
+      [
+        "D64_MINUS_D16",
+        "D64_FIT_DIAGONAL",
+        "D16_FIT_DIAGONAL"
+      ],
+      [
+        "D64_MINUS_D16",
+        "D64_FIT_LEDOIT_WOLF",
+        "D16_FIT_LEDOIT_WOLF"
+      ]
+    ],
+    "multiplicity": "NONE"
+  },
+  "data": {
+    "covariance": "EXISTING FACTOR SPECTRUM: ONE COMMON AXIS AND 19 RESIDUAL AXES, ONE FRESH FRAME",
+    "eigenvalues": [
+      30.0,
+      3.3,
+      3.0145122541078786,
+      2.7561922592339454,
+      2.5224546620451536,
+      2.3109601381069176,
+      2.1195919791379003,
+      1.946434908282079,
+      1.7897559113742287,
+      1.6479868923516647,
+      1.5197089792217973,
+      1.403638323514327,
+      1.2986132510942388,
+      1.2035826357366062,
+      1.1175953791020379,
+      1.0397908918248195,
+      0.9693904804452895,
+      0.9056895539839662,
+      0.8480505721582039,
+      0.7958966646647596
+    ],
+    "frame_sha256": "fb2d7934ba2505f8cbfbe728d9b6300fa28b65b9d49692e95991095dee8cf606",
+    "null_centre": "ZERO",
+    "source": "SYNTHETIC_IID_GAUSSIAN",
+    "width": 20
+  },
+  "decision": "CLOSE THE D64 ADVANTAGE WHERE ITS MAIN POOLED RECALL INTERVAL REACHES ZERO OR LESS",
+  "design_hash": "47fef38c399b2b7fe35602377a40be2b1eca44ec9407cd8a579c3ab0a0820d3c",
+  "environment": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "python": "3.12.9"
+  },
+  "fit_rows": 512,
+  "geometry": {
+    "centre": "ONE FROZEN FIT MEAN FOR BOTH ESTIMATED MAPS",
+    "diagonal": "FIT COORDINATE SD, NO CORRELATION",
+    "known_null": "SYMMETRIC INVERSE ROOT OF THE TRUE COVARIANCE ABOUT ZERO",
+    "ledoit_wolf": "SYMMETRIC INVERSE ROOT OF THE LEDOIT-WOLF COVARIANCE OF THE SAME FIT, AS IN C07",
+    "scope": "ONE FIT DRAW; EVERY RATE AND INTERVAL IS CONDITIONAL ON IT"
+  },
+  "invocation": {
+    "mode": "dev"
+  },
+  "key": "SEEDSEQUENCE([ROOT, NAMESPACE], SPAWN_KEY=(ROLE, TARGET, STREAM, BASE)); TARGET 0 IS THE FIT",
+  "namespace": 1177696329,
+  "order": [
+    "DESIGN",
+    "FIT",
+    "CAL",
+    "CUTOFFS",
+    "CAL_RULES",
+    "HOLD",
+    "ALT"
+  ],
+  "privileged": {
+    "contrasts": "NONE",
+    "null": "CAL AND HOLD BASES GET THEIR OWN DIRECTION OF THE SAME LAW, NEVER INJECTED, ONE STRATUM PER TARGET",
+    "score": "C07 START MIXTURE OVER PLUS AND MINUS THE TRUE DIRECTION, WEIGHTS 1/2; SIGN-BLIND, SAME CLOCK"
+  },
+  "profile": {
+    "repeats": 2,
+    "roles": [
+      "DEV_FIT",
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "use": "TIMING ONLY"
+  },
+  "roles": {
+    "ALT": 7,
+    "CAL": 5,
+    "DEV_ALT": 3,
+    "DEV_FIT": 1,
+    "DEV_NULL": 2,
+    "FIT": 4,
+    "HOLD": 6
+  },
+  "root": 2026122805,
+  "score": {
+    "daily_j": 0.2231435513142,
+    "directions": "ENTRIES 1..16 AND 1..64 OF THE C07 SOURCE, THE SAME VECTORS IN EVERY WORKING SYSTEM",
+    "directions_sha256": "fd786a016f25e7394ad329296fc87634ef7e29159894ca8502e29fa9be6e4951",
+    "grid_note": "TICK 126 IS ALSO THE TRUE ONSET, WHICH FAVOURS THIS GRID OVER AN OFF-GRID ONSET",
+    "source": "EXPERIMENTS.DEC27_IA_C07.START_MIXTURE_SCORE",
+    "start_ticks": [
+      65,
+      95,
+      126,
+      158,
+      190,
+      222,
+      254,
+      286,
+      318,
+      350
+    ],
+    "start_weights": "EQUAL",
+    "state": "PER PATH, ONE LOG CAPITAL PER DIRECTION: 16, 64 OR 2",
+    "unopened": "FIXED PRODUCT WEIGHTS; AN UNOPENED START KEEPS UNIT CAPITAL; WEIGHTS ARE NEVER RENORMALIZED"
+  },
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV_ALT": 32,
+    "DEV_NULL": 64,
+    "HOLD": 1024
+  },
+  "sizes_note": "CAL, HOLD AND ALT BASES PER TARGET",
+  "status": "EXPLORATORY_SYNTHETIC_PILOT",
+  "streams": {
+    "DIRECTION": 2,
+    "NOISE": 1
+  },
+  "task": "F28-I05"
+}
