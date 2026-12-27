@@ -1,0 +1,75 @@
+{
+  "schema": "F28_L03_OUTCOMES_V1",
+  "stage": "HOLD",
+  "contract_sha256": "4cb346154165271dcfa1adaf6417f3aeec60f3387a0a775ad4a7893f400c4bf4",
+  "seal_sha256": "6d720ec18f50bb121144472a5618c1c599cc53c3be9da84abfa865df85d88a5c",
+  "code_commit": "6d372290c7ca91fafeb0da73d6fb15cc9dbeb614",
+  "cohorts": {
+    "CLEAN": {
+      "role": "HOLD",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        4420000,
+        4421024
+      ],
+      "code_commit": "6d372290c7ca91fafeb0da73d6fb15cc9dbeb614",
+      "input_sha256": "f65f922cde535628f6d0f83c611f3fef726fb7268f36f9a11c631d53b0b43cd0",
+      "prefix_sha256": "7d27dff77cda9fd2fcd058daa3e6f0046c9212a7a0c2988a855eb2c904aca917",
+      "codes_sha256": {
+        "JEPA": "e10906d159a34155b02fed83b68485cc0a99fbff0f39654abda87d35dff314e0",
+        "RECONSTRUCTION": "c39c4548e6555a4a8457c12b77db72b6725980fe5043f5ef71cac331aff8dc95",
+        "SHUFFLED_JEPA": "3d645d5e8ceeb9481590c6ae25b56d572b5d0d0d5937687fdb99464f37b3f1f8",
+        "PCA": "3df62e4ec9515f4483417e218f3c48fe23f8cc4b43887784f2b35b2e419d5c4e"
+      },
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4420000,
+        "n_base": 1024
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.4"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "HOLD",
+      "stratum": "PRIVATE_SCALE_X2",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        4420000,
+        4421024
+      ],
+      "code_commit": "6d372290c7ca91fafeb0da73d6fb15cc9dbeb614",
+      "input_sha256": "672dfb94014ba4954c7ccfca826e9212b4cd83cdfa222bd90ca0939cae727714",
+      "prefix_sha256": "7d27dff77cda9fd2fcd058daa3e6f0046c9212a7a0c2988a855eb2c904aca917",
+      "codes_sha256": {
+        "JEPA": "82e2dd41d250a6ee4d99a66e8506078d12c9d04954ca8086d4fce045deef43ce",
+        "RECONSTRUCTION": "b7fe0c04fa14e19d4c016bc548f2b1f4b72941c255f25ae7c74c449117942fc5",
+        "SHUFFLED_JEPA": "7e5f00d99f1ad9a6c1eda08a70d6b7dd316550536d85b183af91c07ee9252f7b",
+        "PCA": "74ed31feb0b20ae7097bd64344aacaff06399cbb33bfc22d24fafb1ddffcfa3c"
+      },
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4420000,
+        "n_base": 1024
+      },
+      "versions": {
+        "torch": "2.6.0+cu124",
+        "numpy": "2.4.4"
+      }
+    }
+  },
+  "first_hits_sha256": "e6eef1f9034f9798679eaa3de9bd3217b3592e34d7f41ed3d8af4f05910c2742",
+  "csv": "HOLD.csv",
+  "csv_sha256": "c8a5b87bd30a569a39343b667972fe31bebf93e9feb747a8f9674a3187f11b3b",
+  "rows": 36
+}
