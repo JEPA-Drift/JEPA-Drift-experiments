@@ -558,3 +558,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA Article C evidence export (I24)
 
 `EVIDENCE.csv` preserves cohort denominators, endpoints and source table and line references for I02, IA-RISK, IA-SCHUR, I19, IA-CENTER and IA-PAIR. The R1 and Schur market figures use the displayed arms' observed HOLD risk and ALT recall and capped loss at the original thresholds. [Matrix](../results/dec26_ia/i24_evidence/EVIDENCE.csv) [Figures](../figures/dec26_ia/i24_evidence/) [Runner](../experiments/dec26_ia_i24.py) [Article synthesis](sections/dec26_ia_evidence.md) [Report](../prompts/wrapups/wrapup-dec26-ia-i24.md)
+
+## IA window response and reference memory (C04)
+
+`CLOCK.csv`, `LANDMARKS.csv` and `RESPONSE.csv` trace the member clocks, analytic mean contrast and covariance trace. The separate `CUTOFFS.csv` and `HOLD.csv` tables trace independently chosen strict thresholds and attained risk. `OUTCOMES.csv`, `ESTIMATES.csv` and `PAIRED.csv` trace signed first hits, capped loss and detections through each episode offset. [Runner](../experiments/dec27_ia_c04.py) [Scientific report](sections/dec27_ia_c04.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c04.md) [Aggregates](../results/dec27_ia/c04_window_pilot/)

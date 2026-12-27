@@ -1,0 +1,126 @@
+{
+  "alternative": {
+    "access": "GENERATOR_ONLY",
+    "axis": 0,
+    "durations": {
+      "PERSISTENT": null,
+      "SHIFTED_32": 32,
+      "SHIFTED_64": 64
+    },
+    "magnitude": 0.5,
+    "near_offset_days": 8
+  },
+  "arms": {
+    "ADJACENT": "MAX_W (W/2) ||RECENT MEAN - PRIOR ADJACENT MEAN||^2",
+    "INDEPENDENT_REFERENCE": "MAX_W (W/2) ||RECENT MEAN - MEAN OF FIRST W RESERVOIR ROWS||^2",
+    "LR_JS_IDENTITY": "C02 IDENTITY LR-JS PAGE MAXIMUM ON ITS FIXED HISTORICAL BANK, VALID FROM DAY 65"
+  },
+  "batch_paths": 32,
+  "calibration": {
+    "alphas": [
+      0.05,
+      0.025
+    ],
+    "refit": false,
+    "rule": "STRICT_CUTOFF_OF_INDEPENDENT_CAL_PATH_MAXIMA"
+  },
+  "clock": {
+    "first_valid_day": {
+      "16": 65,
+      "32": 65,
+      "64": 128
+    },
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250,
+    "window_64": "FIRST VALID ON DAY 128, TWO DAYS AFTER THE ONSET"
+  },
+  "data": {
+    "axes": 8,
+    "centre": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "source": "SYNTHETIC_IID_N(0,I)"
+  },
+  "domain": "DEC27_IA_C04",
+  "extra_reference": {
+    "nested": true,
+    "note": "EXTRA INDEPENDENT NULL INFORMATION GIVEN TO ONE ARM ONLY; NEVER SHIFTED",
+    "reservoir_rows": 64,
+    "rows_per_path": {
+      "ADJACENT": 0,
+      "INDEPENDENT_REFERENCE": 64,
+      "LR_JS_IDENTITY": 0
+    }
+  },
+  "gate": {
+    "elapsed_seconds": 0.5027366280555725,
+    "limit_seconds": 120.0,
+    "passed": true,
+    "projected_seconds": 9.212993517518044
+  },
+  "intervals": "POINTWISE_NORMAL_95_OVER_BASES",
+  "key": "SEEDSEQUENCE(ROOT, SPAWN_KEY=(ROLE, BASE)); REFERENCE DRAWS APPEND KEY COORDINATE 1",
+  "lr_windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "numpy": "2.4.4",
+  "response": {
+    "scope": "MEMBER_LEVEL_EXPECTATION_NOT_JOINT_MAXIMUM_NOT_RISK",
+    "step_use": "ILLUSTRATIVE_ONLY_NOT_SIMULATED_IN_ALT",
+    "step_variances": [
+      4.0,
+      2.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "roles": {
+    "ALT": 4,
+    "CAL": 2,
+    "DEV": 1,
+    "HOLD": 3
+  },
+  "root": 2026122704,
+  "seconds": 11.881077568978071,
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV": 16,
+    "HOLD": 1024
+  },
+  "stage": "pilot",
+  "status": "PILOT_COMPLETE",
+  "windows": [
+    16,
+    32,
+    64
+  ]
+}

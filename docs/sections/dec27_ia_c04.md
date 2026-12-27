@@ -1,0 +1,13 @@
+# C04 | Window response and reference memory
+
+On the K8 IID Gaussian source, a persistent mean shift begins on day 126. For a window of width w, the recent-minus-adjacent mean contrast peaks at day 125 + w and reaches zero at day 125 + 2w. The three peaks are days 141, 157 and 189. The corresponding clearing days are 157, 189 and 253. The mean contrast against an independent premonitor reference stays at its full value once the recent window fills. That arm consumes 64 extra independent reference vectors per path, nested across member widths. The analytic response separates squared mean contrast from covariance trace. Under identity covariance the trace term of each valid member is 8, including after the adjacent mean contrast clears. The illustrative trace calculation with a covariance step is a separate expectation. The empirical alternative changes only the mean. [Clock and response landmarks](../../results/dec27_ia/c04_window_pilot/LANDMARKS.csv) · [Daily response](../../results/dec27_ia/c04_window_pilot/RESPONSE.csv)
+
+The pilot used independent CAL512 and HOLD1024 cohorts and 128 ALT bases per duration, each evaluated with both signs. The table gives raw first-hit counts at the 5% nominal cutoffs. The 32- and 64-day offset columns count hits from day 126 through day 157 or 189 inclusive. Capped loss assigns 125 days to early, late and missed first hits. [Cutoffs](../../results/dec27_ia/c04_window_pilot/CUTOFFS.csv) · [HOLD](../../results/dec27_ia/c04_window_pilot/HOLD.csv) · [ALT outcomes](../../results/dec27_ia/c04_window_pilot/OUTCOMES.csv)
+
+| Bank | HOLD crossings / 1,024 | Persistent useful hits / 256 | Persistent capped loss, days | 32-day by-offset hits / 256 | 64-day by-offset hits / 256 |
+|---|---:|---:|---:|---:|---:|
+| Adjacent windows | 37 | 14 | 121.14 | 3 | 9 |
+| Independent reference | 53 | 66 | 112.12 | 3 | 32 |
+| Identity LR-JS | 54 | 214 | 79.91 | 19 | 95 |
+
+For the persistent shift, independent reference minus adjacent yielded +20.31 points of useful recall [14.72, 25.90] and 9.03 fewer capped days [5.61, 12.45]. Identity LR-JS minus adjacent yielded +78.12 points [73.29, 82.96] and 41.23 fewer capped days [37.98, 44.49], with 17 additional observed HOLD crossings. At 2.5% nominal the arms recorded 20, 22 and 33 HOLD crossings per 1,024. The pointwise intervals average signs within each base. The study compares complete banks at their independently calibrated thresholds and observed risks. The w64 contrast members first become available on day 128, while the LR-JS bank starts on day 65. [Paired contrasts](../../results/dec27_ia/c04_window_pilot/PAIRED.csv) · [Design](../../results/dec27_ia/c04_window_pilot/DESIGN.json)

@@ -1,0 +1,11 @@
+arm,extra_reference_rows,window,first_valid_day,valid_at_onset,changed_rows_at_first_valid_day
+ADJACENT,0,16,65,True,0
+ADJACENT,0,32,65,True,0
+ADJACENT,0,64,128,False,3
+INDEPENDENT_REFERENCE,64,16,65,True,0
+INDEPENDENT_REFERENCE,64,32,65,True,0
+INDEPENDENT_REFERENCE,64,64,128,False,3
+LR_JS_IDENTITY,0,16,65,True,0
+LR_JS_IDENTITY,0,32,65,True,0
+LR_JS_IDENTITY,0,64,65,True,0
+LR_JS_IDENTITY,0,128,65,True,0
