@@ -10,3 +10,7 @@ The W101 joint statistic is the maximum of the B03 diagonal LR-JS Page location 
 | PCA8 | 2.827185 | 1.944575 |
 
 The real CPU freeze completed in 2.94 seconds. The 12 checks covered finiteness, the initial score clock, prefix causality and persistent failure. Independent calculation matched both accepted members and the joint score bit for bit. Four DEV bases provide a bounded scale fit. Independent CAL fixes the alarm cutoff. [Locked DEV scales](SCALES.json), [score implementation](../../experiments/dec27_l4_b11.py), [focused tests](../../tests/test_dec27_l4_b11.py).
+
+## Joint calibration
+
+Each joint cutoff uses one maximum over the two scaled members, the eligible clock and the paired signs. The strict rank is 25 on 512 independent bases per condition. For all four views, PRIVATE_SCALE_X2 binds the composite cutoff. The joint thresholds are 11.2244 for JEPA8, 11.3408 for reconstruction8, 5.1012 for shuffled JEPA8 and 15.3023 for PCA8. The original, separately calibrated B03 and B05 cutoffs are retained for the type-aware references. The joint calibration does not use either reference's cutoff. [CAL seal](SEAL.json), [staged outcome runner](../../experiments/dec27_l4_b11_run.py).
