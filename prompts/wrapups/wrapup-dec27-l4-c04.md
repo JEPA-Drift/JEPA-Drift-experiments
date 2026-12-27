@@ -18,6 +18,8 @@ The effective Opus 5.6 outcome-runner patch SHA-256 is `ba455283e346d62475ee4a12
 
 Production scientific CAL completed in 39.59 seconds. A separate sorted-rank replay with 16-base chunks reproduced all 36 arm/condition calculations and the 27 final cutoffs exactly. Every cutoff used 512 paired CAL bases and strict rank 25, for a rank level of 25/513. The 12 reference-access cutoffs bind on PRIVATE_SCALE_X2. The 15 matched-memory cutoffs use CLEAN only. The [CAL seal](../../results/dec27_l4_c04/SEAL.json) has content digest `2999be237a9ed4400bb32f886361107f59bbdda21439e5ef5c9b0e820c755cf9` and file SHA-256 `b3059bddedcf357b46756c80b950583fa315604be9a73f6ebf78a0995fd246c1`.
 
+The [HOLD table](../../results/dec27_l4_c04/HOLD.csv) has 39 arm rows and 56 paired contrasts, independently checked against 79,872 signed first hits. All paths were valid. A separate 16-base-chunk score replay obtained identical first hits in all 36 view/arm/condition groups. Under composite PRIVATE_SCALE_X2, the base-any counts per 1,024 were 44/50/40 for JEPA and 54/51/69 for PCA, in adjacent/independent/prefix order. Under CLEAN-only calibration the common-clock cumulative and 64-increment bounded Page counts were 44/43 for JEPA, 36/35 for reconstruction and 29/28 for PCA. These are attained HOLD risks at fixed cutoffs. The HOLD table SHA-256 is `889c3654a473633438f7c3c4d15a3ed9a2b4bcb5f64ce043818cc9c7e7a10a3d`.
+
 ## Errors and Dead Ends
 
 The first application used the declared hunk lengths, which omitted the final two added lines in each file. Recounting the original delivered patch restored the complete source and tests without changing their content.
@@ -26,7 +28,7 @@ The focused outcome suite reported 55 Pandas warnings for the repository's requi
 
 ## Current State
 
-Scientific CAL is verified. Next is the HOLD reference cache and outcome stage, authorized by the published seal. ALT also requires the published HOLD aggregate.
+The CAL seal and HOLD outcome table are verified. Next is the independent ALT reference cache and evaluation with both published artifacts as gates.
 
 ## Vigilance Points
 
