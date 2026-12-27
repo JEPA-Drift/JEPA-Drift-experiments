@@ -18,13 +18,15 @@ The production AR CAL job completed in 19.37 seconds. A separate GPU replay rege
 
 The [15 HOLD rows](../../results/dec27_l4_b12/HOLD.csv) matched independent counts, risk contrasts and 9,216 private first hits. All paths were valid. The file SHA-256 is `b286db471f6689431b64aa5786684c9d64cd94456989029f4a8b2d2441ead24a`. The [HOLD manifest](../../results/dec27_l4_b12/HOLD.json) records exact cohort digests and private/public file linkage. On 1,024 null bases, the unfiltered/raw-filtered/latent-filtered alarm counts were 48/54/46 for JEPA8, 60/64/77 for reconstruction8 and 52/38/39 for PCA8.
 
+The [135 ALT rows](../../results/dec27_l4_b12/ALT.csv) matched independent arithmetic on all 27 arms, 108 paired contrasts, 3,456 private first hits and all HOLD risk links. A separate GPU score replay reproduced every hit and raw cohort digest. File SHA-256 `a717b72db840391f7e063ff881972f55baae0b68e3244368c640a6fa41a07834`. The historical innovation minus observed-step capped-loss difference was −65.93 to −10.12 ticks across the fixed arms. When conditional raw KL matched, the range was −0.77 to −0.01 tick. Observed-step latent-filtered JEPA changed paired loss by −9.09 ticks with 46 versus 48 HOLD alarms per 1,024. The [report](../../results/dec27_l4_b12/REPORT.md) retains the full arm table and matched contrasts.
+
 ## Errors and Dead Ends
 
 The initial B12 DEV range reused eight C04 ALT reservoir keys in the same seed, world and DIAG role. The first 64 rows for base 4,130,000 matched exactly in a key-replay audit. The original source candidate was rejected before running the production W101 DEV fixture. C04's published artifacts remain valid.
 
 ## Current State
 
-The real W101 DEV, scientific AR calibration and HOLD risks are verified. The final paired ALT evaluation uses both published artifacts as gates.
+B12 is complete through verified paired ALT. The scientific outputs and source-linked report are present.
 
 ## Vigilance Points
 

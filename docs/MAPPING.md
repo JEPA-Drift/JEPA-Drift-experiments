@@ -463,3 +463,7 @@ The B05 [ALT aggregate](../results/dec27_l4_b05/ALT.csv) contains all sign-level
 ### C04 reference access and matched memory on W101
 
 The [report](../results/dec27_l4_c04/REPORT.md) and [CAL seal](../results/dec27_l4_c04/SEAL.json) trace the fixed windows, score clocks and extra reference budgets to the [score adapter](../experiments/dec27_l4_c04_scores.py) and [reservoir writer](../experiments/dec27_l4_c04_reference.py). The [outcome runner](../experiments/dec27_l4_c04_outcomes.py) carries attained risks, first-hit counts, capped loss and paired contrasts in the [HOLD](../results/dec27_l4_c04/HOLD.csv) and [ALT](../results/dec27_l4_c04/ALT.csv) tables. Both aggregates link to their private paired first-hit digests.
+
+### B12 temporal bridge on Gaussian AR
+
+The [report](../results/dec27_l4_b12/REPORT.md) traces the raw KL matched construction, separate filter fits and unchanged input clock to the [DEV aggregate](../results/dec27_l4_b12/DEV.csv) and [producer](../experiments/dec27_l4_b12.py). The [outcome runner](../experiments/dec27_l4_b12_outcomes.py) verifies the [CAL seal](../results/dec27_l4_b12/SEAL.json) and carries the [HOLD risks](../results/dec27_l4_b12/HOLD.csv) into the [ALT outcomes](../results/dec27_l4_b12/ALT.csv) and their paired contrasts. [HOLD manifest](../results/dec27_l4_b12/HOLD.json), [ALT manifest](../results/dec27_l4_b12/ALT.json).

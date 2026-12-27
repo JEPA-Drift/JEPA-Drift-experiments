@@ -1,0 +1,392 @@
+{
+  "schema": "B12_OUTCOMES_V1",
+  "design": "TEMPORAL_BRIDGE_MATCHED_AR_CALIBRATION",
+  "claim": "EXPLORATORY_OBSERVED_OPERATING_POINTS",
+  "role": "ALT",
+  "first_replicate": 5780000,
+  "n_base": 128,
+  "seal_sha256": "6967d007c75a2b109833011189c2d7ff5980cc04dca54d3708582cf7b9b39b68",
+  "hold_csv_sha256": "b286db471f6689431b64aa5786684c9d64cd94456989029f4a8b2d2441ead24a",
+  "dev_csv_sha256": "cbbf22dd7669d97eb752d87e484b5acf73ddd2def1dc37ce30ff5954aad332a9",
+  "target_lock_sha256": "984fbc9f1b7dfc875add51c17fe3d069fdd84da9eb45cf7ed93e6d8bc7e66877",
+  "frozen_sha256": "47d8c62bf92677d241df82e0635d567244977a2a79a0cd310f32f847a57e98de",
+  "source": {
+    "profile": "DEC26_L4",
+    "cell": "LINEAR_SHARED",
+    "seed": 20261225,
+    "world_id": 101,
+    "init_id": 0,
+    "device": "cuda:0",
+    "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+    "n_pretrain": 8192,
+    "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+    "n_pre_dev": 2048,
+    "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+    "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+    "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+  },
+  "cal": {
+    "role": "CAL",
+    "cohort": "AR_NULL",
+    "first_replicate": 5760000,
+    "n_base": 512,
+    "base_sha256": "1121f134704ca156081f4e4f3e5a52ab6b8aff7ee7a351f32ff83d9258203e71",
+    "rows_sha256": "80e494885652af5b62d18fa1eb7ab5b8bcf01a40ed79034c98c04154f021820a"
+  },
+  "cohorts": {
+    "OBSERVED_STEP": {
+      "base_sha256": "66681d229324f5698aaebba2e37e3f65faed9f8caf18ef8d31a1113ac4de2b06",
+      "rows_sha256": "14b52b7f8ab0b031da265f1f2e647045620e5ac0f4ae2db3da22594b503b855c"
+    },
+    "INNOVATION_SHIFT": {
+      "base_sha256": "66681d229324f5698aaebba2e37e3f65faed9f8caf18ef8d31a1113ac4de2b06",
+      "rows_sha256": "d20e127500facb175517382b027cb8336305a3ec27c1b2411d82d7b8f071f077"
+    },
+    "INNOVATION_SHIFT_RAW_KL": {
+      "base_sha256": "66681d229324f5698aaebba2e37e3f65faed9f8caf18ef8d31a1113ac4de2b06",
+      "rows_sha256": "920ec4d03e9b5c2b689590441283be07f1014198741624bff6110dc857b076ac"
+    }
+  },
+  "files": [
+    {
+      "name": "ALT.csv",
+      "use": "AGGREGATE",
+      "rows": 135,
+      "sha256": "a717b72db840391f7e063ff881972f55baae0b68e3244368c640a6fa41a07834"
+    },
+    {
+      "name": "ALT_BASE.csv",
+      "use": "LOCAL_ONLY",
+      "rows": 3456,
+      "sha256": "f069581b8429707fa23d56ffdc0a49e337ff0989603a53cb626f0921f37fecb3"
+    }
+  ],
+  "path_counts": [
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "UNFILTERED",
+      "ALARM",
+      94
+    ],
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "UNFILTERED",
+      "NO_ALARM",
+      34
+    ],
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "RAW_FITTED",
+      "ALARM",
+      76
+    ],
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "RAW_FITTED",
+      "NO_ALARM",
+      52
+    ],
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "LATENT_FITTED",
+      "ALARM",
+      87
+    ],
+    [
+      "OBSERVED_STEP",
+      "JEPA",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      41
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "UNFILTERED",
+      "ALARM",
+      84
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "UNFILTERED",
+      "NO_ALARM",
+      44
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "RAW_FITTED",
+      "ALARM",
+      81
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "RAW_FITTED",
+      "NO_ALARM",
+      47
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "LATENT_FITTED",
+      "ALARM",
+      66
+    ],
+    [
+      "OBSERVED_STEP",
+      "RECONSTRUCTION",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      62
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "UNFILTERED",
+      "NO_ALARM",
+      75
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "UNFILTERED",
+      "ALARM",
+      53
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "RAW_FITTED",
+      "ALARM",
+      79
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "RAW_FITTED",
+      "NO_ALARM",
+      49
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "LATENT_FITTED",
+      "ALARM",
+      80
+    ],
+    [
+      "OBSERVED_STEP",
+      "PCA",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      48
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "JEPA",
+      "UNFILTERED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "JEPA",
+      "RAW_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "JEPA",
+      "LATENT_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "RECONSTRUCTION",
+      "UNFILTERED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "RECONSTRUCTION",
+      "RAW_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "RECONSTRUCTION",
+      "LATENT_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "PCA",
+      "UNFILTERED",
+      "ALARM",
+      127
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "PCA",
+      "UNFILTERED",
+      "NO_ALARM",
+      1
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "PCA",
+      "RAW_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT",
+      "PCA",
+      "LATENT_FITTED",
+      "ALARM",
+      128
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "UNFILTERED",
+      "ALARM",
+      97
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "UNFILTERED",
+      "NO_ALARM",
+      31
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "RAW_FITTED",
+      "ALARM",
+      80
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "RAW_FITTED",
+      "NO_ALARM",
+      48
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "LATENT_FITTED",
+      "ALARM",
+      93
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "JEPA",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      35
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "UNFILTERED",
+      "ALARM",
+      86
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "UNFILTERED",
+      "NO_ALARM",
+      42
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "RAW_FITTED",
+      "ALARM",
+      83
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "RAW_FITTED",
+      "NO_ALARM",
+      45
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "LATENT_FITTED",
+      "ALARM",
+      72
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "RECONSTRUCTION",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      56
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "UNFILTERED",
+      "ALARM",
+      56
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "UNFILTERED",
+      "NO_ALARM",
+      72
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "RAW_FITTED",
+      "ALARM",
+      84
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "RAW_FITTED",
+      "NO_ALARM",
+      44
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "LATENT_FITTED",
+      "ALARM",
+      82
+    ],
+    [
+      "INNOVATION_SHIFT_RAW_KL",
+      "PCA",
+      "LATENT_FITTED",
+      "NO_ALARM",
+      46
+    ]
+  ],
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  }
+}
