@@ -10,6 +10,8 @@ The verified effective `claude-opus-5-6` delivery has patch SHA-256 `ccf3b01a1e7
 
 The implementation reuses the causal diagonal Page kernel, score clock and useful-loss definition. It constructs odd views from actual reflected inputs, checks the PRETRAIN basis against the frozen PCA8 digest and separates blind operational scores from known-axis scoring. The generated shared and private means have the same source-space KL to their own condition null. It jointly ranks both channels at the base-any endpoint and keeps the nested search-cost diagnostics.
 
+The frozen W101 DEV job completed in 12.99 seconds. Replay reproduced six NORM transforms, all checked prefix identities and seven DEV cutoffs, and matched the full 302-row aggregate and 704 private first hits byte for byte. Direct base-level reconstructions agreed with the DEV alarm and before-offset counts. The contract, DEV CSV and DEV receipt file SHA-256 values are `eead48121ac91ee89b92b91d9b9f5dd278d8ad7dbf0839c9911c2cf083ec1aa4`, `2002cbc3d26bdc6102f2a9b933f393fdb4fd7164d47e4c7bc1163ad472d0db8c` and `d1add2e68897de102d2a06a52b72bbc4eb579af55833dbe5ddfd69e7633836c3`, respectively.
+
 ## Errors and Dead Ends
 
 No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
@@ -24,4 +26,4 @@ Use the common reference budget, strict crossing rule, fixed scoring clock and p
 
 ## Recommendations
 
-Verify the real W101 DEV profile and frozen maps before admitting the staged outcome implementation.
+Pin the verified W101 DEV profile and frozen maps when admitting the staged outcome implementation.

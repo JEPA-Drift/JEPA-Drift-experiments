@@ -1,0 +1,476 @@
+{
+  "schema": "F28_L05_V1",
+  "design": "BLIND_PRIVATE_MEAN_RESCUE_BY_RESIDUAL_SKETCH",
+  "seed": 20261225,
+  "world_id": 101,
+  "init_id": 0,
+  "region": [
+    7100000,
+    7199999
+  ],
+  "coordinates": [
+    {
+      "role": "NORM",
+      "target": "NONE",
+      "generator_role": "NORM",
+      "n_base": 32,
+      "replicates": [
+        7100000,
+        7100031
+      ],
+      "state": "OPEN"
+    },
+    {
+      "role": "DEV_RANK",
+      "target": "NONE",
+      "generator_role": "DIAG",
+      "n_base": 40,
+      "replicates": [
+        7101000,
+        7101039
+      ],
+      "state": "OPEN"
+    },
+    {
+      "role": "DEV_RISK",
+      "target": "NONE",
+      "generator_role": "DIAG",
+      "n_base": 8,
+      "replicates": [
+        7101100,
+        7101107
+      ],
+      "state": "OPEN"
+    },
+    {
+      "role": "DEV_EPISODE",
+      "target": "SHARED_MEAN",
+      "generator_role": "ALT",
+      "n_base": 4,
+      "replicates": [
+        7101200,
+        7101203
+      ],
+      "state": "OPEN"
+    },
+    {
+      "role": "DEV_EPISODE",
+      "target": "PRIVATE_MEAN",
+      "generator_role": "ALT",
+      "n_base": 4,
+      "replicates": [
+        7101300,
+        7101303
+      ],
+      "state": "OPEN"
+    },
+    {
+      "role": "CAL",
+      "target": "NONE",
+      "generator_role": "CAL",
+      "n_base": 512,
+      "replicates": [
+        7110000,
+        7110511
+      ],
+      "state": "CLOSED_IN_THIS_STAGE"
+    },
+    {
+      "role": "HOLD",
+      "target": "NONE",
+      "generator_role": "HOLD",
+      "n_base": 1024,
+      "replicates": [
+        7120000,
+        7121023
+      ],
+      "state": "CLOSED_IN_THIS_STAGE"
+    },
+    {
+      "role": "ALT",
+      "target": "SHARED_MEAN",
+      "generator_role": "ALT",
+      "n_base": 128,
+      "replicates": [
+        7130000,
+        7130127
+      ],
+      "state": "CLOSED_IN_THIS_STAGE"
+    },
+    {
+      "role": "ALT",
+      "target": "PRIVATE_MEAN",
+      "generator_role": "ALT",
+      "n_base": 128,
+      "replicates": [
+        7140000,
+        7140127
+      ],
+      "state": "CLOSED_IN_THIS_STAGE"
+    }
+  ],
+  "strata": [
+    "CLEAN",
+    "PRIVATE_SCALE_X2"
+  ],
+  "signs": [
+    1,
+    -1
+  ],
+  "case": [
+    "EPISODE_126_64",
+    126,
+    64,
+    189
+  ],
+  "nuisance_first_tick": 126,
+  "targets": [
+    "SHARED_MEAN",
+    "PRIVATE_MEAN"
+  ],
+  "axis_key": 28053,
+  "private_support": "ONE_OF_16_PRIVATE_COLUMNS_DRAWN_PER_BASE",
+  "mean_insertion": "LINEAR_SOURCE_BEFORE_THE_NUISANCE_SCALE",
+  "kl_to_condition_null": {
+    "CLEAN": 0.2231435513142,
+    "PRIVATE_SCALE_X2": 0.2231435513142
+  },
+  "kl_private_x2_if_added_after_the_scale": 0.05578588782855,
+  "channels": {
+    "JEPA8": 8,
+    "RECONSTRUCTION8": 8,
+    "SKETCH8": 8,
+    "PCA16": 16,
+    "RANDOM16": 16,
+    "PRIVATE16": 16
+  },
+  "removed_pca_directions": 8,
+  "seed_keys": {
+    "SKETCH8": 28051,
+    "RANDOM16": 28052
+  },
+  "map_fit_role": "PRETRAIN",
+  "scale": "NORM_POPULATION_SD_OF_THE_ODD_CODES",
+  "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+  "arms": {
+    "ODD_JEPA8_PLUS_SKETCH8": [
+      "JEPA8",
+      "SKETCH8"
+    ],
+    "ODD_RECONSTRUCTION8_PLUS_SKETCH8": [
+      "RECONSTRUCTION8",
+      "SKETCH8"
+    ],
+    "ODD_PCA16": [
+      "PCA16"
+    ],
+    "ODD_RANDOM16": [
+      "RANDOM16"
+    ],
+    "ODD_JEPA8": [
+      "JEPA8"
+    ],
+    "ODD_RECONSTRUCTION8": [
+      "RECONSTRUCTION8"
+    ]
+  },
+  "aggregation": "UNWEIGHTED_MAXIMUM",
+  "privileged": {
+    "PRIVILEGED_KNOWN_AXIS": "PRIVILEGED_GENERATOR_SUPPORT"
+  },
+  "unavailable": {
+    "ODD_JEPA16": "L24_EXPOSES_WIDTH_8_ONLY_AND_NO_WIDTH_16_READOUT_DIGEST_IS_PINNED_HERE",
+    "ODD_RECONSTRUCTION16": "L24_EXPOSES_WIDTH_8_ONLY_AND_NO_WIDTH_16_READOUT_DIGEST_IS_PINNED_HERE"
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "memory": {
+    "mean_rows": 128,
+    "variance_rows": 64,
+    "accumulator": "PAGE_SINCE_FIRST_SCORE_TICK"
+  },
+  "clock": {
+    "first_score_tick": 65,
+    "last_score_tick": 375,
+    "null_horizon_ticks": 375,
+    "clock_restart": "NONE"
+  },
+  "endpoint": {
+    "BASE_ANY": "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_BOTH_SIGNS"
+  },
+  "alpha": 0.05,
+  "policy": "COMPOSITE_WITHOUT_CONDITION_INPUT",
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "readings": [
+    [
+      "ODD_JEPA8_PLUS_SKETCH8",
+      "ODD_JEPA8_PLUS_SKETCH8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+      "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+    ],
+    [
+      "ODD_PCA16",
+      "ODD_PCA16"
+    ],
+    [
+      "ODD_RANDOM16",
+      "ODD_RANDOM16"
+    ],
+    [
+      "ODD_JEPA8",
+      "ODD_JEPA8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8",
+      "ODD_RECONSTRUCTION8"
+    ],
+    [
+      "PRIVILEGED_KNOWN_AXIS",
+      "PRIVILEGED_KNOWN_AXIS"
+    ],
+    [
+      "ODD_JEPA8",
+      "ODD_JEPA8_PLUS_SKETCH8"
+    ],
+    [
+      "ODD_JEPA8_PLUS_SKETCH8",
+      "ODD_JEPA8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8",
+      "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+      "ODD_RECONSTRUCTION8"
+    ]
+  ],
+  "contrasts": [
+    [
+      "RESCUE",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_JEPA8",
+        "ODD_JEPA8"
+      ]
+    ],
+    [
+      "HIGHER_CUTOFF",
+      [
+        "ODD_JEPA8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_JEPA8",
+        "ODD_JEPA8"
+      ]
+    ],
+    [
+      "ADDED_CHANNEL",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_JEPA8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ]
+    ],
+    [
+      "UNCORRECTED_SEARCH",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8"
+      ],
+      [
+        "ODD_JEPA8",
+        "ODD_JEPA8"
+      ]
+    ],
+    [
+      "PCA_CONTROL",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_PCA16",
+        "ODD_PCA16"
+      ]
+    ],
+    [
+      "RANDOM_CONTROL",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RANDOM16",
+        "ODD_RANDOM16"
+      ]
+    ],
+    [
+      "RESCUE",
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "HIGHER_CUTOFF",
+      [
+        "ODD_RECONSTRUCTION8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "ADDED_CHANNEL",
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ]
+    ],
+    [
+      "UNCORRECTED_SEARCH",
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "PCA_CONTROL",
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_PCA16",
+        "ODD_PCA16"
+      ]
+    ],
+    [
+      "RANDOM_CONTROL",
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RANDOM16",
+        "ODD_RANDOM16"
+      ]
+    ],
+    [
+      "ENCODER",
+      [
+        "ODD_JEPA8_PLUS_SKETCH8",
+        "ODD_JEPA8_PLUS_SKETCH8"
+      ],
+      [
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8",
+        "ODD_RECONSTRUCTION8_PLUS_SKETCH8"
+      ]
+    ]
+  ],
+  "metrics": [
+    "BEFORE_OFFSET",
+    "USEFUL_LOSS",
+    "LOSS",
+    "PREALARM"
+  ],
+  "loss_cap": 125,
+  "gates": {
+    "CAL": {
+      "needs": [
+        "CONTRACT.json",
+        "DEV.json"
+      ],
+      "publishes": [
+        "CAL.json"
+      ],
+      "stops_on": "SOURCE_OR_MAP_MISMATCH_INVALID_PATH_OR_NONPOSITIVE_CUTOFF"
+    },
+    "HOLD": {
+      "needs": [
+        "CONTRACT.json",
+        "DEV.json",
+        "CAL.json"
+      ],
+      "publishes": [
+        "HOLD.csv",
+        "HOLD.json"
+      ],
+      "stops_on": "ANY_SEAL_MISMATCH"
+    },
+    "ALT": {
+      "needs": [
+        "CONTRACT.json",
+        "DEV.json",
+        "CAL.json",
+        "HOLD.json"
+      ],
+      "publishes": [
+        "ALT.csv",
+        "ALT.json"
+      ],
+      "stops_on": "ANY_SEAL_OR_HOLD_MISMATCH"
+    }
+  },
+  "one_expansion_at_most": {
+    "CAL": 2048,
+    "HOLD": 4096,
+    "ALT": 256
+  },
+  "stop_rule": "DIMENSION_MATCHED_CONTROLS_DOMINATE_ALL_PRESPECIFIED_ENDPOINTS",
+  "search_cost_reference": {
+    "id": "C17",
+    "commit": "c8ac3fb734cecec2603f68b51902500e5a86768f"
+  },
+  "sources": {
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+    "dec27_l4_parity.py": "91975bdd55ad16b30a24d5f831c2f86986deb997e668f11c18edc425385419bf",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "masked_night_linear.py": "f43a4d877dcdd1fcc475151d9175354272b4593e616c83e41758263e969c3d5e",
+    "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+    "dec28_l4_f28_l05.py": "619967ab451218f3063c02b628ad5cae735715f70f4e1f8306a86e37365c811a"
+  },
+  "contract_sha256": "defd3b09bc8899d2586b029e348b7125ca307d9a414484a7a14ba4033d55ab7a"
+}
