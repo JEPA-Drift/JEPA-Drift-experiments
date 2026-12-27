@@ -21,6 +21,7 @@ The accumulation evidence has distinct observation budgets. The conditional benc
 | Duration, onset and extra reference data matter | Separate Gaussian memory pilot and fixed B03 cutoffs in the W101 onset and duration panel | [C04 design and results](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/faed89a0e53939a13029956a45b5012331be9d26/docs/sections/dec27_ia_c04.md), [episode results](../../results/dec27_l4_b15/ALT.csv) |
 | Reference access changes loss differently across frozen views | W101, two reference budgets and a tick-128 comparison, both nuisance conditions at composite calibration | [Reference and memory report](../../results/dec27_l4_c04/REPORT.md), [CAL](../../results/dec27_l4_c04/SEAL.json), [HOLD](../../results/dec27_l4_c04/HOLD.csv), [ALT](../../results/dec27_l4_c04/ALT.csv) |
 | Bounded Page retains most of the cumulative Page gain in the tested persistent CLEAN change | W101 JEPA8, reconstruction8 and PCA8, CLEAN-only calibration, common clock and 16/32/64 estimation windows | [Matched-memory outcomes](../../results/dec27_l4_c04/REPORT.md#clean-only-matched-memory) |
+| Matching conditional raw KL narrows the loss difference between innovation and level shifts | Gaussian W101 AR source, nine fixed representation and filter arms, 128 paired ALT bases, same attained HOLD risk within each arm | [B12 report](../../results/dec27_l4_b12/REPORT.md), [CAL](../../results/dec27_l4_b12/SEAL.json), [HOLD](../../results/dec27_l4_b12/HOLD.csv), [ALT](../../results/dec27_l4_b12/ALT.csv) |
 | Covariance lifting has representation-specific benefits | Strong simulated covariance change, fixed NORM geometry, all four views | [HOLD](../../results/dec27_l4_b05/HOLD.csv), [ALT](../../results/dec27_l4_b05/ALT.csv) |
 
 Generator KL describes the injected synthetic change, and the true-p0 conditional likelihood uses generator probabilities. The neural-code Gaussian scores and finite-sample linear-accessible information are working quantities. They supply no estimate of exact encoded KL. Capped loss differs from mean delay among useful detections. Attained HOLD rates are finite-horizon, and the paired intervals describe the sampled bases. Equal-population-risk dominance, anytime validity and transfer to native financial panels remain unestablished.
@@ -30,3 +31,14 @@ Generator KL describes the injected synthetic change, and the true-p0 conditiona
 The detector figure covers W101, W111 and W112 with reconstruction, shuffled-label JEPA and PCA references and shows all four attained HOLD risks beside each conditional interval. [PNG](../../figures/dec27_l4_b19/articlec_interaction.png), [PDF](../../figures/dec27_l4_b19/articlec_interaction.pdf), [source rows](../../results/dec27_l4_b19/articlec_interaction.csv).
 
 The parity figure covers W101 and W113, both separately calibrated endpoints, all four raw-versus-odd pairs and the PCA4 width control. The panels show nuisance composite and privileged CLEAN known-regime results, including the adverse cases. The CSV also records the other policy and regime combinations. [PNG](../../figures/dec27_l4_b19/articlec_parity.png), [PDF](../../figures/dec27_l4_b19/articlec_parity.pdf), [source rows](../../results/dec27_l4_b19/articlec_parity.csv), [figure provenance](../../results/dec27_l4_b19/metadata.json).
+
+## Bridge disposition at the 27 December admission cutoff
+
+| Disposition | Scope |
+|---|---|
+| Completed | B01–B07, B10, B12, B15 and B19, plus the full-whitening follow-up, all three parity stages, the W113 asymmetry and centering assays, and the C04-style comparison on W101. |
+| Negative and mixed findings retained | Diagonal Page can worsen nuisance JEPA loss. Full whitening has little effect in the bounded nuisance comparison. Odd projection has adverse CLEAN cases. The extra C04-style reference increases nuisance JEPA loss. Short B15 episodes can end before any JEPA Page hit. |
+| Blocked | B11 type-blind joint bank. The source attempt received a provider HTTP 429 before a patch or any scientific run. |
+| Not run | B08, B09, B13, B14, B16–B18 and the B20 reserve robustness experiment. L22 remains deferred. |
+
+The central result is the representation-by-detector interaction under fixed calibration and audited operating points. Calibration policy, odd projection, temporal information and reference access change those operating points in different ways. The study covers the declared synthetic worlds and the audited comparisons in the matrix.
