@@ -12,13 +12,17 @@ The real W101 trial completed in 27.56 seconds. An independent replay matched al
 
 The eight production NORM/CAL manifests, all 32 finite code arrays and seven distinct raw path recipes passed independent audit. A separate score replay matched all 48 transforms and all 288 symmetric and 120 skew cutoff rows using the 25th highest rank among 512 bases and strict crossing. PRIVATE_SCALE_X2 binds 93 of 96 symmetric composite cutoffs. The [seal](../../results/dec28_l4_f28_l02/SEAL.json) has content SHA-256 `e5ebe064db6480522a943cb21542244c976e84d5c75c13f72e26280a5a93699b` and file SHA-256 `020c6d120944263e0c115327faf7039c418caff3cddab55afb8cf39650fc2a44`.
 
+The corrected outcome runner and tests came from verified effective `claude-opus-5-6`, patch SHA-256 `b76063acc612772c2d2ad3681fa9415185e7d5eff8950625b1b9582b33b65dee`. Pyflakes and all 55 scoped tests passed in 55.81 seconds, including the complete toy CAL/HOLD/ALT and replay. Pandas emitted 85 warnings for its deprecated explicit round-trip parser parameter. Numeric CSV replay accepts the same integral count written as an integer or a float, preserves exact count checks and text fields, and retains the existing numeric reading tolerances and missing-value checks.
+
 ## Errors and Dead Ends
 
 The real cache footprint is projected above current root-filesystem space for the full study. A private RAM-backed scratch directory is reserved for ephemeral arrays. Locks, receipts and audit outputs remain durable.
 
+The first outcome delivery failed the shared toy fixture on an integer-versus-float spelling of the same `ALT_DECISION.csv` count. That delivery was rejected before scoring production HOLD. The accepted correction changes the replay comparison and its tests. The prospective decision rule and published calibration and role gates retain their original digests.
+
 ## Current State
 
-The code and [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded the real W101 qualification and A-NORM profile. The production calibration has been sealed and independently verified. HOLD and ALT stayed closed through the cutoff replay.
+The code and [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded the real W101 qualification and A-NORM profile. The production calibration has been sealed and independently verified. Six HOLD caches passed manifest, raw-prefix and finite-array checks. Production HOLD scoring is eligible with the corrected runner. ALT admission requires audited and published HOLD outcomes.
 
 ## Vigilance Points
 
