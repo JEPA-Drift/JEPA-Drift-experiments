@@ -6,4 +6,10 @@ The [locked design](DESIGN.json) fixes W121 and W122, initialization 0, the W101
 
 The L4 run qualified all five views on 8,192 PRETRAIN and 2,048 PRE_DEV rows in 99.30 seconds. JEPA, reconstruction and shuffled-target each completed 1,280 updates with their epoch-40 checkpoint selected. The frozen random view retained its initial weights and epoch zero. A fresh reload verified all five view digests. The DEV replay independently reproduced five probe rows and 72 diagnostic rows byte for byte, covering four scale conditions, six width-specific inputs and three center arms. The diagnostic confirmed that only the known-zero arm depends on the true center.
 
-The [fit summary](w121/fit.csv), [interface probes](w121/dev.csv), [diagnostic table](w121/comparison.csv) and [stage receipt](w121/stage.json) are aggregate artifacts. The stage receipt SHA-256 is `17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc`. All final outcome roles remain closed. W122 follows under the same design.
+The [fit summary](w121/fit.csv), [interface probes](w121/dev.csv), [diagnostic table](w121/comparison.csv) and [stage receipt](w121/stage.json) are aggregate artifacts. The stage receipt SHA-256 is `17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc`.
+
+## W122 fit and reload
+
+The second L4 run qualified all five views in 99.32 seconds using the same design and distinct PRETRAIN rows. The three trained views selected epoch 40 at 1,280 updates each. The frozen random view retained its epoch-zero weights. The five fit-state digests differ from their W121 counterparts. Independent reload and DEV replay reproduced the five probe rows and 72 diagnostic rows byte for byte, including the center-access checks and the separate PCA4 reading.
+
+The [fit summary](w122/fit.csv), [interface probes](w122/dev.csv), [diagnostic table](w122/comparison.csv) and [stage receipt](w122/stage.json) record this qualification. The stage receipt SHA-256 is `05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339`. Both fitted worlds are qualified for staged detector evaluation. The final cohort roles remain closed.

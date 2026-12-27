@@ -12,13 +12,15 @@ The [locked design](../../results/dec28_l4_f28_l04/DESIGN.json) has content SHA-
 
 The W121 fit and qualification took 99.30 seconds on one L4 with peak host RSS of 1,489,188 KiB. An independent reload and DEV replay reproduced all five probe and 72 diagnostic rows byte for byte and verified epochs 40/40/40/0 and updates 1,280/1,280/1,280/0. The [stage receipt](../../results/dec28_l4_f28_l04/w121/stage.json) SHA-256 is `17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc`. The fit, probe and comparison CSV SHA-256 values are `51f6ef3c07c3d17a69e78458a4c35c0c548429778406ffbf623bb1490d682a69`, `25b00a12ae25f1c796ecbbf5c510ea633259c54a638c928d8da9f7cb2701e928` and `2e9ea7de6a6c0bdb987df6e3bd7c820879855faa0e18b7302eeb8dad141336ff`, respectively.
 
+W122 qualified in 99.32 seconds with peak host RSS of 1,488,516 KiB. The same independent reload and DEV replay reproduced its five probe and 72 diagnostic rows byte for byte and verified the expected epochs, updates and access. All five state and PRETRAIN digests differ from W121. The [stage receipt](../../results/dec28_l4_f28_l04/w122/stage.json) SHA-256 is `05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339`. The fit, probe and comparison CSV file SHA-256 values are `0f691c1ebb3f8f19fb715c1a45101b55d6491ee4bcb1bfe129ddf47fa7c029e0`, `9a86ada5c80b5084bcca853043dbd1366b9fd5a7e5a3880e890f4da605e36b1f` and `f8431ed18ce93331a7d6c0b5f6f8879ef966e8993be0250e9c5ee2a2384beae0`, respectively.
+
 ## Errors and Dead Ends
 
 The combined regression command reached its 240-second limit after the 28 F28-L04 cases and the first B10 case passed. The remaining inherited checks have no result from this run.
 
 ## Current State
 
-W121 is qualified. W122 will use the same locked design. Downstream outcome roles remain closed. Keep all neural weights and generated rows local.
+Both worlds are qualified under the same locked design. Downstream outcome roles remain closed. Keep all neural weights and generated rows local.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ Report both worlds with their own bases and attained risks. Preserve the F28-L03
 
 ## Recommendations
 
-Run W122 on the L4 with the same design digest and review its fit, resources and diagnostic controls before admitting later stages.
+Use both qualified fit receipts and the locked design as the input gate of the staged outcome source.
