@@ -622,3 +622,5 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA finite-window Gaussian oracle (C16)
 
 `DESIGN.json` binds the known Gaussian law, both amplitude scopes, the FIT-only residual coefficient rule and C04 member clocks. `PROFILE.csv`, `PROJECTION.csv` and `RUN.json` trace the DEV-based work and carry the reviewed fingerprint. [Runner](../experiments/dec27_ia_c16.py) [DEV report](sections/dec27_ia_c16_profile.md) [DEV tables](../results/dec27_ia/c16_gaussian_oracle_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c16-profile.md)
+
+`INFORMATION.csv` and the analytic window tables trace exact path and local contrast information. `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` retain the attained risks, signed denominators and fitted-residual effects. `ORACLE.csv` records privileged likelihood diagnostics by onset and sign access. [Pilot report](sections/dec27_ia_c16_pilot.md) [Pilot tables](../results/dec27_ia/c16_gaussian_oracle_pilot/) [Pilot wrapup](../prompts/wrapups/wrapup-dec27-ia-c16-pilot.md)

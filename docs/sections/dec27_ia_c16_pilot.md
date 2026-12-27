@@ -1,0 +1,13 @@
+# C16 | Gaussian path information and finite-window detection
+
+The pilot compared the C04 adjacent-window bank on raw and fitted-residual K8 Gaussian AR(1) rows. The coefficient from 4,096 clean FIT rows was 0.503875, with generating coefficient 0.5. Both banks used strict empirical 5% CAL cutoffs based on 512 bases. Raw and residual HOLD crossings were 45 and 42 out of 1,024, with four and three prealarms. The member clocks remain day 65 for widths 16 and 32 and day 128 for width 64. [FIT](../../results/dec27_ia/c16_gaussian_oracle_pilot/FIT.csv) [Cutoffs](../../results/dec27_ia/c16_gaussian_oracle_pilot/CUTOFFS.csv) [HOLD](../../results/dec27_ia/c16_gaussian_oracle_pilot/HOLD.csv)
+
+| Persistent day-126 target | Path KL through day 375, nats | Useful raw hits / 256 | Useful residual hits / 256 | Raw capped days | Residual capped days |
+|---|---:|---:|---:|---:|---:|
+| Observed-space step | 10.5417 | 7 | 5 | 122.49 | 123.04 |
+| Innovation step, equal raw onset jump | 41.6667 | 51 | 42 | 111.42 | 113.59 |
+| Innovation step, equal full-path KL | 10.5417 | 8 | 5 | 122.43 | 123.04 |
+
+Every target and arm has 128 independent ALT bases and 256 signed paths. Each pooled arm and target had two ALT prealarms. At equal onset jump, the innovation target gave many more useful detections and had about four times the day-375 path KL of the observed step. At equal day-375 KL the useful counts were close. The interaction in useful recall is the innovation-minus-observed difference between the residual-minus-raw contrasts. It was −2.73 percentage points at equal onset jump, with pointwise interval [−5.24, −0.23], and −0.39 point at equal full-path KL, with interval [−1.16, 0.37]. The intervals average signs within each base and condition on the realized CAL. [Signed and pooled outcomes](../../results/dec27_ia/c16_gaussian_oracle_pilot/OUTCOMES.csv) [Paired contrasts](../../results/dec27_ia/c16_gaussian_oracle_pilot/PAIRED.csv)
+
+The conditional Gaussian likelihood includes the stationary first row. The known-onset, known-sign log LR averaged over both signs is 10.5417 nats at day 375 for both equal-KL targets. The equal-weight start-and-sign mixture gives 9.5050 nats for the observed-space target and 9.5794 for the rescaled innovation target. The five-start grid contains the true onset. These are privileged likelihood diagnostics. The finite-window contrasts and empirical first-hit banks have their own information access and operating points. [Gaussian path KL](../../results/dec27_ia/c16_gaussian_oracle_pilot/INFORMATION.csv) [Analytic window response](../../results/dec27_ia/c16_gaussian_oracle_pilot/WINDOW_PEAKS.csv) [Oracle log LR](../../results/dec27_ia/c16_gaussian_oracle_pilot/ORACLE.csv)

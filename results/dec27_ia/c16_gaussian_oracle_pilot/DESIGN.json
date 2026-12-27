@@ -1,0 +1,134 @@
+{
+  "arms": {
+    "FITTED_RESIDUAL_ADJACENT": "THE SAME BANK ON ROW T MINUS THE FROZEN FIT COEFFICIENT TIMES ROW T-1, ROW 1 KEPT",
+    "RAW_ADJACENT": "MAX_W (W/2) ||RECENT MEAN - PRIOR ADJACENT MEAN||^2 ON RAW ROWS"
+  },
+  "batch_paths": 32,
+  "calibration": {
+    "alpha": 0.05,
+    "refit": false,
+    "rule": "STRICT CUTOFF OF CAL MAXIMA, RANK CEIL((N + 1)(1 - ALPHA))",
+    "unattainable": "INFINITE CUTOFF, ALL MISS"
+  },
+  "clock": {
+    "first_valid_day": {
+      "16": 65,
+      "32": 65,
+      "64": 128
+    },
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "comparisons": {
+    "EQUAL_PATH_KL": "INNOVATION_STEP_EQUAL_PATH_KL MINUS OBSERVED_STEP",
+    "FIXED_AMPLITUDE": "INNOVATION_STEP_FIXED_AMPLITUDE MINUS OBSERVED_STEP"
+  },
+  "contrasts": [
+    "RESIDUAL_MINUS_RAW_AT_OBSERVED_STEP",
+    "RESIDUAL_MINUS_RAW_AT_INNOVATION_STEP_FIXED_AMPLITUDE",
+    "RESIDUAL_MINUS_RAW_AT_INNOVATION_STEP_EQUAL_PATH_KL",
+    "FIXED_AMPLITUDE_INNOVATION_MINUS_OBSERVED_ON_RAW_ADJACENT",
+    "FIXED_AMPLITUDE_INNOVATION_MINUS_OBSERVED_ON_FITTED_RESIDUAL_ADJACENT",
+    "EQUAL_PATH_KL_INNOVATION_MINUS_OBSERVED_ON_RAW_ADJACENT",
+    "EQUAL_PATH_KL_INNOVATION_MINUS_OBSERVED_ON_FITTED_RESIDUAL_ADJACENT",
+    "FIXED_AMPLITUDE_INNOVATION_MINUS_OBSERVED_OF_RESIDUAL_MINUS_RAW",
+    "EQUAL_PATH_KL_INNOVATION_MINUS_OBSERVED_OF_RESIDUAL_MINUS_RAW"
+  ],
+  "data": {
+    "axes": 8,
+    "coefficient": 0.5,
+    "fit_rows": 4096,
+    "initial_row": "STATIONARY N(0, I), NO BURN-IN",
+    "marginal_variance": 1.0,
+    "source": "SYNTHETIC_STATIONARY_GAUSSIAN_AR1"
+  },
+  "domain": "DEC27_IA_C16",
+  "equal_path_kl": "SOLVED OVER DAYS 1..375, INITIAL ROW INCLUDED; KL THROUGH DAY 250 MAY DIFFER",
+  "interval": "POINTWISE_NORMAL_95_OVER_BASES",
+  "key": "SEEDSEQUENCE(ROOT, SPAWN_KEY=(ROLE, BASE))",
+  "numpy": "2.4.4",
+  "oracle": {
+    "calibrated": false,
+    "covariance_access": "KNOWN_AR1_LAW",
+    "diagnostics": {
+      "KNOWN_ONSET_LOG_LR": {
+        "onset_access": "TRUE_ONSET",
+        "sign_access": "TRUE_SIGN"
+      },
+      "UNKNOWN_ONSET_KNOWN_SIGN_LOG_LR": {
+        "onset_access": "EQUAL_WEIGHTS_ON_FIVE_STARTS",
+        "sign_access": "TRUE_SIGN"
+      },
+      "UNKNOWN_ONSET_UNKNOWN_SIGN_LOG_LR": {
+        "onset_access": "EQUAL_WEIGHTS_ON_FIVE_STARTS",
+        "sign_access": "EQUAL_WEIGHTS_ON_BOTH_SIGNS"
+      }
+    },
+    "grid_note": "DAY 126 IS BOTH A CANDIDATE START AND THE TRUE ONSET",
+    "read_days": [
+      125,
+      250,
+      375
+    ],
+    "shift_access": "KNOWN_SPACE_AXIS_AND_AMPLITUDE",
+    "start_weight": 0.2,
+    "starts": [
+      94,
+      110,
+      126,
+      142,
+      158
+    ]
+  },
+  "order": [
+    "DESIGN",
+    "FIT",
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "repeats": 3,
+  "roles": {
+    "ALT": 5,
+    "CAL": 3,
+    "DEV": 2,
+    "FIT": 1,
+    "HOLD": 4
+  },
+  "root": 2026122716,
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV": 32,
+    "HOLD": 1024
+  },
+  "targets": {
+    "INNOVATION_STEP_EQUAL_PATH_KL": {
+      "axis": 0,
+      "path_kl_nats": 10.54166666666667,
+      "raw_onset_jump": 0.25149552679918585,
+      "space": "INNOVATION_SPACE"
+    },
+    "INNOVATION_STEP_FIXED_AMPLITUDE": {
+      "axis": 0,
+      "path_kl_nats": 41.66666666666667,
+      "raw_onset_jump": 0.5,
+      "space": "INNOVATION_SPACE"
+    },
+    "OBSERVED_STEP": {
+      "axis": 0,
+      "path_kl_nats": 10.541666666666668,
+      "raw_onset_jump": 0.5,
+      "space": "OBSERVED_SPACE"
+    }
+  },
+  "windows": [
+    16,
+    32,
+    64
+  ]
+}
