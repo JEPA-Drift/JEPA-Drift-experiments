@@ -1,0 +1,39 @@
+{
+  "axes": [
+    "paths",
+    "ticks",
+    "channels"
+  ],
+  "channels": [
+    "LOCATION_PAGE_X0",
+    "SHAPE_PAGE_X1_SQUARED_MINUS_1"
+  ],
+  "crossing_operators": {
+    "joint_crossing": ">",
+    "member_crossing": "> in any channel",
+    "survival_count": ">="
+  },
+  "first_scored_tick": 65,
+  "fit_seal_sequence": [
+    "fit_tail_map on SCORE_FIT",
+    "fit_joint_threshold or fit_member_thresholds on fresh CAL",
+    "seal the map and every cutoff",
+    "first_crossings or first_member_crossings on new epochs"
+  ],
+  "kernel": "jepadrift.monitors.epoch_tail_bank",
+  "kernel_sha256": "86b0ca64f52c9364da331e75a45530e82106bed5b85ff6b21bdc80553d18fb18",
+  "last_scored_tick": 375,
+  "lineage": {
+    "brief": "F28-I04",
+    "design_sha256": "7bd7ba005f183dae2f71e99569d17f8e5f827e72a24e5591ff554d240700c1d6",
+    "evidence": "one synthetic Gaussian K2 pilot",
+    "follows": "C17",
+    "map_sha256": "add1266706ed8e3dcde991302a26baab5c8adb01d17fdc4f261fc22e76d65989",
+    "runner": "experiments.dec28_ia_f28_i04"
+  },
+  "schema": "epoch_tail_bank_ready_v1",
+  "scope": "one exchangeable null epoch on the stated clock; no channel independence, e-value or anytime claim",
+  "status": "READY",
+  "tick_base": 1,
+  "warm_up": "ticks before the first scored tick are never read; returned paths hold 0.0 there and cannot cross"
+}

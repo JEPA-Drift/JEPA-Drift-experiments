@@ -1,0 +1,8 @@
+{
+  "elapsed_seconds": 0.3428466711193323,
+  "fingerprint": "7bd7ba005f183dae2f71e99569d17f8e5f827e72a24e5591ff554d240700c1d6",
+  "process_peak_rss_mib": 206.46484375,
+  "projected_seconds": 0.3899993561208248,
+  "stage": "profile",
+  "status": "PROFILE_COMPLETE"
+}

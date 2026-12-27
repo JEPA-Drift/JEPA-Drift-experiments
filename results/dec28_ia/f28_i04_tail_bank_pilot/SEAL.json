@@ -1,0 +1,31 @@
+{
+  "design_sha256": "7bd7ba005f183dae2f71e99569d17f8e5f827e72a24e5591ff554d240700c1d6",
+  "map_sha256": "add1266706ed8e3dcde991302a26baab5c8adb01d17fdc4f261fc22e76d65989",
+  "status": "SEALED_BEFORE_HOLD",
+  "thresholds": {
+    "MEMBER_UNION__LOCATION_PAGE_X0": {
+      "cutoff": 23.525824184723934,
+      "level": "1/40",
+      "n_cal": 512,
+      "rank": 501
+    },
+    "MEMBER_UNION__SHAPE_PAGE_X1_SQUARED_MINUS_1": {
+      "cutoff": 29.819494844815665,
+      "level": "1/40",
+      "n_cal": 512,
+      "rank": 501
+    },
+    "NAIVE_SCALE_1_4_DECLARED_UNIT_MISMATCH": {
+      "cutoff": 107.90612817828118,
+      "level": "1/20",
+      "n_cal": 512,
+      "rank": 488
+    },
+    "TAIL_JOINT": {
+      "cutoff": 3.19477827328914,
+      "level": "1/20",
+      "n_cal": 512,
+      "rank": 488
+    }
+  }
+}

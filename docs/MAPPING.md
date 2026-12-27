@@ -636,3 +636,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA C08 empirical operating points (F28-I01)
 
 `FIT.csv` records the frozen C08 bandwidth, reference budget and active clock. `CALIBRATION.csv`, `HOLD.csv` and `HOLD_PAIRED.csv` trace the strict empirical operating points. `OUTCOMES.csv` and `PAIRED.csv` retain the signed and pooled first-hit endpoints. `READY.json` binds the L4 typed contract to the source, FIT, reviewed DEV profile and aggregate outputs. [Runner](../experiments/dec28_ia_f28_i01.py) [Report](sections/dec28_ia_f28_i01.md) [DEV profile](../results/dec28_ia/f28_i01_c08_profile/) [Pilot tables](../results/dec28_ia/f28_i01_c08_pilot/) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i01.md)
+
+## IA joint-channel tail units and member allocation (F28-I04)
+
+`SCORE_FIT.csv`, `CALIBRATION.csv`, `RAW_CUTOFFS.csv` and `SEAL.json` trace the independent null map and frozen strict thresholds. `HOLD.csv`, `HOLD_TIES.csv` and `HOLD_PAIRED.csv` preserve attained risk and finite-resolution diagnostics. `OUTCOMES.csv` and `PAIRED.csv` preserve signed and pooled detection counts, prealarms, capped delay and attained risk. `READY.json` identifies the portable kernel and its epoch contract. [Kernel](../jepadrift/monitors/epoch_tail_bank.py) [Runner](../experiments/dec28_ia_f28_i04.py) [Report](sections/dec28_ia_f28_i04.md) [DEV profile](../results/dec28_ia/f28_i04_tail_bank_profile/) [Pilot tables](../results/dec28_ia/f28_i04_tail_bank_pilot/) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i04.md)

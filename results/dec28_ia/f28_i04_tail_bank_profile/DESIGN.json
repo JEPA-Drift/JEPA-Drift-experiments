@@ -1,0 +1,143 @@
+{
+  "arms": {
+    "MEMBER_UNION": {
+      "arm": "MEMBER_UNION",
+      "guarantee": "EPOCH RISK <= ALPHA BY A UNION BOUND OVER MEMBERS, EACH WITH EXCHANGEABLE CAL AND NEW EPOCHS",
+      "nominal_alpha": 0.05,
+      "rule": "ANY RAW CHANNEL > ITS OWN CAL CUTOFF AT ALPHA / 2"
+    },
+    "NAIVE_SCALE_1_4_DECLARED_UNIT_MISMATCH": {
+      "arm": "NAIVE_SCALE_1_4_DECLARED_UNIT_MISMATCH",
+      "guarantee": "EPOCH RISK <= ALPHA, MARGINAL OVER EXCHANGEABLE CAL AND NEW EPOCHS",
+      "nominal_alpha": 0.05,
+      "rule": "MAX OF 1 * LOCATION AND 4 * SHAPE > ONE CAL CUTOFF AT ALPHA"
+    },
+    "TAIL_JOINT": {
+      "arm": "TAIL_JOINT",
+      "guarantee": "EPOCH RISK <= ALPHA, MARGINAL OVER EXCHANGEABLE CAL AND NEW EPOCHS GIVEN SCORE_FIT",
+      "nominal_alpha": 0.05,
+      "rule": "MAX OF SCORE_FIT TAIL UNITS > ONE CAL CUTOFF AT ALPHA"
+    }
+  },
+  "calibration": {
+    "alpha": 0.05,
+    "member_level": 0.025,
+    "rank": "CEIL((N + 1)(1 - LEVEL)), STRICT >",
+    "saturation": "UNITS STOP AT LOG(SCORE_FIT + 1); A CUTOFF THERE CANNOT BE CROSSED"
+  },
+  "clock": {
+    "cap": 64,
+    "classes": "PREALARM 65..125, USEFUL 126..189, LATE 190..375, ABSENT",
+    "first_scored": 65,
+    "length": 375,
+    "onset": 126,
+    "onset_reset": false,
+    "useful_last": 189
+  },
+  "contrasts": [
+    [
+      "TAIL_JOINT",
+      "NAIVE_SCALE_1_4_DECLARED_UNIT_MISMATCH"
+    ],
+    [
+      "TAIL_JOINT",
+      "MEMBER_UNION"
+    ]
+  ],
+  "domain": "F28_I04",
+  "entropy": [
+    2026122804,
+    77181506629684
+  ],
+  "environment": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "python": "3.12.9"
+  },
+  "families": "NEVER POOLED; PREALARMS COINCIDE ACROSS TARGETS AND SIGNS BECAUSE DAYS 1..125 ARE SHARED",
+  "intervals": {
+    "means": "NORMAL_95_OVER_BASES_GIVEN_THE_FROZEN_MAP_AND_CUTOFFS",
+    "multiplicity": "NONE",
+    "rates": "WILSON 95 OVER BASES"
+  },
+  "key": "SEEDSEQUENCE(ENTROPY, SPAWN_KEY=(ROLE, BASE)); ARMS, TARGETS AND SIGNS SHARE THE DRAW OF A BASE",
+  "multipliers": [
+    1.0,
+    4.0
+  ],
+  "null": {
+    "correlation": 0.5,
+    "law": "GAUSSIAN K2, INDEPENDENT DAYS",
+    "mean": 0.0,
+    "variance": 1.0
+  },
+  "order": [
+    "DESIGN",
+    "SCORE_FIT",
+    "CAL",
+    "SEAL",
+    "HOLD",
+    "ALT",
+    "READY"
+  ],
+  "repeats": 3,
+  "roles": {
+    "ALT": 5,
+    "CAL": 3,
+    "DEV": 1,
+    "HOLD": 4,
+    "SCORE_FIT": 2
+  },
+  "scale_note": "ONE DECLARED MISMATCH, NOT A TUNED OR NATURAL SCALE; NO WEIGHT GRID",
+  "scores": {
+    "access": "KNOWN NULL MEAN AND VARIANCE; NO TARGET, SIGN, ONSET OR OFFSET",
+    "allowances": [
+      0.125,
+      0.25
+    ],
+    "axes": [
+      "paths",
+      "ticks",
+      "channels"
+    ],
+    "channels": [
+      "LOCATION_PAGE_X0",
+      "SHAPE_PAGE_X1_SQUARED_MINUS_1"
+    ],
+    "start_day": 65
+  },
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV": 128,
+    "HOLD": 1024,
+    "SCORE_FIT": 1024
+  },
+  "source_sha256": {
+    "audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "dec27_ia_c11.py": "75ebf8b2ca6bdba5ab67919a596451cb221432e619dabd6a80f1421acfe00936",
+    "dec27_ia_c16.py": "a57fb54147e03e8613c48831152aa09b8dcbedfee41fffbe0ef889fe5024112a",
+    "dec27_ia_c17.py": "e0a7e7770f73244ee6194faa8d6e25db59e89494707838306ff902b72d6ababb",
+    "dec28_ia_f28_i04.py": "ba74003e1995cf8cbd3f64b7ace252f78220be9742f43ffbdc4a6b31e67bc34e",
+    "epoch_tail_bank.py": "86b0ca64f52c9364da331e75a45530e82106bed5b85ff6b21bdc80553d18fb18",
+    "intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921",
+    "pca_info_direction.py": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+    "pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9"
+  },
+  "target_units": {
+    "LOCATION": "SHIFT OF THE X0 MEAN",
+    "SHAPE": "MULTIPLIER OF THE X1 VARIANCE; CORRELATION KEPT"
+  },
+  "targets": {
+    "LOCATION": {
+      "MINUS": -0.5,
+      "PLUS": 0.5
+    },
+    "SHAPE": {
+      "MINUS": 0.5,
+      "PLUS": 2.0
+    }
+  }
+}

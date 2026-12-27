@@ -1,0 +1,10 @@
+{
+  "ceiling_seconds": 15.0,
+  "elapsed_seconds": 0.3784263785928488,
+  "fingerprint": "7bd7ba005f183dae2f71e99569d17f8e5f827e72a24e5591ff554d240700c1d6",
+  "process_peak_rss_mib": 238.95703125,
+  "profile_sha256": "6250abf209b1b988676b5d76b9e5e0433839b6c00bf11fe6df412d59dbdf1a3d",
+  "refusal": null,
+  "stage": "pilot",
+  "status": "PILOT_COMPLETE"
+}
