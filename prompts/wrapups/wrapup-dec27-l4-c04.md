@@ -12,13 +12,19 @@ The tests cover the original Page score, common clock initialization, matched wi
 
 The effective Opus 5.6 reference-cache patch SHA-256 is `1ba8498261db0e942e2b649e5f0d83e844cfad744c523e6a02b115273443456c`. Both declared hunk counts are exact. Pyflakes and 129 focused tests passed. The real W101 manifest preflight checked the four DEV bases and both 512-base CAL conditions without opening monitor arrays. The reservoir reuses one DIAG draw per underlying base, encodes the two exact raw reflections and verifies stored array digests and raw replay. The CLI admits DEV and CAL only.
 
+The W101 DEV and CAL reservoirs were encoded and replayed in 21.05 seconds. The true DEV reservoir exercised all seven arms on all four views in 0.066–0.067 seconds per four-base view, before the outcome runner was committed.
+
+The effective Opus 5.6 outcome-runner patch SHA-256 is `ba455283e346d62475ee4a121290a5c5e2cea8fb4dd49bf05d5abd7dac1033c0`. It applies all 537 implementation and 401 test lines. Pyflakes and 127 focused tests passed. The locked grid has 27 cutoffs, 39 arm cells and 28 contrast definitions. The tests cover the strict first crossing, one CAL maximum per base, substantive seal and HOLD validation before role opening, risk links and paired arithmetic.
+
 ## Errors and Dead Ends
 
 The first application used the declared hunk lengths, which omitted the final two added lines in each file. Recounting the original delivered patch restored the complete source and tests without changing their content.
 
+The focused outcome suite reported 55 Pandas warnings for the repository's required `float_precision="round_trip"` setting.
+
 ## Current State
 
-The score and reservoir sources are qualified. The real DEV and CAL reservoir encoding and the separate scientific CAL and outcome stages remain pending.
+Score, reservoir and outcome sources are qualified. The real DEV and CAL reservoirs are ready. Scientific calibration is the next stage and precedes opening the final cohorts.
 
 ## Vigilance Points
 
