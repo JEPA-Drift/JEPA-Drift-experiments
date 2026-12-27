@@ -1,0 +1,27 @@
+# F28-L05 blind private-channel rescue
+
+## Context
+
+F28-L05 continues B08 on the frozen W101 linear views. It uses a common eight-coordinate random sketch in the complement of the PRETRAIN PCA8 basis and jointly calibrates the maximum of the two channel scores. The measured controls include two single-code arms, PCA16 and random16. A known-axis control uses privileged generator support. IA C17 at `c8ac3fb734cecec2603f68b51902500e5a86768f` provides the search-cost comparison in a separate fixed-axis fixture.
+
+## Validated Results
+
+The verified effective `claude-opus-5-6` delivery has patch SHA-256 `ccf3b01a1e776bbbf2423e8b95d3cfe3e39e88d49b8c717db945f3db927a6204`. Pyflakes and 38 scoped tests passed in 11.81 seconds. The tests emitted 17 Pandas round-trip parser warnings. The toy CLI produced 302 aggregate rows with file SHA-256 `2fc0e8dfd9b9e90cecd4c91a7673225a778c19bb3d94813efed1897ae0bd8ec0` and contract content SHA-256 `defd3b09bc8899d2586b029e348b7125ca307d9a414484a7a14ba4033d55ab7a`.
+
+The implementation reuses the causal diagonal Page kernel, score clock and useful-loss definition. It constructs odd views from actual reflected inputs, checks the PRETRAIN basis against the frozen PCA8 digest and separates blind operational scores from known-axis scoring. The generated shared and private means have the same source-space KL to their own condition null. It jointly ranks both channels at the base-any endpoint and keeps the nested search-cost diagnostics.
+
+## Errors and Dead Ends
+
+No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
+
+## Current State
+
+The source covers a locked design and a DEV-only witness. Final CAL, HOLD and ALT coordinates are sealed off by this runner. The private axis is drawn from sixteen candidates independently per base. Array and first-hit artifacts stay local.
+
+## Vigilance Points
+
+Use the common reference budget, strict crossing rule, fixed scoring clock and paired base unit. Calibrate complete hybrid arms. Carry separately attained risks, positive and negative contrast results, and the known-zero reflection assumption.
+
+## Recommendations
+
+Verify the real W101 DEV profile and frozen maps before admitting the staged outcome implementation.
