@@ -12,13 +12,15 @@ The implementation reuses the causal diagonal Page kernel, score clock and usefu
 
 The frozen W101 DEV job completed in 12.99 seconds. Replay reproduced six NORM transforms, all checked prefix identities and seven DEV cutoffs, and matched the full 302-row aggregate and 704 private first hits byte for byte. Direct base-level reconstructions agreed with the DEV alarm and before-offset counts. The contract, DEV CSV and DEV receipt file SHA-256 values are `eead48121ac91ee89b92b91d9b9f5dd278d8ad7dbf0839c9911c2cf083ec1aa4`, `2002cbc3d26bdc6102f2a9b933f393fdb4fd7164d47e4c7bc1163ad472d0db8c` and `d1add2e68897de102d2a06a52b72bbc4eb579af55833dbe5ddfd69e7633836c3`, respectively.
 
+The staged outcome delivery from verified effective `claude-opus-5-6` has patch SHA-256 `99d14eb9b10e7f9b24f5165a46d05d33c3e002371d01800cc177e2404aa9b3c4`. Pyflakes and 44 scoped tests passed in 20.28 seconds. Pandas emitted 72 warnings for the deprecated round-trip parser parameter. The synthetic lifecycle covered all stages and the direct and private-hit replay checks. Reviewed gates pin the audited contract and DEV files, reproduce the frozen maps and transforms before scoring, and require the published CAL and HOLD digests before subsequent roles.
+
 ## Errors and Dead Ends
 
 No nested width-16 neural readout is verified in the frozen interface. The requested code16 controls are recorded as unavailable. The dimension-matched PCA16 and random16 arms remain available.
 
 ## Current State
 
-The source covers a locked design and a DEV-only witness. Final CAL, HOLD and ALT coordinates are sealed off by this runner. The private axis is drawn from sixteen candidates independently per base. Array and first-hit artifacts stay local.
+The locked design and DEV witness precede the staged outcome runner. CAL ranks the complete hybrid rules on fresh locked keys. The approved CAL seal gates HOLD, and the approved HOLD receipt gates ALT. Array and first-hit artifacts stay local. The private axis is drawn from sixteen candidates independently per base.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ Use the common reference budget, strict crossing rule, fixed scoring clock and p
 
 ## Recommendations
 
-Pin the verified W101 DEV profile and frozen maps when admitting the staged outcome implementation.
+Verify the seven composite cutoffs, exact rank and search costs before publishing CAL and opening HOLD.
