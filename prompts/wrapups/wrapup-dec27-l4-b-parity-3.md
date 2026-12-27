@@ -8,13 +8,15 @@ Transfer the fixed W101 encoders and PCA basis to the reserved W113 return gener
 
 The effective Opus 5.6 transfer and calibration patch SHA-256 is `555ffe01969cb0ebd3a466122c5474d5c431497ca7fa898e31c720b30efa6944`. Pyflakes and 79 focused parity tests passed with 83 Pandas round-trip warnings. The suite covered source and generator identity, paired reflection, prefix equality, one maximum per independent CAL base and refusal of final roles without the correct seal. The W101 fit table's SHA-256 is `d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78`, matching the verified original NORM manifest. Each learned W101 view uses the epoch-40 state.
 
+The reduced trial checked 54 cutoffs on independent smoke keys. Production W113 used 32 NORM bases and 512 paired CAL bases. All 54 rank-25 cutoffs at nominal 0.05 were checked against regenerated CAL rows and the frozen W101 lineage. The internal seal digest is `ee1e2171230be5b7ad789af17215a25bb9c1d3c1cc9e739aa248d8dd58ef1f04`. The file SHA-256 is `0ffa1359d17e85373f83576ce29165cb79db7920482e1ba9d2788a83a50a953f`. At the positive-orientation endpoint, the composite-to-CLEAN cutoff ratio was 16.69 for raw JEPA8 and 1.00 for odd JEPA8.
+
 ## Errors and Dead Ends
 
 The focused checks completed successfully.
 
 ## Current State
 
-The transfer code is ready for the reduced W113 trial on the reserved smoke keys. Production NORM and CAL are pending.
+The reduced W113 trial and the production NORM/CAL stages qualified. The verified seal precedes the independent HOLD evaluation. The reported cutoff ratios are calibration quantities.
 
 ## Vigilance Points
 
