@@ -618,3 +618,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 `EXACT.csv` traces the two-day capital expectations and `INFORMATION.csv` holds the full Gaussian trajectory comparisons. `DEV_COST.csv` and `PROFILE.csv` record distinct reference draws, uses and role-specific projected workloads. The seal binds the reviewed profile to the frozen design. [Runner](../experiments/dec27_ia_c11.py) [DEV report](sections/dec27_ia_c11_profile.md) [DEV tables](../results/dec27_ia/c11_reference_dependence_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c11-profile.md)
 
 `CALIBRATION.csv` identifies the separate empirical and fresh analytic readings. The HOLD and ALT first-hit tables preserve the independent bases and both injected signs. `PAIRED.csv` traces the conditional risk and outcome contrasts, and `COST.csv` counts distinct vectors and scheduled reads. [Pilot report](sections/dec27_ia_c11_pilot.md) [Pilot tables](../results/dec27_ia/c11_reference_dependence_pilot/) [Pilot wrapup](../prompts/wrapups/wrapup-dec27-ia-c11-pilot.md)
+
+## IA finite-window Gaussian oracle (C16)
+
+`DESIGN.json` binds the known Gaussian law, both amplitude scopes, the FIT-only residual coefficient rule and C04 member clocks. `PROFILE.csv`, `PROJECTION.csv` and `RUN.json` trace the DEV-based work and carry the reviewed fingerprint. [Runner](../experiments/dec27_ia_c16.py) [DEV report](sections/dec27_ia_c16_profile.md) [DEV tables](../results/dec27_ia/c16_gaussian_oracle_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c16-profile.md)
