@@ -1,0 +1,279 @@
+{
+  "access": {
+    "GAUSSIAN_EQUAL_J": "A DIFFERENT ALTERNATIVE: DELTA RESCALED PER BASE WITH THE TRUE D SIGMA D; NOT DEPLOYABLE",
+    "RAW_FIXED": "X = D EPSILON + DELTA, DELTA SET TO J UNDER SIGMA; ITS J UNDER D SIGMA D IS REPORTED, NOT FIXED",
+    "generator_only": "TARGET AND NUISANCE SUPPORTS, SIGNS, DAYS, SCALES, SHIFTS, SIGMA AND J",
+    "methods": "CANONICAL ROWS V = (X - M0) / D0 AND THE CLEAN CANONICAL FIT PANEL WITH M0, D0"
+  },
+  "arms": {
+    "DIAGONAL_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "DIAGONAL_LR_JS",
+      "covariance_state": "DIAGONAL_OF_SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    },
+    "RMS_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "RMS_LR_JS",
+      "covariance_state": "IDENTITY",
+      "deployable": true,
+      "privileged": false
+    },
+    "VARIANCE_LR_JS": {
+      "access": "OBSERVED_ROWS_AND_FIT",
+      "arm": "VARIANCE_LR_JS",
+      "covariance_state": "SHRUNK_SECOND_MOMENT_OF_STRICTLY_EARLIER_ROWS",
+      "deployable": true,
+      "privileged": false
+    }
+  },
+  "batch_paths": 16,
+  "blas_threads": "ONE, REQUESTED BY ENVIRONMENT BEFORE NUMPY LOADS",
+  "calibration": {
+    "access": "BACKGROUND FAMILY ASSUMED KNOWN; NUISANCE STRATUM NEVER GIVEN TO A MONITOR",
+    "alphas": [
+      0.01,
+      0.025,
+      0.05
+    ],
+    "backgrounds": [
+      "GARCH_T7"
+    ],
+    "rule": "STRICT CUTOFF OF CAL EPOCH MAXIMA, MAXIMUM OVER NULL STRATA",
+    "scope": "ONE CUTOFF PER ARM AND ALPHA: THE LARGER OF ITS CLEAN AND QUARTER_X2 CAL CUTOFFS",
+    "strata": [
+      "CLEAN",
+      "QUARTER_X2"
+    ],
+    "unattainable": "INFINITE CUTOFF, ALL MISS; ITS ZERO RISK IS NOT A SIGN OF CONTROL"
+  },
+  "causality": {
+    "first_changed_day": 151,
+    "rule": "PATHS THROUGH DAY 150 AND SHRINKAGE THROUGH DAY 151 MUST NOT MOVE; OTHERWISE NOTHING IS TIMED",
+    "shift_fit_sd": 4.0,
+    "source": "CHECKED IN THE VERIFIED DEV PROFILE; NOT REPEATED HERE",
+    "tolerance": 1e-12
+  },
+  "cell_source": "K97 TEMPLATES OF ia_day_precondition_run.declared_cells; ONLY NAME AND WIDTH REPLACED",
+  "cells": [
+    {
+      "j": 0.2231435513142,
+      "name": "K239_STRONG_QUARTER_X2_RAW_CLEAN",
+      "nuisance": {
+        "day": 126,
+        "factor": 1.0,
+        "shape": "STEP",
+        "support": "NONE"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 239
+    },
+    {
+      "j": 0.2231435513142,
+      "name": "K239_STRONG_QUARTER_X2_RAW",
+      "nuisance": {
+        "day": 126,
+        "factor": 2.0,
+        "shape": "STEP",
+        "support": "QUARTER"
+      },
+      "target": "RAW_FIXED",
+      "tier": "PILOT",
+      "width": 239
+    }
+  ],
+  "clock": {
+    "alarm_start": 65,
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "codes": {
+    "role": [
+      "FRAME",
+      "FIT",
+      "DEV_NULL",
+      "CAL",
+      "HOLD",
+      "DEV_ALT",
+      "ALT",
+      "NORM"
+    ],
+    "stream": [
+      "NOISE",
+      "TARGET",
+      "NUISANCE_SUPPORT",
+      "NUISANCE_DAY"
+    ]
+  },
+  "data": {
+    "coupling": "STRATA, SIGNS AND ARMS SHARE EVERY BASE; ARMS SCORE IDENTICAL OBSERVED ROWS",
+    "dataset": null,
+    "j_meaning": {
+      "GARCH_T7": "GAUSSIAN_REFERENCE_ONLY"
+    },
+    "noise": {
+      "GARCH_T7": "INDEPENDENT GARCH(1,1) PER LATENT COORDINATE, IID_T7 INNOVATIONS, UNIT UNCONDITIONAL VARIANCE"
+    },
+    "nominal_j": 0.2231435513142,
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "edges": {
+    "DIAGONAL_MINUS_ANCHOR": "DIAGONAL_LR_JS MINUS RMS_LR_JS",
+    "VARIANCE_MINUS_ANCHOR": "VARIANCE_LR_JS MINUS RMS_LR_JS",
+    "VARIANCE_MINUS_DIAGONAL": "VARIANCE_LR_JS MINUS DIAGONAL_LR_JS"
+  },
+  "external_limit": {
+    "enforcement": "SYSTEMD UNIT OF THE LAUNCHER, NOT THIS DRIVER",
+    "seconds": 2400
+  },
+  "fit": {
+    "center": "FIT COLUMN MEANS, FROZEN",
+    "days": 4096,
+    "draws": "ONE CLEAN GARCH-T7 FIT, INDEPENDENT OF EVERY MONITORED BASE",
+    "nuisance": null,
+    "scale": "FIT COLUMN SD, FROZEN"
+  },
+  "formula": {
+    "anchor": "C_T = I",
+    "covariance": "C_T = H_T I + (1 - H_T) S_T",
+    "diagonal": "DIAG(C_T) REPLACES C_T IN F_T, THETA_T, A_T AND L(T, W); S_T, H_T AND M_T ARE THOSE OF THE FULL MATRIX",
+    "direction": "THETA_T = F_T M_T / MAX(1, F_T SQRT(M_T' C_T^-1 M_T)), A_T = C_T^-1 THETA_T",
+    "increment": "L(T, W) = A_T' Y_T - THETA_T' C_T^-1 THETA_T / 2",
+    "intensity": "H_T = MIN(B_T, D_T) / D_T, AT LEAST 1 / 64, AND 1 IF D_T = 0",
+    "intensity_terms": "B_T = (MEAN |Y_S|^4 - ||S_T||_F^2) / 64 AND D_T = ||S_T - I||_F^2, OVER THE SAME 64 ROWS",
+    "mean": "M_T = MEAN OF THE N = MIN(W, T - 1) STRICTLY EARLIER ROWS Y, FOR EACH W IN 16, 32, 64, 128",
+    "path": "P(T, W) = MAX(0, P(T - 1, W) + L(T, W)) FROM DAY 65; SCORE = MAXIMUM OVER W",
+    "rows": "Y_T = G0 ((X_T - M0) / (D0 R_T)), R_T THE COORDINATE RMS OF THE 32 STRICTLY EARLIER ROWS, FIT-PADDED",
+    "second_moment": "S_T = MEAN OF Y_S Y_S' OVER S = T - 64 .. T - 1, ABOUT THE FIXED FIT CENTER, NO MEAN REMOVED",
+    "shrinkage": "F_T = 1 - (K - 2) / MAX(N M_T' C_T^-1 M_T, K - 2)"
+  },
+  "formula_source": "experiments/ia_day_variance_score.py, IMPORTED UNCHANGED; DIAGONAL RULE OF I02",
+  "initial": "K239_STRONG_QUARTER_X2_RAW",
+  "key": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE",
+  "memory": "LINUX VMHWM AT THE END OF EACH STAGE: PROCESS PEAK SO FAR",
+  "namespace": 17473,
+  "not_run": [
+    "NORM",
+    "ORACLE_ARM",
+    "OTHER_BACKGROUNDS",
+    "LOW_RANK",
+    "OTHER_SIZES",
+    "NATIVE_DATA"
+  ],
+  "nuisance": {
+    "coordinates": "RAW, RANDOM PER BASE, NESTED ACROSS SIZES",
+    "order": "NOISE SCALED ABOUT ZERO, THEN THE SHIFT IS ADDED",
+    "ramp_days": 64,
+    "random_day_range": [
+      65,
+      250
+    ]
+  },
+  "numpy": "2.4.4",
+  "profile": {
+    "design": "EVERY RECORDED FIELD EQUALS THE CURRENT C12 PROFILE DESIGN",
+    "directory": "c12_k239_dev_profile",
+    "peak_rss_mib": 1096.48828125,
+    "sha256": {
+      "CAUSALITY.csv": "99c5773f33c6747d42bf1cfbf67f2c46869f6546f2c39d5047fedb1709c6d19d",
+      "COST.csv": "b2570c1d0549e4205c0b5323570549b2a05911cf98209f0714a2613608b793a8",
+      "DESIGN.json": "e88dc872a33fc1a1eb192f8c427aa3778c4fabfed747fd5ee727f1a1d763dfdd",
+      "PROFILE.csv": "11bfc81c0bc9e5055a8bdcd0e6464ce48ab507a8c5ffeb3908c25fd78b7a5189",
+      "PROJECTION.csv": "ab8c524d310a859eac0bade89007054c55814e6cf7ba42fbaace595b210e0241",
+      "SETUP.csv": "8954bf521bc753856d012d69ca6eb45e8ed82c4b44a7d2be6c59b040ba797ee7",
+      "SUMMARY.csv": "e075b36e53715b4232bdaf4e0fd35452e83f319527b92d32e422f8ff1e675f45"
+    },
+    "slowest_projected_seconds": 1749.9726182427257,
+    "stage": "IA_DEC26_C12_K239_DEV_PROFILE"
+  },
+  "question": "DOES THE I04 FULL-OVER-DIAGONAL USEFUL-RECALL EFFECT EXTEND WITH THE SAME ESTIMATOR AT K239",
+  "reading": {
+    "contrast": "VARIANCE_MINUS_DIAGONAL IS REPORTED WHATEVER ITS SIGN OR WIDTH",
+    "level": "ONE COMMON NOMINAL LEVEL BESIDE THE ATTAINED HOLD RISKS; RISKS ARE NOT EQUATED",
+    "score": "A WORKING SCORE: NO T7 LIKELIHOOD, E-PROCESS OR ARL STATEMENT; J IS A GAUSSIAN REFERENCE"
+  },
+  "role_roots": {
+    "ALT": "219868586066885182525162454407613203486",
+    "CAL": "105751134426520032067428998641513163922",
+    "DEV_ALT": "184333728195524182444542286254348320468",
+    "DEV_NULL": "13240220991142683785462412972436383803",
+    "FIT": "38408415310452837564896096127692297812",
+    "FRAME": "160982113289528393453990611693626670886",
+    "HOLD": "117385529891010018962621721488537785505",
+    "NORM": "176043049081317007540376319220894766702"
+  },
+  "roles": {
+    "alternative": "ALT",
+    "calibration": "CAL",
+    "choices": "ONLY CAL SETS CUTOFFS; HOLD AND ALT SET NO CUTOFF, WEIGHT, SIZE OR STRUCTURE",
+    "null": "HOLD",
+    "order": [
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "unit": "INDEPENDENT BASES, SHARED BY BOTH STRATA; AN ALT BASE HAS TWO SIGNS"
+  },
+  "score_pin": {
+    "driver": "12857ac190e0a522d8598ef2239a0d1cb8ac8153de33728440a00faf89388569",
+    "rule": "SHA-256 OF THE SOURCE FILES LOADED BY THIS PROCESS; THE DEV PROFILE RECORDED NONE TO COMPARE",
+    "sources": {
+      "experiments.audit_shape_runner": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+      "experiments.dec26_ia_c12": "ddf768b572fe3d8030b16e2769adb613cfd3bd7b48a6da17acd8b50e2aab5aec",
+      "experiments.dec26_ia_i01": "d1e8abd4af8ecc522466ac34bc61468bc820e2d2d6b2e99007d5edc07e078663",
+      "experiments.ia_day_design": "017c078e040937c690c4c7fdb80d02d55ef74f9685a735a305ff715a9bad17d2",
+      "experiments.ia_day_precondition": "87bd27b09871552acfa8294234b8cb30ef0358d46fc80587f145aea2aac227b5",
+      "experiments.ia_day_precondition_run": "6c1a6bbd15b80df544f01b0695232c4a45ec758d3b38b450fcec869953a48f4c",
+      "experiments.ia_day_score_risk": "aa070a097de6aa7d304a3563a65d338e45adf7e2b426f925ee9386ab26f44209",
+      "experiments.ia_day_tail_transport": "c9ffffaa08638357739ecf34839c20223ac04ada219b6b95060eab986c902472",
+      "experiments.ia_day_variance_score": "7577e18b22d4b93771c6b23575b3bb762bcbfdcaa1a83855f6258e8495192973",
+      "experiments.pca_ia_continuous": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+      "experiments.pca_info_direction": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+      "experiments.pca_info_direction_run": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+      "experiments.pca_info_direction_transfer": "d7382948403e983f25938b8b646117e6fb0606fca4723dc62f103b6885c37c3f",
+      "experiments.pca_scale_invariant": "0105347b2294db9d326d86edcac86fa96601cc2f203c8cd2a81cfa77cd88278b",
+      "experiments.pca_scale_invariant_run": "54eb9f40252a06da23e80a3183e4a17c397e1c01ddd296fc254d04dbc4d672bd",
+      "jepadrift.sim": "0d7d45068f85a3dd64f25caeee9e5aa079c61bb8bbf30dc847dea0ba18bc383d"
+    }
+  },
+  "seed": 2026122712,
+  "selection": {
+    "order": "FIXED BEFORE ANY CAL, HOLD OR ALT ROW OF THIS ROOT SEED",
+    "source": "GARCH-T7 AND THREE ARMS OF I04 AT K97; WIDTH AND SIZES OF THE C12 DEV PROFILE"
+  },
+  "sizes": {
+    "ALT": 128,
+    "CAL": 256,
+    "HOLD": 512
+  },
+  "solver": "DENSE NUMPY SOLVE OF EVERY C_T, AS IN R1 AND I04",
+  "stage": "IA_DEC27_C12_K239_SELECTED_PILOT",
+  "status": "EXPLORATORY",
+  "strata": {
+    "CLEAN": "K239_STRONG_QUARTER_X2_RAW_CLEAN",
+    "QUARTER_X2": "K239_STRONG_QUARTER_X2_RAW"
+  },
+  "target": {
+    "axes": "RANDOM RESIDUAL EIGENVECTORS PER BASE",
+    "signs": "BOTH SHARE A BASE",
+    "support": 8
+  },
+  "timing": "ARM ROWS TIME KERNELS ONLY; WALL ROWS INCLUDE SIMULATION, RMS, MAP AND MAXIMA OR FIRST HITS",
+  "uncertainty": {
+    "alt": "NORMAL 95 OVER BASES",
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS; ARMS AND STRATA SHARE BASES"
+  },
+  "width": 239
+}
