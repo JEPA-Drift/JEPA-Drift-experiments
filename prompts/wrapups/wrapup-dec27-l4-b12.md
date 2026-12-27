@@ -1,0 +1,23 @@
+# B12 temporal bridge wrap-up
+
+## Context
+
+B12 uses the historical Gaussian AR(1) generator and frozen W101 JEPA8, reconstruction8 and PCA8. It compares levels, fitted raw prefiltering and fitted latent postfiltering with the same diagonal LR-JS Page clock and input observations. The observed-level step and standardized innovation shift retain distinct shape and placement. A generator-side comparison matches the conditional Gaussian KL of their first 125 changed raw ticks.
+
+## Validated Results
+
+The effective Opus 5.6 original patch had SHA-256 `4acd294fee6efce5163606c2a595ad4abe285338db28677f0a7fdb3916893f6c`. The corrective patch SHA-256 is `d4b126d74283ff4faead346b9c102b7c33f1b98fdd21521c820321a02b2b4256`. The reviewed source reserves HEAD_TRAIN 5,730,000–5,730,031, NORM 5,740,000–5,740,015 and DIAG 5,750,000–5,750,007. Pyflakes and 110 focused tests passed, with 17 Pandas round-trip deprecation warnings. A regression test compares the actual W101 DEV range with all four C04 DIAG reservoir ranges. The CLI preserves failure rows and returns failure for unusable supplied arms.
+
+An independent raw-whitening calculation reproduced 7.266111889669 nats for the level step, 27.892943914275 for the original innovation shift and 7.266111889669 for its matched version. The matched innovation amplitude multiplier is 0.510392006207.
+
+## Errors and Dead Ends
+
+The initial B12 DEV range reused eight C04 ALT reservoir keys in the same seed, world and DIAG role. The first 64 rows for base 4,130,000 matched exactly in a key-replay audit. The original source candidate was rejected before running the production W101 DEV fixture. C04's published artifacts remain valid.
+
+## Current State
+
+The corrected source has passed focused tests. The real W101 DEV qualification precedes any scientific trajectory CAL and final outcomes.
+
+## Vigilance Points
+
+Raw path KL describes a conditional generator construction for 125 changed ticks. The alternative shapes differ. The comparison supplies no encoded KL bound. Filtering preserves the first row and uses only the declared lag. Fit, normalization, calibration and evaluation require separate draws.
