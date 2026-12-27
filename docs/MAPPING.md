@@ -582,3 +582,7 @@ The `--conditional-replication` mode of the I06 runner scores fresh crossed FIT/
 ## IA author-source kernel scan (C08)
 
 The exact binary fixture and direct Gaussian test trace the author normalization, fixed reference indices and both monitored outputs. [NumPy score](../jepadrift/monitors/online_kernel_cusum.py) [Fixtures](../tests/test_online_kernel_cusum.py) [Provenance and scope](sections/dec27_ia_c08.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c08.md)
+
+## IA simultaneous projected-centre corrections (C10)
+
+The fixtures trace the IA-CENTER single-direction limit, general known-covariance half-widths and ellipsoid, and the complete sign, direction and start capital. The regression fixtures trace the unsigned start boundary and direct survival tails. [Implementation](../experiments/dec27_ia_c10.py) [Fixtures](../tests/test_dec27_ia_c10.py) [Assumptions and scope](sections/dec27_ia_c10.md) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c10.md)
