@@ -16,6 +16,8 @@ The W101 DEV and CAL reservoirs were encoded and replayed in 21.05 seconds. The 
 
 The effective Opus 5.6 outcome-runner patch SHA-256 is `ba455283e346d62475ee4a121290a5c5e2cea8fb4dd49bf05d5abd7dac1033c0`. It applies all 537 implementation and 401 test lines. Pyflakes and 127 focused tests passed. The locked grid has 27 cutoffs, 39 arm cells and 28 contrast definitions. The tests cover the strict first crossing, one CAL maximum per base, substantive seal and HOLD validation before role opening, risk links and paired arithmetic.
 
+Production scientific CAL completed in 39.59 seconds. A separate sorted-rank replay with 16-base chunks reproduced all 36 arm/condition calculations and the 27 final cutoffs exactly. Every cutoff used 512 paired CAL bases and strict rank 25, for a rank level of 25/513. The 12 reference-access cutoffs bind on PRIVATE_SCALE_X2. The 15 matched-memory cutoffs use CLEAN only. The [CAL seal](../../results/dec27_l4_c04/SEAL.json) has content digest `2999be237a9ed4400bb32f886361107f59bbdda21439e5ef5c9b0e820c755cf9` and file SHA-256 `b3059bddedcf357b46756c80b950583fa315604be9a73f6ebf78a0995fd246c1`.
+
 ## Errors and Dead Ends
 
 The first application used the declared hunk lengths, which omitted the final two added lines in each file. Recounting the original delivered patch restored the complete source and tests without changing their content.
@@ -24,7 +26,7 @@ The focused outcome suite reported 55 Pandas warnings for the repository's requi
 
 ## Current State
 
-Score, reservoir and outcome sources are qualified. The real DEV and CAL reservoirs are ready. Scientific calibration is the next stage and precedes opening the final cohorts.
+Scientific CAL is verified. Next is the HOLD reference cache and outcome stage, authorized by the published seal. ALT also requires the published HOLD aggregate.
 
 ## Vigilance Points
 

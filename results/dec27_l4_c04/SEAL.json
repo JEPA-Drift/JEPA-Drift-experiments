@@ -1,0 +1,977 @@
+{
+  "design": {
+    "schema": "C04_OUTCOMES_V1",
+    "design": "REFERENCE_ACCESS_AND_MATCHED_MEMORY",
+    "claim": "EXPLORATORY_OBSERVED_OPERATING_POINTS",
+    "alpha": 0.05,
+    "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+    "uncertainty_unit": "ONE_BASE_WITH_BOTH_SIGNS",
+    "cache_schema": "BRIDGE_V1",
+    "ia_commit": "b7cbfc8d0a2aa582f9338a0e747c2e5c63e1251c",
+    "radial_cap": 1.0,
+    "geometry": "DIAGONAL",
+    "strata": [
+      "CLEAN",
+      "PRIVATE_SCALE_X2"
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "cal_unit": "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_SIGNS",
+    "risk_equivalence": "NOT_ESTABLISHED",
+    "anytime_validity": "NOT_ESTABLISHED",
+    "clock": {
+      "ticks": 375,
+      "generator_onset": 125,
+      "onset_tick": 126,
+      "useful_last_tick": 250,
+      "loss_cap": 125
+    },
+    "source_world": [
+      20261225,
+      101,
+      0
+    ],
+    "kl_alt_null": 0.2231435513142,
+    "roles": {
+      "norm": [
+        "NORM",
+        "CLEAN",
+        "NONE",
+        "NORM",
+        3290000,
+        32
+      ],
+      "cal-clean": [
+        "CAL",
+        "CLEAN",
+        "NONE",
+        "CAL",
+        3300000,
+        512
+      ],
+      "cal-x2": [
+        "CAL",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "CAL",
+        3300000,
+        512
+      ],
+      "hold-clean": [
+        "HOLD",
+        "CLEAN",
+        "NONE",
+        "HOLD",
+        3310000,
+        1024
+      ],
+      "hold-x2": [
+        "HOLD",
+        "PRIVATE_SCALE_X2",
+        "NONE",
+        "HOLD",
+        3310000,
+        1024
+      ],
+      "alt-mean-clean": [
+        "ALT",
+        "CLEAN",
+        "MEAN",
+        "ALT",
+        3320000,
+        128
+      ],
+      "alt-mean-x2": [
+        "ALT",
+        "PRIVATE_SCALE_X2",
+        "MEAN",
+        "ALT",
+        3320000,
+        128
+      ]
+    },
+    "grids": {
+      "REFERENCE_ACCESS": {
+        "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+        "regime_scope": "CLEAN_AND_PRIVATE_SCALE_X2",
+        "views": [
+          "JEPA",
+          "RECONSTRUCTION",
+          "SHUFFLED_JEPA",
+          "PCA"
+        ],
+        "arms": [
+          "ADJACENT",
+          "INDEPENDENT_REFERENCE",
+          "PREFIX_REFERENCE"
+        ],
+        "strata": [
+          "CLEAN",
+          "PRIVATE_SCALE_X2"
+        ],
+        "contrasts": {
+          "INDEPENDENT_MINUS_ADJACENT": [
+            "INDEPENDENT_REFERENCE",
+            "ADJACENT"
+          ],
+          "PREFIX_MINUS_ADJACENT": [
+            "PREFIX_REFERENCE",
+            "ADJACENT"
+          ]
+        }
+      },
+      "MATCHED_MEMORY": {
+        "profile": "CLEAN_ONLY",
+        "regime_scope": "CLEAN_ONLY_NO_PRIVATE_SCALE_COVERAGE",
+        "views": [
+          "JEPA",
+          "RECONSTRUCTION",
+          "PCA"
+        ],
+        "arms": [
+          "ADJACENT",
+          "PAGE_HISTORICAL",
+          "PAGE_MATCHED",
+          "PAGE_MATCHED_COMMON",
+          "PAGE_BOUNDED_COMMON"
+        ],
+        "strata": [
+          "CLEAN"
+        ],
+        "contrasts": {
+          "MATCHED_MINUS_HISTORICAL_WIDTHS": [
+            "PAGE_MATCHED",
+            "PAGE_HISTORICAL"
+          ],
+          "COMMON_PAGE_MINUS_ADJACENT": [
+            "PAGE_MATCHED_COMMON",
+            "ADJACENT"
+          ],
+          "BOUNDED_MINUS_CUMULATIVE": [
+            "PAGE_BOUNDED_COMMON",
+            "PAGE_MATCHED_COMMON"
+          ],
+          "COMMON_MINUS_ORIGINAL_CLOCK": [
+            "PAGE_MATCHED_COMMON",
+            "PAGE_MATCHED"
+          ]
+        }
+      }
+    },
+    "arms": {
+      "ADJACENT": {
+        "widths": "16 32 64",
+        "first_score_tick": 128,
+        "eligible_ticks": 248,
+        "max_suffix": null,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 0
+      },
+      "INDEPENDENT_REFERENCE": {
+        "widths": "16 32 64",
+        "first_score_tick": 128,
+        "eligible_ticks": 248,
+        "max_suffix": null,
+        "extra_reference_rows": 64,
+        "prefix_reference_rows": 0
+      },
+      "PREFIX_REFERENCE": {
+        "widths": "16 32 64",
+        "first_score_tick": 128,
+        "eligible_ticks": 248,
+        "max_suffix": null,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 64
+      },
+      "PAGE_HISTORICAL": {
+        "widths": "16 32 64 128",
+        "first_score_tick": 65,
+        "eligible_ticks": 311,
+        "max_suffix": null,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 0
+      },
+      "PAGE_MATCHED": {
+        "widths": "16 32 64",
+        "first_score_tick": 65,
+        "eligible_ticks": 311,
+        "max_suffix": null,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 0
+      },
+      "PAGE_MATCHED_COMMON": {
+        "widths": "16 32 64",
+        "first_score_tick": 128,
+        "eligible_ticks": 248,
+        "max_suffix": null,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 0
+      },
+      "PAGE_BOUNDED_COMMON": {
+        "widths": "16 32 64",
+        "first_score_tick": 128,
+        "eligible_ticks": 248,
+        "max_suffix": 64,
+        "extra_reference_rows": 0,
+        "prefix_reference_rows": 0
+      }
+    },
+    "chunk_bases": 32,
+    "reservoir_schema": "C04_RESERVOIR_V1",
+    "reservoirs": {
+      "CAL": [
+        "DIAG",
+        4110000,
+        512
+      ],
+      "HOLD": [
+        "DIAG",
+        4120000,
+        1024
+      ],
+      "ALT": [
+        "DIAG",
+        4130000,
+        128
+      ]
+    },
+    "sources": {
+      "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+      "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+      "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+      "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+      "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+      "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+      "dec27_l4_c04_outcomes.py": "adc991c9776df7b87df3d86139cacd4278170cfaacab363044b312bbae999228",
+      "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+      "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+      "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+      "dec27_l4_b06_outcomes.py": "5036d83d2ac75a5b1cb27de19d61362174e9ad83a1d8b812ee4941fe7e4d1a5a",
+      "dec27_l4_c04_scores.py": "e98cac31003abb378d765b0be71e1ccd6629866a12b85e5e6a8cf108509b6fc8",
+      "dec27_l4_c04_reference.py": "f9a67cd20fe57ead7ad14b141eff98fe61ed5bebde8a3dc1f74fdb056d1d9ed8"
+    }
+  },
+  "lineage": {
+    "source": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "array": "JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "array": "RECONSTRUCTION.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "SHUFFLED_JEPA": {
+        "array": "SHUFFLED_JEPA.npy",
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+        "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+        "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+      },
+      "PCA": {
+        "array": "PCA.npy",
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    }
+  },
+  "norm": {
+    "role": "NORM",
+    "stratum": "CLEAN",
+    "target": "NONE",
+    "kl_alt_null": null,
+    "target_sha256": null,
+    "base_range": [
+      3290000,
+      3290032
+    ],
+    "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+    "input_sha256": "7514c076bbd35acb738de938a73e704cb9ecd88053349edf7aec596b1aa06052",
+    "prefix_sha256": "89348b64c40efa8fd1d4287ef35c4df011909fc11a6da0c8f734dcdac7388412",
+    "codes_sha256": {
+      "JEPA": "f61859c240cd7cdbe0e9df4a2c276c56f71d8c2f53329b9eabb7e0a26cef891f",
+      "RECONSTRUCTION": "6fc085099d463f02c0eb7e4c3158a4b9644442aa59a7ec9c87d14b5abee7554b",
+      "SHUFFLED_JEPA": "ded9e7e466660dd84f927474faa1d993edb7df519d1330edb786fa5b8b8d49bd",
+      "PCA": "a3c0b7b782bd25e8527ba3e8c5251dd34df740d3ce14c490248bf62b00f26c24"
+    }
+  },
+  "transforms": {
+    "JEPA": {
+      "geometry": "DIAGONAL",
+      "transform_sha256": "760d8040bc98739a0618057247eed47a6a25d47219b2a40625772153b7ae7381",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "1b49e9f9ccffe5caf409908ec21faa4770ae0636de37b4a37713e0d366b23922"
+    },
+    "RECONSTRUCTION": {
+      "geometry": "DIAGONAL",
+      "transform_sha256": "f10e77be42e88efc8754af526b4fd0cfe7f0db331101175a324bc70daad0640c",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "47f453d95d4b3fde5ff1fba5a2a61823840c0a26988ff4bb4327bc0b70d18d3e"
+    },
+    "SHUFFLED_JEPA": {
+      "geometry": "DIAGONAL",
+      "transform_sha256": "2d08f4c26ce094d98de1926a194d32514682a21693b738e2af2cf1e588cd218d",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "833816ca38ddf8ee6a4dea50fa189c3ab79664d411b4658ab00fb1dabec27d78"
+    },
+    "PCA": {
+      "geometry": "DIAGONAL",
+      "transform_sha256": "abe6320655934c153159dcc21d25382a29151be53b187c4b643d2706b05ff370",
+      "n_active": 8,
+      "n_rows": 24000,
+      "norm_rows_sha256": "40e30717ad1a7d263d97b970d23776c079b2d39b13d4cb153a318757b0d29763"
+    }
+  },
+  "cal": {
+    "CLEAN": {
+      "role": "CAL",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3300000,
+        3300512
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "9673f4f3690096e175a4925085bb19ec35c264efdf1ef2bf74a4b8f70a7d5a6a",
+      "prefix_sha256": "71a5f428d59015c78ab9596b60b0db9214f5e25e40253464bab18a6418353864",
+      "codes_sha256": {
+        "JEPA": "d9512b2fbdbfabddae3bfaca0453ce1210c198b4f3b8ae44191e0e25ee5ca373",
+        "RECONSTRUCTION": "b4dae2f4e33408dd94ba54ab7360986bfac9b8dd8f0f09a2aa61653dd7f29d6b",
+        "SHUFFLED_JEPA": "a48004fada0b8a67d3c522c3d7ded7eab2d66e7af6ad801f2cb161d9db26a01a",
+        "PCA": "1146b894d0ce9ec8c4c25c66558f2e7901bc54e9ebd3979e244db42bddae421a"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "CAL",
+      "stratum": "PRIVATE_SCALE_X2",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3300000,
+        3300512
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "c08880fe5c393a5a7b0642c236fde85d852ea88ef10094b20d374fd8fe3bba22",
+      "prefix_sha256": "71a5f428d59015c78ab9596b60b0db9214f5e25e40253464bab18a6418353864",
+      "codes_sha256": {
+        "JEPA": "b9b85151133052e7cf17c3a62f1fefcf308dbc4165c0831dbf9d7a9591764330",
+        "RECONSTRUCTION": "9428a4732da926821745edbba922a828a21d1245cb186152cb1b0a5e1ff53f72",
+        "SHUFFLED_JEPA": "184dc64d70c77644c3408811c8a8737c93f0aafc2207ac558e5cfd3dbdfd845c",
+        "PCA": "d893db8d8551bc4ee1b96d08d729f56cc034374b335ea7244eeb4be5a2b93919"
+      }
+    }
+  },
+  "reservoir": {
+    "role": "CAL",
+    "base_range": [
+      4110000,
+      4110512
+    ],
+    "shape": [
+      512,
+      2,
+      64,
+      8
+    ],
+    "raw_sha256": "4a61bd6c9e905125ac0c05e09cfc937bfe40b99644ac1f1f83cae627af2f4736",
+    "code_commit": "50a98d8896a793dc6953d9eaddec631555fb15a0",
+    "codes_sha256": {
+      "JEPA": "39d639b1abd0e7874343d33fb747dfa276ae8d9fbd6b4c00a438d3618100989d",
+      "RECONSTRUCTION": "a52935b42f4370cb509749338359cfd6f3aa9c9c437ff561a155f922b52f3e74",
+      "SHUFFLED_JEPA": "a87654eee77b53c71b174922634d818378bf863a1250a289b7ce05353436a5e0",
+      "PCA": "9d9934bb744b1a82a1df4e777faacb6cbbd32fd0761b441302e19a1e9764c7dd"
+    }
+  },
+  "cuts": [
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "JEPA",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 40.847012204259066,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 31.45764435288548,
+          "PRIVATE_SCALE_X2": 40.847012204259066
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "JEPA",
+      "arm": "INDEPENDENT_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 46.870477655092856,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 29.168863356477388,
+          "PRIVATE_SCALE_X2": 46.870477655092856
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "JEPA",
+      "arm": "PREFIX_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 47.7169243389458,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 28.49897344091639,
+          "PRIVATE_SCALE_X2": 47.7169243389458
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "RECONSTRUCTION",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 65.85901878974519,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 32.19605139077633,
+          "PRIVATE_SCALE_X2": 65.85901878974519
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "RECONSTRUCTION",
+      "arm": "INDEPENDENT_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 60.87789696927713,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 30.250121724262343,
+          "PRIVATE_SCALE_X2": 60.87789696927713
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "RECONSTRUCTION",
+      "arm": "PREFIX_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 60.44434314548332,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 29.51288006127416,
+          "PRIVATE_SCALE_X2": 60.44434314548332
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "SHUFFLED_JEPA",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 43.44118620001093,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 31.584873607711064,
+          "PRIVATE_SCALE_X2": 43.44118620001093
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "SHUFFLED_JEPA",
+      "arm": "INDEPENDENT_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 46.08944435323025,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 30.34012068066031,
+          "PRIVATE_SCALE_X2": 46.08944435323025
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "SHUFFLED_JEPA",
+      "arm": "PREFIX_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 45.16955229492076,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 29.257316298729396,
+          "PRIVATE_SCALE_X2": 45.16955229492076
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "PCA",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 91.45472340896751,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 30.935503575437323,
+          "PRIVATE_SCALE_X2": 91.45472340896751
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "PCA",
+      "arm": "INDEPENDENT_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 58.37874311424666,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 28.454506104529884,
+          "PRIVATE_SCALE_X2": 58.37874311424666
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "REFERENCE_ACCESS",
+      "profile": "COMPOSITE_OF_BOTH_CONDITIONS",
+      "view": "PCA",
+      "arm": "PREFIX_REFERENCE",
+      "rank": 25,
+      "cut": {
+        "boundary": 56.4652419383208,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 27.80798366881802,
+          "PRIVATE_SCALE_X2": 56.4652419383208
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "JEPA",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 31.45764435288548,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 31.45764435288548
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "JEPA",
+      "arm": "PAGE_HISTORICAL",
+      "rank": 25,
+      "cut": {
+        "boundary": 6.060757354373381,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.060757354373381
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "JEPA",
+      "arm": "PAGE_MATCHED",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.97092259233283,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.97092259233283
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "JEPA",
+      "arm": "PAGE_MATCHED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.669755303882243,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.669755303882243
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "JEPA",
+      "arm": "PAGE_BOUNDED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.669755303882247,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.669755303882247
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "RECONSTRUCTION",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 32.19605139077633,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 32.19605139077633
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "RECONSTRUCTION",
+      "arm": "PAGE_HISTORICAL",
+      "rank": 25,
+      "cut": {
+        "boundary": 6.05021048375227,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.05021048375227
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "RECONSTRUCTION",
+      "arm": "PAGE_MATCHED",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.961643558256476,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.961643558256476
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "RECONSTRUCTION",
+      "arm": "PAGE_MATCHED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.865116144640547,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.865116144640547
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "RECONSTRUCTION",
+      "arm": "PAGE_BOUNDED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.865116144640547,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.865116144640547
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "PCA",
+      "arm": "ADJACENT",
+      "rank": 25,
+      "cut": {
+        "boundary": 30.935503575437323,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 30.935503575437323
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "PCA",
+      "arm": "PAGE_HISTORICAL",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.581339627240546,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.581339627240546
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "PCA",
+      "arm": "PAGE_MATCHED",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.380657703168421,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.380657703168421
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "PCA",
+      "arm": "PAGE_MATCHED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.291082870582445,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.291082870582445
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "grid": "MATCHED_MEMORY",
+      "profile": "CLEAN_ONLY",
+      "view": "PCA",
+      "arm": "PAGE_BOUNDED_COMMON",
+      "rank": 25,
+      "cut": {
+        "boundary": 5.291082870582444,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.291082870582444
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "seal_sha256": "2999be237a9ed4400bb32f886361107f59bbdda21439e5ef5c9b0e820c755cf9"
+}
