@@ -29,3 +29,18 @@ The base-any counts below are alarms out of 1,024 independent paired bases per r
 | PCA8 | Full | 47 | 4 | 53 | 53 |
 
 [HOLD.csv](HOLD.csv) contains all 16 arms and 16 contrasts, both base-any and sign-mean risks, and the published parity HOLD digest. SHA-256 `d09fa098beeffa3630029ef0caa890adb1df07fa90e0acf12be6001af40297a9`.
+
+## ALT detection
+
+The two persistent-MEAN ALT regimes share 128 independent paired bases. Positive full-minus-diagonal loss means a higher capped loss with FULL.
+
+| View | Regime | Known-regime loss change | Composite loss change |
+|---|---|---:|---:|
+| JEPA8 | CLEAN | −0.69 | 0.00 |
+| JEPA8 | PRIVATE_SCALE_X2 | +0.01 | +0.01 |
+| PCA8 | CLEAN | +0.22 | +0.14 |
+| PCA8 | PRIVATE_SCALE_X2 | −0.36 | −0.36 |
+
+For nuisance JEPA the composite change is +0.012 ticks with pointwise 95% interval [−0.001, 0.025], at 58 versus 54 HOLD alarms per 1,024 paired bases. The nuisance change for PCA is −0.359 ticks [−0.823, 0.104], at 53 versus 52 alarms. The bounded FULL transformation leaves the large JEPA cutoff inflation and capped nuisance loss materially intact on this panel. The separate parity comparison changes the codes by removing the even component and gives a larger difference on these same cohorts. Both studies remain conditional on their frozen thresholds and attained risks.
+
+[ALT.csv](ALT.csv) contains the 16 arms, 24 paired contrasts and both verified HOLD readings. SHA-256 `a04bf088af2505454bc7741580f5c68dbdfe4d4ee42e4b26ee9349ebf3f4ff84`.

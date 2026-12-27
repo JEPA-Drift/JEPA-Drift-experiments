@@ -12,13 +12,15 @@ Separate smoke and primary CAL seals completed in 12.39 seconds with 754,604 KiB
 
 HOLD completed in 15.96 seconds with 1,013,544 KiB peak host RSS. All 16 arm risks and 16 paired contrasts reproduced by independent scoring and the corresponding historical-geometry parity controls matched exactly. HOLD aggregate SHA-256 `d09fa098beeffa3630029ef0caa890adb1df07fa90e0acf12be6001af40297a9`.
 
+ALT completed in 4.52 seconds with 579,084 KiB peak host RSS. All 16 arm outcomes, 24 paired contrasts and both attained risks reproduced. ALT SHA-256 `a04bf088af2505454bc7741580f5c68dbdfe4d4ee42e4b26ee9349ebf3f4ff84`. Nuisance full-minus-diagonal loss at the composite policy was +0.012 for JEPA and −0.359 for PCA.
+
 ## Errors and Dead Ends
 
 The first delivery ended inside the CLI and its last test fixture. The second delivery restored all verified stage paths and the tampering checks. A fractional risk edit in the synthetic fixture uses an explicit float dtype.
 
 ## Current State
 
-CAL and HOLD are complete. The exact B02 and parity HOLD publications gate the fresh ALT comparison.
+CAL, HOLD and ALT are complete. The exact prior B02 and parity HOLD publications gated the fresh ALT comparison.
 
 ## Vigilance Points
 
