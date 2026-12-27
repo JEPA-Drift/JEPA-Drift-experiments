@@ -610,3 +610,5 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA physical RMS and fixed Schur factorial (C15)
 
 `DESIGN.json` binds the fresh role keys, fixed FIT centre, causal RMS and nuisance clock. `CENTRE.csv` traces the C05 prefix-centre replay and the current centre configuration. `PROFILE.csv` retains the separate DEV-based CAL, HOLD and ALT projections. [Runner](../experiments/dec27_ia_c15.py) [Profile report](sections/dec27_ia_c15_profile.md) [DEV tables](../results/dec27_ia/c15_rms_schur_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c15-profile.md)
+
+`CALIBRATION.csv` retains the four composite cutoffs and binding schedules. `HOLD.csv` and `OUTCOMES.csv` trace the observed arm risks and signed first-hit counts. The paired tables preserve risk, recall and capped-loss interaction estimates with all four contributing totals. [Pilot report](sections/dec27_ia_c15_pilot.md) [Pilot tables](../results/dec27_ia/c15_rms_schur_pilot/) [Pilot wrapup](../prompts/wrapups/wrapup-dec27-ia-c15-pilot.md)

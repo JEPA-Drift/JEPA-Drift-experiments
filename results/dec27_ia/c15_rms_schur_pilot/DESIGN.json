@@ -1,0 +1,296 @@
+{
+  "arms": {
+    "RMS_OFF_SCHUR_OFF": {
+      "arm": "RMS_OFF_SCHUR_OFF",
+      "components": "MARGINAL+RESIDUAL",
+      "physical_rms": "OFF",
+      "schur_channel": "OFF"
+    },
+    "RMS_OFF_SCHUR_ON": {
+      "arm": "RMS_OFF_SCHUR_ON",
+      "components": "MARGINAL+CONDITIONAL+RESIDUAL",
+      "physical_rms": "OFF",
+      "schur_channel": "ON"
+    },
+    "RMS_ON_SCHUR_OFF": {
+      "arm": "RMS_ON_SCHUR_OFF",
+      "components": "MARGINAL+RESIDUAL",
+      "physical_rms": "ON",
+      "schur_channel": "OFF"
+    },
+    "RMS_ON_SCHUR_ON": {
+      "arm": "RMS_ON_SCHUR_ON",
+      "components": "MARGINAL+CONDITIONAL+RESIDUAL",
+      "physical_rms": "ON",
+      "schur_channel": "ON"
+    }
+  },
+  "batch_paths": 16,
+  "calibration": {
+    "alpha": 0.05,
+    "decision": "ALARM_IF_SCORE_GT_CUTOFF",
+    "rule": "ONE CUTOFF PER ARM: THE LARGEST SCHEDULE CUTOFF OF THE BANK MAXIMA; K = CEIL((N + 1)(1 - ALPHA))",
+    "scope": [
+      "BEFORE",
+      "SYNCHRONOUS126",
+      "AFTER"
+    ]
+  },
+  "clock": {
+    "base": "ONE_BASED_DAYS, INDEX = DAY - 1",
+    "hit": "FIRST_STRICT_GT",
+    "length": 375,
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "score_start": 65,
+    "useful_last": 250
+  },
+  "code": {
+    "dec26_ia_i15.py": "ca158ed64aff7e28ac2de0c74d13fce63f3071b2a474b100ced3739fd005ebfb",
+    "dec26_ia_schur.py": "354a15c9cb81114a3e700351ba10f5b3c6097baf3ed98f9b002c95f18b85ff43",
+    "dec27_ia_c05.py": "4a29f0472db6f699d7b25a7d1fcbf5503f694ad961c785894a86a7172bcde028",
+    "dec27_ia_c06.py": "7b70ad1ec47891b5e61d7e1579b6a4b60c4cdf08257e2039cfb155108cf384b5",
+    "dec27_ia_c15.py": "db62706bc38973e4df2ed691970321f923253710407caabd1cdbbcda19e3d4e5",
+    "ia_day_design.py": "017c078e040937c690c4c7fdb80d02d55ef74f9685a735a305ff715a9bad17d2",
+    "ia_day_joint.py": "262e5cdc7f46cf3775112a14a3445cc797caaaf80be8e92000fa1505e8c37bea",
+    "ia_day_precondition.py": "87bd27b09871552acfa8294234b8cb30ef0358d46fc80587f145aea2aac227b5",
+    "ia_day_precondition_run.py": "6c1a6bbd15b80df544f01b0695232c4a45ec758d3b38b450fcec869953a48f4c"
+  },
+  "cohorts": {
+    "ALT_FINAL": {
+      "key_role": "ALT",
+      "planned_bases": 128,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "CAL_NULL": {
+      "key_role": "CAL",
+      "planned_bases": 512,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    },
+    "HOLD_FINAL": {
+      "key_role": "HOLD",
+      "planned_bases": 1024,
+      "scope": "PER SCHEDULE ON COMMON BASES"
+    }
+  },
+  "contrasts": {
+    "RMS_AT_SCHUR_OFF": {
+      "RMS_OFF_SCHUR_OFF": -1,
+      "RMS_OFF_SCHUR_ON": 0,
+      "RMS_ON_SCHUR_OFF": 1,
+      "RMS_ON_SCHUR_ON": 0
+    },
+    "RMS_AT_SCHUR_ON": {
+      "RMS_OFF_SCHUR_OFF": 0,
+      "RMS_OFF_SCHUR_ON": -1,
+      "RMS_ON_SCHUR_OFF": 0,
+      "RMS_ON_SCHUR_ON": 1
+    },
+    "SCHUR_AT_RMS_OFF": {
+      "RMS_OFF_SCHUR_OFF": -1,
+      "RMS_OFF_SCHUR_ON": 1,
+      "RMS_ON_SCHUR_OFF": 0,
+      "RMS_ON_SCHUR_ON": 0
+    },
+    "SCHUR_AT_RMS_ON": {
+      "RMS_OFF_SCHUR_OFF": 0,
+      "RMS_OFF_SCHUR_ON": 0,
+      "RMS_ON_SCHUR_OFF": -1,
+      "RMS_ON_SCHUR_ON": 1
+    },
+    "SCHUR_BY_RMS_INTERACTION": {
+      "RMS_OFF_SCHUR_OFF": 1,
+      "RMS_OFF_SCHUR_ON": -1,
+      "RMS_ON_SCHUR_OFF": -1,
+      "RMS_ON_SCHUR_ON": 1
+    }
+  },
+  "data": {
+    "dataset": null,
+    "noise": "IID_GAUSSIAN",
+    "population": "M2 FACTOR SPECTRUM",
+    "source": "SYNTHETIC_ONLY"
+  },
+  "design_hash": "2f63ffc1997503e67ba08c98d75cc9f86a7e732b2d15a6f930b7e89861b04ed0",
+  "design_profile": "PRESPECIFIED",
+  "fit": {
+    "days": 4096,
+    "draws": "ONE CLEAN PRE-MONITOR FIT, INDEPENDENT OF EVERY BASE AND NEVER UPDATED"
+  },
+  "invocation": {
+    "max_seconds": 90.0,
+    "mode": "pilot",
+    "profile_sha256": "3e33ee7ca73a0ee7e7c5377f8066c8482bfb86bab3d7e04d02501db40edbef0c",
+    "projected_seconds": 14.99031818844378
+  },
+  "keys": {
+    "all_roots_distinct": true,
+    "codes": {
+      "role": [
+        "FRAME",
+        "FIT",
+        "DEV_NULL",
+        "CAL",
+        "HOLD",
+        "DEV_ALT",
+        "ALT",
+        "NORM"
+      ],
+      "stream": [
+        "NOISE",
+        "TARGET",
+        "NUISANCE_SUPPORT",
+        "NUISANCE_DAY"
+      ]
+    },
+    "namespace": 17473,
+    "pairing": "ARM, SCHEDULE, TARGET AND SIGN ARE ABSENT FROM EVERY KEY; BOTH ALT SIGNS ARE ONE BASE",
+    "roots": {
+      "ALT": {
+        "NOISE": "228388059901115381191264518916241231036",
+        "NUISANCE_DAY": "62959062054678426983809576134011026254",
+        "NUISANCE_SUPPORT": "165434790335460091482298500157936046368",
+        "TARGET": "40453440632352720900281656210757941489"
+      },
+      "CAL": {
+        "NOISE": "184676708911360431343533273311371204623",
+        "NUISANCE_DAY": "98404379702501945749131539934219428443",
+        "NUISANCE_SUPPORT": "66544326720176658693355668527625129273",
+        "TARGET": "205322889860942533770692662189489927794"
+      },
+      "DEV_ALT": {
+        "NOISE": "153041140954627846030170202797835086136",
+        "NUISANCE_DAY": "53216382755814476576608764863026523720",
+        "NUISANCE_SUPPORT": "98771126127439385718341661493177801995",
+        "TARGET": "124939137654405381277550556992438026367"
+      },
+      "DEV_NULL": {
+        "NOISE": "150475310364810456757436016142529865278",
+        "NUISANCE_DAY": "317768221000458312276046362972298005675",
+        "NUISANCE_SUPPORT": "175413796966228856592829145204736255136",
+        "TARGET": "254302162220836970049466528023289133982"
+      },
+      "FIT": {
+        "NOISE": "180845745179749461670664064144091588618",
+        "NUISANCE_DAY": "322640569925545855788599706595033792176",
+        "NUISANCE_SUPPORT": "173057563093764813959357040237913841676",
+        "TARGET": "133821950629560689379854247599292352175"
+      },
+      "FRAME": {
+        "NOISE": "273123888437972188974603077253783857179",
+        "NUISANCE_DAY": "152189203617120246556108949737768809753",
+        "NUISANCE_SUPPORT": "95058521144338714180280691076043404199",
+        "TARGET": "273030293967681385061645607702515143637"
+      },
+      "HOLD": {
+        "NOISE": "325590198453263251237613420606352702246",
+        "NUISANCE_DAY": "50327731760967080442190318745498273856",
+        "NUISANCE_SUPPORT": "82887073891414252942290850274369736157",
+        "TARGET": "174577313438409534330104793504556285109"
+      }
+    },
+    "rule": "ROOT = SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(K, ROLE, STREAM)), THEN ONE CHILD PER BASE"
+  },
+  "limits": [
+    "COMMON NOMINAL RISK IS NOT MATCHED ATTAINED RISK; READ EACH CONTRAST BESIDE ITS FOUR HOLD COUNTS",
+    "RMS ALSO CHANGES THE PREFIX COVARIANCE, THE CUTOFF AND THE RETAINED SHIFT; NO EFFECT IS CAUSAL",
+    "DAYS 1..64 PRECEDE EVERY STEP, SO THE FIXED CHANNEL ALWAYS CARRIES A CLEAN COVARIANCE",
+    "NO CLEAN OR DAY-1 SCHEDULE IS CALIBRATED OR SCORED; ONE SYNTHETIC GAUSSIAN WORLD AT K20"
+  ],
+  "loss": "DAY - 125 ON DAYS 126..250, ELSE 125",
+  "notice": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE FROZEN CAL CUTOFFS; READ THE COUNTS BEFORE ANY ESTIMATE",
+  "numpy": "2.4.4",
+  "order": "CAL, CALIBRATION, HOLD, HOLD_CONTRASTS, ALT, OUTCOMES, ALT_CONTRASTS",
+  "profile": {
+    "cutoffs": "DEV_NULL CUTOFFS ONLY EXERCISE THE HIT READER AND ARE DISCARDED",
+    "gate": "THE PILOT NEEDS THIS PLAN'S REVIEWED PROFILE WITHIN ITS CEILING, WHICH IS ALSO CHECKED PER BATCH",
+    "probe_batches": 2,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT"
+    ],
+    "warmup": "THE CENTRE DIAGNOSTIC"
+  },
+  "reading": "OPERATIONAL FACTORIAL AT A COMMON NOMINAL LEVEL; NOT A CAUSAL SPLIT OF RMS AND GEOMETRY",
+  "representation": {
+    "centre": "FIT MEAN IN EVERY SCORE AND RMS; IT IS ZERO IN BOTH REPRESENTATIONS AND NEVER UPDATED",
+    "centre_change": "C05 SCORED THE MARKET ABOUT THE MEAN OF DAYS 1..64; CENTRE.CSV GIVES THE DEV_NULL EFFECT",
+    "covariance": "C05 LEDOIT_WOLF OF DAYS 1..64 OF THE ARM'S ROWS ABOUT THEIR OWN MEAN, FROZEN BEFORE DAY 65",
+    "geometry": "ONE G0 FOR ALL ARMS; IT WHITENS STATIC FIT ROWS, NOT ROWS DIVIDED BY THEIR RMS",
+    "initialization": "DAYS BEFORE DAY 1 TAKE THE FIT MEAN SQUARE OF THEIR COORDINATE",
+    "order": "V = (X - M0) / D0 FROM THE FIT, THEN V / R_T IF RMS IS ON, THEN THE STATIC FIT MAP G0",
+    "residual": "LR_JS ON THE AXES AFTER THE FIRST, ABOUT THE FIT CENTRE AS IN C05",
+    "rms": "R_T IS THE COORDINATE RMS OF V ON DAYS T - 32..T - 1, MEAN SQUARE AT LEAST 1e-06"
+  },
+  "schedules": {
+    "access": "NEVER GIVEN TO AN ARM",
+    "cells": {
+      "AFTER": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_AFTER_RAW",
+        "nuisance": {
+          "day": 158,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "BEFORE": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_BEFORE_RAW",
+        "nuisance": {
+          "day": 96,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      },
+      "SYNCHRONOUS126": {
+        "j": 0.2231435513142,
+        "name": "K20_STRONG_SYNCHRONOUS126_RAW",
+        "nuisance": {
+          "day": 126,
+          "factor": 2.0,
+          "shape": "STEP",
+          "support": "QUARTER"
+        },
+        "target": "RAW_FIXED",
+        "tier": "FINALIST_ONLY",
+        "width": 20
+      }
+    },
+    "step": "RAW SD TIMES 2 FROM THE START DAY THROUGH DAY 375 ON ONE KEYED QUARTER OF COORDINATES"
+  },
+  "seed": 2026122715,
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 512,
+    "n_hold": 1024
+  },
+  "stage": "IA_DEC27_C15_RMS_SCHUR_FACTORIAL",
+  "status": "EXPLORATORY_PILOT",
+  "targets": {
+    "check": "EQUAL J AND ZERO PRECISION INNER PRODUCT WITHIN A RELATIVE 1e-09, ELSE RAISE",
+    "clean_daily_j": 0.2231435513142,
+    "definitions": {
+      "MARKET": "FIRST POPULATION EIGENVECTOR",
+      "MIXED": "(MARKET + SPARSE_RESIDUAL) / SQRT(2), THE SAME BASE"
+    },
+    "first_shift_day": 126,
+    "order": "ADDED AFTER THE NUISANCE SCALE, NEVER RESCALED"
+  },
+  "uncertainty": {
+    "hold": "WILSON 95, POINTWISE",
+    "paired": "NORMAL 95 OVER BASES, POINTWISE",
+    "scope": "CONDITIONAL ON ONE FRAME, ONE FIT AND THE CUTOFFS; NO MULTIPLICITY CORRECTION",
+    "unit": "KEYED BASE AFTER AVERAGING BOTH SIGNS"
+  },
+  "width": 20
+}
