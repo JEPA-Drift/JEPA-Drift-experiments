@@ -10,13 +10,15 @@ The effective Opus 5.6 delivery and CLI completion have patch SHA-256 `2f90f9e18
 
 Separate smoke and primary CAL seals completed in 12.39 seconds with 754,604 KiB peak host RSS. An independent pass reproduced all 12 primary cutoffs and both FULL identity checks. The primary body SHA-256 is `e17b398954f07156672795ab9fb9a916b14d6afb4c9669465d5b008bfbd5647b`.
 
+HOLD completed in 15.96 seconds with 1,013,544 KiB peak host RSS. All 16 arm risks and 16 paired contrasts reproduced by independent scoring and the corresponding historical-geometry parity controls matched exactly. HOLD aggregate SHA-256 `d09fa098beeffa3630029ef0caa890adb1df07fa90e0acf12be6001af40297a9`.
+
 ## Errors and Dead Ends
 
 The first delivery ended inside the CLI and its last test fixture. The second delivery restored all verified stage paths and the tampering checks. A fractional risk edit in the synthetic fixture uses an explicit float dtype.
 
 ## Current State
 
-The primary CAL seal is ready for verified publication. HOLD and ALT require their exact published artifact digests.
+CAL and HOLD are complete. The exact B02 and parity HOLD publications gate the fresh ALT comparison.
 
 ## Vigilance Points
 

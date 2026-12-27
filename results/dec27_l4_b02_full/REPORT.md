@@ -16,3 +16,16 @@ The base-any cutoff ranks 512 independent maxima in each CAL stratum, one maximu
 The DIAGONAL cutoffs reproduce the published parity base-any controls. FULL whitening leaves the high JEPA nuisance inflation present on this calibration panel. The separate HOLD and ALT phases determine the attained risks and detection outcomes.
 
 [CAL seal](SEAL.json) body SHA-256 `e17b398954f07156672795ab9fb9a916b14d6afb4c9669465d5b008bfbd5647b`. File SHA-256 `852c2caff33a5f8497482031a00d1920ab178c357d2e3c603999a832acf255f6`. Source in `experiments/dec27_l4_b02_full.py`.
+
+## HOLD risks
+
+The base-any counts below are alarms out of 1,024 independent paired bases per regime. Every diagonal arm reproduces the corresponding published parity raw control.
+
+| View | Geometry | CLEAN known regime | CLEAN composite | PRIVATE_SCALE_X2 known regime | PRIVATE_SCALE_X2 composite |
+|---|---|---:|---:|---:|---:|
+| JEPA8 | Diagonal | 67 | 0 | 54 | 54 |
+| JEPA8 | Full | 67 | 0 | 58 | 58 |
+| PCA8 | Diagonal | 54 | 5 | 52 | 52 |
+| PCA8 | Full | 47 | 4 | 53 | 53 |
+
+[HOLD.csv](HOLD.csv) contains all 16 arms and 16 contrasts, both base-any and sign-mean risks, and the published parity HOLD digest. SHA-256 `d09fa098beeffa3630029ef0caa890adb1df07fa90e0acf12be6001af40297a9`.
