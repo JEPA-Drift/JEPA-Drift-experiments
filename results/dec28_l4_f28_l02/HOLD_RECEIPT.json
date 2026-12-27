@@ -1,0 +1,175 @@
+{
+  "schema": "F28_L02_RECEIPT_V1",
+  "stage": "HOLD",
+  "status": "COMPLETE",
+  "profile": "PRIMARY",
+  "lock_sha256": "4999106a49882dd0e6c28e8bb1792dc86a9b3f0f0549840f589b1686ee0be116",
+  "lock_file_sha256": "0aab91df2f84b0c70dd87a4e8431d5781aadaa8bab93dfead46b5ac1a82e94eb",
+  "seal_sha256": "e5ebe064db6480522a943cb21542244c976e84d5c75c13f72e26280a5a93699b",
+  "seal_file_sha256": "020c6d120944263e0c115327faf7039c418caff3cddab55afb8cf39650fc2a44",
+  "decision_sha256": "8517b89c0e7ab38a0f5beca459f0033eb73a9965d380bf6cae85af5d7d124d04",
+  "csv_sha256": "63439a059c7efeff8a954fb595203807027311a04593580dac59d253e9c5f775",
+  "files": {
+    "HOLD.csv": {
+      "rows": 1160,
+      "sha256": "63439a059c7efeff8a954fb595203807027311a04593580dac59d253e9c5f775"
+    }
+  },
+  "panels": "INDEPENDENT_CENTER_FITS_SUMMARIZED_SEPARATELY_NEVER_POOLED",
+  "cohorts": {
+    "a-hold-clean": {
+      "manifest_sha256": "a45e25f838bc2c85fd4406a7bce66c7f91830db60640b35b60aa4a36a199900d",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4320000,
+        "n_base": 1024,
+        "base_range": [
+          4320000,
+          4321024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "2db110691855db964f9d6ac2ab9da2ad622c17162806674ced152d7a9b52401f",
+      "codes_sha256": {
+        "JEPA": "b3e27757ae8ca029e7ec18e534691681cf6ef0490424f5312c6bc4f60638f8b7",
+        "RECONSTRUCTION": "c34f54a55e012b4458fd643b45c1aec2fe5a98a4c3ff0c2a9a781a8a29caf874",
+        "SHUFFLED_JEPA": "00359cd31a293dc91009d1c3e06efe630048972230f9a98a022cc82c6063e017",
+        "PCA": "dac259b90a9dd4ff4ed3120482bd57990d8a61a29d2e41b41cef629414f400e5"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "f9b79446e0147747890e46b9b293aa8067042be26de1c12068e8cfb099d95aea"
+    },
+    "a-hold-x2": {
+      "manifest_sha256": "cc19a199b6f51ff7090b26dc7f9713dfa0a1cdb6575413f2200e4740d10fd94e",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4320000,
+        "n_base": 1024,
+        "base_range": [
+          4320000,
+          4321024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "f588803a9279ac6fffb128a8551723e542fe43abc20bc7e49fc63848d4705654",
+      "codes_sha256": {
+        "JEPA": "e1ac84b602da074f4e752ccb6910742bb5ae4e8d627e9770d7cd1027103bdef7",
+        "RECONSTRUCTION": "beb7b8e8a8adb117d251cc79905dce9a12e2b81ec6ccb755844d8626a9ef6330",
+        "SHUFFLED_JEPA": "6dd0492087444b369a3a7c0282b1cf073fd6befcd2e6ff0ab53bf960196960f4",
+        "PCA": "1a26b09b9ff8c9fcc4101e55a10b8e456a08f976a8e66f15456c3ea568735324"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "f9b79446e0147747890e46b9b293aa8067042be26de1c12068e8cfb099d95aea"
+    },
+    "a-skew-hold": {
+      "manifest_sha256": "2d77843029860f304ce74c3b3db9530d7546ad49d905d728d380ec86842914a8",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4390000,
+        "n_base": 1024,
+        "base_range": [
+          4390000,
+          4391024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "91d7395e7bc6816ed08c3ee1a402d613ca9ba98d319a29228dcf55074ba1d7ea",
+      "codes_sha256": {
+        "JEPA": "b9f1454e56c5da102d47958189f11db88731bb419961204b5785474cc6316031",
+        "RECONSTRUCTION": "96f60022ae5228bfccb0f90882398afede6ae99c79d76013b45d2d008e4a77dd",
+        "SHUFFLED_JEPA": "72531ec83879af0cecca4e68f99e1385330185bf6d8b048899d6b430487b1934",
+        "PCA": "13db770d3818de8ea3e8546cf91e821f6b2226fea232b34a109268e1ddfc01c5"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "a1c2feb65f8be87164a9e603b349f8e33f52aea44e35c3d61b3d6b05c1ae7d77"
+    },
+    "b-hold-clean": {
+      "manifest_sha256": "b5bf5bf7d16dd1fdc37ae23a92cf500e13d819aa656470f7dffa593130e9b255",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4360000,
+        "n_base": 1024,
+        "base_range": [
+          4360000,
+          4361024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "859226b397c1511ed2915a14479ce47ea4fa3f503fc71335fc330e83d62f340e",
+      "codes_sha256": {
+        "JEPA": "dc61d12581b6bdb7d4f6728d58b903ff6abee33ac050f64a8cb9f9b7a1c91614",
+        "RECONSTRUCTION": "3c66f6cf0656831c1ce2fadb0d60203e23e61328f3372313963b6c4f0e3c4a0c",
+        "SHUFFLED_JEPA": "f781570ee94367e3180492553298a4a358c055f618b69fda37f01fc336e7c289",
+        "PCA": "709b085779f8b5ab1cfbb1f09a64ec16bbfce3364778c12715cce181f4e1717b"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "0d231fe52b031fad3735410d8c84331a1f22df71183a6b8ae18c8026a0c761fb"
+    },
+    "b-hold-x2": {
+      "manifest_sha256": "49cdd32398822fef7f91152c73113493119e29ae9e63eb95fbfe844c6cd92874",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4360000,
+        "n_base": 1024,
+        "base_range": [
+          4360000,
+          4361024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "90d0408e6f7330b81f1f86c414b73b6f3ffd67c567dec24ec673cf059c7edd45",
+      "codes_sha256": {
+        "JEPA": "b64ed93ac02aed3d94d06c2efa43ee241f25bef3a059989b7c7fbc153bd43496",
+        "RECONSTRUCTION": "773ffa514f77d10e50565d944933bab9f818a9a1afd3e705375d742bf1af41f7",
+        "SHUFFLED_JEPA": "e459e1a8bb0d06f79e9e03925e29b87588e7749c2ed64ab5c18e007891c5ff03",
+        "PCA": "77c581ad5e1303af7da06c31bb8cd66c9afe9abfd193694c3da1c5c27375b928"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "0d231fe52b031fad3735410d8c84331a1f22df71183a6b8ae18c8026a0c761fb"
+    },
+    "b-skew-hold": {
+      "manifest_sha256": "586732ef3a6cfddd734f19048cde0e992eaa992daad86bed4df751b5be74f300",
+      "generator": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4390000,
+        "n_base": 1024,
+        "base_range": [
+          4390000,
+          4391024
+        ],
+        "rows_per_base": 375
+      },
+      "input_sha256": "91d7395e7bc6816ed08c3ee1a402d613ca9ba98d319a29228dcf55074ba1d7ea",
+      "codes_sha256": {
+        "JEPA": "601bbf1ae5adaa5cbff6dfb58960be52dfc1082c55a455297d4bde36eec4d142",
+        "RECONSTRUCTION": "58c009479964b4998eb7b64d69eb69368ff2fde9e8912b1ecd6f7171a1f9f378",
+        "SHUFFLED_JEPA": "aba7605c3ca8a403c3befd178808dcc582f91cb54dc5cd4ef8be4d6e3ab79310",
+        "PCA": "59656d08f32f463db40a4474d8716d6c83eb7018feafbfd666c85226c8b96ad3"
+      },
+      "code_commit": "606a0f7921d8b1e6d6656721d547e65dab1b769f",
+      "prefix_sha256": "a1c2feb65f8be87164a9e603b349f8e33f52aea44e35c3d61b3d6b05c1ae7d77"
+    }
+  },
+  "first_hits_sha256": "6a73547f6cc21fb0927067b2008182dffe010239c234d699055403950201b8e3",
+  "sources": {
+    "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c"
+  },
+  "declared_code_commit": "4bcc856014e92af7fbf7058c7f7d126cc9e35a98",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}

@@ -20,3 +20,18 @@ The audit replayed all eight NORM/CAL cohort digests, 48 fitted transforms, 288 
 The skew grid compares transported CLEAN and composite thresholds with matched skew thresholds on the prespecified positive orientation. The same skew raw paths are shared by the two FIT panels. The panels retain their own centers and NORM transforms. The seal contains the exact regime and endpoint metadata for each row.
 
 The [calibration seal](SEAL.json) has content SHA-256 `e5ebe064db6480522a943cb21542244c976e84d5c75c13f72e26280a5a93699b` and file SHA-256 `020c6d120944263e0c115327faf7039c418caff3cddab55afb8cf39650fc2a44`. The GPU cache stage completed in 305.79 seconds and the CPU seal in 78.16 seconds. HOLD and ALT remained closed through the independent cutoff replay. HOLD evaluates the frozen cutoffs after this publication.
+
+## Production HOLD
+
+The [HOLD table](HOLD.csv) contains 504 arm rows and 656 paired contrasts, all complete, with zero invalid bases in the arm rows. The [replay](HOLD_REPLAY.json) independently rebuilt cutoff scores and crossed the frozen thresholds by direct arithmetic. It reproduced every table row and the first-hit content digest across 136 private arrays. The [HOLD receipt](HOLD_RECEIPT.json) records the six cohort manifests and the exact CAL, lock and prospective decision digests.
+
+These are JEPA8 positive-orientation alarms per 1,024 bases at the composite cutoff. The known-zero reflection column is a privileged synthetic reference.
+
+| FIT panel and null | Raw | Known zero | FIT128 odd | FIT128 odd, recentered | FIT1024 odd | FIT1024 odd, recentered |
+|---|---:|---:|---:|---:|---:|---:|
+| A, CLEAN | 0 | 45 | 42 | 59 | 45 | 53 |
+| A, PRIVATE_SCALE_X2 | 46 | 46 | 53 | 66 | 53 | 52 |
+| B, CLEAN | 0 | 46 | 43 | 45 | 44 | 36 |
+| B, PRIVATE_SCALE_X2 | 44 | 49 | 43 | 48 | 54 | 43 |
+
+Every estimated-center JEPA8 variant has an observed CLEAN risk increase larger than one percentage point in both FIT panels. The X2 differences vary with the center fit and recentering. The complete table retains the paired intervals and all endpoint, representation, cutoff-policy and skew controls. The usefulness component of the prospective decision remains pending ALT.

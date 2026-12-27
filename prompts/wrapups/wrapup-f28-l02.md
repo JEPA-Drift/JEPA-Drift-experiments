@@ -14,6 +14,8 @@ The eight production NORM/CAL manifests, all 32 finite code arrays and seven dis
 
 The corrected outcome runner and tests came from verified effective `claude-opus-5-6`, patch SHA-256 `b76063acc612772c2d2ad3681fa9415185e7d5eff8950625b1b9582b33b65dee`. Pyflakes and all 55 scoped tests passed in 55.81 seconds, including the complete toy CAL/HOLD/ALT and replay. Pandas emitted 85 warnings for its deprecated explicit round-trip parser parameter. Numeric CSV replay accepts the same integral count written as an integer or a float, preserves exact count checks and text fields, and retains the existing numeric reading tolerances and missing-value checks.
 
+HOLD scoring completed in 154.0 seconds and the independent cutoff and first-hit replay in 228.2 seconds. It matched all 1,160 rows and the first-hit content digest of `6a73547f6cc21fb0927067b2008182dffe010239c234d699055403950201b8e3`. File SHA-256 values are `63439a059c7efeff8a954fb595203807027311a04593580dac59d253e9c5f775` for [HOLD.csv](../../results/dec28_l4_f28_l02/HOLD.csv), `7391af6a6711067dcbe68b5cc273a1ea173fde3d753124361a815dc52511f6c0` for [HOLD_RECEIPT.json](../../results/dec28_l4_f28_l02/HOLD_RECEIPT.json) and `2be56e3402b7af9d57f03d5f0d87b20e9dcd6891cfc1a2c08a5e18cf60f769cc` for [HOLD_REPLAY.json](../../results/dec28_l4_f28_l02/HOLD_REPLAY.json).
+
 ## Errors and Dead Ends
 
 The real cache footprint is projected above current root-filesystem space for the full study. A private RAM-backed scratch directory is reserved for ephemeral arrays. Locks, receipts and audit outputs remain durable.
@@ -22,7 +24,7 @@ The first outcome delivery failed the shared toy fixture on an integer-versus-fl
 
 ## Current State
 
-The code and [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded the real W101 qualification and A-NORM profile. The production calibration has been sealed and independently verified. Six HOLD caches passed manifest, raw-prefix and finite-array checks. Production HOLD scoring is eligible with the corrected runner. ALT admission requires audited and published HOLD outcomes.
+The [decision rule](../../results/dec28_l4_f28_l02/DECISION.md) preceded W101 qualification and A-NORM profiling. The production calibration and HOLD outcomes passed independent replay. All symmetric and skew results are retained. The published HOLD hashes gate ALT encoding on fresh paired trajectories.
 
 ## Vigilance Points
 
@@ -30,4 +32,4 @@ The two panels share the skew trajectories and have separate FIT and symmetric o
 
 ## Recommendations
 
-Use the frozen published CAL seal for the six HOLD caches and their outcome summaries. Publish the independent HOLD aggregate before ALT.
+Use the frozen published CAL and HOLD evidence for the four ALT caches and replay the final comparison under the original decision rule.
