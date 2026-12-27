@@ -16,13 +16,15 @@ The effective Opus 5.6 B10-R1 patch has SHA-256 `d399e814cee847176887b4bfc437aae
 
 W111 and W112 each used 32 NORM bases and 512 CAL bases paired across CLEAN and PRIVATE_SCALE_X2. The 24 cutoffs per world passed the strict-rank and fit lineage audit. The nominal level is 0.05, with rank 25 in each regime. The internal seal digests are `36dc36cefb99df567fe54ddbed1cc5516bc96d0343597ae557ed9ca817e61ec0` for W111 and `dde073690de3acdf3280d8ac2f438171d95c9a7781271edd7551d4f175f1722e` for W112. The corresponding file SHA-256 values are `e31a8657239bf3c7f6616b14193089696cf183504a369f4286f64a4e934c3451` and `d25eea721bff70f504415506f2054abc5ff1f793a4b4e3f862ba0876511ff57a`.
 
+The effective Opus 5.6 B10-R2 patch SHA-256 is `53770ed1af95c44c7eb9ab0e3c2a793fe788320a74016533bfe5059b3961d9cb`. Pyflakes and 79 focused R2, R1 and B07 tests passed with 306 Pandas round-trip warnings. The suite checks the exact published HOLD gate, wrong worlds and roles, both signed paths per base, and all four attained risks in each interaction.
+
 ## Errors and Dead Ends
 
 Both worlds completed the fit and DEV stages with exit status 0. The delivered R1 test hunk header claimed 337 lines for 326 additions. Git applied the original content with hunk recounting.
 
 ## Current State
 
-The reduced W990001 smoke and both full fit/DEV stages qualified. NORM and CAL are complete for each world. The two verified CAL seals precede any HOLD or ALT cache. Their cutoffs are calibration quantities. Attained risks require independent HOLD.
+The reduced W990001 CAL smoke and both full fit/DEV stages qualified. NORM and CAL are complete for each world. W111 finished the paired HOLD caches after its CAL seal was published. W112 HOLD caching is admitted. Production ALT remains gated by each world's exact published HOLD table.
 
 ## Vigilance Points
 
