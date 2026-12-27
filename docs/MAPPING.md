@@ -467,3 +467,7 @@ The [report](../results/dec27_l4_c04/REPORT.md) and [CAL seal](../results/dec27_
 ### B12 temporal bridge on Gaussian AR
 
 The [report](../results/dec27_l4_b12/REPORT.md) traces the raw KL matched construction, separate filter fits and unchanged input clock to the [DEV aggregate](../results/dec27_l4_b12/DEV.csv) and [producer](../experiments/dec27_l4_b12.py). The [outcome runner](../experiments/dec27_l4_b12_outcomes.py) verifies the [CAL seal](../results/dec27_l4_b12/SEAL.json) and carries the [HOLD risks](../results/dec27_l4_b12/HOLD.csv) into the [ALT outcomes](../results/dec27_l4_b12/ALT.csv) and their paired contrasts. [HOLD manifest](../results/dec27_l4_b12/HOLD.json), [ALT manifest](../results/dec27_l4_b12/ALT.json).
+
+### B11 type-blind joint bank
+
+The [report](../results/dec27_l4_b11/REPORT.md) maps the scaled joint maximum to the [DEV scale artifact](../results/dec27_l4_b11/SCALES.json), [CAL seal](../results/dec27_l4_b11/SEAL.json) and [score implementation](../experiments/dec27_l4_b11.py). The [runner](../experiments/dec27_l4_b11_run.py) verifies these inputs and the original matched-type thresholds. The [HOLD](../results/dec27_l4_b11/HOLD.csv) and [ALT](../results/dec27_l4_b11/ALT.csv) aggregates retain the exact attained risks, useful hits, and paired comparisons for persistent MEAN and COVARIANCE.
