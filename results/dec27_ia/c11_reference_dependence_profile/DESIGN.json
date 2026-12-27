@@ -1,0 +1,417 @@
+{
+  "batch_paths": 16,
+  "calibration": {
+    "alpha": 0.05,
+    "analytic": {
+      "arm": "FRESH_REFERENCE",
+      "level": 0.04,
+      "threshold": 25.0,
+      "uses_cal": false
+    },
+    "cutoff_unit": "NATURAL LOG OF CAPITAL",
+    "rank": "K = CEIL((N + 1)(1 - ALPHA))",
+    "rule": "STRICT RANK CUTOFF OF THE DAY 65..375 MAXIMUM, SEPARATE FOR EACH ARM AND READING"
+  },
+  "clock": {
+    "first_scored": 65,
+    "length": 375,
+    "loss": "DAY - 125 FOR A USEFUL FIRST HIT, 125 OTHERWISE",
+    "loss_cap": 125,
+    "onset": 126,
+    "onset_reset": false,
+    "useful_last": 250
+  },
+  "contrasts": [
+    {
+      "arm": [
+        "REUSED_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ],
+      "group": "REFERENCE_SCHEME",
+      "reference": [
+        "FRESH_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ]
+    },
+    {
+      "arm": [
+        "CORRELATED_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ],
+      "group": "REFERENCE_SCHEME",
+      "reference": [
+        "FRESH_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ]
+    },
+    {
+      "arm": [
+        "REUSED_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ],
+      "group": "REFERENCE_SCHEME",
+      "reference": [
+        "CORRELATED_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ]
+    },
+    {
+      "arm": [
+        "FRESH_REFERENCE",
+        "FRESH_ANALYTIC_VILLE"
+      ],
+      "group": "DECISION_RULE_WITHIN_FRESH",
+      "reference": [
+        "FRESH_REFERENCE",
+        "EMPIRICAL_CAL_STRICT"
+      ]
+    }
+  ],
+  "design_sha256": "7758dd0175bf2aedd736846631dd53947909572917873e83f7cbea7174e377bd",
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.4.4",
+    "python": "3.12.9",
+    "scipy": "1.17.1"
+  },
+  "gate": {
+    "excluded": "TABLES, EXPORT AND ANALYTIC CHECKS ARE NOT PROJECTED",
+    "first_run": "DEV ONLY; A SEAL BINDS PROFILE.CSV TO THIS DESIGN AND ITS SOURCE FILES",
+    "pilot": "NEEDS THAT SEAL AND A CEILING ON PROJECTED CAL + HOLD + ALT SECONDS",
+    "probes": {
+      "ALT": "DEV_ALT",
+      "CAL": "DEV_NULL",
+      "HOLD": "DEV_NULL"
+    },
+    "repeated": "CAL AND HOLD PROBES REGENERATE THE SAME DEV_NULL BASES"
+  },
+  "information": {
+    "covariance": "I FOR X, V FOR THE DISTINCT REFERENCES AND I + S V S' FOR X - S R",
+    "horizons": [
+      "INTAKE_TWO_UNIT_SHIFTS",
+      "SCORED_THROUGH_USEFUL_WINDOW",
+      "SCORED_THROUGH_EPOCH"
+    ],
+    "mean": "COORDINATE ONE; 0 ON DAYS 65..125 AND THE SHIFT FROM DAY 126; THE OTHER 19 COORDINATES ADD 0",
+    "paths": [
+      "OBSERVATION_PATH",
+      "OBSERVATION_REFERENCE_PAIR_PATH",
+      "DIFFERENCE_PATH"
+    ],
+    "unit": "NATS",
+    "use": "GENERATOR-SIDE DIAGNOSTIC; IT FEEDS NO SCORE AND IS NOT POWER"
+  },
+  "max_seconds": null,
+  "mode": "DEV_ONLY",
+  "order": "DESIGN, EXACT, INFORMATION, GATE, CAL, CALIBRATION, HOLD, THEN ALT",
+  "readouts": [
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "NONE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "NONE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "NONE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NULL_REFERENCE_PER_BASE_READ_ON_EVERY_SCORED_DAY",
+      "arm": "REUSED_REFERENCE",
+      "capital_property": "REUSE_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_UNSEEN_BEFORE_ITS_USE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 1,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NULL_REFERENCE_PER_BASE_READ_ON_EVERY_SCORED_DAY",
+      "arm": "REUSED_REFERENCE",
+      "capital_property": "REUSE_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_UNSEEN_BEFORE_ITS_USE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 1,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NULL_REFERENCE_PER_BASE_READ_ON_EVERY_SCORED_DAY",
+      "arm": "REUSED_REFERENCE",
+      "capital_property": "REUSE_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_UNSEEN_BEFORE_ITS_USE",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 1,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NEW_REFERENCE_PER_SCORED_DAY_FROM_A_STATIONARY_AR1_PATH",
+      "arm": "CORRELATED_REFERENCE",
+      "capital_property": "CORRELATION_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_INDEPENDENT_OF_EARLIER_REFERENCES",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NEW_REFERENCE_PER_SCORED_DAY_FROM_A_STATIONARY_AR1_PATH",
+      "arm": "CORRELATED_REFERENCE",
+      "capital_property": "CORRELATION_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_INDEPENDENT_OF_EARLIER_REFERENCES",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_NEW_REFERENCE_PER_SCORED_DAY_FROM_A_STATIONARY_AR1_PATH",
+      "arm": "CORRELATED_REFERENCE",
+      "capital_property": "CORRELATION_CONTROL_NO_MARTINGALE_CLAIM",
+      "decision": "LOG_CAPITAL_GT_CAL_CUTOFF",
+      "decision_rule": "EMPIRICAL_CAL_STRICT",
+      "failed_assumption": "REFERENCE_INDEPENDENT_OF_EARLIER_REFERENCES",
+      "guarantee": "MARGINAL OVER EXCHANGEABLE CAL EPOCHS ON DAYS 65..375 ONLY",
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": null
+    },
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "CAPITAL_GE_INVERSE_LEVEL",
+      "decision_rule": "FRESH_ANALYTIC_VILLE",
+      "failed_assumption": "NONE",
+      "guarantee": "VILLE_GIVEN_FRESH_EXCHANGEABLE_PAIRS",
+      "reading": "PLUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": 0.04
+    },
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "CAPITAL_GE_INVERSE_LEVEL",
+      "decision_rule": "FRESH_ANALYTIC_VILLE",
+      "failed_assumption": "NONE",
+      "guarantee": "VILLE_GIVEN_FRESH_EXCHANGEABLE_PAIRS",
+      "reading": "MINUS_CAPITAL",
+      "reading_role": "DIAGNOSTIC",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": 0.04
+    },
+    {
+      "access": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "arm": "FRESH_REFERENCE",
+      "capital_property": "TEST_MARTINGALE_GIVEN_CONDITIONAL_EXCHANGEABILITY",
+      "decision": "CAPITAL_GE_INVERSE_LEVEL",
+      "decision_rule": "FRESH_ANALYTIC_VILLE",
+      "failed_assumption": "NONE",
+      "guarantee": "VILLE_GIVEN_FRESH_EXCHANGEABLE_PAIRS",
+      "reading": "TWO_SIDED_MIXTURE",
+      "reading_role": "PRIMARY",
+      "reference_uses_per_path": 311,
+      "reference_vectors_per_base": 311,
+      "ville_bound": 0.04
+    }
+  ],
+  "references": {
+    "access": {
+      "CORRELATED_REFERENCE": "ONE_NEW_REFERENCE_PER_SCORED_DAY_FROM_A_STATIONARY_AR1_PATH",
+      "FRESH_REFERENCE": "ONE_UNUSED_NULL_REFERENCE_PER_SCORED_DAY",
+      "REUSED_REFERENCE": "ONE_NULL_REFERENCE_PER_BASE_READ_ON_EVERY_SCORED_DAY"
+    },
+    "ar1_coefficient": 0.5,
+    "depletion": "EVERY SCHEDULED READ IS COUNTED, ALSO AFTER AN ALARM",
+    "excluded": "NO FIT, NORMALIZATION, SELECTION OR ADVANCE SCAN READS A REFERENCE",
+    "one_day_covariance": "I20 IN EVERY ARM",
+    "revelation": "VECTOR J ENTERS THE SCORE ON DAY 65 + J; THE REUSED VECTOR IS REVEALED ON DAY 65",
+    "schemes": {
+      "CORRELATED_REFERENCE": "311 VECTORS OF A STATIONARY GAUSSIAN AR(1) PATH, EACH READ ON ONE DAY",
+      "FRESH_REFERENCE": "311 INDEPENDENT N(0, I20) VECTORS PER BASE, EACH READ ON ONE DAY",
+      "REUSED_REFERENCE": "ONE N(0, I20) VECTOR PER BASE, READ ON ALL 311 SCORED DAYS"
+    },
+    "uses_per_path": 311,
+    "vectors_per_base": {
+      "CORRELATED_REFERENCE": 311,
+      "FRESH_REFERENCE": 311,
+      "REUSED_REFERENCE": 1
+    }
+  },
+  "score": {
+    "coefficient": [
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "factor": "1 + TANH(+/-A'(X_T - R_T)), UNCHANGED FROM IA-PAIR",
+    "start_days": [
+      65,
+      81,
+      97,
+      113,
+      129,
+      145,
+      161,
+      177,
+      193,
+      209,
+      225,
+      241,
+      257,
+      273,
+      289,
+      305
+    ],
+    "start_weights": [
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625,
+      0.0625
+    ],
+    "two_sided": "0.5 * PLUS_CAPITAL + 0.5 * MINUS_CAPITAL OVER COMPLETE PATHS"
+  },
+  "seed": 2026122711,
+  "size_profile": "DEFAULT",
+  "sizes": {
+    "n_alt": 128,
+    "n_cal": 512,
+    "n_dev": 64,
+    "n_hold": 1024
+  },
+  "source": {
+    "coordinate": 1,
+    "observations": "K20 INDEPENDENT STANDARD GAUSSIAN COORDINATES, IID OVER 375 DAYS, SHARED BY ALL ARMS",
+    "pairing": "BOTH ALT SIGNS OF A BASE SHARE ITS OBSERVATION NOISE AND THE REFERENCES OF EACH ARM",
+    "persistence": "FROM DAY 126 TO DAY 375",
+    "shifts": [
+      0.5,
+      -0.5
+    ]
+  },
+  "source_sha256": {
+    "dec26_ia_center.py": "1f8304291ba4d6d85a97af84921f7a1d8627ccbca3ba66cd6c0898995081c78e",
+    "dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "dec26_ia_pair.py": "7114977c4ad5600ea90c37a09149bb6eec8730ea9e3b863f5e15d8da018be832",
+    "dec27_ia_c11.py": "75ebf8b2ca6bdba5ab67919a596451cb221432e619dabd6a80f1421acfe00936",
+    "ia_day_evidence.py": "ef32905c3362deec825283f11603e5a8abc2c5fb8b965f25353e9e2501f8e045"
+  },
+  "stage": "IA_DEC27_C11_REFERENCE_BUDGET",
+  "status": "ONE BOUNDED SYNTHETIC GAUSSIAN K20 EXPERIMENT",
+  "streams": {
+    "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(ROLE, STREAM, BASE)); CODES FROM 1",
+    "namespace": 4403505,
+    "roles": [
+      "DEV_NULL",
+      "DEV_ALT",
+      "CAL",
+      "HOLD",
+      "ALT"
+    ],
+    "streams": [
+      "OBSERVATION",
+      "FRESH_REFERENCE",
+      "REUSED_REFERENCE",
+      "CORRELATED_REFERENCE"
+    ]
+  },
+  "uncertainty": {
+    "paired": "NORMAL 95 OVER BASES AFTER AVERAGING BOTH SIGNS; ZERO WIDTH WHEN NO BASE DIFFERS",
+    "rates": "WILSON 95, POINTWISE, OVER INDEPENDENT BASES",
+    "scope": "CONDITIONAL ON THE REALIZED CAL CUTOFFS; NO MULTIPLICITY CORRECTION"
+  },
+  "validity": {
+    "controls": "THE OTHER ARMS BREAK THAT CONDITION AND CARRY NO MARTINGALE OR VILLE CLAIM",
+    "empirical": "CAL CUTOFFS ARE MARGINAL OVER EXCHANGEABLE CAL AND HOLD EPOCHS OF THE SAME ARM",
+    "fresh": "GIVEN THE PAST, (X_T, R_T) IS EXCHANGEABLE UNDER THE IID NULL AND R_T IS UNSEEN BEFORE DAY T",
+    "observed": "OBSERVED RISKS ARE FINITE-SAMPLE ALARM RATES AND PROVE NO BOUND"
+  }
+}

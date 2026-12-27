@@ -612,3 +612,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 `DESIGN.json` binds the fresh role keys, fixed FIT centre, causal RMS and nuisance clock. `CENTRE.csv` traces the C05 prefix-centre replay and the current centre configuration. `PROFILE.csv` retains the separate DEV-based CAL, HOLD and ALT projections. [Runner](../experiments/dec27_ia_c15.py) [Profile report](sections/dec27_ia_c15_profile.md) [DEV tables](../results/dec27_ia/c15_rms_schur_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c15-profile.md)
 
 `CALIBRATION.csv` retains the four composite cutoffs and binding schedules. `HOLD.csv` and `OUTCOMES.csv` trace the observed arm risks and signed first-hit counts. The paired tables preserve risk, recall and capped-loss interaction estimates with all four contributing totals. [Pilot report](sections/dec27_ia_c15_pilot.md) [Pilot tables](../results/dec27_ia/c15_rms_schur_pilot/) [Pilot wrapup](../prompts/wrapups/wrapup-dec27-ia-c15-pilot.md)
+
+## IA reference dependence and budget (C11)
+
+`EXACT.csv` traces the two-day capital expectations and `INFORMATION.csv` holds the full Gaussian trajectory comparisons. `DEV_COST.csv` and `PROFILE.csv` record distinct reference draws, uses and role-specific projected workloads. The seal binds the reviewed profile to the frozen design. [Runner](../experiments/dec27_ia_c11.py) [DEV report](sections/dec27_ia_c11_profile.md) [DEV tables](../results/dec27_ia/c11_reference_dependence_profile/) [Wrapup](../prompts/wrapups/wrapup-dec27-ia-c11-profile.md)
