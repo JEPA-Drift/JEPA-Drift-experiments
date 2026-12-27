@@ -1,0 +1,33 @@
+{
+  "design_hash": "b942dfb2703fcd392880b5d056d672562e0ecb895a12af2c06eae81b0531d682",
+  "files": {
+    "DESIGN.json": "6c9588981141db12176fda8d0e65020912d4c6e127a03cecb74015bfb41ec502",
+    "FRAMES.csv": "a1a6b109733e5da6bd90039d3345ffc29c3d09a81f9ce0d36878cfcf4c71c9ef",
+    "PROFILE.csv": "56f8c60d2c702c48bf68ad6cb299f56e3cd4ae95d9279eb9b5a7d88088e9302c"
+  },
+  "frames": {
+    "FRAME_1": {
+      "fit_sha256": "708e7fc76a59774c894020bc1c0615ade7ac9286d5676b87c2372ef916e57da3",
+      "frame_sha256": "58e8ecb25aa0b89a287243892e8115a93eaf416fbe49b7f6417a406baef86737",
+      "map_sha256": "406d12e888702738c6617181d39e4e637c55bc733777ce5b22802e53daa8fed2",
+      "shift_sha256": "f163610ca4e828ec5ecd183b088d2bdde2e1115d1049ec93d5d85500ea61c3bd"
+    },
+    "FRAME_2": {
+      "fit_sha256": "487b7a587089f277f3f05fb11fd9d3ec2039f067768093cf3a32fecc8e6e27b9",
+      "frame_sha256": "7bf5e58aea0b8888972128c5b386518ba8882d8a95ee3e52f5c8277ea45ebeab",
+      "map_sha256": "6a3daa03790d725d8f4359152157b75d4076f56c4a9ebc375150a0b73a11d109",
+      "shift_sha256": "fe52d6f4aaf496c8be3ca11c3ae01e56f21dab7eedc2e8fe6282a6a0203461ae"
+    }
+  },
+  "projected_seconds": 49.99108034744859,
+  "status": "DEV_PROFILE_COMPLETE",
+  "task": "F28-I03",
+  "workloads": {
+    "FRAME_1/ALT": 4.955381155014038,
+    "FRAME_1/CAL": 6.660277619957924,
+    "FRAME_1/HOLD": 13.356786668300629,
+    "FRAME_2/ALT": 4.957716718316078,
+    "FRAME_2/CAL": 6.64818961918354,
+    "FRAME_2/HOLD": 13.358591347932816
+  }
+}

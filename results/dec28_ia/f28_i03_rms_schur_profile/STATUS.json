@@ -1,0 +1,12 @@
+{
+  "elapsed_seconds": 6.286077639088035,
+  "files": {
+    "BINDING.json": "fa3588cb121933e5270bb71711a6e8e24a4652a092e94e7f3e4df8c5cb3697c9",
+    "DESIGN.json": "6c9588981141db12176fda8d0e65020912d4c6e127a03cecb74015bfb41ec502",
+    "FRAMES.csv": "a1a6b109733e5da6bd90039d3345ffc29c3d09a81f9ce0d36878cfcf4c71c9ef",
+    "PROFILE.csv": "56f8c60d2c702c48bf68ad6cb299f56e3cd4ae95d9279eb9b5a7d88088e9302c"
+  },
+  "gate": null,
+  "peak_rss_mb": 216.78515625,
+  "status": "COMPLETE"
+}

@@ -1,0 +1,24 @@
+{
+  "elapsed_seconds": 49.82114589586854,
+  "files": {
+    "ALT_CONTRASTS.csv": "fa451e429f71c143ad6365dcb314ec6d75c902e76ae8fa0984b8f3106be50d15",
+    "ALT_SCOPE.csv": "6d11268537a1aedc93d8d5c60a8d9687e9e4a4197474ee878326f52fa0667d3e",
+    "CALIBRATION.csv": "e58f647147b95efbcd166d0d34223c4178966f1d0e8b74ecf403ccd257d3b6a4",
+    "DESIGN.json": "cd5e76242d4b089c5c402eddb6b7ae58f1229da441cec1e56c3fdddbec6a7fc1",
+    "DURATION.csv": "848ba798dc381f1c1f7ac07f566e51201fcfed8f43074d676e294c7b7bf2b0f7",
+    "FRAMES.csv": "a1a6b109733e5da6bd90039d3345ffc29c3d09a81f9ce0d36878cfcf4c71c9ef",
+    "HOLD.csv": "3d3c66f599987d832bbfb231bccc160bd78b5c2483f1a320d89c1624337b5628",
+    "HOLD_CONTRASTS.csv": "1ea5390928881c1babfbc9895c28f3433a0be9581ba14481da9d2c27e00941ac",
+    "HOLD_SCOPE.csv": "d8a4774c690703deb4ba1bb1a371e91946e2867e8d9578ac267f8a37d9720331",
+    "OUTCOMES.csv": "ffdce2e6d29d93de6edaf4916b0f54c50bf5d3d71b13c61e0cd8ae9df80882a8",
+    "SIGNAL.csv": "c4385422449912cf30cdd7329afb74b987b18f6cb52d0f2155e0176f907f0625"
+  },
+  "gate": {
+    "elapsed_seconds": 0.03641900792717934,
+    "limit_seconds": 120.0,
+    "passed": true,
+    "projected_seconds": 49.99108034744859
+  },
+  "peak_rss_mb": 213.72265625,
+  "status": "COMPLETE"
+}
