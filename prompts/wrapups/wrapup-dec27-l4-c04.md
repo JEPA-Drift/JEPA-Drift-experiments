@@ -10,14 +10,18 @@ The effective Opus 5.6 score-adapter patch SHA-256 is `c7e4526deaf162519e0b3d70a
 
 The tests cover the original Page score, common clock initialization, matched widths, bounded suffixes and causal availability. The bounded arm and common-clock matched arm agree through tick 191. The bounded arm uses at most 64 contiguous increments, each fitted from the preceding 64 rows.
 
+The effective Opus 5.6 reference-cache patch SHA-256 is `1ba8498261db0e942e2b649e5f0d83e844cfad744c523e6a02b115273443456c`. Both declared hunk counts are exact. Pyflakes and 129 focused tests passed. The real W101 manifest preflight checked the four DEV bases and both 512-base CAL conditions without opening monitor arrays. The reservoir reuses one DIAG draw per underlying base, encodes the two exact raw reflections and verifies stored array digests and raw replay. The CLI admits DEV and CAL only.
+
 ## Errors and Dead Ends
 
 The first application used the declared hunk lengths, which omitted the final two added lines in each file. Recounting the original delivered patch restored the complete source and tests without changing their content.
 
 ## Current State
 
-The source and DEV trial are qualified. The independent W101 reservoir cache and the separate scientific CAL and outcome stages remain pending.
+The score and reservoir sources are qualified. The real DEV and CAL reservoir encoding and the separate scientific CAL and outcome stages remain pending.
 
 ## Vigilance Points
 
 Independent references use 64 extra unshifted rows and share one draw per paired base and nuisance conditions. The prefix control uses existing observations and zero extra rows. Report attained risk with both clock and reference budget. Keep scientific final roles closed before each new CAL seal.
+
+Reference-cache verification replays all raw rows and checks code digests. It relies on the encoder's checked frozen view identities for the raw-to-code mapping. Any final-stage caller must verify the published gate artifacts before calling the reserved HOLD or ALT writer.
