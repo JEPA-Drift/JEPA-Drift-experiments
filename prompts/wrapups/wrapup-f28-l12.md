@@ -12,13 +12,15 @@ The production FIT replay reproduced all 12 DEV rows byte for byte and matched a
 
 The CAL audit regenerated both 512-base inputs, checked the sealed maxima and independently reconstructed all 12 calibration rows under the strict rule. Filtered PCA8 is degenerate on the martingale null with 512 zero maxima. Filtered JEPA8 and reconstruction8 remain eligible at zero cutoffs, with 24 and one strictly positive maxima, respectively. CAL file SHA-256 `114af566f89fa2d22fcb1a35baa30161fcda10bfd41561f5f94a4473f765b882`.
 
+The HOLD audit regenerated both 1,024-base inputs, verified all eligible first-hit arrays and rebuilt the 18 table rows byte for byte. Every eligible arm has zero invalid paths. Unfiltered and filtered odd JEPA8 record 36 and 53 alarms in AR, and 38 and 40 in MDS. The corresponding reconstruction8 counts are 41 and 56, and 43 and 4. PCA8 records 34 and 43 in AR and 29 unfiltered in MDS. Filtered MDS PCA8 and its paired contrast remain unavailable. HOLD JSON SHA-256 `04d864310f9f30925c874a5924a67a88c9aa15d847026d1c6b4e45c4f7d0451c` and CSV SHA-256 `c077938f96d648735413c44b4fcc4e9e86b926498276d8b17006ad890545ba1e`.
+
 ## Errors and Dead Ends
 
 The first delivery stopped on the all-zero filtered martingale toy maxima instead of sealing their status. The correction preserves the scores, calibration rule and observed degeneracy. The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-Production FIT and CAL are verified. The HOLD design retains the unavailable filtered PCA8 martingale row and evaluates the other 11 arms.
+Production FIT, CAL and HOLD are verified. ALT uses both shifts and the same 11 eligible arms with the three predecessor seals.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ The fitted AR lag induces negative dependence when applied to martingale differe
 
 ## Recommendations
 
-Report all attained HOLD risks and preserve unavailable contrasts before opening ALT.
+Report the attained HOLD risks and both raw-information-matched shifts alongside each ALT contrast. Preserve unavailable comparisons.
