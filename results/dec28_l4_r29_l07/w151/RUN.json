@@ -1,0 +1,80 @@
+{
+  "schema": "R29_L07_NEW_WORLDS_V1",
+  "work_item": "R29-L07",
+  "stage": "RUN",
+  "plan": "FINAL",
+  "scope": "ONE_NEW_WORLD_AND_ONE_INITIALIZATION",
+  "world_id": 151,
+  "init_id": 0,
+  "lock_sha256": "218231d811fbf9d9cc1dcf9388f91d9f90759ec78b277f4d1dded63458da368d",
+  "fit_sha256": "0a5c44889808e408a95e4e8dcfe892244e5633f63ea55b1b4e82fcd4a2488ac5",
+  "code_commit": "0cca896a854f6801aa41da4554ac721aac8dd6f4",
+  "status": "COMPLETE",
+  "cal_sha256": "6dc28240561b77c4b769d76a8e3fb69141fa9c99ccf1ac7f8aaf6e18cf37d2c3",
+  "hold_sha256": "d2d4d47c34e3c7d7968426291fe41464fcc19d1c4e38f49a70a7be9f04766cc3",
+  "alt_sha256": "fa7037a30688bd01df87d2e24002a46a6b328652e114ee1c74e4ae991daf6f7d",
+  "device": "cuda:0",
+  "dev_run_sha256": "ef0f562a317797557578670159696cda6a45607e52b0bde517fcb08925f20677",
+  "witness_equal_ticks": null,
+  "primary": [
+    {
+      "reading_role": "COMPANION",
+      "condition": "CLEAN",
+      "metric": "USEFUL_LOSS",
+      "arm": "TANGENT_JEPA8",
+      "reference_arm": "ODD_JEPA8",
+      "delta_favoring_arm": "NEGATIVE",
+      "status": "COMPLETE",
+      "n_pairs": 256,
+      "delta": 25.2578125,
+      "se": 2.3299223943272493,
+      "lo95": 20.691248520345262,
+      "hi95": 29.824376479654738,
+      "hold_risk_clean": 0.046875,
+      "hold_risk_x2": 0.044677734375,
+      "hold_risk_max": 0.046875,
+      "reference_hold_risk_clean": 0.02783203125,
+      "reference_hold_risk_x2": 0.045654296875,
+      "reference_hold_risk_max": 0.045654296875,
+      "result": "TANGENT_HIGHER_LOSS"
+    },
+    {
+      "reading_role": "PRIMARY",
+      "condition": "PRIVATE_SCALE_X2",
+      "metric": "USEFUL_LOSS",
+      "arm": "TANGENT_JEPA8",
+      "reference_arm": "ODD_JEPA8",
+      "delta_favoring_arm": "NEGATIVE",
+      "status": "COMPLETE",
+      "n_pairs": 256,
+      "delta": 26.5,
+      "se": 2.3051851718399083,
+      "lo95": 21.981920085498004,
+      "hi95": 31.018079914501996,
+      "hold_risk_clean": 0.046875,
+      "hold_risk_x2": 0.044677734375,
+      "hold_risk_max": 0.046875,
+      "reference_hold_risk_clean": 0.02783203125,
+      "reference_hold_risk_x2": 0.045654296875,
+      "reference_hold_risk_max": 0.045654296875,
+      "result": "TANGENT_HIGHER_LOSS"
+    }
+  ],
+  "world_level_interval": null,
+  "usage": {
+    "seconds": 551.8213324770331,
+    "peak_rss_kib": 1095096,
+    "peak_cuda_bytes": 184021504,
+    "stage_seconds": {
+      "CAL": 174.44195997714996,
+      "HOLD": 349.72847751900554,
+      "ALT": 21.94283901154995
+    }
+  },
+  "exceeded_limits": [],
+  "projected_final": null,
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "code_commit": "1e60780712ed90e81c6ea1d3d74c5fd048156c51",
+  "device": "cuda:0",
+  "error": null,
+  "exceeded_limits": [],
+  "files": {
+    "dev.csv": "9e481b40ae4321e4eb08607739d268ec217fbecc93cb480ca1948f681a498cd9",
+    "fit.csv": "a03bdbbb655955701bde7ab1d84130cb04504dd130e33ec113df97ebe68f455a"
+  },
+  "fit_status": {
+    "FROZEN_RANDOM": "COMPLETE",
+    "JEPA": "COMPLETE",
+    "PCA": "COMPLETE",
+    "RECONSTRUCTION": "COMPLETE",
+    "SHUFFLED_JEPA": "COMPLETE"
+  },
+  "init_id": 0,
+  "lock_sha256": "218231d811fbf9d9cc1dcf9388f91d9f90759ec78b277f4d1dded63458da368d",
+  "manifest_sha256": "a76a4c8fc2facada12a8dbf8d4cf5c7b153a42d00e6c5fa941b423788948b26b",
+  "probe_status": {
+    "FROZEN_RANDOM": "PASS",
+    "JEPA": "PASS",
+    "PCA": "PASS",
+    "RECONSTRUCTION": "PASS",
+    "SHUFFLED_JEPA": "PASS"
+  },
+  "profile": {
+    "encode_rows": 1024,
+    "encode_seconds": {
+      "FROZEN_RANDOM": 0.011394,
+      "JEPA": 0.010217,
+      "PCA": 0.00021,
+      "RECONSTRUCTION": 0.010817,
+      "SHUFFLED_JEPA": 0.010934
+    },
+    "fit_seconds": {
+      "FROZEN_RANDOM": 0.004,
+      "JEPA": 32.026,
+      "RECONSTRUCTION": 21.711,
+      "SHUFFLED_JEPA": 30.418
+    },
+    "seconds": {
+      "FIT": 87.359,
+      "PROBE": 0.468,
+      "RELOAD": 3.137,
+      "TANGENT": 1.722
+    }
+  },
+  "schema": "R29_L07_FIT_V1",
+  "scope": "ONE_NEW_WORLD_AND_ONE_INITIALIZATION",
+  "seed": 20261225,
+  "selected_epoch": {
+    "FROZEN_RANDOM": 0,
+    "JEPA": 40,
+    "RECONSTRUCTION": 40,
+    "SHUFFLED_JEPA": 40
+  },
+  "stage": "TANGENT",
+  "status": "QUALIFIED",
+  "tangent": {
+    "arrays_sha256": "66b770e2c651e864800daaf11d909465e098edd2cc8c57789d7baf92197ed6fb",
+    "center": "FIT1024",
+    "center_rows_sha256": "d69e0f1bfa6267a1211972f4e95980f94eadacc767c029a6900dcc1893216636",
+    "center_sha256": "3e515ededcbe28ae7ef6860632090f190cec957787ce8a27f9261d9d07a149de",
+    "deployed_fd_gap": 5.951921473057352e-05,
+    "fd_gap": 1.6856754146062712e-09,
+    "fd_gap_coarse": 1.685346079286631e-07,
+    "jacobian_effective_rank": 2.6919506503863158,
+    "jacobian_rank": 8,
+    "largest_singular_value": 9.358930419744029,
+    "primal_gap": 9.359096953168878e-05,
+    "primal_gap_at_center": 4.59067804878489e-05,
+    "smallest_singular_value": 0.39147398677471235,
+    "status": "QUALIFIED",
+    "tangent_sha256": "381ba14d884b2b4a8b7b1ccf9347850d54c0cd15887e83e18e8935e3b4d16643"
+  },
+  "usage": {
+    "peak_cuda_bytes": 225755136,
+    "peak_rss_kib": 1482124,
+    "seconds": 92.68786581978202
+  },
+  "versions": {
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124"
+  },
+  "work_item": "R29-L07",
+  "world_id": 152
+}

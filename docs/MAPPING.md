@@ -493,3 +493,7 @@ Use the `NONLINEAR_SHARED`, `MEAN`, `PRIMARY`, `USEFUL_LOSS` contrast rows in th
 ### R29 local remainder and finite response on W101
 
 In the [code diagnostics](../results/dec28_l4_r29_l10/CODES.csv), use `gap_relative` for `ODD_TO_TANGENT`, `NO_SHIFT`, `EPISODE_126_189` by view and condition. The `NO_SHIFT_TO_MEAN_SHIFT` contrasts provide `gap_mean_norm` and `cov_change_norm` by code kind. The [score diagnostics](../results/dec28_l4_r29_l10/SCORES.csv) record `drift`, `level` and their intervals with the same phase and condition fields. The [experiment source](../experiments/dec28_l4_mechanism.py) writes these tables under the [published lock](../results/dec28_l4_r29_l10/LOCK.json), and the [run receipt](../results/dec28_l4_r29_l10/RUN.json) binds the NORM transforms and private path digest.
+
+### R29 fixed tangent comparison on W151 and W152
+
+In each world's ALT CSV, use the `USEFUL_LOSS` contrast from `TANGENT_JEPA8` to `ODD_JEPA8`, with `reading_role` equal to `PRIMARY` for X2 and `COMPANION` for CLEAN. Use `delta`, `lo95` and `hi95` for the paired interval and the matched HOLD arm rows for `risk_n_alarm_base` and `risk_n_base`. The ALT arm rows provide the useful-hit and prealarm partitions, and CAL's `cost.JEPA` supplies code-generation times. [W151 ALT](../results/dec28_l4_r29_l07/w151/ALT.csv), [W151 HOLD](../results/dec28_l4_r29_l07/w151/HOLD.csv), [W152 ALT](../results/dec28_l4_r29_l07/w152/ALT.csv), [W152 HOLD](../results/dec28_l4_r29_l07/w152/HOLD.csv) and [experiment source](../experiments/dec28_l4_r29_l07.py).

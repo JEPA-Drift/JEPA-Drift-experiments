@@ -1,0 +1,34 @@
+{
+  "schema": "R29_L07_NEW_WORLDS_V1",
+  "work_item": "R29-L07",
+  "stage": "ALT",
+  "plan": "FINAL",
+  "scope": "ONE_NEW_WORLD_AND_ONE_INITIALIZATION",
+  "world_id": 151,
+  "init_id": 0,
+  "lock_sha256": "218231d811fbf9d9cc1dcf9388f91d9f90759ec78b277f4d1dded63458da368d",
+  "fit_sha256": "0a5c44889808e408a95e4e8dcfe892244e5633f63ea55b1b4e82fcd4a2488ac5",
+  "code_commit": "0cca896a854f6801aa41da4554ac721aac8dd6f4",
+  "cal_sha256": "6dc28240561b77c4b769d76a8e3fb69141fa9c99ccf1ac7f8aaf6e18cf37d2c3",
+  "hold_sha256": "d2d4d47c34e3c7d7968426291fe41464fcc19d1c4e38f49a70a7be9f04766cc3",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 151,
+    "role": "ALT",
+    "first": 5024000,
+    "n_base": 256,
+    "base_range": [
+      5024000,
+      5024256
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "CLEAN": "a746d275757988d8eb2a1d2df3aaf01b575e8a5a53ea2f6085630f8972007db9",
+      "PRIVATE_SCALE_X2": "0edcdaabbbdcba41c4735442901c36a6a1d81b937d7840a4432ae367676b2ebd"
+    }
+  },
+  "target_sha256": "1bbb683a5fcade94a3088be6f9a070e4e36c70fcc98162a39ea65c0f48faa0f3",
+  "private_sha256": "37a5387ad7c3dd4d27e894604e7daa52e4056b93a7a82346c7ccdc913a1e733c",
+  "rows": 184,
+  "csv_sha256": "ad57294eccb0c9befb54f63887b8488e4c8112d4eb21885e12c6005b2764eda1"
+}
