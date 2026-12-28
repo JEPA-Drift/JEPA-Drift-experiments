@@ -1,0 +1,25 @@
+# F28-L10 calibration in channel tail units
+
+## Context
+
+The W101 comparison preserves the historical B11 score families and four frozen views. Each raw/odd comparison shares its raw covariance channel. The three rules compare the four-DEV mean scaling, the F28-I04 empirical tail transform with joint calibration, and separate member thresholds at half alpha. The target-aware members remain privileged controls.
+
+## Validated Results
+
+The effective Opus 5.6 delivery passed Pyflakes and 34 focused tests in 9.17 seconds. The standalone synthetic smoke produced 24 FIT and 271 DEV rows. DEV CSV SHA-256 `84f673ea1bc31e351aa89cf6e19b03f059a252bb741b33c426d143d8557c4108`. The design content SHA-256 is `ca158d9ee64655c6723e105587f4c41287cfa4ebc73caa82a44e9e586e37cb36`. The epoch-tail kernel is byte-identical to the accepted F28-I04 source at `2a796c2786acf6fbbc6f91bb8d6a3d2c93d66b0f`. All four historical B11 scales and raw transforms were reproduced from the pinned production caches.
+
+## Errors and Dead Ends
+
+The production SCORE_FIT and DEV roles await the pinned CUDA device.
+
+## Current State
+
+The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. The code opens FIT and DEV. Production CAL, HOLD and ALT require a subsequent staged delivery.
+
+## Vigilance Points
+
+The historical scale and the tail map have different FIT budgets and null coverage. Preserve those distinctions, ties, saturation and the label distinguishing the prospective odd-channel scale from the historical raw scale.
+
+## Recommendations
+
+Verify the production SCORE_FIT identities and maps, then profile DEV while keeping all final roles closed.
