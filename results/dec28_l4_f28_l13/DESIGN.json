@@ -1,0 +1,680 @@
+{
+  "schema": "F28_L13_V1",
+  "design": "BOUNDED_LAGGED_RMS_BY_ODD_PROJECTION",
+  "status": "LOCKED_BEFORE_ANY_NEW_DRAW",
+  "contract": "F28-L13",
+  "snapshot": "31bdc861a5c47e203be606351b7d2ecd672d0b47",
+  "parent": {
+    "CAL.json": "6d720ec18f50bb121144472a5618c1c599cc53c3be9da84abfa865df85d88a5c",
+    "HOLD.json": "7a212b0839930065d4354e99839ec490f12549c7ac984bc734c9eca99a91aaa3",
+    "HOLD.csv": "c8a5b87bd30a569a39343b667972fe31bebf93e9feb747a8f9674a3187f11b3b",
+    "ALT.json": "c0b0991d2bdd6e6312a775cb4283bac9d25804a8ec360d6ee5ef82c193e1e35a",
+    "ALT.csv": "8e6ddd830eec6be88df4eb01439622ad04a87f98213286d9bd73454c73ffd5a1"
+  },
+  "peer": {
+    "commit": "f4f65f75195ac8de16e1857c2dfad40dc007c518",
+    "path": "experiments/pca_scale_invariant.py",
+    "function": "rolling_rms_rows",
+    "sha256": "0105347b2294db9d326d86edcac86fa96601cc2f203c8cd2a81cfa77cd88278b",
+    "same": [
+      "32_STRICTLY_EARLIER_ROWS",
+      "FIT_MEAN_SQUARE_PADDING",
+      "MEAN_SQUARE_FLOOR_1E-6"
+    ],
+    "different": [
+      "RAW_64_COLUMNS_OF_A_FROZEN_ENCODER_INPUT_NOT_A_K20_FRAME",
+      "DIVISOR_RELATIVE_TO_THE_FIT_SCALE_SO_UNITS_STAY_PHYSICAL",
+      "PRIVILEGED_ZERO_CENTER_NOT_A_FIT_MEAN",
+      "CROSSED_WITH_ODD_CODES_NOT_WITH_SCHUR",
+      "SIGN_PLUS_ONE_ONLY",
+      "LOSS_CAP_125_NOT_THE_EPISODE_LENGTH",
+      "COMPOSITE_OF_CLEAN_AND_PRIVATE_SCALE_X2"
+    ]
+  },
+  "seed": 20261225,
+  "worlds": {
+    "W101_PRODUCTION": 101,
+    "TOY_SMOKE": 990001
+  },
+  "arms": [
+    [
+      "JEPA",
+      "RMS_OFF",
+      "RAW"
+    ],
+    [
+      "JEPA",
+      "RMS_OFF",
+      "ODD"
+    ],
+    [
+      "JEPA",
+      "RMS_ON",
+      "RAW"
+    ],
+    [
+      "JEPA",
+      "RMS_ON",
+      "ODD"
+    ],
+    [
+      "RECONSTRUCTION",
+      "RMS_OFF",
+      "RAW"
+    ],
+    [
+      "RECONSTRUCTION",
+      "RMS_OFF",
+      "ODD"
+    ],
+    [
+      "RECONSTRUCTION",
+      "RMS_ON",
+      "RAW"
+    ],
+    [
+      "RECONSTRUCTION",
+      "RMS_ON",
+      "ODD"
+    ],
+    [
+      "PCA",
+      "RMS_OFF",
+      "RAW"
+    ],
+    [
+      "PCA",
+      "RMS_OFF",
+      "ODD"
+    ],
+    [
+      "PCA",
+      "RMS_ON",
+      "RAW"
+    ],
+    [
+      "PCA",
+      "RMS_ON",
+      "ODD"
+    ]
+  ],
+  "width": 8,
+  "center": {
+    "value": 0.0,
+    "kind": "TRUE_GENERATOR_MEAN",
+    "access": "PRIVILEGED_TRUE_CENTER",
+    "used_by": [
+      "RMS",
+      "ODD_CODE",
+      "ODD_NORM_TRANSFORM"
+    ],
+    "not_used_by": "RAW_CODE_WITHOUT_RMS"
+  },
+  "rms": {
+    "window": 32,
+    "rows": "STRICTLY_EARLIER_PER_RAW_COLUMN",
+    "padding": "FIT_MEAN_SQUARE_ABOUT_THE_CENTER",
+    "fit_rows": 4096,
+    "mean_square_floor": 1e-06,
+    "floor_unit": "FIT_MEAN_SQUARE",
+    "gain": "ONE_OVER_RELATIVE_RMS_AND_ONE_AT_THE_FIT_SCALE",
+    "output": "CENTER_PLUS_GAIN_TIMES_CENTERED_ROW_IN_PHYSICAL_UNITS",
+    "order": "RMS_THEN_REFLECTION_THEN_FROZEN_ENCODER_NORMALIZER"
+  },
+  "encoder_passes": {
+    "RAW": 1,
+    "ODD": 2
+  },
+  "norm": "OWN_TRANSFORM_PER_PIPELINE_FROM_CLEAN_SIGN_PLUS",
+  "conditions": [
+    "CLEAN",
+    "PRIVATE_SCALE_X2"
+  ],
+  "nuisance_first_tick": 126,
+  "target": "MEAN",
+  "kl_alt_null": 0.2231435513142,
+  "case": [
+    "EPISODE_126_64",
+    126,
+    64,
+    189
+  ],
+  "clock": {
+    "first_score_tick": 65,
+    "last_score_tick": 375,
+    "null_horizon_ticks": 375,
+    "clock_restart": "NONE"
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "endpoint": "ORIENTATION_PLUS",
+  "alpha": 0.05,
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "cutoff": "LARGER_OF_TWO_RANK_CUTOFFS_PER_PIPELINE",
+  "contrasts": {
+    "ODD_MINUS_RAW_AT_RMS_OFF": [
+      [
+        [
+          "RMS_OFF",
+          "ODD"
+        ]
+      ],
+      [
+        [
+          "RMS_OFF",
+          "RAW"
+        ]
+      ]
+    ],
+    "ODD_MINUS_RAW_AT_RMS_ON": [
+      [
+        [
+          "RMS_ON",
+          "ODD"
+        ]
+      ],
+      [
+        [
+          "RMS_ON",
+          "RAW"
+        ]
+      ]
+    ],
+    "RMS_ON_MINUS_OFF_AT_RAW": [
+      [
+        [
+          "RMS_ON",
+          "RAW"
+        ]
+      ],
+      [
+        [
+          "RMS_OFF",
+          "RAW"
+        ]
+      ]
+    ],
+    "RMS_ON_MINUS_OFF_AT_ODD": [
+      [
+        [
+          "RMS_ON",
+          "ODD"
+        ]
+      ],
+      [
+        [
+          "RMS_OFF",
+          "ODD"
+        ]
+      ]
+    ],
+    "RMS_BY_ODD_INTERACTION": [
+      [
+        [
+          "RMS_ON",
+          "ODD"
+        ],
+        [
+          "RMS_OFF",
+          "RAW"
+        ]
+      ],
+      [
+        [
+          "RMS_ON",
+          "RAW"
+        ],
+        [
+          "RMS_OFF",
+          "ODD"
+        ]
+      ]
+    ]
+  },
+  "metrics": {
+    "HOLD": [
+      "ALARM"
+    ],
+    "ALT": [
+      "USEFUL_LOSS",
+      "BEFORE_OFFSET",
+      "PREALARM"
+    ]
+  },
+  "signals": [
+    "delivered_norm",
+    "scaled_shift_norm",
+    "aligned_fraction"
+  ],
+  "phases": {
+    "EPISODE": [
+      126,
+      189
+    ],
+    "FIRST_32": [
+      126,
+      157
+    ],
+    "LAST_32": [
+      158,
+      189
+    ],
+    "AFTER_OFFSET_32": [
+      190,
+      221
+    ]
+  },
+  "reading": "FIXED_OPERATIONAL_INTERACTION_AT_ATTAINED_RISKS_NOT_MATCHED_NOT_CAUSAL",
+  "invalid_paths": "WITHHELD_NEVER_CAPPED",
+  "unusable_pipeline": "STATUS_KEPT_NEVER_OPENED_AND_ONLY_ITS_CONTRASTS_WITHHELD",
+  "expansion": "NONE",
+  "risk_tolerance": "NONE",
+  "roles": {
+    "W101_PRODUCTION": {
+      "RMS_FIT": {
+        "role": "DIAG",
+        "first": 8701000,
+        "n_base": 1
+      },
+      "NORM": {
+        "role": "NORM",
+        "first": 8702000,
+        "n_base": 32
+      },
+      "DEV": {
+        "role": "DIAG",
+        "first": 8703000,
+        "n_base": 4
+      },
+      "CAL": {
+        "role": "CAL",
+        "first": 8710000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 8720000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8730000,
+        "n_base": 128
+      }
+    },
+    "TOY_SMOKE": {
+      "RMS_FIT": {
+        "role": "DIAG",
+        "first": 8790000,
+        "n_base": 1
+      },
+      "NORM": {
+        "role": "DIAG",
+        "first": 8791000,
+        "n_base": 4
+      },
+      "DEV": {
+        "role": "DIAG",
+        "first": 8792000,
+        "n_base": 2
+      },
+      "CAL": {
+        "role": "DIAG",
+        "first": 8793000,
+        "n_base": 40
+      },
+      "HOLD": {
+        "role": "DIAG",
+        "first": 8794000,
+        "n_base": 8
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8795000,
+        "n_base": 4
+      }
+    }
+  },
+  "gates": {
+    "FIT": [],
+    "CAL": [
+      "FIT"
+    ],
+    "HOLD": [
+      "FIT",
+      "CAL"
+    ],
+    "ALT": [
+      "FIT",
+      "CAL",
+      "HOLD"
+    ]
+  },
+  "columns": {
+    "HOLD": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "first_score_tick",
+      "last_score_tick",
+      "null_horizon_ticks",
+      "clock_restart",
+      "loss_cap",
+      "nuisance_first_tick",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "endpoint",
+      "reading",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "case",
+      "target_first_tick",
+      "target_last_tick",
+      "n_changed",
+      "record",
+      "status",
+      "condition",
+      "input_sha256",
+      "view",
+      "width",
+      "rms",
+      "oddness",
+      "center_access",
+      "encoder_passes",
+      "rms_rows",
+      "rms_state_values",
+      "mean_rows",
+      "variance_rows",
+      "state_sha256",
+      "transform_sha256",
+      "cal_status",
+      "boundary",
+      "stratum_boundary",
+      "binding_strata",
+      "rank_level",
+      "n_cal",
+      "risk_role",
+      "risk_status",
+      "risk_n_base",
+      "risk_n_alarm_base",
+      "risk_n_invalid_base",
+      "attained_risk",
+      "risk_lo95",
+      "risk_hi95",
+      "contrast",
+      "metric",
+      "n_pairs",
+      "delta",
+      "se",
+      "lo95",
+      "hi95",
+      "discordant_up",
+      "discordant_down",
+      "interval",
+      "off_raw_cal_status",
+      "off_raw_boundary",
+      "off_raw_risk_status",
+      "off_raw_risk_n_base",
+      "off_raw_risk_n_alarm_base",
+      "off_raw_risk_n_invalid_base",
+      "off_raw_attained_risk",
+      "off_raw_risk_lo95",
+      "off_raw_risk_hi95",
+      "off_odd_cal_status",
+      "off_odd_boundary",
+      "off_odd_risk_status",
+      "off_odd_risk_n_base",
+      "off_odd_risk_n_alarm_base",
+      "off_odd_risk_n_invalid_base",
+      "off_odd_attained_risk",
+      "off_odd_risk_lo95",
+      "off_odd_risk_hi95",
+      "on_raw_cal_status",
+      "on_raw_boundary",
+      "on_raw_risk_status",
+      "on_raw_risk_n_base",
+      "on_raw_risk_n_alarm_base",
+      "on_raw_risk_n_invalid_base",
+      "on_raw_attained_risk",
+      "on_raw_risk_lo95",
+      "on_raw_risk_hi95",
+      "on_odd_cal_status",
+      "on_odd_boundary",
+      "on_odd_risk_status",
+      "on_odd_risk_n_base",
+      "on_odd_risk_n_alarm_base",
+      "on_odd_risk_n_invalid_base",
+      "on_odd_attained_risk",
+      "on_odd_risk_lo95",
+      "on_odd_risk_hi95"
+    ],
+    "ALT": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "first_score_tick",
+      "last_score_tick",
+      "null_horizon_ticks",
+      "clock_restart",
+      "loss_cap",
+      "nuisance_first_tick",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "endpoint",
+      "reading",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "case",
+      "target_first_tick",
+      "target_last_tick",
+      "n_changed",
+      "record",
+      "status",
+      "condition",
+      "input_sha256",
+      "view",
+      "width",
+      "rms",
+      "oddness",
+      "center_access",
+      "encoder_passes",
+      "rms_rows",
+      "rms_state_values",
+      "mean_rows",
+      "variance_rows",
+      "state_sha256",
+      "transform_sha256",
+      "cal_status",
+      "boundary",
+      "stratum_boundary",
+      "binding_strata",
+      "rank_level",
+      "n_cal",
+      "risk_role",
+      "risk_status",
+      "risk_n_base",
+      "risk_n_alarm_base",
+      "risk_n_invalid_base",
+      "attained_risk",
+      "risk_lo95",
+      "risk_hi95",
+      "n_prealarm_pos",
+      "n_before_offset_pos",
+      "n_late_pos",
+      "n_missed_pos",
+      "n_invalid_pos",
+      "n_cap125_hit_pos",
+      "n_full_horizon_pos",
+      "n_delay_base",
+      "mean_delay",
+      "useful_loss",
+      "useful_loss_se",
+      "useful_loss_lo95",
+      "useful_loss_hi95",
+      "mean_loss",
+      "mean_loss_se",
+      "mean_loss_lo95",
+      "mean_loss_hi95",
+      "before_offset_recall",
+      "before_offset_recall_se",
+      "before_offset_recall_lo95",
+      "before_offset_recall_hi95",
+      "prealarm_rate",
+      "prealarm_rate_se",
+      "prealarm_rate_lo95",
+      "prealarm_rate_hi95",
+      "contrast",
+      "metric",
+      "n_pairs",
+      "delta",
+      "se",
+      "lo95",
+      "hi95",
+      "discordant_up",
+      "discordant_down",
+      "interval",
+      "off_raw_cal_status",
+      "off_raw_boundary",
+      "off_raw_risk_status",
+      "off_raw_risk_n_base",
+      "off_raw_risk_n_alarm_base",
+      "off_raw_risk_n_invalid_base",
+      "off_raw_attained_risk",
+      "off_raw_risk_lo95",
+      "off_raw_risk_hi95",
+      "off_odd_cal_status",
+      "off_odd_boundary",
+      "off_odd_risk_status",
+      "off_odd_risk_n_base",
+      "off_odd_risk_n_alarm_base",
+      "off_odd_risk_n_invalid_base",
+      "off_odd_attained_risk",
+      "off_odd_risk_lo95",
+      "off_odd_risk_hi95",
+      "on_raw_cal_status",
+      "on_raw_boundary",
+      "on_raw_risk_status",
+      "on_raw_risk_n_base",
+      "on_raw_risk_n_alarm_base",
+      "on_raw_risk_n_invalid_base",
+      "on_raw_attained_risk",
+      "on_raw_risk_lo95",
+      "on_raw_risk_hi95",
+      "on_odd_cal_status",
+      "on_odd_boundary",
+      "on_odd_risk_status",
+      "on_odd_risk_n_base",
+      "on_odd_risk_n_alarm_base",
+      "on_odd_risk_n_invalid_base",
+      "on_odd_attained_risk",
+      "on_odd_risk_lo95",
+      "on_odd_risk_hi95"
+    ],
+    "ALT_SIGNAL": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "first_score_tick",
+      "last_score_tick",
+      "null_horizon_ticks",
+      "clock_restart",
+      "loss_cap",
+      "nuisance_first_tick",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "endpoint",
+      "reading",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "case",
+      "target_first_tick",
+      "target_last_tick",
+      "n_changed",
+      "status",
+      "condition",
+      "rms",
+      "phase",
+      "phase_first_tick",
+      "phase_last_tick",
+      "applied_norm",
+      "delivered_over_applied",
+      "delivered_norm",
+      "delivered_norm_se",
+      "delivered_norm_lo95",
+      "delivered_norm_hi95",
+      "scaled_shift_norm",
+      "scaled_shift_norm_se",
+      "scaled_shift_norm_lo95",
+      "scaled_shift_norm_hi95",
+      "aligned_fraction",
+      "aligned_fraction_se",
+      "aligned_fraction_lo95",
+      "aligned_fraction_hi95"
+    ]
+  },
+  "sources": {
+    "dec28_l4_f28_l13.py": "b7a570d71f96362652d7f2340d76fa7e8f9fcb53c340f08f9a67b409646637d2",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "dec26_l4_temp.py": "a0ba1a97f035ea39bb120389fb45e47dad3282668a339399b66c07eefc1de6fa",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+    "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+    "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+    "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430"
+  }
+}
