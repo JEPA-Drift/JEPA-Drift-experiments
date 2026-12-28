@@ -1,0 +1,184 @@
+{
+  "schema": "F28_L11_V1",
+  "stage": "HOLD",
+  "scope": "PRODUCTION",
+  "links": {
+    "design_sha256": "d052bd8ef9f30feea211732d97e034b47521e92ea57a04fe51d363e258af4cbd",
+    "cal_sha256": "21cf9afdce8749755f8b6f3d60f01a151b1b63ddf6f09ebee935462f4ae91dff"
+  },
+  "code_commit": "b8af4efc776e679fe24b1411dad95d0f75cb6fbc",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "cohorts": {
+    "CLEAN": {
+      "stage": "HOLD",
+      "condition": "CLEAN",
+      "scale": 1.0,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "32a9d1c65d38f19c451dc5143986553a4986e4f345afe3b41aaeaefe8405cf64",
+      "prefix_sha256": "047f171857cc7899967993934d2c5d451161c743e0e475b1852c9825e41d5203",
+      "codes_sha256": {
+        "JEPA": "7742d7a00952c75c2dcff7e6ae94326e7c422054a690ad8dcb229258717793b7",
+        "RECONSTRUCTION": "2b04dab1510c92d0573c7385deff319a23cf37383ac49bc69219450348db4291",
+        "PCA": "22d534d8f0993191fa0276ac0884e7779494a6ac791390443478821288552011"
+      }
+    },
+    "PRIVATE_SCALE_X1_25": {
+      "stage": "HOLD",
+      "condition": "PRIVATE_SCALE_X1_25",
+      "scale": 1.25,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "2447113bd4d63e694507fe3ded2095649b171af7dbd124afc1df748b19e7ef8e",
+      "prefix_sha256": "047f171857cc7899967993934d2c5d451161c743e0e475b1852c9825e41d5203",
+      "codes_sha256": {
+        "JEPA": "a07c41c5b98a266415f5befb0a5908493b5875e7d420fda7bb9bf218010f82ba",
+        "RECONSTRUCTION": "f9b4dbfc36915f517735883972e03570cd8771decc786f1ef7f391fbcdca0125",
+        "PCA": "764451fa9a99d2c454a417b0893c3a24a41b3062663cad8d05fbb29216a6a8fa"
+      }
+    },
+    "PRIVATE_SCALE_X2_5": {
+      "stage": "HOLD",
+      "condition": "PRIVATE_SCALE_X2_5",
+      "scale": 2.5,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "8ea37fdd96d1c65a7d4e433d923b019218047340e7672a8c243aef61dde2b427",
+      "prefix_sha256": "047f171857cc7899967993934d2c5d451161c743e0e475b1852c9825e41d5203",
+      "codes_sha256": {
+        "JEPA": "a0540b04681e6e827b27fffd78df5038d5fd8aaa166a3bcc2d9575ec318bcf56",
+        "RECONSTRUCTION": "364681226503c5f0be755cb46909c97fc63e1f96752364de71b0723ae5236916",
+        "PCA": "1c2d5748d81f3d5ee4e46f4747cd02d148068c0f52c4a59d70ff6f8e5b9ad336"
+      }
+    },
+    "PRIVATE_SKEW_C0_10": {
+      "stage": "HOLD",
+      "condition": "PRIVATE_SKEW_C0_10",
+      "scale": 1.0,
+      "coefficient": 0.1,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "328ce8cfecc0c402736b839ed7a5ee4eb1401d19fdf4e1c44250b7ad0a4afb08",
+      "prefix_sha256": "047f171857cc7899967993934d2c5d451161c743e0e475b1852c9825e41d5203",
+      "codes_sha256": {
+        "JEPA": "d94e7caa1f560c4a28d6ac1f750641fb1e69ba3240d45491f2bb66724464da76",
+        "RECONSTRUCTION": "b73d0fc318b3b9a17cacbd9ebc921031be07cc7c02a6f630cc23b2610161a8af",
+        "PCA": "fba2d5311840d8c832ffd26dcca3ac1e8dc5b66364613790081b6febf7f1fd96"
+      }
+    },
+    "PRIVATE_SKEW_C0_20": {
+      "stage": "HOLD",
+      "condition": "PRIVATE_SKEW_C0_20",
+      "scale": 1.0,
+      "coefficient": 0.2,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "fb5f2f7ad260f7cec7293c3924f4458b0c6746948b56933916744d639048d9cd",
+      "prefix_sha256": "047f171857cc7899967993934d2c5d451161c743e0e475b1852c9825e41d5203",
+      "codes_sha256": {
+        "JEPA": "341b2327e9d15f4266787fe1df33cf0c9752c18f20bc23b0743535afa2911958",
+        "RECONSTRUCTION": "a18058d2cbe2215afc2c956d4cbc6d114fbf95146da5e37d7c0e074e483ba576",
+        "PCA": "68deca214a9e40d1d0199176d8e2c27374bda78277313de4dc48e8bcb6a4eb2d"
+      }
+    }
+  },
+  "rows": 102,
+  "csv_sha256": "0bc5e13633142f2ddcbf331079c50a08b9d9ae47dac409867d7ae1f096c6622b",
+  "first_hits_sha256": "44e0024e14b27275f9e4b76bc6f2f289f4caea256613e1ff7ad75582412e7bc2",
+  "profile": {
+    "seconds": 124.22,
+    "peak_rss_kib": 1927072,
+    "peak_cuda_bytes": 184021504
+  }
+}
