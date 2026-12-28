@@ -13,3 +13,7 @@ The production batch is fixed at 16 independent bases. It had the lowest project
 ## Production calibration
 
 The [CAL seal](CAL.json) fixes 24 composite thresholds across six raw/odd arms, two detectors and two endpoints. Each condition contributes 512 independent bases with paired signs. X2 binds every cutoff. The verifier reproduced the CAL cohort digests, reconstructed the 48 condition-specific thresholds from the complete saved maxima and independently rescored the first two bases per cell. CAL took 275.89 seconds, including 233.35 seconds in C08 after the role opened. The CAL file SHA-256 is `870d625aab493f2099d1aeaeb6088066096415153b2e6feaa1d51278606e9be5`.
+
+## Attained HOLD risk
+
+The [HOLD table](HOLD.csv) contains 48 risk rows and 60 paired contrasts, with 1,024 bases in each of CLEAN and X2. The verification rebuilt all rows from sealed first hits and independently rescored two bases per cell. For the primary base-any endpoint under X2, raw and odd JEPA8 yield 45 and 49 Page alarms, and 49 and 59 C08 alarms, all out of 1,024. The corresponding CLEAN counts are 0 and 42 for Page, and 15 and 25 for C08. These risks accompany each ALT comparison. HOLD took 554.52 seconds, including 485.30 seconds in C08 after the role opened. The [HOLD record](HOLD.json) file SHA-256 is `6304d3493df7f9c9064ad4c2a48e5273c025489a9160d6e03012b806f2462cc9`.

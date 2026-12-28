@@ -16,6 +16,8 @@ The staged outcome delivery from the targeted Opus retry passed Pyflakes and 24 
 
 Production CAL completed in 275.89 seconds and verified all 24 composite cutoffs from 512 bases per condition, the full cohort digests and the independent two-base scoring replay. X2 binds all 24 readings. CAL file SHA-256 `870d625aab493f2099d1aeaeb6088066096415153b2e6feaa1d51278606e9be5`.
 
+Production HOLD completed in 554.52 seconds. Verification reconstructed 108 aggregate rows and independently rescored two bases per cell. All 48 risk rows have 1,024 valid bases. HOLD file SHA-256 `6304d3493df7f9c9064ad4c2a48e5273c025489a9160d6e03012b806f2462cc9`.
+
 ## Errors and Dead Ends
 
 No C08 FIT arm was refused on the production FIT, and every DEV score cell was complete.
@@ -32,4 +34,4 @@ Keep the fixed same-row fallback after nonpositive variance, any refused arms, a
 
 ## Recommendations
 
-Keep the 16-base batch and use the exact approved CAL seal for HOLD. Verify HOLD before opening ALT.
+Keep the 16-base batch and use the exact approved CAL and HOLD seals for ALT. Verify the complete outcome table and retained first-hit digests.

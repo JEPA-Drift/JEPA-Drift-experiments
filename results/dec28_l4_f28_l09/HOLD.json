@@ -1,0 +1,522 @@
+{
+  "schema": "F28_L09_OUTCOMES_V1",
+  "stage": "HOLD",
+  "scope": "W101_STAGED_OUTCOME",
+  "design_sha256": "e6a909ab31b7aa35adcce11cbfdaed440d0c66a31e7a896113fa89f1b752f568",
+  "fit_sha256": "bbd1b3f435f7dcb1e9bb78b8fa6789890e1b49c8a804d7bcf724f0ea2d6d3e73",
+  "dev_sha256": "d8e08442355fa280a669bbd82d529b0cc95fdb130705ab60fe9b750a3cd770f2",
+  "cal_sha256": "870d625aab493f2099d1aeaeb6088066096415153b2e6feaa1d51278606e9be5",
+  "plan": {
+    "cohorts": {
+      "CAL": {
+        "role": "CAL",
+        "first": 7910000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 7920000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 7930000,
+        "n_base": 128
+      }
+    },
+    "needs": {
+      "CAL": [],
+      "HOLD": [
+        "CAL"
+      ],
+      "ALT": [
+        "CAL",
+        "HOLD"
+      ]
+    },
+    "batch_bases": 16,
+    "readings": [
+      [
+        "RAW_JEPA8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_JEPA8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "RAW_JEPA8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_JEPA8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_JEPA8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_JEPA8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_JEPA8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_JEPA8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "RAW_RECONSTRUCTION8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_RECONSTRUCTION8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "RAW_RECONSTRUCTION8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_RECONSTRUCTION8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_RECONSTRUCTION8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "RAW_PCA8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_PCA8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "RAW_PCA8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "RAW_PCA8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_PCA8",
+        "DIAGONAL_LR_JS",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_PCA8",
+        "DIAGONAL_LR_JS",
+        "ORIENTATION_PLUS"
+      ],
+      [
+        "ODD_PCA8",
+        "C08_AUTHOR_MAXIMUM",
+        "BASE_ANY"
+      ],
+      [
+        "ODD_PCA8",
+        "C08_AUTHOR_MAXIMUM",
+        "ORIENTATION_PLUS"
+      ]
+    ],
+    "contrasts": [
+      [
+        "DETECTOR",
+        [
+          [
+            "RAW_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_JEPA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "DETECTOR",
+        [
+          [
+            "ODD_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_JEPA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "DETECTOR",
+        [
+          [
+            "RAW_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "DETECTOR",
+        [
+          [
+            "ODD_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "DETECTOR",
+        [
+          [
+            "RAW_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_PCA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "DETECTOR",
+        [
+          [
+            "ODD_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_PCA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_JEPA8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_JEPA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_PCA8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_PCA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "REPAIR",
+        [
+          [
+            "ODD_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ]
+        ]
+      ],
+      [
+        "INTERACTION",
+        [
+          [
+            "ODD_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_JEPA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_JEPA8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_JEPA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "INTERACTION",
+        [
+          [
+            "ODD_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_RECONSTRUCTION8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_RECONSTRUCTION8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ],
+      [
+        "INTERACTION",
+        [
+          [
+            "ODD_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "RAW_PCA8",
+            "C08_AUTHOR_MAXIMUM"
+          ],
+          [
+            "ODD_PCA8",
+            "DIAGONAL_LR_JS"
+          ],
+          [
+            "RAW_PCA8",
+            "DIAGONAL_LR_JS"
+          ]
+        ]
+      ]
+    ],
+    "metrics": {
+      "HOLD": [
+        "ALARM_BASE_ANY"
+      ],
+      "ALT": [
+        "BEFORE_OFFSET",
+        "USEFUL_LOSS",
+        "LOSS",
+        "PREALARM"
+      ]
+    },
+    "cutoff": "STRICT_RANK_PER_REGIME_THEN_LARGER_OF_BOTH",
+    "failed_paths": "COUNTED_AND_WITHHELD_NEVER_CAPPED",
+    "replay_bases": 2,
+    "stage_seconds": 3600.0,
+    "sources": {
+      "dec28_l4_f28_l09_outcomes.py": "29a1ebf2327d683426d6322e1df7c53e7801aea734eebe18721b63324023054a",
+      "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+      "dec28_l4_f28_l06.py": "22b9daec7557a6e96245324b43514821d2e74b9a369eefef79fc6b6715bfe166",
+      "dec28_l4_f28_l07_outcomes.py": "3334dabfeed9b2260b9840ab9f645329cf95c975715157d7d57668c626460cf8",
+      "dec28_l4_f28_l05.py": "619967ab451218f3063c02b628ad5cae735715f70f4e1f8306a86e37365c811a",
+      "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+      "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+      "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38"
+    }
+  },
+  "study": {
+    "lineage": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "PCA": {
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    },
+    "target_sha256": {
+      "MEAN": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+      "COVARIANCE": "300cf9f48c3ac7c3a1c0e1817a54aad1a6a7ae5c4b58e99c43d7227242854588"
+    }
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "code_commit": "6391fc17fbc189f38c3e54da4b7cbb25264ae89c",
+  "cohorts": {
+    "NONE CLEAN": {
+      "role": "HOLD",
+      "first": 7920000,
+      "n_base": 1024,
+      "innovation_sha256": "ffaa0dcf0462ec0528f42207ab39e1e07e26d489d75cc7ca412c466245d6628c",
+      "prefix_sha256": "37d3d2857dfc8355b079e51003619ad3de032544d16b7b8edac72af33b4bdfa6",
+      "input_sha256": "0a8c82f2c00710579121b121c16e842659e8259313ed9e72c30aa5963c9214d7",
+      "score_prefix_sha256": {
+        "RAW_JEPA8 DIAGONAL_LR_JS": "8fb0f57cc7f8df5b43d23e04871a8ebd19fb8de9ee88aadc48d405d096899f1b",
+        "RAW_JEPA8 C08_AUTHOR_MAXIMUM": "19778fc9c143599d99dd6dd666c287a51bdb023d937eaeb614124fa9c5261989",
+        "ODD_JEPA8 DIAGONAL_LR_JS": "973eaf5ff92c1072bf0940fe3c410fd7cba19810da23159beb301925e93ba6da",
+        "ODD_JEPA8 C08_AUTHOR_MAXIMUM": "1e4af57574320b67f80b10448311083efe3f27f8787280cdab2d3c46852c73ed",
+        "RAW_RECONSTRUCTION8 DIAGONAL_LR_JS": "4dac7a212eedeae47797d8c5bd0939c8b5cfb502e0230c571694f459f6e979de",
+        "RAW_RECONSTRUCTION8 C08_AUTHOR_MAXIMUM": "b818eaea37f2bd3c5ec9161237953591f061a06e539d51210dcdd5809ba4fb38",
+        "ODD_RECONSTRUCTION8 DIAGONAL_LR_JS": "9c689c9b3216137004ee8efe1d141ce39dd69aef5da26198da2341c14d5011fe",
+        "ODD_RECONSTRUCTION8 C08_AUTHOR_MAXIMUM": "97d3f3409ba339db2f0092aadbb54a960ec2db3a6a0bd31da63bd8d4212bafd8",
+        "RAW_PCA8 DIAGONAL_LR_JS": "358e9e8c4cb24bf0625d0a6337c6dea3576110aee7088371da80f24ff8ea8b25",
+        "RAW_PCA8 C08_AUTHOR_MAXIMUM": "1190157a0ce2273f3d0374b82b8a7f10d2fb5a60ca50be3024ffdad231506766",
+        "ODD_PCA8 DIAGONAL_LR_JS": "e0a2f29b5e4bb7beda6792d3a3c13aaf6ce35385c2dfdcc8346186365c1bdc68",
+        "ODD_PCA8 C08_AUTHOR_MAXIMUM": "19999b1d47628352ab5329e32bc0f535799f46c59b97ba92c8beeac4bd8f95f8"
+      }
+    },
+    "NONE PRIVATE_SCALE_X2": {
+      "role": "HOLD",
+      "first": 7920000,
+      "n_base": 1024,
+      "innovation_sha256": "ffaa0dcf0462ec0528f42207ab39e1e07e26d489d75cc7ca412c466245d6628c",
+      "prefix_sha256": "37d3d2857dfc8355b079e51003619ad3de032544d16b7b8edac72af33b4bdfa6",
+      "input_sha256": "7ff36f66e2e26b03ad821fe6d308b2fa06b8ca3d06a572403f8ad530626fad21",
+      "score_prefix_sha256": {
+        "RAW_JEPA8 DIAGONAL_LR_JS": "8fb0f57cc7f8df5b43d23e04871a8ebd19fb8de9ee88aadc48d405d096899f1b",
+        "RAW_JEPA8 C08_AUTHOR_MAXIMUM": "19778fc9c143599d99dd6dd666c287a51bdb023d937eaeb614124fa9c5261989",
+        "ODD_JEPA8 DIAGONAL_LR_JS": "973eaf5ff92c1072bf0940fe3c410fd7cba19810da23159beb301925e93ba6da",
+        "ODD_JEPA8 C08_AUTHOR_MAXIMUM": "1e4af57574320b67f80b10448311083efe3f27f8787280cdab2d3c46852c73ed",
+        "RAW_RECONSTRUCTION8 DIAGONAL_LR_JS": "4dac7a212eedeae47797d8c5bd0939c8b5cfb502e0230c571694f459f6e979de",
+        "RAW_RECONSTRUCTION8 C08_AUTHOR_MAXIMUM": "b818eaea37f2bd3c5ec9161237953591f061a06e539d51210dcdd5809ba4fb38",
+        "ODD_RECONSTRUCTION8 DIAGONAL_LR_JS": "9c689c9b3216137004ee8efe1d141ce39dd69aef5da26198da2341c14d5011fe",
+        "ODD_RECONSTRUCTION8 C08_AUTHOR_MAXIMUM": "97d3f3409ba339db2f0092aadbb54a960ec2db3a6a0bd31da63bd8d4212bafd8",
+        "RAW_PCA8 DIAGONAL_LR_JS": "358e9e8c4cb24bf0625d0a6337c6dea3576110aee7088371da80f24ff8ea8b25",
+        "RAW_PCA8 C08_AUTHOR_MAXIMUM": "1190157a0ce2273f3d0374b82b8a7f10d2fb5a60ca50be3024ffdad231506766",
+        "ODD_PCA8 DIAGONAL_LR_JS": "e0a2f29b5e4bb7beda6792d3a3c13aaf6ce35385c2dfdcc8346186365c1bdc68",
+        "ODD_PCA8 C08_AUTHOR_MAXIMUM": "19999b1d47628352ab5329e32bc0f535799f46c59b97ba92c8beeac4bd8f95f8"
+      }
+    }
+  },
+  "private_sha256": "126674c65da4536844ef775aba4105b7a2dd70ebfe0fd516edd9b2d3ff9a7a26",
+  "rows": 108,
+  "csv_sha256": "dd9967df2250f7d9d2985c1eabb1e652e3646767884040a380112d8025257d04",
+  "content_sha256": "0de5252137a7a2540b69869107ef8c79a8927d27cd3be684b4a51342d1b8d35c",
+  "profile": {
+    "seconds": 554.5210526362062,
+    "seconds_after_opening": 537.4062166884542,
+    "projected_seconds": 538.4157527287801,
+    "part_seconds": {
+      "DRAW": 0.8452732935547829,
+      "ENCODE": 34.4546809270978,
+      "MAP": 0.6503374427556992,
+      "DIAGONAL_LR_JS": 14.461402222514153,
+      "C08_AUTHOR_MAXIMUM": 485.29603458195925
+    },
+    "peak_rss_kib": 1113004,
+    "peak_cuda_bytes": 184021504
+  }
+}
