@@ -8,13 +8,15 @@ The locked W101 protocol contrasts a symmetric martingale-difference law with a 
 
 The final Opus correction has exact diff SHA-256 `53c6057264fbe7eeae08d07a62af7f132baf39f57e5b9ef92fae4d3e37797772`. Pyflakes and all 17 focused tests passed. The staged smoke completed without changing the registered toy data or detector. It retained three `CAL_DEGENERATE` filtered martingale entries and evaluated the nine eligible entries. Tests verify the predecessor seals, withheld arm and contrast rows, and retained risks and losses reconstructed from first hits. AST review matched 13 mechanism functions and eight fixed protocol assignments against the original delivery. Design file SHA-256 `ab02fdbc533f8be78502bf111e7386cb01be437c299c1494fd85b0d883d3ec74`.
 
+The production FIT replay reproduced all 12 DEV rows byte for byte and matched all nonprofiling seal fields. It verified the B12 filter lineage, scalar lag 0.602013, 12 NORM transforms, causal and parity diagnostics, and four raw information budgets matched at 7.266112 nats through tick 250. The AR observed-level shift carries an additional 0.125518 nats at its offset. FIT JSON SHA-256 `5c25cd8d71efc480a18f57573f61df38faf10fcd2ec8f0e00cef9b9234510c92` and CSV SHA-256 `2b836a6b1400eefeb7f0d163b685d179493dd69bd6e8a31466d1fc4a4da56d0d`.
+
 ## Errors and Dead Ends
 
 The first delivery stopped on the all-zero filtered martingale toy maxima instead of sealing their status. The correction preserves the scores, calibration rule and observed degeneracy. The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-The corrected staged runner and registered design are ready for production FIT and independent CAL. Production calibration can retain unusable arms and continue with the eligible arms after approval.
+Production FIT is verified. Production CAL consumes the approved FIT seal and can retain unusable arms and continue with the eligible arms after approval.
 
 ## Vigilance Points
 
@@ -22,4 +24,4 @@ The fitted AR lag induces negative dependence when applied to martingale differe
 
 ## Recommendations
 
-Recheck the sealed B12 lag, causal prefix and the matched information budget on the registered production FIT receipts. Report all calibration statuses and preserve unavailable contrasts.
+Report all CAL statuses and rank ties from the sealed maxima. Preserve unavailable contrasts.
