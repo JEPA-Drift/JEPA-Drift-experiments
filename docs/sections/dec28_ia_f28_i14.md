@@ -17,6 +17,8 @@ The local projection result requires a fixed center, symmetry, finite second mom
 
 A first alarm by day \(t_1\) is measurable from the prefix through \(t_1\). Two alternatives with the same prefix law can have different full-path KL simply by changing the continuation. C16 matches the observed step and scaled innovation step at day 375 (10.541667 nats), with 5.333333 and 5.270833 nats accumulated by day 250. B12 matches them at day 250 (7.266112 nats), with full-path totals of 14.239348 and 14.532224. Both useful windows run from day 126 through day 250. Equal endpoint KL still permits different allocation of information across earlier prefixes. [F28-I09 endpoint audit](dec28_ia_f28_i09.md)
 
+If a target and an allowed nuisance induce the same law on the monitored prefix and available side information, every useful-hit event has equal probability under those laws. For example, doubling a Gaussian private coordinate and imposing the corresponding private-variance target are observationally identical on the same clock. The W101 covariance target changes the shared loading block while the private-scale nuisance leaves that block fixed. This separation is a property of the raw observation laws. Type-aware and support-aware comparisons use extra information and retain separate labels. [F28-I12 source audit](dec28_ia_f28_i12.md)
+
 ## Assumptions and error guarantees
 
 Let \(M_i=\max_{t\le H} S_{it}\) be the complete-path maximum for a frozen rule over one base epoch. With \(n\) CAL epochs, set \(k=\lceil(n+1)(1-\alpha)\rceil\) and use strict crossing of \(M_{(k)}\), with an infinite threshold when \(k>n\).

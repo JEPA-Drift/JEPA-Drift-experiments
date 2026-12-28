@@ -668,3 +668,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA manuscript fragment (F28-I14)
 
 The fragment traces selected empirical operating points to the reviewed experiment reports and their signed tables. It links the exact analytic assumptions and useful-window KL accounting. [Fragment](sections/dec28_ia_f28_i14.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i14.md)
+
+## IA nuisance–target identifiability (F28-I12)
+
+`GAUSSIAN_LAWS.csv` records the exact overlapping private-variance and nuisance laws and the distinct common covariance case. The audit traces the hybrid and type-blind target dictionaries and their access to committed source. [Exact laws](../results/dec28_ia/f28_i12_identifiability/GAUSSIAN_LAWS.csv) [Audit](sections/dec28_ia_f28_i12.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i12.md)

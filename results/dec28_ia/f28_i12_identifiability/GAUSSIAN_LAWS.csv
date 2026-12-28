@@ -1,0 +1,5 @@
+law,pre_first_day,pre_last_day,post_first_day,post_last_day,mean_shared,mean_private,pre_variance_shared,pre_variance_private,pre_covariance,post_variance_shared,post_variance_private,post_covariance,same_path_law_as_private_x2_null
+CLEAN_NULL,1,125,126,375,0,0,1,1,0,1,1,0,False
+PRIVATE_X2_NULL,1,125,126,375,0,0,1,1,0,1,4,0,True
+PRIVATE_X2_PROPOSED_TARGET,1,125,126,375,0,0,1,1,0,1,4,0,True
+COMMON_COVARIANCE_TARGET_ON_PRIVATE_X2,1,125,126,375,0,0,1,1,0,4,4,0,False
