@@ -16,13 +16,15 @@ W122 qualified in 99.32 seconds with peak host RSS of 1,488,516 KiB. The same in
 
 The targeted post-reset delivery of the staged outcome source and tests came from verified effective `claude-opus-5-6` on the original snapshot. Patch SHA-256 `dd3b0aa6a3fede6aa404d123248ce4910d3c93a4c3b7a80f0a9d28e33b959143`. Pyflakes and all 15 focused tests passed in 26.91 seconds, including the synthetic staged lifecycle, independent cutoff and first-hit replay, and negative stage-gate tests. Pandas emitted 20 warnings for explicit round-trip parsing. A separate check read the real locked design and approved both published qualified world receipts without opening any outcome cohort.
 
+W121 CENTER_FIT and NORM passed digest and transform replay. The audit verified 1,024 center-fit rows, 32 independent NORM bases, five finite code arrays and all 18 transform digests and access labels. File SHA-256 `1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98` binds [NORM](../../results/dec28_l4_f28_l04/w121/NORM.json) before CAL.
+
 ## Errors and Dead Ends
 
 The combined regression command reached its 240-second limit after the 28 F28-L04 cases and the first B10 case passed. The remaining inherited checks have no result from this run.
 
 ## Current State
 
-Both worlds are qualified under the same locked design. The staged outcome runner is eligible to build W121 CENTER_FIT and NORM on their registered keys. CAL requires an approved NORM record. The later roles require the verified CAL and HOLD gates. Keep neural weights, encoded arrays and first hits local.
+Both worlds are qualified under the same locked design. W121 CENTER_FIT and NORM are verified. The later roles require the verified NORM, CAL and HOLD gates. Keep neural weights, encoded arrays and first hits local.
 
 ## Vigilance Points
 
@@ -30,4 +32,4 @@ Report both worlds with their own bases and attained risks. Preserve the F28-L03
 
 ## Recommendations
 
-Verify W121 center, transform and code digests before CAL. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.
+Use the approved W121 NORM record for CAL. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.

@@ -13,3 +13,7 @@ The [fit summary](w121/fit.csv), [interface probes](w121/dev.csv), [diagnostic t
 The second L4 run qualified all five views in 99.32 seconds using the same design and distinct PRETRAIN rows. The three trained views selected epoch 40 at 1,280 updates each. The frozen random view retained its epoch-zero weights. The five fit-state digests differ from their W121 counterparts. Independent reload and DEV replay reproduced the five probe rows and 72 diagnostic rows byte for byte, including the center-access checks and the separate PCA4 reading.
 
 The [fit summary](w122/fit.csv), [interface probes](w122/dev.csv), [diagnostic table](w122/comparison.csv) and [stage receipt](w122/stage.json) record this qualification. The stage receipt SHA-256 is `05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339`. Both fitted worlds are qualified for staged detector evaluation. The final cohort roles remain closed.
+
+## W121 center and normalization
+
+The [NORM record](w121/NORM.json) binds the input center estimated from 1,024 unreflected CENTER_FIT rows and the transforms fitted on 32 independent NORM bases. A separate replay checked the two raw streams, five finite code arrays and all 18 transforms, including their center-access labels. CAL uses these frozen transforms. The record file SHA-256 is `1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98`.
