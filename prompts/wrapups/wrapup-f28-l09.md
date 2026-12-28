@@ -12,13 +12,17 @@ Production FIT completed in 4.47 seconds. The audit verified the design and both
 
 Production DEV completed in 71.48 seconds and verified the repeated FIT and 279 profiling and witness rows. The three candidate batch sizes had zero DEV score gaps. A 16-base batch is fixed before CAL from the lowest projected total of 883.87 seconds with 22.56 MB peak traced allocation. DEV CSV SHA-256 `9aa51227fc9938cf7437efdf38adb697add65ae2c906fecb4a9a2869ef9f8586`.
 
+The staged outcome delivery from the targeted Opus retry passed Pyflakes and 24 focused tests in 67.78 seconds. The standalone synthetic CAL/HOLD/ALT smoke verified all 24 readings and the independent two-base scoring replay at each stage. The production preflight matched the published design, FIT and DEV records and the fixed 16-base batch before authorizing the 512-base CAL role.
+
 ## Errors and Dead Ends
 
 No C08 FIT arm was refused on the production FIT, and every DEV score cell was complete.
 
+The first outcome-source attempt ended at the provider's five-hour limit. The byte-identical targeted retry delivered under effective Opus 5.6. The focused tests reported the inherited Pandas round-trip parser warning.
+
 ## Current State
 
-The design binds fresh W101 role keys, FIT-only bandwidth and reference provenance, separate endpoints and the 126–189 target episode. The staged code opens only FIT and DEV.
+The design binds fresh W101 role keys, FIT-only bandwidth and reference provenance, separate endpoints and the 126–189 target episode. The original source opens FIT and DEV. The outcome runner checks those digests and opens CAL, HOLD and ALT in sequence after approval of each predecessor.
 
 ## Vigilance Points
 
