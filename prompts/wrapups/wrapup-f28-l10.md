@@ -18,6 +18,8 @@ Production CAL completed in 57.04 seconds. The independent audit regenerated bot
 
 Production HOLD completed in 106.86 seconds. The replay matched the regenerated cohorts, the saved score witnesses and the 224 reconstructed table rows. All 72 risk entries are complete with zero invalid paths. HOLD JSON SHA-256 `6615c2f98354e9086cbfbfeec274009e3240c0924c47d120d63c1ae22240bf39` and CSV SHA-256 `5a87cbc7ae422b22de63ef607eb36b4ef23da9c18c3d9babf812856a4e179917`.
 
+Production ALT completed in 34.34 seconds. Full replay verified 120 target rows, 624 paired contrasts, 48 worst-target rows and 56 worst-target contrasts. Under X2, tail units reduce JEPA8's worst-target loss by 9.56 raw ticks and 7.80 odd ticks against four-DEV mean scaling. The odd location loss rises by 3.25 ticks. Both attained risks and the nearby member-union losses are preserved. ALT JSON SHA-256 `6c7cd19a937bfd78d07e8696d0e12143a76c93ce4e9a29d4971d9fe86452d0e5` and CSV SHA-256 `3734ae57d82c006c43026c991e9f98a0e2dace7a2e0be4037b5303aba88bb7fb`.
+
 ## Errors and Dead Ends
 
 No cutoff was computed on production DEV.
@@ -25,7 +27,7 @@ The first outcome-source attempt reached its worker limit without a complete dif
 
 ## Current State
 
-The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. The CAL and HOLD seals are verified and required for ALT.
+The registered SCORE_FIT, DEV, CAL, HOLD and ALT stages are complete. All six banks and the privileged single-target controls remain available for both regimes and four frozen views.
 
 ## Vigilance Points
 
@@ -33,4 +35,4 @@ The historical scale and the tail map have different FIT budgets and null covera
 
 ## Recommendations
 
-Report each target's paired contrast and attained HOLD risk alongside the worst-target loss. Preserve separate first-member and tie counts.
+Carry both the improved covariance losses and the adverse odd location contrast into the evidence freeze. Preserve the union's separate risks and the fitting budgets.
