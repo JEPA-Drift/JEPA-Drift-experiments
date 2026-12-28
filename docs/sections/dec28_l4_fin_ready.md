@@ -1,0 +1,14 @@
+# Historical finance readiness — L4
+
+**FIN-READY is BLOCKED.** The current evidence lacks an accepted L4 manifest linking a common local source, its source-specific rights, a qualified period-bounded value reader for this pilot and the eligible input schema. The review used metadata and source code. No native return or characteristic values were opened.
+
+| Candidate | Metadata check | Current disposition |
+|---|---|---|
+| D1 ETF-4 | The tracked inventory has a four-column panel and its split metadata lists both pre-2020 and later segments. The ordinary reader loads the full return array. | Blocked for value access. A four-column panel could support a dimension-appropriate analytical comparison after entry checks. |
+| D2 US-97 and D3 S&P 500 | The tracked manifests and splits establish historical inventory and a pre-2020 segment, with selected survivor universes. Their ordinary readers load the full return array. | Blocked for value access. Inventory and column count alone leave chronology, authorized reader, source-use evidence and TRAIN-only 64-column eligibility unresolved. |
+| Historical bounded D3 readers | Stream 32's canonical A2 reader accepts hash-only access, and its separate materializing reader is scoped to an authenticated fixture. The December 14 native MOSUM dossier records a bounded D3-239 read under its own satellite authorization and an unqualified reference result. | These are earlier access receipts for different scopes. This pilot requires a current accepted source and reader manifest. |
+| IA readiness | The locally available IA final-draft ref at `f562274` contains no FIN-READY artifact for this mandate. | Reconcile an authorized readiness receipt when it arrives. Preserve the established local access gates. |
+
+Metadata and source references include the [derived-data manifest](../../data/derived/MANIFEST.json), [D1 split metadata](../../data/derived/d1_etf4/splits.yaml), [D2 split metadata](../../data/derived/d2_us97/splits.yaml), [D3 split metadata](../../data/derived/d3_239/splits.yaml), [ordinary D1/D2 reader](../../jepadrift/data_loader/articleB.py), [ordinary D3 reader](../../jepadrift/data_loader/sp500.py) and [Stream 32 reader and access checks](../../experiments/pca_info_online_native.py). The historical satellite authority is recorded in `results/exploratory-native-mosum-20261214/authority/GO_EFFECTIVE.json` at `ec9ff9b`.
+
+The authorized pilot remains one local, pre-2020 panel with frozen chronology and a TRAIN-only schema check after entry. Its primary output would describe chronological location alarms. A separate paired injection would measure sensitivity on background twins. A selected survivor universe would support only a labeled feasibility study. Independent exposure and a defensible null calibration require their own evidence. The first English manuscript proceeds on accepted synthetic and historical aggregate evidence at its scheduled time.
