@@ -1,0 +1,5 @@
+# F28-L06 hybrid detector attribution
+
+The W101 aggregate replay reproduced 304 rows from the sealed F28-L05 CAL, HOLD and ALT records at `b49fb255d4d88e7c9178ed92ab6bf961b61725d9`. The [attribution table](ATTRIBUTION.csv) retains all 300 complete rows and four unavailable readings, with the original attained risks, cutoffs and paired intervals. The [receipt](ATTRIBUTION.json) binds the source digests and [contract](CONTRACT.json).
+
+Under PRIVATE_SCALE_X2, the higher joint cutoff alone lowered shared-target useful recall by 21.88 percentage points for JEPA and 17.19 for reconstruction. Adding the sketch at that same cutoff recovered 0.78 and 1.56 points, respectively, for net decreases of 21.09 and 15.62 points. On the private target, the net gains were 23.44 points for JEPA (paired 95% interval 16.07 to 30.80) and 11.72 for reconstruction (4.31 to 19.13). Hybrid and code-only HOLD alarm counts were 40 and 49 out of 1,024 for JEPA, and 38 and 37 for reconstruction. The decomposition concerns the locked W101 comparisons at their attained risks. It uses no new detector paths or recalibration.

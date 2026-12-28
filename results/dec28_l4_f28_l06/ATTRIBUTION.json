@@ -1,0 +1,59 @@
+{
+  "schema": "F28_L06_V1",
+  "stage": "ATTRIBUTION",
+  "scope": "W101_FROZEN_L05_AGGREGATES",
+  "contract_sha256": "4bc9296585a7e1864a65a47e554118a2ad03a98f58337ef3870bb80f7e1ea67f",
+  "audited_commit": "b49fb255d4d88e7c9178ed92ab6bf961b61725d9",
+  "code_commit": "95950de6c8e89334961df61c0abf956f395d6be9",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "audited_files": {
+    "CAL": "952201265374771dacd960ddaacd0a15d47237f80abc16473573744b056ec2bd",
+    "HOLD": "9dfcd6d52d60009f4572a489712945d567e5f35488c224aad7cdf6bde768c206",
+    "ALT": "883a70826614429348f6ff059ccb1255c0fc284c9f04bfa1d22aa47cbe29ab32"
+  },
+  "source_csv_sha256": {
+    "HOLD": "3c8cfab216cf423651085d31a3b86fc3d7e9acf4cb260266e7c10acf7d9a56fb",
+    "ALT": "2dd550b706500011f4ad4f49f6462134abe7662c06c9c03b0df786e0977ad446"
+  },
+  "cutoffs": {
+    "ODD_JEPA8_PLUS_SKETCH8": 11.652989070306344,
+    "ODD_RECONSTRUCTION8_PLUS_SKETCH8": 12.153921055726501,
+    "ODD_PCA16": 10.712291589247844,
+    "ODD_RANDOM16": 12.171724519487553,
+    "ODD_JEPA8": 8.92652044235673,
+    "ODD_RECONSTRUCTION8": 9.93630486127324,
+    "PRIVILEGED_KNOWN_AXIS": 5.282005246503653
+  },
+  "search_cost": {
+    "ODD_JEPA8_PLUS_SKETCH8": {
+      "code_arm": "ODD_JEPA8",
+      "composite": 1.3054346478626095,
+      "CLEAN": 1.0087335060148228,
+      "PRIVATE_SCALE_X2": 1.3054346478626095
+    },
+    "ODD_RECONSTRUCTION8_PLUS_SKETCH8": {
+      "code_arm": "ODD_RECONSTRUCTION8",
+      "composite": 1.2231831878565265,
+      "CLEAN": 1.0823286529889757,
+      "PRIVATE_SCALE_X2": 1.2231831878565265
+    }
+  },
+  "operational_change": "NONE",
+  "budget": {
+    "norm_bases": 32,
+    "cal_bases": 512,
+    "norm_rows_per_channel": 24000
+  },
+  "rows": 304,
+  "csv": "ATTRIBUTION.csv",
+  "csv_sha256": "6b96978f48a156c8b6759e895d4a56e6a7ae6e6d97c3272cfc24ee07ffaa5037",
+  "content_sha256": "da7c2a25a2ed7c085d42140d26922f5f2e50f988b308896ded2fb743a272976f",
+  "profile": {
+    "seconds": 0.08400947228074074,
+    "peak_rss_kib": 519932
+  }
+}
