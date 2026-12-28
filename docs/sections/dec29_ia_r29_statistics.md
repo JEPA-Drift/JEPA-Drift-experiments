@@ -25,3 +25,5 @@ The primary endpoint is the first alarm in the useful window for the prespecifie
 ## R29 updates
 
 R29-I01 delivered an off-diagonal share of 94.2% and 96.1% of the post-RMS covariance-change norm in two K20 FITs. At equal generator KL, full minus diagonal LR-JS reduced 125-tick capped loss in both FITs for the low-variance direction, by 1.57 and 1.95 days. Both high-variance intervals included zero for that endpoint. The 64-tick reading and useful recall differ across directions and endpoints. Diagonal and full HOLD counts were 50 and 34 of 1,024 in FIT 1, and 36 each in FIT 2. [R29-I01 report](dec28_ia_r29_i01.md)
+
+R29-I02 supplies a frozen TRAIN marginal normal-score comparator for the nonlinear-source study. A fixed mid-distribution rank and symmetric clipping define the transform. Consistent increasing affine and asinh maps preserved the fixture scores. Values beyond fitted column support saturate, so larger magnitudes in the same tail can become indistinguishable. A synthetic Gaussian cost profile clipped 25 of 40,960 query entries. [R29-I02 READY contract](../../results/r29_ia/i02/NORMAL_SCORE_READY.json)

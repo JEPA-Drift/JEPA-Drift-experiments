@@ -692,3 +692,7 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 ## IA delivered noncommuting covariance stress (R29-I01)
 
 `GEOMETRY.csv` and `GATE.json` trace the geometry decision before power. `INFORMATION.csv` traces the same-frame generator KL for both directions. `CALIBRATION.csv`, `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` record separate FIT cutoffs, attained risk, positive-orientation first hits and both capped losses. `STATUS.json` records the aggregate digests. [Aggregates](../results/r29_ia/i01/) [Runner](../experiments/r29_ia_i01.py) [Report](sections/dec28_ia_r29_i01.md) [Wrapup](../prompts/wrapups/wrapup-r29-ia-i01.md)
+
+## IA frozen marginal normal scores (R29-I02)
+
+`NORMAL_SCORE_READY.json` records the NumPy API, source and test digests, frozen TRAIN convention, synthetic input/output example, clipping counts and measured cost. The nonlinear-source detection comparison uses this contract as a baseline for a separate experiment. [READY contract](../results/r29_ia/i02/NORMAL_SCORE_READY.json) [Implementation](../jepadrift/representations/normal_scores.py) [Focused fixtures](../tests/test_r29_ia_i02.py)
