@@ -700,3 +700,7 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 ## IA past-reveal Bernoulli alternative (R29-I03)
 
 `PREQUENTIAL_READY.json` records the fixed update, reveal clock, access tags, proof assumptions, complete-capital fixture and synthetic cost. Its 16-path tree exercises delayed and absent labels, a predictable conditional null and three fixed starts. [READY contract](../results/r29_ia/i03/PREQUENTIAL_READY.json) [Implementation](../jepadrift/monitors/prequential_bernoulli.py) [Focused fixtures](../tests/test_r29_ia_i03.py)
+
+## IA true-null-probability direction-learning gate (R29-I04)
+
+`READY.json` traces the prespecified DEV decision to `CUTS.csv`, `RISK.csv`, `OUTCOMES.csv` and `PAIRED.csv`. `ORDER.csv` records the draws and file order. The runner implements the frozen bank and reports the learner and direction reference at the realized DEV operating points. [DEV aggregates](../results/r29_ia/i04/dev/) [Report](sections/dec28_ia_r29_i04.md) [Runner](../experiments/r29_ia_i04.py)

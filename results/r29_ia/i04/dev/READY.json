@@ -1,0 +1,55 @@
+{
+  "design_hash": "acb1520513526013a9bee7b85d60e86fd2a1d802d3cebfef950fb47932e0e955",
+  "dev_gate": {
+    "arms": {
+      "FIXED_BANK17": {
+        "bases": 128,
+        "hold_bases": 256,
+        "hold_events": 14,
+        "hold_risk": 0.0546875,
+        "hold_wilson_lower": 0.03285229140400938,
+        "hold_wilson_upper": 0.08968958072528238,
+        "useful": 2
+      },
+      "PREQUENTIAL_LEARNER": {
+        "bases": 128,
+        "hold_bases": 256,
+        "hold_events": 6,
+        "hold_risk": 0.0234375,
+        "hold_wilson_lower": 0.0107848675558576,
+        "hold_wilson_upper": 0.05018099560005111,
+        "useful": 8
+      }
+    },
+    "gain_points": 4.6875,
+    "minimum_points": 5,
+    "reaches_minimum": false,
+    "rule": "TRUE-P0 LEARNER MINUS BANK, PLUS SIGN, USEFUL HITS ON TICKS 126..250 AT OWN 5% CUTS: AT LEAST 5 POINTS",
+    "stage": "DEV"
+  },
+  "elapsed_seconds": 5.191360495984554,
+  "files": {
+    "CUTS.csv": "cea3f2d9e515eba5013f7ae8e6aaa5d9b2ab1c993df8b0b091ab73cbebbe43e0",
+    "DESIGN.json": "cc0797ea46595fac6ac7f4b97cd01d8d8caa2d701a3b85c63b005de1e4ea1439",
+    "ORDER.csv": "f3975281faabced40107ba61cd3ddd77862249ce6e49655b6440957a1dcd021d",
+    "OUTCOMES.csv": "768320bd62b9200a88873afe83170040d9bcc84bb8dbe55d812fe0665c4bb59b",
+    "PAIRED.csv": "e624a5be611241b3782b385203ce17db25badcf0e7a0d8764d0103dd97e628a3",
+    "PROFILE.csv": "12efc820a3ed11b9ed6f8d794ddd55d6b7fc975e0d69af522a58b4772782cf2c",
+    "RISK.csv": "2e059c550e0e97d8fc760e216f233a0ec86a88d6f5ad5e26cd43dd5983687a8a",
+    "WORLD.csv": "c6abc4124f0b57ec8dcc472932034f31b30e356a93c249f99859f64185f55d38"
+  },
+  "final_projected_seconds": 23.887873021885753,
+  "limits": [
+    "ONE SYNTHETIC WORLD, DIRECTION, NORM DRAW AND FIT DRAW; INTERVALS DO NOT COVER OTHERS",
+    "TRUE_P0 READS GENERATOR TRUTH; FITTED_P0 IS EMPIRICAL FOR THIS EPOCH WITH NO LIFETIME CLAIM",
+    "CUTOFFS SHARE A NOMINAL 5% RISK; ATTAINED HOLD RISKS ARE REPORTED, NOT MATCHED",
+    "TRUE_DIRECTION IS PRIVILEGED; A DEV GAIN IS NECESSARY BEFORE L4 AND IS NO PROOF OF SUPERIORITY"
+  ],
+  "peak_rss_mb": 226.90234375,
+  "prior_finding": "F28-L07 ON W101 STANDS: AT MOST 7 OF 128 USEFUL HITS IN EVERY UNKNOWN-DIRECTION ARM, 48 TO 59 WITH THE TRUE DIRECTION. THIS WORLD NEITHER REPLACES THAT DIRECTION-ACCESS GAP NOR REOPENS ITS FINITE-BANK ROUTE",
+  "schema": "R29_IA_DIRECTION_LEARNING_READY_V1",
+  "status": "CLOSED_AT_THE_DEV_GATE",
+  "task": "R29-I04",
+  "world": "CHANGED WORLD: SYNTHETIC EIGHT-INPUT STAND-IN, NOT W101; NO ENCODER, CHECKPOINT OR NATIVE DATA",
+  "world_sha256": "3384297431a077907ca66d5f800303bb5f53a3a1c0fbf8c831cc0b2704f91202"
+}
