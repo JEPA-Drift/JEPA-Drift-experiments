@@ -1,0 +1,245 @@
+{
+  "schema": "F28_L12_V2",
+  "stage": "ALT",
+  "scope": "W101_PRODUCTION",
+  "links": {
+    "design_sha256": "ab02fdbc533f8be78502bf111e7386cb01be437c299c1494fd85b0d883d3ec74",
+    "fit_sha256": "5c25cd8d71efc480a18f57573f61df38faf10fcd2ec8f0e00cef9b9234510c92",
+    "cal_sha256": "114af566f89fa2d22fcb1a35baa30161fcda10bfd41561f5f94a4473f765b882",
+    "hold_sha256": "04d864310f9f30925c874a5924a67a88c9aa15d847026d1c6b4e45c4f7d0451c"
+  },
+  "code_commit": "82d65e09f1a435d47699cb885055206832b9df0d",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "inputs": [
+    [
+      "GAUSSIAN_AR1",
+      "OBSERVED_STEP",
+      "b5a1c06647a4f3f55bf2cb301e732969e1a28a6c7a2a5b36526ba3ce299b5286"
+    ],
+    [
+      "GAUSSIAN_AR1",
+      "INNOVATION_SHIFT",
+      "c33dbfdc685e59579478d9498dc8cc346abe281924b02ffb628cb3dacd48c79b"
+    ],
+    [
+      "SYMMETRIC_MDS",
+      "OBSERVED_STEP",
+      "9af01bd892cf3115a6c34b58398c89e6748bd615df6b09e18ea1e08a29704de8"
+    ],
+    [
+      "SYMMETRIC_MDS",
+      "INNOVATION_SHIFT",
+      "1ef255b154bfc53583359fe9a7e204241176c589ece705f078f259df105aa0de"
+    ]
+  ],
+  "filter_cost": {
+    "lookback_rows": 1,
+    "state_values": 8,
+    "extra_encoder_passes": 0,
+    "seconds": {
+      "encode": 8.709912713617086,
+      "filter": 0.01353009045124054,
+      "score_unfiltered": 0.9211341850459576,
+      "score_filtered": 0.7647682130336761
+    }
+  },
+  "first_hits_sha256": "4da2cf0395a10d7df4b28a9ebfc612c4b851a00543958d38c785027c2f44eab1",
+  "risks": [
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "JEPA",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 36,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.03515625,
+        "hold_risk_lo95": 0.025500926905294527,
+        "hold_risk_hi95": 0.048286190913159416
+      }
+    },
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "JEPA",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 53,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0517578125,
+        "hold_risk_lo95": 0.039786304459362334,
+        "hold_risk_hi95": 0.0670798448655754
+      }
+    },
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "RECONSTRUCTION",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 41,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0400390625,
+        "hold_risk_lo95": 0.029650034605617378,
+        "hold_risk_hi95": 0.053866210126508274
+      }
+    },
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "RECONSTRUCTION",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 56,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0546875,
+        "hold_risk_lo95": 0.04235246698808856,
+        "hold_risk_hi95": 0.0703511584850522
+      }
+    },
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "PCA",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 34,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.033203125,
+        "hold_risk_lo95": 0.023856436909323955,
+        "hold_risk_hi95": 0.0460390301436613
+      }
+    },
+    {
+      "arm": [
+        "GAUSSIAN_AR1",
+        "PCA",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 43,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0419921875,
+        "hold_risk_lo95": 0.03132325446943114,
+        "hold_risk_hi95": 0.056084641028163185
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "JEPA",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 38,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.037109375,
+        "hold_risk_lo95": 0.0271543999212865,
+        "hold_risk_hi95": 0.05052436866263613
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "JEPA",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 40,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0390625,
+        "hold_risk_lo95": 0.02881619768758143,
+        "hold_risk_hi95": 0.05275422166180988
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "RECONSTRUCTION",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 43,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0419921875,
+        "hold_risk_lo95": 0.03132325446943114,
+        "hold_risk_hi95": 0.056084641028163185
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "RECONSTRUCTION",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 4,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.00390625,
+        "hold_risk_lo95": 0.0015200811655754903,
+        "hold_risk_hi95": 0.01000062440537955
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "PCA",
+        "UNFILTERED"
+      ],
+      "risk": {
+        "hold_status": "COMPLETE",
+        "hold_n_base": 1024,
+        "hold_n_alarm": 29,
+        "hold_n_invalid": 0,
+        "hold_risk": 0.0283203125,
+        "hold_risk_lo95": 0.019789746477255746,
+        "hold_risk_hi95": 0.040376593662057814
+      }
+    },
+    {
+      "arm": [
+        "SYMMETRIC_MDS",
+        "PCA",
+        "ODD_LAG_FILTERED"
+      ],
+      "risk": {
+        "hold_status": "CAL_DEGENERATE"
+      }
+    }
+  ],
+  "rows": 96,
+  "csv_sha256": "d650d5ec114daf3da6bb285c46dde59c4eb69385dbc4ec074d6393adaca99fbd",
+  "profile": {
+    "seconds": 15.84,
+    "peak_rss_kib": 1110936,
+    "peak_cuda_bytes": 184021504
+  }
+}
