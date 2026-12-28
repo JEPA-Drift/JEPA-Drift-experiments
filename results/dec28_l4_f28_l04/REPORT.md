@@ -25,3 +25,13 @@ The [CAL seal](w121/CAL.json) fixes 36 cutoffs across 18 input and center combin
 ## W121 attained HOLD risk
 
 The [HOLD table](w121/HOLD.csv) contains 336 arm and contrast rows with 1,024 bases in each of CLEAN, PRIVATE_SCALE_X2 and the held-out nuisance doses X1.5 and X3. Both endpoints retain their frozen composite cutoffs. The independent replay matched the first-hit digest and the complete table in 117.86 seconds. The [HOLD record](w121/HOLD.json) file SHA-256 is `f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4`.
+
+## W121 alternative outcomes
+
+The [ALT table](w121/ALT.csv) contains 912 rows, with 128 bases per condition. The independent replay matched both first-hit digests, the 36 CAL cutoffs and all HOLD and ALT rows in 130.53 seconds. The [ALT record](w121/ALT.json) file SHA-256 is `e7d10e5f789a9f10086a54727074b26ed4bcc2f98dda0ab42c53f99bc43ac8a8`.
+
+At the primary single-orientation X2 operating points, JEPA has 0, 42 and 39 useful detections out of 128 for RAW, ODD_KNOWN and exploratory ODD_FIT1024. The corresponding HOLD counts are 63, 43 and 37 out of 1,024. The matched reconstruction yields 7, 50 and 43 useful detections with 52, 52 and 37 HOLD alarms. RAW PCA4 yields 109 useful detections and 41 HOLD alarms, and RAW PCA8 yields 58 and 39. The table retains paired intervals, both endpoints and the transported X1.5 and X3 results. This is the W121 mechanistic reading at attained risks, with W122 outcomes pending.
+
+## W122 center and normalization
+
+The [W122 NORM record](w122/NORM.json) binds a separate input-center fit of 1,024 unreflected rows and normalization on 32 independent bases. A separate replay verified the center and all 18 transforms from its five saved code arrays, using the W122 fit lineage and role keys. The NORM file SHA-256 is `48a12fac17a1babe85bab71eccc916d9fe1e11345021775268778a2f67871b87`.

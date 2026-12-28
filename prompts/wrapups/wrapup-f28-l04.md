@@ -28,10 +28,12 @@ Both worlds are qualified under the same locked design. W121 CENTER_FIT, NORM an
 
 The W121 HOLD replay verified the private first-hit digest and all 336 risk and contrast rows across four conditions and two endpoints. HOLD file SHA-256 `f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4`. Replay elapsed time was 117.86 seconds.
 
+W121 passed the complete CAL/HOLD/ALT replay in 130.53 seconds, including 912 ALT rows and the matching signed first-hit digests for HOLD and ALT. ALT file SHA-256 `e7d10e5f789a9f10086a54727074b26ed4bcc2f98dda0ab42c53f99bc43ac8a8`. W122 CENTER_FIT and NORM were verified on their distinct role keys. The W122 NORM file SHA-256 is `48a12fac17a1babe85bab71eccc916d9fe1e11345021775268778a2f67871b87`.
+
 ## Vigilance Points
 
 Report both worlds with their own bases and attained risks. Preserve the F28-L03 before-offset comparisons with their increased HOLD risks. Keep the known-zero truth reference distinct from the estimated-center exploratory arm.
 
 ## Recommendations
 
-Use the approved W121 CAL and HOLD seals for ALT. Retain the distinct world receipts and endpoint cutoffs throughout the staged evaluation.
+Use the approved W122 NORM record to start W122 CAL. Retain the distinct world receipts and endpoint cutoffs throughout the staged evaluation.
