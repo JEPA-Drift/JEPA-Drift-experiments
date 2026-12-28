@@ -14,13 +14,15 @@ The W121 fit and qualification took 99.30 seconds on one L4 with peak host RSS o
 
 W122 qualified in 99.32 seconds with peak host RSS of 1,488,516 KiB. The same independent reload and DEV replay reproduced its five probe and 72 diagnostic rows byte for byte and verified the expected epochs, updates and access. All five state and PRETRAIN digests differ from W121. The [stage receipt](../../results/dec28_l4_f28_l04/w122/stage.json) SHA-256 is `05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339`. The fit, probe and comparison CSV file SHA-256 values are `0f691c1ebb3f8f19fb715c1a45101b55d6491ee4bcb1bfe129ddf47fa7c029e0`, `9a86ada5c80b5084bcca853043dbd1366b9fd5a7e5a3880e890f4da605e36b1f` and `f8431ed18ce93331a7d6c0b5f6f8879ef966e8993be0250e9c5ee2a2384beae0`, respectively.
 
+The targeted post-reset delivery of the staged outcome source and tests came from verified effective `claude-opus-5-6` on the original snapshot. Patch SHA-256 `dd3b0aa6a3fede6aa404d123248ce4910d3c93a4c3b7a80f0a9d28e33b959143`. Pyflakes and all 15 focused tests passed in 26.91 seconds, including the synthetic staged lifecycle, independent cutoff and first-hit replay, and negative stage-gate tests. Pandas emitted 20 warnings for explicit round-trip parsing. A separate check read the real locked design and approved both published qualified world receipts without opening any outcome cohort.
+
 ## Errors and Dead Ends
 
 The combined regression command reached its 240-second limit after the 28 F28-L04 cases and the first B10 case passed. The remaining inherited checks have no result from this run.
 
 ## Current State
 
-Both worlds are qualified under the same locked design. Downstream outcome roles remain closed. Keep all neural weights and generated rows local.
+Both worlds are qualified under the same locked design. The staged outcome runner is eligible to build W121 CENTER_FIT and NORM on their registered keys. CAL requires an approved NORM record. The later roles require the verified CAL and HOLD gates. Keep neural weights, encoded arrays and first hits local.
 
 ## Vigilance Points
 
@@ -28,4 +30,4 @@ Report both worlds with their own bases and attained risks. Preserve the F28-L03
 
 ## Recommendations
 
-Use both qualified fit receipts and the locked design as the input gate of the staged outcome source.
+Verify W121 center, transform and code digests before CAL. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.
