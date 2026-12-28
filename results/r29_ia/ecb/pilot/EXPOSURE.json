@@ -1,0 +1,250 @@
+{
+  "archive_rows": {
+    "on_closed_days": 520,
+    "on_open_sessions": 80572,
+    "outside_analysis_window": 62094,
+    "outside_universe": 42454,
+    "rows": 185640
+  },
+  "documentary_candidates": 27,
+  "documentary_exclusions": {
+    "DKK": "ERM II during TRAIN start period",
+    "EEK": "ERM II during TRAIN start period",
+    "LTL": "ERM II during TRAIN start period",
+    "LVL": "ERM II during TRAIN start period",
+    "RON": "Redefined denomination; exclude the entire acquired series before evaluation",
+    "SKK": "ERM II during TRAIN start period",
+    "TRY": "Redefined denomination; exclude the entire acquired series before evaluation"
+  },
+  "provenance": {
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+    "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+    "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "numpy": "2.4.4",
+    "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+    "vintage": "2026-12-28 retrospective ECB EXR retrieval"
+  },
+  "roles": {
+    "CAL": {
+      "candidate_intervals": 700,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 160,
+          "epoch_intervals": 540,
+          "epochs": 3,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 325,
+          "epoch_intervals": 375,
+          "epochs": 1,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 700,
+      "eligible_runs": 1,
+      "embargoed_sessions": 65,
+      "open_sessions": 766,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 701
+    },
+    "DEV": {
+      "candidate_intervals": 191,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 11,
+          "epoch_intervals": 180,
+          "epochs": 1,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 191,
+          "epoch_intervals": 0,
+          "epochs": 0,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 191,
+      "eligible_runs": 1,
+      "embargoed_sessions": 65,
+      "open_sessions": 257,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 192
+    },
+    "HOLD": {
+      "candidate_intervals": 446,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 86,
+          "epoch_intervals": 360,
+          "epochs": 2,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 71,
+          "epoch_intervals": 375,
+          "epochs": 1,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 446,
+      "eligible_runs": 1,
+      "embargoed_sessions": 65,
+      "open_sessions": 512,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 447
+    },
+    "NORM": {
+      "candidate_intervals": 190,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 10,
+          "epoch_intervals": 180,
+          "epochs": 1,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 190,
+          "epoch_intervals": 0,
+          "epochs": 0,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 190,
+      "eligible_runs": 1,
+      "embargoed_sessions": 65,
+      "open_sessions": 256,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 191
+    },
+    "SENSITIVITY": {
+      "candidate_intervals": 444,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 84,
+          "epoch_intervals": 360,
+          "epochs": 2,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 69,
+          "epoch_intervals": 375,
+          "epochs": 1,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 444,
+      "eligible_runs": 1,
+      "embargoed_sessions": 65,
+      "open_sessions": 510,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 445
+    },
+    "TRAIN": {
+      "candidate_intervals": 769,
+      "capacity": {
+        "180": {
+          "discarded_tail_intervals": 49,
+          "epoch_intervals": 720,
+          "epochs": 4,
+          "runs_with_discarded_tail": 1,
+          "use": "PRIMARY"
+        },
+        "375": {
+          "discarded_tail_intervals": 19,
+          "epoch_intervals": 750,
+          "epochs": 2,
+          "runs_with_discarded_tail": 1,
+          "use": "DIAGNOSTIC_ONLY"
+        }
+      },
+      "eligible_intervals": 769,
+      "eligible_runs": 1,
+      "embargoed_sessions": 0,
+      "open_sessions": 770,
+      "refused_intervals": 0,
+      "refused_sessions": 0,
+      "refused_sessions_by_cause": {
+        "absent": 0,
+        "h": 0,
+        "other_invalid": 0
+      },
+      "usable_sessions": 770
+    }
+  },
+  "schema": "R29_ECB_PRE2020_PILOT_RESULT_V1",
+  "selected_codes": [
+    "AUD",
+    "CAD",
+    "CHF",
+    "CZK",
+    "GBP",
+    "HUF",
+    "JPY",
+    "NOK",
+    "NZD",
+    "PLN",
+    "SEK",
+    "USD",
+    "BGN",
+    "HKD",
+    "KRW",
+    "SGD",
+    "ZAR",
+    "CNY",
+    "HRK",
+    "IDR",
+    "MYR",
+    "PHP",
+    "RUB",
+    "THB",
+    "BRL",
+    "MXN"
+  ],
+  "selected_dimension": 26,
+  "train_attrition": {
+    "ISK": "TRAIN_COVERAGE_BELOW_99_PERCENT"
+  }
+}

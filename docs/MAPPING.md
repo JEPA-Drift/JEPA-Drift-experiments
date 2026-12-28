@@ -708,3 +708,7 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 ## IA independent ECB EXR pre-2020 source admission
 
 `ADMISSION.json` records the archive counts, retrieval month, publication proxy, the two denomination exclusions, the pinned verifier and fixture hashes, and the scoped IA admission. Its producer is the independently reviewed and executed `tools/ops/r29_ecb_admission.py` in the archived Opus patch identified by `opus_patch_sha256`. The accompanying note records the ILS omission, rank correction, chronology limitations and attribution. [Admission evidence](../results/r29_ia/ecb/ADMISSION.json) [Report](sections/dec28_ia_ecb_admission_corrections.md)
+
+## IA bounded ECB EXR pre-2020 pilot
+
+`EXPOSURE.json` records fixed TRAIN attrition, interval denominators, refusals and disjoint capacities at 180 and 375 sessions. `CALIBRATION.json` records TRAIN conditioning, archived thresholds, and the exchangeability-only rank resolution. `REPLAY.json` records chronological HOLD burden, clustering and cost. `SENSITIVITY.json` records first-hit partitions, capped losses, background-level paired contrasts and costs. `STATUS.json` records stage order and output hashes. [Aggregates](../results/r29_ia/ecb/pilot/) [Runner](../experiments/r29_ia_ecb_pilot.py) [Focused fixtures](../tests/test_r29_ia_ecb_pilot.py) [Manuscript fragment](sections/dec28_ia_ecb_pilot.md)

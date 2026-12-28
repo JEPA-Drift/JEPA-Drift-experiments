@@ -1,0 +1,304 @@
+{
+  "absent_arms": {},
+  "cost": {
+    "PCA20_DIAGONAL": {
+      "processed_ticks": 1080,
+      "scored_epochs": 6,
+      "seconds": 0.03841339983046055
+    },
+    "PCA8_DIAGONAL": {
+      "processed_ticks": 1080,
+      "scored_epochs": 6,
+      "seconds": 0.03438039682805538
+    },
+    "PCA_CHOSEN_DIAGONAL_LAGGED_RMS": {
+      "processed_ticks": 1080,
+      "scored_epochs": 6,
+      "seconds": 0.04170534759759903
+    },
+    "PCA_CHOSEN_FULL": {
+      "processed_ticks": 1080,
+      "scored_epochs": 6,
+      "seconds": 0.04500080458819866
+    }
+  },
+  "exposure": {
+    "candidate_intervals": 444,
+    "capacity": {
+      "180": {
+        "discarded_tail_intervals": 84,
+        "epoch_intervals": 360,
+        "epochs": 2,
+        "runs_with_discarded_tail": 1,
+        "use": "PRIMARY"
+      },
+      "375": {
+        "discarded_tail_intervals": 69,
+        "epoch_intervals": 375,
+        "epochs": 1,
+        "runs_with_discarded_tail": 1,
+        "use": "DIAGNOSTIC_ONLY"
+      }
+    },
+    "eligible_intervals": 444,
+    "eligible_runs": 1,
+    "embargoed_sessions": 65,
+    "open_sessions": 510,
+    "refused_intervals": 0,
+    "refused_sessions": 0,
+    "refused_sessions_by_cause": {
+      "absent": 0,
+      "h": 0,
+      "other_invalid": 0
+    },
+    "usable_sessions": 445
+  },
+  "outcomes": {
+    "PCA20_DIAGONAL": {
+      "MINUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "PLUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "UNCHANGED": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      }
+    },
+    "PCA8_DIAGONAL": {
+      "MINUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 39.5,
+        "miss": 0,
+        "prealarm": 0,
+        "useful": 2,
+        "useful_conditional_delay": 39.5
+      },
+      "PLUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 19.5,
+        "miss": 0,
+        "prealarm": 0,
+        "useful": 2,
+        "useful_conditional_delay": 19.5
+      },
+      "UNCHANGED": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      }
+    },
+    "PCA_CHOSEN_DIAGONAL_LAGGED_RMS": {
+      "MINUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "PLUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "UNCHANGED": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      }
+    },
+    "PCA_CHOSEN_FULL": {
+      "MINUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "PLUS": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      },
+      "UNCHANGED": {
+        "backgrounds": 2,
+        "late": 0,
+        "mean_capped_loss": 64.0,
+        "miss": 2,
+        "prealarm": 0,
+        "useful": 0,
+        "useful_conditional_delay": null
+      }
+    }
+  },
+  "paired_loss_against_unchanged": {
+    "PCA20_DIAGONAL": {
+      "MINUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "PLUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "SIGN_AVERAGED_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      }
+    },
+    "PCA8_DIAGONAL": {
+      "MINUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 0,
+        "larger": 0,
+        "mean_difference": -24.5,
+        "smaller": 2
+      },
+      "PLUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 0,
+        "larger": 0,
+        "mean_difference": -44.5,
+        "smaller": 2
+      },
+      "SIGN_AVERAGED_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 0,
+        "larger": 0,
+        "mean_difference": -34.5,
+        "smaller": 2
+      }
+    },
+    "PCA_CHOSEN_DIAGONAL_LAGGED_RMS": {
+      "MINUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "PLUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "SIGN_AVERAGED_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      }
+    },
+    "PCA_CHOSEN_FULL": {
+      "MINUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "PLUS_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      },
+      "SIGN_AVERAGED_MINUS_UNCHANGED": {
+        "backgrounds": 2,
+        "equal": 2,
+        "larger": 0,
+        "mean_difference": 0.0,
+        "smaller": 0
+      }
+    }
+  },
+  "paired_loss_between_arms": {
+    "FULL_MINUS_DIAGONAL": {
+      "backgrounds": 2,
+      "equal": 2,
+      "larger": 0,
+      "mean_difference": 0.0,
+      "smaller": 0
+    },
+    "LAGGED_RMS_MINUS_DIAGONAL": {
+      "backgrounds": 2,
+      "equal": 2,
+      "larger": 0,
+      "mean_difference": 0.0,
+      "smaller": 0
+    },
+    "PCA20_MINUS_PCA8": {
+      "backgrounds": 2,
+      "equal": 0,
+      "larger": 2,
+      "mean_difference": 34.5,
+      "smaller": 0
+    }
+  },
+  "provenance": {
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+    "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+    "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "numpy": "2.4.4",
+    "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+    "vintage": "2026-12-28 retrospective ECB EXR retrieval"
+  },
+  "role": "SENSITIVITY",
+  "schema": "R29_ECB_PRE2020_PILOT_RESULT_V1",
+  "status": "SCORED"
+}

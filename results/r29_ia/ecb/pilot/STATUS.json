@@ -1,0 +1,103 @@
+{
+  "arms": {
+    "PCA20_DIAGONAL": "CALIBRATED",
+    "PCA8_DIAGONAL": "CALIBRATED",
+    "PCA_CHOSEN_DIAGONAL_LAGGED_RMS": "CALIBRATED",
+    "PCA_CHOSEN_FULL": "CALIBRATED"
+  },
+  "diagnostics": {
+    "dev": "DECLARED_ARMS_FINITE_WITH_UNIT_RMS_SEED",
+    "fit": {
+      "common_returns": 769,
+      "condition": {
+        "PCA20": 67.39729049382255,
+        "PCA8": 14.611210961506034
+      },
+      "minimum_common_returns": 260,
+      "reason": "SUPPORTED",
+      "selected_dimension": 26,
+      "support": {
+        "PCA20": "SUPPORTED",
+        "PCA8": "SUPPORTED"
+      }
+    },
+    "primary_epochs": {
+      "CAL": 3,
+      "DEV": 1,
+      "HOLD": 2,
+      "NORM": 1,
+      "SENSITIVITY": 2,
+      "TRAIN": 4
+    }
+  },
+  "final_roles": {
+    "HOLD": "SCORED",
+    "SENSITIVITY": "SCORED"
+  },
+  "outputs": {
+    "CALIBRATION": "c38e064e9e53398ea94c536e43daac5f824ca336c6d413ad7137ff811570049b",
+    "EXPOSURE": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+    "REPLAY": "5b6efb7af2c1bcbf9020053979c8f1d4f5f8bbbdf607e542b668e094aa19a75e",
+    "SENSITIVITY": "b927f6fb7a9610cf980107e0a6376c788f31632ac48b7b9b32dacd15bc3c08db"
+  },
+  "phase": "SENSITIVITY",
+  "provenance": {
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+    "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+    "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "numpy": "2.4.4",
+    "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+    "vintage": "2026-12-28 retrospective ECB EXR retrieval"
+  },
+  "reason": null,
+  "schema": "R29_ECB_PRE2020_PILOT_RESULT_V1",
+  "stages": [
+    {
+      "phase": "VERIFY",
+      "state": "DONE"
+    },
+    {
+      "phase": "PARSE",
+      "state": "DONE"
+    },
+    {
+      "phase": "UNIVERSE",
+      "state": "DONE"
+    },
+    {
+      "phase": "EXPOSURE",
+      "state": "DONE"
+    },
+    {
+      "phase": "FIT",
+      "state": "DONE"
+    },
+    {
+      "phase": "CAPACITY",
+      "state": "DONE"
+    },
+    {
+      "phase": "DEV",
+      "state": "DONE"
+    },
+    {
+      "phase": "NORM",
+      "state": "DONE"
+    },
+    {
+      "phase": "CAL",
+      "state": "DONE"
+    },
+    {
+      "phase": "HOLD",
+      "state": "DONE"
+    },
+    {
+      "phase": "SENSITIVITY",
+      "state": "DONE"
+    }
+  ],
+  "status": "COMPLETE"
+}

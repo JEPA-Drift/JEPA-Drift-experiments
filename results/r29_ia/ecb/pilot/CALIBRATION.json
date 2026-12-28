@@ -1,0 +1,64 @@
+{
+  "absent_arms": {},
+  "arms": {
+    "PCA20_DIAGONAL": {
+      "cal_epochs": 3,
+      "cutoff": 38.698408702557046,
+      "exchangeability_only_rank_resolution": 0.25,
+      "lagged_rms": false,
+      "metric": "diagonal",
+      "width": 20
+    },
+    "PCA8_DIAGONAL": {
+      "cal_epochs": 3,
+      "cutoff": 5.294040297299271,
+      "exchangeability_only_rank_resolution": 0.25,
+      "lagged_rms": false,
+      "metric": "diagonal",
+      "width": 8
+    },
+    "PCA_CHOSEN_DIAGONAL_LAGGED_RMS": {
+      "cal_epochs": 3,
+      "cutoff": 24.317321212428936,
+      "exchangeability_only_rank_resolution": 0.25,
+      "lagged_rms": true,
+      "metric": "diagonal",
+      "width": 20
+    },
+    "PCA_CHOSEN_FULL": {
+      "cal_epochs": 3,
+      "cutoff": 9.620454980890432,
+      "exchangeability_only_rank_resolution": 0.25,
+      "lagged_rms": false,
+      "metric": "full",
+      "width": 20
+    }
+  },
+  "chosen_width": 20,
+  "fit": {
+    "common_returns": 769,
+    "condition": {
+      "PCA20": 67.39729049382255,
+      "PCA8": 14.611210961506034
+    },
+    "minimum_common_returns": 260,
+    "reason": "SUPPORTED",
+    "selected_dimension": 26,
+    "support": {
+      "PCA20": "SUPPORTED",
+      "PCA8": "SUPPORTED"
+    }
+  },
+  "provenance": {
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+    "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+    "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "numpy": "2.4.4",
+    "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+    "vintage": "2026-12-28 retrospective ECB EXR retrieval"
+  },
+  "rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+  "schema": "R29_ECB_PRE2020_PILOT_RESULT_V1"
+}
