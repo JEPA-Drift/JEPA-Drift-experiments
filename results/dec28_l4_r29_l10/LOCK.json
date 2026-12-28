@@ -1,0 +1,583 @@
+{
+  "schema": "R29_L10_MECHANISM_V1",
+  "work_item": "R29-L10",
+  "design": "RAW_TO_ODD_AND_ODD_TO_TANGENT_CHANGES_ON_MATCHED_DIAG_BASES",
+  "scope": "DIAGNOSTIC_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "status": "LOCKED_BEFORE_ANY_DIAG_ROW",
+  "claims": {
+    "attribution": "NOT_ATTEMPTED_FOR_PUBLISHED_POWER_DIFFERENCES",
+    "encoded_kl": "NOT_ESTIMATED",
+    "fit_replication": "NOT_ESTABLISHED",
+    "originality": "PENDING_IA_I08_REVIEW"
+  },
+  "limitations": [
+    "The data are one synthetic world, one initialization, one NORM cohort and 32 DIAG bases.",
+    "Intervals are pointwise over those bases. They do not cover other fits or worlds, and rows share bases and are dependent.",
+    "The mean response and the generator direction use the generator shift, which no deployed method has.",
+    "Norms, covariances and drifts describe finite samples. None is an encoded KL, a likelihood ratio or a detection probability.",
+    "Page scores of two arms have their own NORM scales and are not matched in risk. No cut, first hit, recall or attained risk is computed.",
+    "F28-L09 and R29-L04 have other endpoints, centers, roles and attained risks. A pattern here is no causal explanation of their power differences.",
+    "Theory originality is pending the IA I08 review."
+  ],
+  "role": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "DIAG",
+    "first": 5051000,
+    "n_base": 32,
+    "base_range": [
+      5051000,
+      5051032
+    ],
+    "rows_per_base": 375
+  },
+  "final_roles_read": [],
+  "init_id": 0,
+  "views": [
+    "JEPA",
+    "RECONSTRUCTION",
+    "PCA"
+  ],
+  "kinds": [
+    "RAW",
+    "ODD",
+    "TANGENT"
+  ],
+  "width": 8,
+  "affine_control": "PCA",
+  "cells": [
+    [
+      "CLEAN",
+      "NO_SHIFT"
+    ],
+    [
+      "CLEAN",
+      "MEAN_SHIFT"
+    ],
+    [
+      "PRIVATE_SCALE_X2",
+      "NO_SHIFT"
+    ],
+    [
+      "PRIVATE_SCALE_X2",
+      "MEAN_SHIFT"
+    ]
+  ],
+  "phases": {
+    "PRE_126": [
+      1,
+      125
+    ],
+    "EPISODE_126_189": [
+      126,
+      189
+    ],
+    "POST_189": [
+      190,
+      375
+    ]
+  },
+  "scored_ticks": {
+    "PRE_126": [
+      65,
+      125
+    ],
+    "EPISODE_126_189": [
+      126,
+      189
+    ],
+    "POST_189": [
+      190,
+      375
+    ]
+  },
+  "steps": {
+    "RAW_TO_ODD": [
+      "RAW",
+      "ODD"
+    ],
+    "ODD_TO_TANGENT": [
+      "ODD",
+      "TANGENT"
+    ]
+  },
+  "other_changes": [
+    "NO_SHIFT_TO_MEAN_SHIFT",
+    "CLEAN_TO_X2"
+  ],
+  "blocks": {
+    "CODES": [
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "PRE_126"
+      ],
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "CLEAN",
+          "MEAN_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "NO_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "MEAN_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "POST_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "NO_SHIFT"
+        ],
+        "POST_189"
+      ]
+    ],
+    "SCORES": [
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "PRE_126"
+      ],
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "CLEAN",
+          "NO_SHIFT"
+        ],
+        "POST_189"
+      ],
+      [
+        [
+          "CLEAN",
+          "MEAN_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "CLEAN",
+          "MEAN_SHIFT"
+        ],
+        "POST_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "NO_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "NO_SHIFT"
+        ],
+        "POST_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "MEAN_SHIFT"
+        ],
+        "EPISODE_126_189"
+      ],
+      [
+        [
+          "PRIVATE_SCALE_X2",
+          "MEAN_SHIFT"
+        ],
+        "POST_189"
+      ]
+    ]
+  },
+  "units": {
+    "CODES": "NORM_SD_OF_THE_ODD_ARM_OF_THE_SAME_VIEW",
+    "SCORES": "PAGE_SCORE_IN_THE_OWN_NORM_SCALE_OF_THE_ARM"
+  },
+  "equal_blocks": {
+    "CODES": {
+      "PRE_126": "ALL_CELLS",
+      "POST_189": "BOTH_PATHS"
+    },
+    "SCORES": {
+      "PRE_126": "ALL_CELLS"
+    }
+  },
+  "nuisance_first_tick": 126,
+  "private_scale": 2.0,
+  "shift": {
+    "target": "MEAN",
+    "kl_alt_null": 0.2231435513142,
+    "sign": 1,
+    "first_tick": 126,
+    "last_tick": 189,
+    "target_sha256": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+    "shift_sha256": "5cb037ee72c5e61f96ee028f0503f999dfc1202448584e1596dd013ad6e43e31"
+  },
+  "norm": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "NORM",
+    "first": 4910000,
+    "n_base": 32,
+    "base_range": [
+      4910000,
+      4910032
+    ],
+    "rows_per_base": 375,
+    "condition": "CLEAN",
+    "input_sha256": "3130e78381c0d00e7d7ff2bf7995d7837d1e64d418691d9bd3b5cf4b6fffa5cb",
+    "transforms": {
+      "RAW_JEPA8": "8311969681f9dac78259eff397e8ea60d4b49df276606c6dbb8e1b0b612eba76",
+      "ODD_JEPA8": "5354ada87c5dfef419cd24610ad7a2430e19b0e4ab15be9507dd529544f53715",
+      "TANGENT_JEPA8": "ec0682c3ad43aca305fd7c92342d04ab772338a29d0918d788f31697834504ed",
+      "RAW_RECONSTRUCTION8": "26ee310e0fe3e2fb0cdcc38455e3bc89f0221217358acc078a98910c313794be",
+      "ODD_RECONSTRUCTION8": "4ca857927cf396524eed49e2869a30cd1b0f41dff727f86c3f09edab051a53f2",
+      "TANGENT_RECONSTRUCTION8": "663aa157c0b0e0da148de4ae83d6548cc25cc972160f558c6a69cad17bf66d5e",
+      "RAW_SHUFFLED_JEPA8": "ecf734c3156526a77eaa378ae3a771a63a55e505bb1b4124ba1af178dcf3c703",
+      "ODD_SHUFFLED_JEPA8": "e4a881408f5779bef16435d09439785a5c1f876d632605d1bb5102b2d6836a33",
+      "TANGENT_SHUFFLED_JEPA8": "7c5777c8bf2cc888925bbed6c745c54da174a3c49af644e883ebae0e161d5249",
+      "RAW_PCA8": "3222a367378f9bf06075877f8addd21370e29325a4f56e4a0b0da4d26078b893",
+      "RAW_PCA4": "05cc71c7e4ce13ae9f54228a3fec2807fa7885583a475d92aefece96b4b31475"
+    }
+  },
+  "arms": {
+    "RAW_JEPA8": {
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_JEPA8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_JEPA8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    },
+    "RAW_RECONSTRUCTION8": {
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_RECONSTRUCTION8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_RECONSTRUCTION8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    },
+    "RAW_PCA8": {
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_PCA8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_PCA8": {
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    }
+  },
+  "score": {
+    "detector": "DIAGONAL_LR_JS",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "cuts": "NONE"
+  },
+  "tolerances": {
+    "affine": 1e-09,
+    "ratio_floor": 1e-12
+  },
+  "lineage": {
+    "f28_l01_lock_sha256": "c02b3e4fcabbdf3d56dac04e0f4af281a2b3aa4fe434440188429b3168d054a2",
+    "r29_l01_lock_sha256": "a111b193af21ac01fd2cc878348b5e8e61aa7f383e88eb461786a99ca3a4c04d",
+    "r29_l01_ready_sha256": "57e31929251dd4888aab3f188e0239e63e3cc8238ad73edcf9d7ecaeca420574",
+    "r29_l02_lock_sha256": "267eda80e4b11014f0bfff27d014b73f415f24e4ed036c4dfe60312621ba6369",
+    "r29_l02_cal_file_sha256": "cdbdcb858884c24248af24914c0e12839a5c4bfb0f3ac32b8fec07f807f032e2",
+    "center": "FIT1024",
+    "arrays_sha256": "6da9c20af838d8c9fc4b0c44a30f949c8475a158c40c5061350b837728dcd267",
+    "center_sha256": "caf48671498743b12dcfa2b82a525cf5244214aa80e68917b26b84edbf72bcfc",
+    "tangents": {
+      "JEPA": "123ea4b276e9d322fa152c4d9f6fcbb51ce348091b2665aa2c8d7c3b7931071d",
+      "RECONSTRUCTION": "2374f19fc40663f7faf90016999ed6288dc6c71f75776e15a841282c87923011",
+      "PCA": "7b6370ee7c9ff2126e7862943dbc8f763cd49a7cd0de9f2623d2e29e93835472"
+    }
+  },
+  "encoders": {
+    "JEPA": {
+      "readout": "TOKEN_PCA",
+      "checkpoint_epoch": 40,
+      "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458",
+      "verified_by": "F28_L01_LOCK"
+    },
+    "RECONSTRUCTION": {
+      "readout": "TOKEN_PCA",
+      "checkpoint_epoch": 40,
+      "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040",
+      "verified_by": "F28_L01_LOCK"
+    },
+    "PCA": {
+      "readout": "DIRECT",
+      "checkpoint_epoch": null,
+      "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+      "normalizer_sha256": null,
+      "readout_sha256": null,
+      "verified_by": "F28_L01_LOCK"
+    }
+  },
+  "published": {
+    "F28-L09": {
+      "subject": "ODD_MINUS_RAW_UNDER_PAGE_AND_UNDER_C08",
+      "condition": "PRIVATE_SCALE_X2",
+      "endpoint": "EITHER_SIGN_OF_A_BASE",
+      "useful_unit": "SIGNED_PATH",
+      "odd_center": "KNOWN_ZERO",
+      "roles": "OWN_NORM_CAL_HOLD_AND_ALT_OF_F28_L09",
+      "relation": "CONTEXT_ONLY_NOT_RECOMPUTED",
+      "rows": [
+        {
+          "X2 arm, primary base-any calibration": "Raw JEPA8 Page",
+          "Location useful / 256": "0",
+          "Shared-covariance useful / 256": "0",
+          "HOLD alarms / 1,024": "45",
+          "Location capped loss": "125.00"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Odd JEPA8 Page",
+          "Location useful / 256": "178",
+          "Shared-covariance useful / 256": "6",
+          "HOLD alarms / 1,024": "49",
+          "Location capped loss": "65.36"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw JEPA8 C08",
+          "Location useful / 256": "70",
+          "Shared-covariance useful / 256": "29",
+          "HOLD alarms / 1,024": "49",
+          "Location capped loss": "100.17"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Odd JEPA8 C08",
+          "Location useful / 256": "14",
+          "Shared-covariance useful / 256": "5",
+          "HOLD alarms / 1,024": "59",
+          "Location capped loss": "120.52"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw PCA8 Page",
+          "Location useful / 256": "94",
+          "Shared-covariance useful / 256": "12",
+          "HOLD alarms / 1,024": "58",
+          "Location capped loss": "94.36"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw PCA8 C08",
+          "Location useful / 256": "2",
+          "Shared-covariance useful / 256": "3",
+          "HOLD alarms / 1,024": "42",
+          "Location capped loss": "124.29"
+        }
+      ],
+      "statement": "The interaction is +79.99 ticks, with a pointwise paired 95% interval of 69.50 to 90.47.",
+      "report_sha256": "e05bcc6272b859220648bfe050f33473e558c6b694c2379cafb1f68ccc555bc8"
+    },
+    "R29-L04": {
+      "subject": "ODD_PAGE_RAW_C08_AND_TWO_COMBINED_RULES",
+      "condition": "CLEAN_AND_X2",
+      "endpoint": "POSITIVE_ORIENTATION",
+      "useful_unit": "BASE",
+      "odd_center": "FIT1024",
+      "roles": "OWN_NORM_SCORE_FIT_CAL_HOLD_AND_ALT_OF_R29_L04",
+      "relation": "CONTEXT_ONLY_NOT_RECOMPUTED",
+      "rows": [
+        {
+          "View": "JEPA8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "102 / 1",
+          "CLEAN HOLD": "48",
+          "X2 useful": "110 / 2",
+          "X2 HOLD": "58",
+          "X2 worst loss": "123.42"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "13 / 2",
+          "CLEAN HOLD": "30",
+          "X2 useful": "27 / 12",
+          "X2 HOLD": "49",
+          "X2 worst loss": "116.41"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "97 / 3",
+          "CLEAN HOLD": "40",
+          "X2 useful": "104 / 7",
+          "X2 HOLD": "54",
+          "X2 worst loss": "119.68"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "97 / 3",
+          "CLEAN HOLD": "40",
+          "X2 useful": "104 / 8",
+          "X2 HOLD": "58",
+          "X2 worst loss": "119.06"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "67 / 0",
+          "CLEAN HOLD": "9",
+          "X2 useful": "68 / 3",
+          "X2 HOLD": "70",
+          "X2 worst loss": "122.61"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "1 / 0",
+          "CLEAN HOLD": "0",
+          "X2 useful": "19 / 10",
+          "X2 HOLD": "58",
+          "X2 worst loss": "118.24"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "28 / 0",
+          "CLEAN HOLD": "1",
+          "X2 useful": "37 / 4",
+          "X2 HOLD": "22",
+          "X2 worst loss": "122.13"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "43 / 0",
+          "CLEAN HOLD": "4",
+          "X2 useful": "52 / 7",
+          "X2 HOLD": "56",
+          "X2 worst loss": "120.30"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "80 / 0",
+          "CLEAN HOLD": "3",
+          "X2 useful": "59 / 6",
+          "X2 HOLD": "58",
+          "X2 worst loss": "119.95"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "0 / 0",
+          "CLEAN HOLD": "0",
+          "X2 useful": "3 / 2",
+          "X2 HOLD": "67",
+          "X2 worst loss": "123.91"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "69 / 0",
+          "CLEAN HOLD": "3",
+          "X2 useful": "55 / 5",
+          "X2 HOLD": "65",
+          "X2 worst loss": "120.84"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "52 / 0",
+          "CLEAN HOLD": "2",
+          "X2 useful": "39 / 4",
+          "X2 HOLD": "62",
+          "X2 worst loss": "121.69"
+        }
+      ],
+      "statement": "An equal-risk comparison remains unresolved.",
+      "report_sha256": "55c0ad2c101684194d3239fe61a9fc2307fcfe5a2b1bfb9490b6375a53bcb57f"
+    }
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "sources": {
+    "dec28_l4_mechanism.py": "c28da5cfb6e5ce28e7bb6d8911418e6a0e980afab323f481c33cac4e4c8c2b4c",
+    "dec28_l4_tangent_power.py": "4a632e8e08d7c90674b10ea5c58711b2aebb71822a2ec268bb0a87de4bf24222",
+    "dec28_l4_tangent.py": "ff741a2bca5d15e433c176406773c66599aa90d213712c78d326d6b454894c7f",
+    "dec28_l4_frontier.py": "a0439ab5f87c2f3d152d9d8846eb9680d1cc492c188842fd1aac4ef7fe23912b",
+    "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430"
+  },
+  "lock_sha256": "a974d161adbd8d8428fa69d0d70089ab7c006fbbd2c7917ce22612b39e9d237b"
+}
