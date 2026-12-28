@@ -481,3 +481,7 @@ The R29-L02 W101 manuscript counts use `n_useful` in the `ARM` rows of the [ALT 
 ### R29 raw C08 and odd Page combination on W101
 
 The R29-L04 [ALT CSV](../results/dec28_l4_r29_l04/ALT.csv) records the mean and covariance `n_useful` counts and the `n_useful_c08_only` attribution in `ARM` rows, indexed by view, condition, target and rule. Use `CONTRAST` rows for paired loss estimates and `WORST_TARGET` rows for the worse of the two target means. The [HOLD CSV](../results/dec28_l4_r29_l04/HOLD.csv) supplies `risk_n_alarm_base` and `risk_n_base` by view, condition and rule. Rule cost uses `seconds_per_path` in the arm rows. The [outcome source](../experiments/dec28_l4_r29_l04.py) records the associated [FIT](../results/dec28_l4_r29_l04/FIT.json) and [CAL](../results/dec28_l4_r29_l04/CAL.json) gates.
+
+### R29 locked operating-point frontier on W101
+
+For R29-L06, the fixed levels and ranks are in the [protocol lock](../results/dec28_l4_r29_l06/LOCK.json) and the [CAL record](../results/dec28_l4_r29_l06/CAL.json). The [HOLD CSV](../results/dec28_l4_r29_l06/HOLD.csv) records condition-specific `risk_n_alarm_base`, `risk_n_base` and `hold_risk_max`. Use `ARM` rows in the [ALT CSV](../results/dec28_l4_r29_l06/ALT.csv) for useful hits and `USEFUL_LOSS` contrast rows for `delta`, `lo95` and `hi95`, indexed by `alpha`, arm and condition. The [frontier source](../experiments/dec28_l4_frontier.py) produces the tables, and CAL's `cost.views` records the timing scope.

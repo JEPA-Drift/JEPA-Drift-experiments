@@ -1,0 +1,383 @@
+{
+  "schema": "R29_L06_FRONTIER_V1",
+  "work_item": "R29-L06",
+  "stage": "HOLD",
+  "plan": "FINAL",
+  "scope": "TWO_LOCKED_CONTRASTS_IN_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "00f575a733718daa1864219c0c4be153c8e044426f847228c8220d816190ac37",
+  "code_commit": "cdf55192a02de0aa36eca59d63b5276a0f31388a",
+  "cal_sha256": "32163d9203dc86255c9850e620a87d0fabda2d34ac0dda385f2053169f2c7a5a",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "HOLD",
+    "first": 4984000,
+    "n_base": 4096,
+    "base_range": [
+      4984000,
+      4988096
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "CLEAN": "e4c88527cc1704f9f14ac14be40048c519a5f79627fa774676ec178998b6da49",
+      "PRIVATE_SCALE_X2": "da8443c82f53ea82e6107089b206fa6a14fc716c3eb11089bfd995c5e4a7e57b"
+    }
+  },
+  "private_sha256": "002c1e358861befdfa7fa64ab9fcf00d502abd39aa8014f45ea1ffc68546852e",
+  "csv_sha256": "67d2ebc8ad55c38eb653bb57585efba20a536b93e0f6421988dd4d8812943dea",
+  "rows": 48,
+  "risks": [
+    {
+      "alpha": 0.01,
+      "arm": "ODD_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 31,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.007568359375
+    },
+    {
+      "alpha": 0.01,
+      "arm": "ODD_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 38,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.00927734375
+    },
+    {
+      "alpha": 0.01,
+      "arm": "TANGENT_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 35,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.008544921875
+    },
+    {
+      "alpha": 0.01,
+      "arm": "TANGENT_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 34,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.00830078125
+    },
+    {
+      "alpha": 0.01,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 1,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.000244140625
+    },
+    {
+      "alpha": 0.01,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 62,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.01513671875
+    },
+    {
+      "alpha": 0.01,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 7,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.001708984375
+    },
+    {
+      "alpha": 0.01,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 55,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.013427734375
+    },
+    {
+      "alpha": 0.025,
+      "arm": "ODD_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 68,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0166015625
+    },
+    {
+      "alpha": 0.025,
+      "arm": "ODD_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 88,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.021484375
+    },
+    {
+      "alpha": 0.025,
+      "arm": "TANGENT_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 108,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0263671875
+    },
+    {
+      "alpha": 0.025,
+      "arm": "TANGENT_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 99,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.024169921875
+    },
+    {
+      "alpha": 0.025,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 3,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.000732421875
+    },
+    {
+      "alpha": 0.025,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 102,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.02490234375
+    },
+    {
+      "alpha": 0.025,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 17,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.004150390625
+    },
+    {
+      "alpha": 0.025,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 111,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.027099609375
+    },
+    {
+      "alpha": 0.05,
+      "arm": "ODD_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 154,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.03759765625
+    },
+    {
+      "alpha": 0.05,
+      "arm": "ODD_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 167,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.040771484375
+    },
+    {
+      "alpha": 0.05,
+      "arm": "TANGENT_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 194,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.04736328125
+    },
+    {
+      "alpha": 0.05,
+      "arm": "TANGENT_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 190,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.04638671875
+    },
+    {
+      "alpha": 0.05,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 19,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.004638671875
+    },
+    {
+      "alpha": 0.05,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 178,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.04345703125
+    },
+    {
+      "alpha": 0.05,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 44,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0107421875
+    },
+    {
+      "alpha": 0.05,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 228,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0556640625
+    },
+    {
+      "alpha": 0.1,
+      "arm": "ODD_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 384,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.09375
+    },
+    {
+      "alpha": 0.1,
+      "arm": "ODD_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 438,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.10693359375
+    },
+    {
+      "alpha": 0.1,
+      "arm": "TANGENT_JEPA8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 385,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.093994140625
+    },
+    {
+      "alpha": 0.1,
+      "arm": "TANGENT_JEPA8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 376,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.091796875
+    },
+    {
+      "alpha": 0.1,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 93,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.022705078125
+    },
+    {
+      "alpha": 0.1,
+      "arm": "ODD_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 366,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.08935546875
+    },
+    {
+      "alpha": 0.1,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "CLEAN",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 149,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.036376953125
+    },
+    {
+      "alpha": 0.1,
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "condition": "PRIVATE_SCALE_X2",
+      "risk_n_base": 4096,
+      "risk_n_alarm_base": 436,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.1064453125
+    }
+  ]
+}

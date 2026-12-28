@@ -1,0 +1,31 @@
+{
+  "schema": "R29_L06_FRONTIER_V1",
+  "work_item": "R29-L06",
+  "stage": "RUN",
+  "plan": "FINAL",
+  "scope": "TWO_LOCKED_CONTRASTS_IN_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "00f575a733718daa1864219c0c4be153c8e044426f847228c8220d816190ac37",
+  "code_commit": "cdf55192a02de0aa36eca59d63b5276a0f31388a",
+  "status": "COMPLETE",
+  "cal_sha256": "32163d9203dc86255c9850e620a87d0fabda2d34ac0dda385f2053169f2c7a5a",
+  "hold_sha256": "7ab9b00d250d232abb326152c95659bbaa27672cfc14c10c142abefda328e752",
+  "alt_sha256": "e27dba85313f16d0e5bf004447540fe5e95ec27c3f8597a2f19f6adfb2fa3bd6",
+  "device": "cuda:0",
+  "dev_run_sha256": "2184de9eaacdf8fb8e4278e189fdd1e7f7b92607bfc5f9303b5ac326cbf11240",
+  "witness_equal_ticks": null,
+  "usage": {
+    "seconds": 258.8209348395467,
+    "stage_seconds": {
+      "CAL": 82.05211555585265,
+      "HOLD": 165.2772272489965,
+      "ALT": 10.511983294039965
+    },
+    "peak_rss_kib": 1111080,
+    "peak_cuda_bytes": 184021504
+  },
+  "projected_final_seconds": null,
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}
