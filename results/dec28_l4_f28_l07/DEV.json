@@ -1,0 +1,116 @@
+{
+  "schema": "F28_L07_V1",
+  "stage": "DEV",
+  "scope": "W101_FIT_DEV",
+  "design_sha256": "a44998ec4d45521652eaab85a89012b07483c687b907379a0873e3bdb4687e28",
+  "code_commit": "5e652091516387fb76b25ff04f569b4eda4c77b5",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "closed_roles": [
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "study": {
+    "lineage": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "frozen": {
+      "JEPA8": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION8": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "PCA8": {
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    },
+    "n_pretrain": 8192,
+    "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+    "raw_projection_sha256": "0b7435d734c359fcbdb40eb38c50b25fcfa7124b23d4f5045428c59835022301",
+    "direction_sha256": "3afc4fa1a9a35d915d7907525205fba75bb3c1a556cf4c7bc8f29ba2460accae",
+    "lam": 1.0047134326896965,
+    "kl_fit": 0.020000000000000018,
+    "kl_audit": 0.01995325179601938,
+    "kl_audit_se": 0.0001425428728415627
+  },
+  "fit_sha256": "38cbccf2b017c489e6ccd771f6abff764b99dd0d13c0294d9eb472e5f0c4a6cb",
+  "cohorts": {
+    "DEV_MOMENT": {
+      "role": "DIAG",
+      "first": 7400003,
+      "n_base": 1,
+      "n_rows": 8192,
+      "x_sha256": "f8ce08c58369336922243034e80297cbafb63bb3c6989f218075ad159b9a97b9"
+    },
+    "NORM": {
+      "role": "NORM",
+      "first": 7400002,
+      "n_base": 1,
+      "n_rows": 4096,
+      "x_sha256": "1d4b27019aba058b000253e988284e965d5d241a6c136e4f7de36d61f417c9f3"
+    },
+    "DEV_RANK": {
+      "role": "DIAG",
+      "first": 7401000,
+      "n_base": 64,
+      "n_rows": 375,
+      "x_sha256": "00ccfe7faa8dea13de0a908cedc02c4477921703890ccce93d04be3f6273b820",
+      "y_sha256": "881fb8cb7662915e4b209d9b2acfcfe1ea410ca300fdb2e82ee210cd8c27c899"
+    },
+    "DEV_RISK": {
+      "role": "DIAG",
+      "first": 7402000,
+      "n_base": 32,
+      "n_rows": 375,
+      "x_sha256": "770f1ca4019e4c0a07d383db664994dcf138366ecd2d6947ed408de66a01b343",
+      "y_sha256": "cea08aa322124cacbfe11f45b2ea250191a57dcd389861e8f26baf53e6262082"
+    },
+    "DEV_EPISODE": {
+      "role": "ALT",
+      "first": 7403000,
+      "n_base": 16,
+      "n_rows": 375,
+      "x_sha256": "5bd3ff82ff84441bbe1942529fd9dce5fdc37a8702c9de51aa9b3fc72d1f963f",
+      "y_sha256": "5edb36208cb58bf3a4af2cf8865c6b837470fa313b0e8294f30eea52b0fa040a"
+    }
+  },
+  "rows": 55,
+  "csv_sha256": "2bb36b3f3596063ec7fa82a23aa80d015c7d2bf2bea715be4c2cac1101b0cfb8",
+  "dev_cutoffs": "DISCARDED",
+  "content_sha256": "62f4ee1f5adce1e77b668abe2a4700984572718797376f08ffcfae11ee42d503",
+  "profile": {
+    "seconds": 11.003453217446804,
+    "peak_rss_kib": 1093996,
+    "peak_cuda_bytes": 184021504
+  }
+}

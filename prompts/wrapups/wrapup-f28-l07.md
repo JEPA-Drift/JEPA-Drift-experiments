@@ -10,6 +10,8 @@ The effective Opus 5.6 delivery passed Pyflakes and 86 focused and upstream C03 
 
 Production FIT completed in 4.32 seconds. The audit verified the pinned W101 representation lineage, the B04 conditional direction digest, the two prechange roles with 8,192 training and 2,048 development labels, the four basis digests and the private seal. FIT file SHA-256 `38cbccf2b017c489e6ccd771f6abff764b99dd0d13c0294d9eb472e5f0c4a6cb`.
 
+The production DEV replay took 11.12 seconds and reproduced all 55 rows byte for byte, including 37 witnesses covering the X-only and pre-onset twin checks. DEV CSV SHA-256 `2bb36b3f3596063ec7fa82a23aa80d015c7d2bf2bea715be4c2cac1101b0cfb8`. The two receipts matched apart from the runtime profile. DEV cutoffs were discarded.
+
 ## Errors and Dead Ends
 
 The smoke test emitted one Pandas warning for the inherited round-trip parser option.
@@ -24,4 +26,4 @@ Record basis and label access, the fixed tilt grid, the joint search and each sc
 
 ## Recommendations
 
-Open DEV on the pinned CUDA device with the published FIT seal and source commit. Verify the twin invariants and retain the negative controls in the later outcome report.
+Use the approved FIT and DEV records for the staged outcome delivery. Retain the negative controls and preserve all registered cells.
