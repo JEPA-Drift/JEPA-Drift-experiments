@@ -14,6 +14,8 @@ The production DEV replay took 11.12 seconds and reproduced all 55 rows byte for
 
 The staged outcome delivery from effective Opus 5.6 passed Pyflakes and 31 focused tests in 14.68 seconds. The standalone synthetic smoke verified all 37 cells at each CAL/HOLD/ALT stage, plus 124 HOLD and 298 ALT rows. HOLD CSV SHA-256 `31e29314e744ce3b57cafbbfb69d01a523a4a8a6dc8ed9797efec3e92d93b0b8` and ALT CSV SHA-256 `9872f6aa0e0cfd9c3cdf5b9cbdc8ccd8c83ddfe3318d4e3bd4d55fd8d0fbdb1d`. A separate production preflight bound the published records and the private head and bases to the registered CAL start and denominator.
 
+Production CAL completed in 34.46 seconds and verified all 37 strict path-maximum cutoffs at 512 bases, including the independent four-base scoring replay. CAL file SHA-256 `70ffcc5bade2cf5a56e59f213f73542a764929e7432efc53931d7bf9aceaef5a`.
+
 ## Errors and Dead Ends
 
 The smoke test emitted one Pandas warning for the inherited round-trip parser option.
@@ -28,4 +30,4 @@ Record basis and label access, the fixed tilt grid, the joint search and each sc
 
 ## Recommendations
 
-Verify the production CAL seal before HOLD, then verify HOLD before ALT. Retain the paired contrasts, separate attained risks and access labels.
+Use the approved CAL seal for HOLD, then verify HOLD before ALT. Retain the paired contrasts, separate attained risks and access labels.

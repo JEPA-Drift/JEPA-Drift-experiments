@@ -1,0 +1,1422 @@
+{
+  "schema": "F28_L07_OUTCOMES_V1",
+  "stage": "CAL",
+  "scope": "W101_STAGED_OUTCOME",
+  "design_sha256": "a44998ec4d45521652eaab85a89012b07483c687b907379a0873e3bdb4687e28",
+  "fit_sha256": "38cbccf2b017c489e6ccd771f6abff764b99dd0d13c0294d9eb472e5f0c4a6cb",
+  "dev_sha256": "746e99f46102d07fc681c84c240829e7f846cb318113a48b227ff31a0aeb76e8",
+  "seal_sha256": "c493a18255e7f6f17a1ce2ab69c8aa8017681fc1621822a7f2a43005815d2855",
+  "plan": {
+    "cohorts": {
+      "CAL": {
+        "role": "CAL",
+        "first": 7410000,
+        "n_base": 512,
+        "n_rows": 375
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 7420000,
+        "n_base": 1024,
+        "n_rows": 375
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 7430000,
+        "n_base": 128,
+        "n_rows": 375
+      }
+    },
+    "needs": {
+      "CAL": [],
+      "HOLD": [
+        "CAL"
+      ],
+      "ALT": [
+        "CAL",
+        "HOLD"
+      ]
+    },
+    "cells": [
+      "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX",
+      "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE",
+      "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+      "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE",
+      "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX",
+      "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+      "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+      "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+      "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX",
+      "FITTED_P0 PCA8 LINEAR9 START_MIXTURE",
+      "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+      "FITTED_P0 PCA8 SQUARED17 START_MIXTURE",
+      "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX",
+      "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+      "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+      "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+      "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX",
+      "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE",
+      "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+      "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE",
+      "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX",
+      "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+      "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+      "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+      "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX",
+      "TRUE_P0 PCA8 LINEAR9 START_MIXTURE",
+      "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+      "TRUE_P0 PCA8 SQUARED17 START_MIXTURE",
+      "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX",
+      "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+      "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+      "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+      "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+      "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+      "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+      "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+      "NO_P0 RAW_X64 X_ONLY MEAN_BANK"
+    ],
+    "contrasts": [
+      [
+        "JEPA8_MINUS_CONTROL",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "JEPA8_MINUS_CONTROL",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "JEPA8_MINUS_CONTROL",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 PCA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 PCA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+        "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 PCA8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 PCA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "SQUARED17_MINUS_LINEAR9",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 PCA8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 PCA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE",
+        "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 PCA8 LINEAR9 START_MIXTURE",
+        "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 PCA8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX"
+      ],
+      [
+        "START_MIXTURE_MINUS_PAGE",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX",
+        "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 PCA8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 PCA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 PCA8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 PCA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_P0_MINUS_FITTED_P0",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 PCA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 PCA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 PCA8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 PCA8 SQUARED17 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX"
+      ],
+      [
+        "TRUE_H_MINUS_EACH_INPUT",
+        "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+        "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE"
+      ]
+    ],
+    "metrics": {
+      "HOLD": [
+        "ALARM"
+      ],
+      "ALT": [
+        "LOSS",
+        "USEFUL",
+        "PREALARM"
+      ]
+    },
+    "invalid_paths": "COUNTED_AND_WITHHELD_NEVER_CAPPED",
+    "replay_bases": 4,
+    "sources": {
+      "dec28_l4_f28_l07_outcomes.py": "3334dabfeed9b2260b9840ab9f645329cf95c975715157d7d57668c626460cf8",
+      "dec28_l4_f28_l05_outcomes.py": "8969eb11dc12201ba273c6f132a00674e02a62f649915eeb6a0e2267c16d13bb",
+      "pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+      "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+      "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38",
+      "masked_night_information.py": "d73225ce57a25ebfc32a23f474ae8f65ec9d71b46589a43021aa59923465ac2e",
+      "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef"
+    }
+  },
+  "study": {
+    "lineage": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "frozen": {
+      "JEPA8": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION8": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "PCA8": {
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    },
+    "n_pretrain": 8192,
+    "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+    "raw_projection_sha256": "0b7435d734c359fcbdb40eb38c50b25fcfa7124b23d4f5045428c59835022301",
+    "direction_sha256": "3afc4fa1a9a35d915d7907525205fba75bb3c1a556cf4c7bc8f29ba2460accae",
+    "lam": 1.0047134326896965,
+    "kl_fit": 0.020000000000000018,
+    "kl_audit": 0.01995325179601938,
+    "kl_audit_se": 0.0001425428728415627
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "code_commit": "9a3c0618bc31198dafa640bf1c9d26e72f3317b1",
+  "cohort": {
+    "role": "CAL",
+    "first": 7410000,
+    "n_base": 512,
+    "n_rows": 375,
+    "x_sha256": "e3d5d3142dca92bca83bdff359871480e68bcc265ea6738b114a4ae9e4d3831b",
+    "y_sha256": "49dccf29c04a60dd819ccd0beeda1ebbf605b8b60b859673f3f2b2f0e467c548"
+  },
+  "x_only_kernel": {
+    "feature": "3625343d90cd97b4a2dd524d2b897613f5522aa0173ba1336897c87062c43170",
+    "score": "3798b8c58dbbdcc238a17818889f6684089a9738bff3e3bfd145b558bb8b052d"
+  },
+  "cuts": [
+    {
+      "cell": "FITTED_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "JEPA8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.382016517604607
+    },
+    {
+      "cell": "FITTED_P0 JEPA8 LINEAR9 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "JEPA8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.0699824502806474
+    },
+    {
+      "cell": "FITTED_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "JEPA8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.783543087755096
+    },
+    {
+      "cell": "FITTED_P0 JEPA8 SQUARED17 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "JEPA8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.9464766989020705
+    },
+    {
+      "cell": "FITTED_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.720284136481846
+    },
+    {
+      "cell": "FITTED_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.2290433832944845
+    },
+    {
+      "cell": "FITTED_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 7.1664783869593744
+    },
+    {
+      "cell": "FITTED_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.1051574638235295
+    },
+    {
+      "cell": "FITTED_P0 PCA8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "PCA8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.4385379148878386
+    },
+    {
+      "cell": "FITTED_P0 PCA8 LINEAR9 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "PCA8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.0591064302386841
+    },
+    {
+      "cell": "FITTED_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "PCA8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.706563903474317
+    },
+    {
+      "cell": "FITTED_P0 PCA8 SQUARED17 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "PCA8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.9113707671984028
+    },
+    {
+      "cell": "FITTED_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.466837288858752
+    },
+    {
+      "cell": "FITTED_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.1955466529644028
+    },
+    {
+      "cell": "FITTED_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.805738642796492
+    },
+    {
+      "cell": "FITTED_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "OPERATIONAL",
+      "p0_access": "frozen_estimate",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.9618346655661889
+    },
+    {
+      "cell": "TRUE_P0 JEPA8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "JEPA8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.256000084584878
+    },
+    {
+      "cell": "TRUE_P0 JEPA8 LINEAR9 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "JEPA8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.9687057727067896
+    },
+    {
+      "cell": "TRUE_P0 JEPA8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "JEPA8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.65916760522743
+    },
+    {
+      "cell": "TRUE_P0 JEPA8 SQUARED17 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "JEPA8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.8950990896081659
+    },
+    {
+      "cell": "TRUE_P0 RECONSTRUCTION8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.540058418784546
+    },
+    {
+      "cell": "TRUE_P0 RECONSTRUCTION8 LINEAR9 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.1368799570170673
+    },
+    {
+      "cell": "TRUE_P0 RECONSTRUCTION8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.995760668464663
+    },
+    {
+      "cell": "TRUE_P0 RECONSTRUCTION8 SQUARED17 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "RECONSTRUCTION8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.052193248722526
+    },
+    {
+      "cell": "TRUE_P0 PCA8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "PCA8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.2162975833565355
+    },
+    {
+      "cell": "TRUE_P0 PCA8 LINEAR9 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "PCA8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.9507221676551763
+    },
+    {
+      "cell": "TRUE_P0 PCA8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "PCA8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.62024135701729
+    },
+    {
+      "cell": "TRUE_P0 PCA8 SQUARED17 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "PCA8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.8271546914790315
+    },
+    {
+      "cell": "TRUE_P0 RAW_PROJECTION8 LINEAR9 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "LINEAR9",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.294324635325167
+    },
+    {
+      "cell": "TRUE_P0 RAW_PROJECTION8 LINEAR9 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "LINEAR9",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 9,
+      "n_etas": 6,
+      "n_streams": 54,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.0311724950329282
+    },
+    {
+      "cell": "TRUE_P0 RAW_PROJECTION8 SQUARED17 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "SQUARED17",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 6.59669157258703
+    },
+    {
+      "cell": "TRUE_P0 RAW_PROJECTION8 SQUARED17 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "RAW_PROJECTION8",
+      "rung": "SQUARED17",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "predictable",
+      "n_directions": 17,
+      "n_etas": 6,
+      "n_streams": 102,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 0.8303481411921814
+    },
+    {
+      "cell": "FITTED_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+      "p0": "FITTED_P0",
+      "direction": "TRUE_H",
+      "rung": "TRUE_H1",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_DIRECTION_CONTROL",
+      "p0_access": "frozen_estimate",
+      "h_access": "generator_truth",
+      "n_directions": 1,
+      "n_etas": 6,
+      "n_streams": 6,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 4.900831395842385
+    },
+    {
+      "cell": "FITTED_P0 TRUE_H TRUE_H1 START_MIXTURE",
+      "p0": "FITTED_P0",
+      "direction": "TRUE_H",
+      "rung": "TRUE_H1",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_DIRECTION_CONTROL",
+      "p0_access": "frozen_estimate",
+      "h_access": "generator_truth",
+      "n_directions": 1,
+      "n_etas": 6,
+      "n_streams": 6,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 8192,
+      "head_dev_labels": 2048,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.5785500221253121
+    },
+    {
+      "cell": "TRUE_P0 TRUE_H TRUE_H1 PAGE_JOINT_MAX",
+      "p0": "TRUE_P0",
+      "direction": "TRUE_H",
+      "rung": "TRUE_H1",
+      "statistic": "PAGE_JOINT_MAX",
+      "access": "PRIVILEGED_P0_AND_DIRECTION_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "generator_truth",
+      "n_directions": 1,
+      "n_etas": 6,
+      "n_streams": 6,
+      "start_search": "EVERY_TICK",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 4.978293209902662
+    },
+    {
+      "cell": "TRUE_P0 TRUE_H TRUE_H1 START_MIXTURE",
+      "p0": "TRUE_P0",
+      "direction": "TRUE_H",
+      "rung": "TRUE_H1",
+      "statistic": "START_MIXTURE",
+      "access": "PRIVILEGED_P0_AND_DIRECTION_CONTROL",
+      "p0_access": "generator_truth",
+      "h_access": "generator_truth",
+      "n_directions": 1,
+      "n_etas": 6,
+      "n_streams": 6,
+      "start_search": "UNIFORM_OVER_13_STARTS",
+      "basis_labels": 0,
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 311,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 1.5209453140980393
+    },
+    {
+      "cell": "NO_P0 RAW_X64 X_ONLY MEAN_BANK",
+      "p0": "NO_P0",
+      "direction": "RAW_X64",
+      "rung": "X_ONLY",
+      "statistic": "MEAN_BANK",
+      "access": "X_ONLY_NEGATIVE_CHECK",
+      "head_train_labels": 0,
+      "head_dev_labels": 0,
+      "monitored_labels_per_path": 0,
+      "n_base": 512,
+      "rank_level": 0.04873294346978557,
+      "cutoff_rank": 488,
+      "boundary": 3.6085583166839204
+    }
+  ],
+  "private_sha256": "8c2b9da39d3f795f3b82520036c2e5c46d3c1df5ea71f5ddf2d706d9033f314c",
+  "content_sha256": "96090401ca2872157c493a836a120a64897bff211718d5f81b22ef1af216b519",
+  "profile": {
+    "seconds": 34.46220890060067,
+    "seconds_after_opening": 23.425753392279148,
+    "peak_rss_kib": 1093520,
+    "peak_cuda_bytes": 184021504
+  }
+}
