@@ -1,0 +1,582 @@
+{
+  "schema": "F28_L11_V1",
+  "stage": "CAL",
+  "scope": "PRODUCTION",
+  "links": {
+    "design_sha256": "d052bd8ef9f30feea211732d97e034b47521e92ea57a04fe51d363e258af4cbd"
+  },
+  "code_commit": "bf83cb5e0ee9e928ef2b56e5806b9c5965116f61",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "cohorts": {
+    "CLEAN": {
+      "stage": "CAL",
+      "condition": "CLEAN",
+      "scale": 1.0,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "7e2e061ffd0446abf3f485e17850c7a6599b894f6d41fccf9274388cc482040c",
+      "prefix_sha256": "6d0169b98b5e71375ba9e6dfc28d1376b3e179ad2ce996eecab0f11a98ced8c8",
+      "codes_sha256": {
+        "JEPA": "c6c48071a10bcd2fed4fa64f4203571ea6b0eb76c37cffbf1a21e56456b4c7e7",
+        "RECONSTRUCTION": "49554205197a4335c0e99c7a9140f241e35f38fb08a9f3645c8f1a771ce45a57",
+        "PCA": "9cde7e34ca822e3b83cf1c99e7330024ae83d24e6cf25d3d89b52aa008e2364d"
+      }
+    },
+    "PRIVATE_SCALE_X1_25": {
+      "stage": "CAL",
+      "condition": "PRIVATE_SCALE_X1_25",
+      "scale": 1.25,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "9fd6b4c96e50b9ac1fcb2e1cc400bd7a72c0d6d5518fa27c09f7e88512d3907a",
+      "prefix_sha256": "6d0169b98b5e71375ba9e6dfc28d1376b3e179ad2ce996eecab0f11a98ced8c8",
+      "codes_sha256": {
+        "JEPA": "352fdca02817779b27066d50c459f8844065a2037d50805c44fc2f622322fd98",
+        "RECONSTRUCTION": "d25dd5c0e136cc936d2dc130f3e0addecfba9382ca0581414f721790a7cb68c6",
+        "PCA": "799b93d0d72d0514e969d41bda1d78a708ca5f73050d8cf2f1cca0678509844d"
+      }
+    },
+    "PRIVATE_SCALE_X2_5": {
+      "stage": "CAL",
+      "condition": "PRIVATE_SCALE_X2_5",
+      "scale": 2.5,
+      "coefficient": 0.0,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "034a055aaa07d42fdfde85b86d2e60533c79cbff94e2d659daec62a028bf8ff5",
+      "prefix_sha256": "6d0169b98b5e71375ba9e6dfc28d1376b3e179ad2ce996eecab0f11a98ced8c8",
+      "codes_sha256": {
+        "JEPA": "2f6f9c8154f1c79031339588a15f09288d68a875368bd1e8e97352c2f3d042ab",
+        "RECONSTRUCTION": "bf3ef6e1bcd523ed9febba79b334f80af5b58c52a8ca1bce8819ccba7236b88b",
+        "PCA": "335d8828804cbc23ebd6ba9065f807e2e89357a8de5581be521f785c5536c639"
+      }
+    },
+    "PRIVATE_SKEW_C0_10": {
+      "stage": "CAL",
+      "condition": "PRIVATE_SKEW_C0_10",
+      "scale": 1.0,
+      "coefficient": 0.1,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "75a88d61707cc13cc3d1c4a75b13faa9e9485e091873fe9bb9caf2b3b5bf789b",
+      "prefix_sha256": "6d0169b98b5e71375ba9e6dfc28d1376b3e179ad2ce996eecab0f11a98ced8c8",
+      "codes_sha256": {
+        "JEPA": "ed6f0e61d723e42e4bf2e5d6e3468f5a0125b0e6404e583e9e4c9be18c5ff1b6",
+        "RECONSTRUCTION": "1b4b3378d43f0a78875060f4ed0dd35ab70b9f1235a6b8d4d3e09988c632291a",
+        "PCA": "006bb51988df479133a5f55dcc8708a2436b78bb7819cc8fcec02698c34690cf"
+      }
+    },
+    "PRIVATE_SKEW_C0_20": {
+      "stage": "CAL",
+      "condition": "PRIVATE_SKEW_C0_20",
+      "scale": 1.0,
+      "coefficient": 0.2,
+      "path_role": "NULL_PATH",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "2717c89c8c3604b11bdee2904ebaf00d50de483dcfdecd191e8ecfdf353f781b",
+      "prefix_sha256": "6d0169b98b5e71375ba9e6dfc28d1376b3e179ad2ce996eecab0f11a98ced8c8",
+      "codes_sha256": {
+        "JEPA": "89a5415c1015fa74f1e80c90661c96056e49f06b88a088891d49bc696cb25e95",
+        "RECONSTRUCTION": "cc296973e8c978bb2be3e95047fbe27676ddccfac8dd70da3edd4be64e9f92f3",
+        "PCA": "741bc0d4c6b81555d25233544a922482a1f3e015a003e8bdf730abc552e5c093"
+      }
+    }
+  },
+  "cuts": [
+    {
+      "condition": "CLEAN",
+      "input": "JEPA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.354765669193018,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.354765669193018
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "CLEAN",
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 8.287700248367766,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.287700248367766
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "CLEAN",
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.505802259478479,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.505802259478479
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "CLEAN",
+      "input": "PCA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.305967839390578,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.305967839390578
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X1_25",
+      "input": "JEPA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.172779249770583,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X1_25"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X1_25": 6.172779249770583
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X1_25",
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 8.320472663260327,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X1_25"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X1_25": 8.320472663260327
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X1_25",
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.9173276633298855,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X1_25"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X1_25": 6.9173276633298855
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X1_25",
+      "input": "PCA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.57996918883657,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X1_25"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X1_25": 6.57996918883657
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2_5",
+      "input": "JEPA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 109.69714319878716,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2_5"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2_5": 109.69714319878716
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2_5",
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 8.23044298939109,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2_5"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2_5": 8.23044298939109
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2_5",
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 7.9951304396714455,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2_5"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2_5": 7.9951304396714455
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2_5",
+      "input": "PCA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 9.147002339466917,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2_5"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SCALE_X2_5": 9.147002339466917
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_10",
+      "input": "JEPA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.3197382958186905,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_10"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_10": 5.3197382958186905
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_10",
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 8.39233870264665,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_10"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_10": 8.39233870264665
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_10",
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.412556771752433,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_10"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_10": 6.412556771752433
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_10",
+      "input": "PCA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.17726797213349,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_10"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_10": 5.17726797213349
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_20",
+      "input": "JEPA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.420242553393211,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_20"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_20": 5.420242553393211
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_20",
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 8.67227894265665,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_20"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_20": 8.67227894265665
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_20",
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 6.480403595849683,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_20"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_20": 6.480403595849683
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "condition": "PRIVATE_SKEW_C0_20",
+      "input": "PCA",
+      "arm": "RAW",
+      "policy": "MATCHED_NULL_DIAGNOSTIC",
+      "cutoff_access": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE",
+      "cut": {
+        "boundary": 5.022013512143105,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SKEW_C0_20"
+        ],
+        "stratum_boundaries": {
+          "PRIVATE_SKEW_C0_20": 5.022013512143105
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "profile": {
+    "seconds": 57.98,
+    "peak_rss_kib": 1468764,
+    "peak_cuda_bytes": 184021504
+  }
+}
