@@ -26,10 +26,12 @@ The combined regression command reached its 240-second limit after the 28 F28-L0
 
 Both worlds are qualified under the same locked design. W121 CENTER_FIT, NORM and CAL are verified. The independent CAL replay reproduced all 36 cutoffs in 26.19 seconds. The CAL file SHA-256 is `fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2`. Keep neural weights, encoded arrays and first hits local.
 
+The W121 HOLD replay verified the private first-hit digest and all 336 risk and contrast rows across four conditions and two endpoints. HOLD file SHA-256 `f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4`. Replay elapsed time was 117.86 seconds.
+
 ## Vigilance Points
 
 Report both worlds with their own bases and attained risks. Preserve the F28-L03 before-offset comparisons with their increased HOLD risks. Keep the known-zero truth reference distinct from the estimated-center exploratory arm.
 
 ## Recommendations
 
-Use the approved W121 CAL seal for HOLD. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.
+Use the approved W121 CAL and HOLD seals for ALT. Retain the distinct world receipts and endpoint cutoffs throughout the staged evaluation.

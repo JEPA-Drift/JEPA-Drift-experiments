@@ -21,3 +21,7 @@ The [NORM record](w121/NORM.json) binds the input center estimated from 1,024 un
 ## W121 calibration
 
 The [CAL seal](w121/CAL.json) fixes 36 cutoffs across 18 input and center combinations and two endpoints. Calibration used 512 independent bases per condition for CLEAN and PRIVATE_SCALE_X2. The composite cutoff is the maximum of the two condition-specific cutoffs, with rank 25 of 513 in each condition. An independent replay reproduced all 36 cutoffs in 26.19 seconds. The seal file SHA-256 is `fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2`.
+
+## W121 attained HOLD risk
+
+The [HOLD table](w121/HOLD.csv) contains 336 arm and contrast rows with 1,024 bases in each of CLEAN, PRIVATE_SCALE_X2 and the held-out nuisance doses X1.5 and X3. Both endpoints retain their frozen composite cutoffs. The independent replay matched the first-hit digest and the complete table in 117.86 seconds. The [HOLD record](w121/HOLD.json) file SHA-256 is `f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4`.
