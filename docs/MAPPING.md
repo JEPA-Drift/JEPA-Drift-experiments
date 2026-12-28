@@ -688,3 +688,7 @@ The access manifest records source provenance, the bounded-reader and rights gat
 ## IA bounded D3 reader preparation
 
 The preparation record traces the proposed role ranges and synthetic offset qualification. The report records historical reader scope and the remaining native admission gates. [Record](manifests/FIN_READY_D3_PREPARATION.json) [Report](sections/dec28_ia_fin_ready_d3_preparation.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-fin-ready-d3.md)
+
+## IA delivered noncommuting covariance stress (R29-I01)
+
+`GEOMETRY.csv` and `GATE.json` trace the geometry decision before power. `INFORMATION.csv` traces the same-frame generator KL for both directions. `CALIBRATION.csv`, `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` record separate FIT cutoffs, attained risk, positive-orientation first hits and both capped losses. `STATUS.json` records the aggregate digests. [Aggregates](../results/r29_ia/i01/) [Runner](../experiments/r29_ia_i01.py) [Report](sections/dec28_ia_r29_i01.md) [Wrapup](../prompts/wrapups/wrapup-r29-ia-i01.md)

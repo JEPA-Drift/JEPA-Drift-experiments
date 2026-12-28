@@ -1,0 +1,18 @@
+{
+  "fits": {
+    "1": {
+      "offdiagonal_over_reference": 0.3711159730942188,
+      "offdiagonal_share_of_change": 0.9415187322917775,
+      "passed": true
+    },
+    "2": {
+      "offdiagonal_over_reference": 0.3832154618118752,
+      "offdiagonal_share_of_change": 0.9610770026244362,
+      "passed": true
+    }
+  },
+  "min_offdiagonal_over_reference": 0.1,
+  "min_offdiagonal_share_of_change": 0.75,
+  "passed": true,
+  "stage": "AFTER_CAUSAL_RMS_AND_STATIC_MAP"
+}

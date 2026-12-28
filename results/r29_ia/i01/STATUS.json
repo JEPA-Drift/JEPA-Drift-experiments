@@ -1,0 +1,25 @@
+{
+  "disposition": {
+    "HIGH_VARIANCE": "FULL_MINUS_DIAGONAL_UNRESOLVED_IN_EACH_FIT",
+    "LOW_VARIANCE": "FULL_MINUS_DIAGONAL_LOWER_IN_EACH_FIT"
+  },
+  "elapsed_seconds": 179.3135060761124,
+  "files": {
+    "CALIBRATION.csv": "cd4e0e4fdb53f986add98094d7bcc09921796c3f9181b6aaa27eb186712a8f0c",
+    "COST.csv": "39f7335cd6591f2df45c984a72ba92df160f5b99c02a3a94796c69b529a82e43",
+    "DESIGN.json": "442483ca2e9ee423307a8668eb6d4b196b55fe54759ec464510255e43713c3bd",
+    "GATE.json": "5932a1d8d52d55d2dae89afaff6e4afca4be250030d21057f02640f450ec9d59",
+    "GEOMETRY.csv": "2a069b16af7b0eea155dd2be16fbdbde7ca1076db00e780e4ca85b6b0e431d3b",
+    "HOLD.csv": "7d161c20c3406498d74be48e7063dd445fd5e1582bfd6fb22faac7f152e948b5",
+    "HOLD_PAIRED.csv": "3421a0db19fe3606df5acaf330416da2de15d4310331bc63837e013c7de81d42",
+    "INFORMATION.csv": "a87b14b0a87f1652ded5cfe6fd42ef3cc23517fbecb84040c9099b3226776c63",
+    "OUTCOMES.csv": "e4b49fa9c849034bdfd8a207647548e9ceb06b1ac1c7cfa9e652a181a8422031",
+    "PAIRED.csv": "a49076bc1868756d5432aaf5a7e0bba6e2e6b1c7e86faba64cf9e470a766a9fe"
+  },
+  "max_rss_mb": 1024.0,
+  "max_seconds": 300.0,
+  "mode": "pilot",
+  "peak_rss_mb": 220.05859375,
+  "status": "COMPLETE",
+  "task": "R29-I01"
+}
