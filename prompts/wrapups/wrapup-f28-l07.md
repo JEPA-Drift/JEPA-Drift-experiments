@@ -18,13 +18,15 @@ Production CAL completed in 34.46 seconds and verified all 37 strict path-maximu
 
 Production HOLD completed in 57.96 seconds. Verification reconstructed 124 aggregate rows from sealed first hits and rescored the first four bases across all 37 cells. The primary Page arms attained 74, 27, 80 and 53 alarms among 1,024 valid bases for JEPA, reconstruction, PCA and RAW projection. HOLD file SHA-256 `88341c0fe85243ccb2aea22db7c25d312c43ec09121b62eecec2b7e75b560b5d`.
 
+Production ALT completed in 22.51 seconds, with all twin checks valid across 128 bases. Verification reconstructed 298 rows and independently rescored the first four paths. Unknown-direction arms record 1 to 7 useful hits and true-direction controls record 48 to 59. ALT file SHA-256 `c48443a4cf46ded585a23bc6c20227556c2ca7a12b8e7b727c1bc62023487a1c`.
+
 ## Errors and Dead Ends
 
 The smoke test emitted one Pandas warning for the inherited round-trip parser option.
 
 ## Current State
 
-The registered FIT and DEV source retains its exact digests. The outcome runner opens CAL, HOLD and ALT in sequence after approval of each predecessor. Synthetic smoke cutoffs serve as path witnesses.
+The registered FIT and DEV source retains its exact digests. CAL, HOLD and ALT are complete and independently verified. Synthetic witness thresholds were discarded.
 
 ## Vigilance Points
 
@@ -32,4 +34,4 @@ Record basis and label access, the fixed tilt grid, the joint search and each sc
 
 ## Recommendations
 
-Use the approved CAL and HOLD seals for ALT. Retain the paired contrasts, separate attained risks and access labels.
+Preserve the direction-access gap and all three primary paired contrasts at their attained risks. Close the tested finite-bank route under the registered stop rule.
