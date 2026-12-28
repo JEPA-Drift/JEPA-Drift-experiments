@@ -1,0 +1,86 @@
+{
+  "schema": "R29_ECB_SOURCE_DECISION_V1",
+  "decision": "ECB_PRE2020_ADMITTED_LOCAL_ONLY",
+  "decision_utc": "2026-12-28T22:40:42Z",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "scope": "ECB EXR pre-2020 sealed December 2026 retrieval on IA for the single frozen bounded pilot",
+  "native_access": "IA_SANDBOX_ONLY",
+  "receipt_sha256": "70ddb9e015bf265863e8be56f76627b3315d69ed3d95c88b917e3c5ec6021f08",
+  "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+  "verifier_sha256": "7fc61defe90b2313925c466d0a1ce8a2e6831381f670d95c2437d8fc31e15431",
+  "test_source_sha256": "acec467eecf5e2b6effada5976e0e58042372b34ebf10d5734971b682980a982",
+  "opus_patch_sha256": "62c81462cfe05095790d81d079e8b989c95cccf578027c2bfcdda319deab3700",
+  "source_snapshot_sha256": "c42d8ad26ce06765b5608f098f31beb4178b40356631f0af4b9dd5c2ea856391",
+  "effective_implementer": "claude-opus-5-6",
+  "focused_synthetic_tests_passed": 11,
+  "verification": {
+    "isolation": "Linux read-only bind mounts, separate output, network and PID namespaces, output suppression, scoped service",
+    "terminal": "exit_0",
+    "raw_archives": 39,
+    "derived_artifacts": 3,
+    "acquisition_scripts_hashed": 4
+  },
+  "verified_archive": {
+    "absent_api_keys": [
+      "ROL",
+      "TRL"
+    ],
+    "acquired_series": 39,
+    "denomination_review": {
+      "RON": {
+        "nonblank_breaks_rows": 0,
+        "nonblank_pre_break_rows": 0,
+        "observations_before_transition": true,
+        "observations_from_transition": true,
+        "pilot_status": "EXCLUDED_A_PRIORI_DENOMINATION_AMBIGUITY",
+        "retired_code": "ROL",
+        "transition_date": "2005-07-01",
+        "unit": "RON",
+        "unit_mult": "0"
+      },
+      "TRY": {
+        "nonblank_breaks_rows": 0,
+        "nonblank_pre_break_rows": 0,
+        "observations_before_transition": true,
+        "observations_from_transition": true,
+        "pilot_status": "EXCLUDED_A_PRIORI_DENOMINATION_AMBIGUITY",
+        "retired_code": "TRL",
+        "transition_date": "2005-01-01",
+        "unit": "TRY",
+        "unit_mult": "0"
+      }
+    },
+    "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "manifest_vintage_is_december": true,
+    "manifest_vintage_month": "2026-12",
+    "outside_submitted_freeze": [
+      "ILS"
+    ],
+    "proxy_calendar": {
+      "dates_sha256": "85143fbd0db8901ac063e39555f5a1fe4d5660aaa190dda577c7d8d3003f2516",
+      "first_date": "1999-01-04",
+      "last_date": "2019-12-31",
+      "n_dates": 5437
+    },
+    "ready_names_manifest_sha256": true,
+    "ready_sha256": "423fae3009cb83a78339d32ab627b95d62c50883565f8c5f1d613d82d440c591",
+    "requested_keys": 41,
+    "rows_numeric": 183558,
+    "rows_published_h": 2082,
+    "rows_retained": 185640,
+    "schema": "R29_ECB_ADMISSION_RECEIPT_V1",
+    "source_unchanged": true,
+    "status": "ECB_SOURCE_VALIDATED_LOCAL_ONLY",
+    "union_dates_without_any_row": {
+      "interior": 2531,
+      "leading": 1474,
+      "trailing": 22398
+    }
+  },
+  "attribution": "Source: ECB statistics.",
+  "acquisition_window": [
+    "1999-01-01",
+    "2019-12-31"
+  ],
+  "scientific_pilot_results": "PENDING"
+}

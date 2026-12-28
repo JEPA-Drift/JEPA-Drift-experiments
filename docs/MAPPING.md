@@ -704,3 +704,7 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 ## IA true-null-probability direction-learning gate (R29-I04)
 
 `READY.json` traces the prespecified DEV decision to `CUTS.csv`, `RISK.csv`, `OUTCOMES.csv` and `PAIRED.csv`. `ORDER.csv` records the draws and file order. The runner implements the frozen bank and reports the learner and direction reference at the realized DEV operating points. [DEV aggregates](../results/r29_ia/i04/dev/) [Report](sections/dec28_ia_r29_i04.md) [Runner](../experiments/r29_ia_i04.py)
+
+## IA independent ECB EXR pre-2020 source admission
+
+`ADMISSION.json` records the archive counts, retrieval month, publication proxy, the two denomination exclusions, the pinned verifier and fixture hashes, and the scoped IA admission. Its producer is the independently reviewed and executed `tools/ops/r29_ecb_admission.py` in the archived Opus patch identified by `opus_patch_sha256`. The accompanying note records the ILS omission, rank correction, chronology limitations and attribution. [Admission evidence](../results/r29_ia/ecb/ADMISSION.json) [Report](sections/dec28_ia_ecb_admission_corrections.md)

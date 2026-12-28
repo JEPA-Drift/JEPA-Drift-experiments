@@ -1,0 +1,66 @@
+{
+  "schema": "R29_ECB_PRE2020_PILOT_PROTOCOL_V1",
+  "task": "ECB_PRE2020_LOCAL_PILOT",
+  "vintage": "2026-12-28 retrospective ECB EXR retrieval",
+  "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+  "source_admission_prerequisite": "Verified ECB-only local validation, independent of the acquisition READY; no global finance authorization",
+  "calendar": {
+    "convention": "Official TARGET/TARGET2 operating weekdays in the analytical window, excluding New Year's Day, Good Friday, Easter Monday, 1 May, Christmas Day and 26 December. The acquired date union is a separate observed publication proxy.",
+    "sources": [
+      "https://www.ecb.europa.eu/press/pr/date/2000/html/pr001214_4.en.html",
+      "https://www.ecb.europa.eu/ecb/access_to_documents/document/legal_act/shared/data/ecb.dr.leg2007_L237_1.en.pdf"
+    ],
+    "session_return": "Log end level minus log start level for common immediately consecutive open sessions within the same usable role. A scheduled closure between endpoints is included in that session interval. An absent open date or a missing, invalid or non-A row for any selected currency at either endpoint invalidates the interval. Keep the date, currency mask and refusal reason locally. No bridging, fill, splicing or per-column alignment.",
+    "restart": "Restart at the next contiguous eligible run. Assign consecutive disjoint epochs from the beginning of each run, discard and count incomplete tails, reset all detector state at every epoch. The first date alone after a gap or embargo contributes no return."
+  },
+  "roles": {
+    "intervals_are_half_open": true,
+    "TRAIN": ["2008-01-01", "2011-01-01"],
+    "DEV": ["2011-01-01", "2012-01-01"],
+    "NORM": ["2012-01-01", "2013-01-01"],
+    "CAL": ["2013-01-01", "2016-01-01"],
+    "HOLD": ["2016-01-01", "2018-01-01"],
+    "SENSITIVITY": ["2018-01-01", "2020-01-01"],
+    "embargo_open_sessions": 65,
+    "embargo_roles": ["DEV", "NORM", "CAL", "HOLD", "SENSITIVITY"],
+    "note": "Dates before 2008 are validated for source admission only. DEV checks code and feasibility. It does not choose thresholds or widths."
+  },
+  "universe": {
+    "order": "Frozen acquisition rank, applied after documentary exclusions and TRAIN eligibility; exact columns frozen before evaluating CAL, HOLD or SENSITIVITY scores",
+    "documentary_candidate_codes": ["AUD", "CAD", "CHF", "CZK", "GBP", "HUF", "JPY", "NOK", "NZD", "PLN", "SEK", "USD", "BGN", "HKD", "ISK", "KRW", "SGD", "ZAR", "CNY", "HRK", "IDR", "MYR", "PHP", "RUB", "THB", "BRL", "MXN"],
+    "documentary_rule": "A validated key must have a documented present date or sufficiently precise documented first publication on or before 2008-01-01 and no documented cessation before the end of TRAIN. A publication upper bound counts when the documented present date itself clears that start date.",
+    "exclude": {
+      "TRY": "Redefined denomination; exclude the entire acquired series before evaluation",
+      "RON": "Redefined denomination; exclude the entire acquired series before evaluation",
+      "DKK": "ERM II during TRAIN start period",
+      "EEK": "ERM II during TRAIN start period",
+      "LVL": "ERM II during TRAIN start period",
+      "LTL": "ERM II during TRAIN start period",
+      "SKK": "ERM II during TRAIN start period"
+    },
+    "economic_scope": "Prespecified exclusion of ERM II members at the start of TRAIN from this flexible-quotation comparison. Use the same frozen currency set for every later role. Any later retirement, suspension or gap refuses its common interval; no replacement currency or rotating dimension.",
+    "erm_source": "https://www.ecb.europa.eu/pub/pdf/annrep/ar2008en.pdf#page=91",
+    "train_eligibility": "At least 99% of official TRAIN sessions with a finite positive normal-status level, and the sample standard deviation of individually valid same-session TRAIN log returns at least 1e-7. The per-currency TRAIN checks precede the common-date matrix; later completeness is never an eligibility input.",
+    "report": "Document exclusions and TRAIN attrition, fixed column count, common eligible and refused intervals by later role, and date-level refusal totals for absent/H/other invalid status without exporting values or local arrays."
+  },
+  "panels": {
+    "horizons_sessions": [180, 375],
+    "primary_horizon": 180,
+    "diagnostic_only_horizon": 375,
+    "minimum_common_train_returns": "max(128, 10 * selected_dimension)",
+    "pca_support": "Require finite TRAIN covariance, at least K selected currencies, and positive retained eigenvalues with lambda_1 / lambda_K <= 10000. Use accepted sorted signed eigendecomposition. Refuse an unavailable width.",
+    "choose_comparison_width": "20 when supported, otherwise 8; include PCA8 diagonal whenever supported; include PCA20 diagonal only when supported",
+    "scoring_arms": ["PCA8_DIAGONAL when supported", "PCA20_DIAGONAL when supported", "PCA_CHOSEN_FULL", "PCA_CHOSEN_DIAGONAL_LAGGED_RMS"],
+    "raw_reference": "Omitted in this bounded design so the comparison uses the registered PCA arms",
+    "pca_preprocessing": "Center common TRAIN return vectors, fit PCA on their sample covariance, then standardize each projected coordinate by its retained TRAIN standard deviation. Every arm keeps these fitted parameters after TRAIN.",
+    "rms_preprocessing": "At chosen width only, after the fixed PCA and TRAIN standardization and before the diagonal LR-JS score. Coordinatewise denominator sqrt(max(mean of the previous 32 squared standardized scores, 1e-8)). Use frozen NORM coordinatewise mean squares for the unavailable prefix positions, with no present or future tick. Reset RMS history with each epoch. Refuse the RMS arm if NORM has insufficient valid finite support (minimum 32 common returns).",
+    "detector": "Pinned LR-JS kernel with C02's causal history and reset at the epoch boundary. First score tick 65. Causal mean/covariance windows and kernel floors retain the pinned implementation."
+  },
+  "comparison": {
+    "calibration": "Per arm, strict score above the maximum of the disjoint eligible 180-session CAL epoch maxima. Archive these cutoffs before HOLD or SENSITIVITY scoring. This is a descriptive historical-reference threshold. Report m and the exchangeability-only rank-resolution diagnostic 1/(m+1). No resampling.",
+    "HOLD": "Unchanged chronological replay on eligible disjoint epochs. One first alarm per epoch, with all above-cutoff sessions and contiguous crossing runs reported descriptively. Preserve eligible exposure, refusals, clustering and cost.",
+    "SENSITIVITY": "Paired unchanged and reflected injected copies of each disjoint eligible background. Add plus or minus 0.5 times the TRAIN PC1 standard deviation along the signed TRAIN PC1 unit loading to raw log returns on ticks 81 through 144 inclusive. Compute first-hit partitions, useful conditional delay and 64-session capped loss; count the unchanged backgrounds separately and use one background epoch as the paired contrast unit. Treat insufficient exposure descriptively. No overlap or retuning.",
+    "feasibility": "Publish both epoch capacities for every role. Pilot comparisons require at least one full CAL epoch and a supported PCA8. Run HOLD replay and SENSITIVITY independently when each has eligible 180-session epochs. Report unavailable arms or roles and lost exposure rather than altering the universe, epoch horizon or detector. Returns never cross role boundaries.",
+    "disclosure": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim."
+  }
+}
