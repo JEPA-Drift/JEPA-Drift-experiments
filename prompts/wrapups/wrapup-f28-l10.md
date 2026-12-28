@@ -14,6 +14,8 @@ Production DEV completed in 6.75 seconds in the runner. The audit verified all 2
 
 The bounded Opus 5.6 recovery delivered the staged CAL, HOLD, ALT and replay module and its tests. The exact diff SHA-256 is `88cc88a9cbd88d619fb05506c06c8ef1304f8374eb7812a4a782f40c2de7299e`. Pyflakes and all 18 focused tests passed with the published fixtures, including an end-to-end toy run, independent replay, invalid-path checks, strict rank ties and predecessor guards. A production binding check verified the exact design, the approved FIT and DEV records and the private maps. It verified the 512-base CAL key and denied opening HOLD and ALT before approval of their prerequisites.
 
+Production CAL completed in 57.04 seconds. The independent audit regenerated both 512-base cohorts and reconstructed all 36 arm-by-view entries and 60 member records from retained maxima. It also replayed the two stored score bases per cell, preserving rank ties and saturation. CAL file SHA-256 `1628ec4749146d13d0024de85b47b1e6e79a6861ddff6360fdb9e8a22a969db8`.
+
 ## Errors and Dead Ends
 
 No cutoff was computed on production DEV.
@@ -21,7 +23,7 @@ The first outcome-source attempt reached its worker limit without a complete dif
 
 ## Current State
 
-The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. Production CAL is eligible under the staged runner. HOLD requires its approved calibration seal and ALT also requires the approved HOLD seal.
+The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. Production CAL is verified. HOLD consumes the approved CAL seal and ALT also requires the approved HOLD seal.
 
 ## Vigilance Points
 
@@ -29,4 +31,4 @@ The historical scale and the tail map have different FIT budgets and null covera
 
 ## Recommendations
 
-Require both approved FIT and DEV seals in the staged outcome runner before opening CAL.
+Rebuild HOLD risks and paired contrasts from the saved member ticks before opening ALT.
