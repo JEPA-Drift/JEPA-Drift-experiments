@@ -8,9 +8,11 @@ The W101 comparison preserves the historical B11 score families and four frozen 
 
 The effective Opus 5.6 delivery passed Pyflakes and 34 focused tests in 9.17 seconds. The standalone synthetic smoke produced 24 FIT and 271 DEV rows. DEV CSV SHA-256 `84f673ea1bc31e351aa89cf6e19b03f059a252bb741b33c426d143d8557c4108`. The design content SHA-256 is `ca158d9ee64655c6723e105587f4c41287cfa4ebc73caa82a44e9e586e37cb36`. The epoch-tail kernel is byte-identical to the accepted F28-I04 source at `2a796c2786acf6fbbc6f91bb8d6a3d2c93d66b0f`. All four historical B11 scales and raw transforms were reproduced from the pinned production caches.
 
+Production FIT completed in 53.34 seconds. The audit reconstructed all four private map digests, checked 24 aggregate rows and verified 512 separate SCORE_FIT bases in each of CLEAN and X2. FIT file SHA-256 `7325abd9370d99a9964f4495bc8898a32b0fa90aaef4a0b4c08047db664b501f`.
+
 ## Errors and Dead Ends
 
-The production SCORE_FIT and DEV roles await the pinned CUDA device.
+Production DEV is pending.
 
 ## Current State
 
@@ -22,4 +24,4 @@ The historical scale and the tail map have different FIT budgets and null covera
 
 ## Recommendations
 
-Verify the production SCORE_FIT identities and maps, then profile DEV while keeping all final roles closed.
+Use the approved FIT seal to profile DEV while keeping all final roles closed.
