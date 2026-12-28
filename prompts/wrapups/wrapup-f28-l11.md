@@ -12,13 +12,15 @@ The production CAL replay regenerated all five dose inputs, each based on the sa
 
 The HOLD replay regenerated all five inputs and verified every first hit and all 102 rows. Each condition uses the same 1,024 new bases across both policies, with zero invalid paths. At X2.5, the transported cutoffs yield 1,024, 35, 59 and 116 alarms for raw JEPA8, odd JEPA8, odd reconstruction8 and PCA8 respectively. Matched-null diagnostic counts are 40, 47, 45 and 69. With transported cutoffs, raw and odd JEPA8 count 0 and 38 alarms in CLEAN. The odd reflection witness has zero discrepancies. HOLD JSON SHA-256 `9079b2ab1718a5ec8de5619a508bd469eb01ca43e928075615f4ad33ae2f5ad3` and CSV SHA-256 `0bc5e13633142f2ddcbf331079c50a08b9d9ae47dac409867d7ae1f096c6622b`.
 
+The full ALT replay regenerated the five shared inputs, verified all first hits and reconstructed 40 arm rows and 248 paired contrasts. At X2.5 the raw and known-center odd JEPA8 yield 0 and 54 before-offset hits on 128 bases with transported thresholds and 0 and 61 with matched-null thresholds. Matched-null odd-minus-raw useful loss is −37.12 ticks at X2.5 [−44.04, −30.19] and +12.04 in CLEAN [6.29, 17.79]. Both skew conditions also show an odd loss increase with matched-null calibration. The [report](../../results/dec28_l4_f28_l11/REPORT.md) retains the reconstruction and PCA controls alongside the attained risks. ALT JSON SHA-256 `983a79c40ba7f443759b997548bda33eb4db5f2871c8047fc6e5a97452ace3ba` and CSV SHA-256 `6192416dc251c828fe638ef603fbb2c2c344ab995dc7c2fa9265b190f4c1c052`.
+
 ## Errors and Dead Ends
 
 The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-The production CAL and HOLD seals are verified for both policies and required before opening ALT.
+Production CAL, HOLD and ALT are complete for the registered doses and both policies.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ A new stress dose can shift the attained risk of transported thresholds. Each sk
 
 ## Recommendations
 
-Keep each ALT contrast with its attained HOLD risk and separate the diagnostic policy's law knowledge. Preserve adverse CLEAN and stress outcomes.
+Preserve the CLEAN and skew contrasts alongside the X2.5 result. The bounded dose study is complete.

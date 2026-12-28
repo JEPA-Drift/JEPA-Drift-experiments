@@ -1,0 +1,185 @@
+{
+  "schema": "F28_L11_V1",
+  "stage": "ALT",
+  "scope": "PRODUCTION",
+  "links": {
+    "design_sha256": "d052bd8ef9f30feea211732d97e034b47521e92ea57a04fe51d363e258af4cbd",
+    "cal_sha256": "21cf9afdce8749755f8b6f3d60f01a151b1b63ddf6f09ebee935462f4ae91dff",
+    "hold_sha256": "9079b2ab1718a5ec8de5619a508bd469eb01ca43e928075615f4ad33ae2f5ad3"
+  },
+  "code_commit": "1f376451a95a850d238c8283bdf0621917949981",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "cohorts": {
+    "CLEAN": {
+      "stage": "ALT",
+      "condition": "CLEAN",
+      "scale": 1.0,
+      "coefficient": 0.0,
+      "path_role": "EPISODE_126_64",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "4391672973b554d49724825b8490ce9f85cf5ccec1b6b3fdf8155eddeb46d4c8",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "1763ff7d10f0ebeb83bcffc0be991b7ed14a2c0d70ac4ae7251b9b87d377079c",
+      "prefix_sha256": "4e287260783bcff5ba1bcc500896615299a346e71f8629dadc2208a89fea8114",
+      "codes_sha256": {
+        "JEPA": "c6190fec9dc7b4ed4758cdfe13d64e44e2d18e395df20564f418ca71389b6f59",
+        "RECONSTRUCTION": "c763623a48538e079cda3f523dcc9472910a2a6faf905bb3819a77aac592316c",
+        "PCA": "0d5cacfd8edc521b1ed16521a4c656c1e6f1138e0a331d93ae7bd1f158a6b478"
+      }
+    },
+    "PRIVATE_SCALE_X1_25": {
+      "stage": "ALT",
+      "condition": "PRIVATE_SCALE_X1_25",
+      "scale": 1.25,
+      "coefficient": 0.0,
+      "path_role": "EPISODE_126_64",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "4391672973b554d49724825b8490ce9f85cf5ccec1b6b3fdf8155eddeb46d4c8",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "866ede1cfd18120f826b345ca9b68747f4b312be51346de1e81a4e6535dd8cfb",
+      "prefix_sha256": "4e287260783bcff5ba1bcc500896615299a346e71f8629dadc2208a89fea8114",
+      "codes_sha256": {
+        "JEPA": "00b22db29e3b930b10fe4531526ff08c22e10f64ec28efdc9bbe5dc16089173f",
+        "RECONSTRUCTION": "4aa185ac13238fc23885c367f13bc998bfedf68b4bbcb1883d2ca179919b2b2e",
+        "PCA": "3ed88c0c282159cc4a47eec1ee7287f0839e7de8faa4fc19be1775148d594547"
+      }
+    },
+    "PRIVATE_SCALE_X2_5": {
+      "stage": "ALT",
+      "condition": "PRIVATE_SCALE_X2_5",
+      "scale": 2.5,
+      "coefficient": 0.0,
+      "path_role": "EPISODE_126_64",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "4391672973b554d49724825b8490ce9f85cf5ccec1b6b3fdf8155eddeb46d4c8",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "51ce73ace01d08af25654c551cff6ad81934286e8764807843f7184bd5e9c1ab",
+      "prefix_sha256": "4e287260783bcff5ba1bcc500896615299a346e71f8629dadc2208a89fea8114",
+      "codes_sha256": {
+        "JEPA": "90a9a234663db55054e8aa3ab14331d8d9c62ece52eb30299b8409b8426670cd",
+        "RECONSTRUCTION": "fd7e8e2c0fcd586a30679ef485a1636a4ba302bb1fe321bdc66ab36db6daa6ee",
+        "PCA": "1b5b9460e6f0645f17b88ed7768f692422977966dc786283483286ead3ae068c"
+      }
+    },
+    "PRIVATE_SKEW_C0_10": {
+      "stage": "ALT",
+      "condition": "PRIVATE_SKEW_C0_10",
+      "scale": 1.0,
+      "coefficient": 0.1,
+      "path_role": "EPISODE_126_64",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "4391672973b554d49724825b8490ce9f85cf5ccec1b6b3fdf8155eddeb46d4c8",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "ba2a01b7f749933ffdf89ec01cec73e3deff6231a343ff2e6697a6e1840cce8e",
+      "prefix_sha256": "4e287260783bcff5ba1bcc500896615299a346e71f8629dadc2208a89fea8114",
+      "codes_sha256": {
+        "JEPA": "fd2d82e342cbf4abbca282ebdc1f468d0a6b9d817fa219c240ef5c71e95ed027",
+        "RECONSTRUCTION": "291fafa4d9c7b5b6f891ccbd287d39b97e2213c00970c93db66d640bed1ae0a4",
+        "PCA": "71a0db130f12c22fb97a0976cbc5fc324ed17170720d788bedb656290daa2187"
+      }
+    },
+    "PRIVATE_SKEW_C0_20": {
+      "stage": "ALT",
+      "condition": "PRIVATE_SKEW_C0_20",
+      "scale": 1.0,
+      "coefficient": 0.2,
+      "path_role": "EPISODE_126_64",
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "4391672973b554d49724825b8490ce9f85cf5ccec1b6b3fdf8155eddeb46d4c8",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "17b1feacc3d8f9d35bf091529c65f9929a74d01d2df85ebbff2446541963756e",
+      "prefix_sha256": "4e287260783bcff5ba1bcc500896615299a346e71f8629dadc2208a89fea8114",
+      "codes_sha256": {
+        "JEPA": "276b175ff2f3f2977f69f92b85aee3e6e2291dc8bced56d5cfcce44ef82c3258",
+        "RECONSTRUCTION": "9a77170673996b5d77344623f03b9dabfdc87fdfbf12430dcf947cd468c85262",
+        "PCA": "4a172891944077804adb8575f95b8950dd0e2f19dcb2c983922bb01830d5b270"
+      }
+    }
+  },
+  "rows": 288,
+  "csv_sha256": "6192416dc251c828fe638ef603fbb2c2c344ab995dc7c2fa9265b190f4c1c052",
+  "first_hits_sha256": "4d09eed1510c3535fa70edf69906992f044c9c35f621051d4d15c36900d50371",
+  "profile": {
+    "seconds": 19.41,
+    "peak_rss_kib": 1142056,
+    "peak_cuda_bytes": 184021504
+  }
+}
