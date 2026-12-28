@@ -1,0 +1,31 @@
+{
+  "schema": "F28_L04_WORLDS_V1",
+  "worlds": {
+    "w121": {
+      "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+      "stage_sha256": "17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc",
+      "norm_sha256": "1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98",
+      "seal_sha256": "fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2",
+      "hold_sha256": "f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4",
+      "code_commit": "b6505b2f9881b77402c9ba5b2da850528762925e",
+      "alt_sha256": "e7d10e5f789a9f10086a54727074b26ed4bcc2f98dda0ab42c53f99bc43ac8a8"
+    },
+    "w122": {
+      "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+      "stage_sha256": "05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339",
+      "norm_sha256": "48a12fac17a1babe85bab71eccc916d9fe1e11345021775268778a2f67871b87",
+      "seal_sha256": "7896378ebe55b2fb6a19e10d75fc403b31a45022e15968c9b7ff69b36c038cba",
+      "hold_sha256": "ba5cec9156e6e5968cb1f881b2193fe8c1dd664d8fd2a057af4af6e37fce6363",
+      "code_commit": "84ba8dd1de5b6e8b35af4a29b8f8d77b0a81ba05",
+      "alt_sha256": "fd99c9ccac3bf55f7c59b4341ad40461fa2474f4990963218f7c30307690c70c"
+    }
+  },
+  "pooling": "NONE",
+  "rows": 1824,
+  "csv_sha256": "8fb1f7c5417b20dff598f85b8f19f55129d924e277d80a7eb38b38a03db660ae",
+  "code_commit": "978dcbe915a1cc224530542f2ef415529c87eb5d",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}

@@ -34,10 +34,12 @@ The W122 CAL replay reproduced all 36 cutoffs in 26.27 seconds. CAL file SHA-256
 
 The W122 HOLD replay verified the 336 rows and signed first-hit digest in 117.88 seconds. Each condition uses 1,024 bases. The HOLD file SHA-256 is `ba5cec9156e6e5968cb1f881b2193fe8c1dd664d8fd2a057af4af6e37fce6363`.
 
+The W122 full replay verified 36 CAL cutoffs, 336 HOLD rows and 912 ALT rows in 130.35 seconds. ALT file SHA-256 `fd99c9ccac3bf55f7c59b4341ad40461fa2474f4990963218f7c30307690c70c`. The two-world comparison contains 1,824 unique readings, retaining per-world estimates, paired intervals and attained risks. Its CSV SHA-256 is `8fb1f7c5417b20dff598f85b8f19f55129d924e277d80a7eb38b38a03db660ae`.
+
 ## Vigilance Points
 
 Report both worlds with their own bases and attained risks. Preserve the F28-L03 before-offset comparisons with their increased HOLD risks. Keep the known-zero truth reference distinct from the estimated-center exploratory arm.
 
 ## Recommendations
 
-Use the approved W122 CAL and HOLD seals for ALT. Retain the distinct world receipts and endpoint cutoffs throughout the staged evaluation.
+Use the two-world report for the mechanistic replication. Preserve the reversal in the matched reconstruction comparison and the held-out nuisance risks.

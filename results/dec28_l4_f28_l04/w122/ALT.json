@@ -1,0 +1,546 @@
+{
+  "stage": "ALT",
+  "plan": {
+    "schema": "F28_L04_OUTCOMES_V1",
+    "world_id": 122,
+    "init_id": 0,
+    "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+    "stages": {
+      "121": "17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc",
+      "122": "05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339"
+    },
+    "roles": {
+      "CENTER_FIT": {
+        "role": "DIAG",
+        "first": 7250000,
+        "n_base": 1
+      },
+      "NORM": {
+        "role": "NORM",
+        "first": 7252000,
+        "n_base": 32
+      },
+      "CAL": {
+        "role": "CAL",
+        "first": 7254000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 7256000,
+        "n_base": 1024
+      },
+      "HOLD_X1_5": {
+        "role": "HOLD",
+        "first": 7258000,
+        "n_base": 1024
+      },
+      "HOLD_X3": {
+        "role": "HOLD",
+        "first": 7260000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 7262000,
+        "n_base": 128
+      },
+      "ALT_X1_5": {
+        "role": "ALT",
+        "first": 7264000,
+        "n_base": 128
+      },
+      "ALT_X3": {
+        "role": "ALT",
+        "first": 7266000,
+        "n_base": 128
+      }
+    },
+    "cohorts": {
+      "NORM": {
+        "CLEAN": "NORM"
+      },
+      "CAL": {
+        "CLEAN": "CAL",
+        "PRIVATE_SCALE_X2": "CAL"
+      },
+      "HOLD": {
+        "CLEAN": "HOLD",
+        "PRIVATE_SCALE_X2": "HOLD",
+        "PRIVATE_SCALE_X1_5": "HOLD_X1_5",
+        "PRIVATE_SCALE_X3": "HOLD_X3"
+      },
+      "ALT": {
+        "CLEAN": "ALT",
+        "PRIVATE_SCALE_X2": "ALT",
+        "PRIVATE_SCALE_X1_5": "ALT_X1_5",
+        "PRIVATE_SCALE_X3": "ALT_X3"
+      }
+    },
+    "scales": {
+      "CLEAN": 1.0,
+      "PRIVATE_SCALE_X2": 2.0,
+      "PRIVATE_SCALE_X1_5": 1.5,
+      "PRIVATE_SCALE_X3": 3.0
+    },
+    "endpoints": {
+      "ORIENTATION_PLUS": "PRIMARY",
+      "BASE_ANY": "SECONDARY"
+    },
+    "contrasts": [
+      [
+        "arm_minus_raw",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "RECONSTRUCTION",
+          "ODD_FIT1024"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "SHUFFLED_JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "SHUFFLED_JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "FROZEN_RANDOM",
+          "ODD_KNOWN"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "FROZEN_RANDOM",
+          "ODD_FIT1024"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA4",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA4",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA4",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA4",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "RECONSTRUCTION",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA",
+          "ODD_FIT1024"
+        ]
+      ]
+    ],
+    "metrics": {
+      "HOLD": [
+        "ALARM"
+      ],
+      "ALT": [
+        "BEFORE_OFFSET",
+        "USEFUL_LOSS",
+        "LOSS",
+        "PREALARM"
+      ]
+    },
+    "cutoff": "LARGER_OF_THE_X1_AND_X2_RANK_CUTOFFS_PER_WORLD_INPUT_ARM_AND_ENDPOINT",
+    "transport": "NO_RECALIBRATION_AND_NO_CLAIM_OF_CONTROL_AT_UNSEEN_SCALES",
+    "invalid_paths": "WITHHELD_NEVER_CAPPED",
+    "sources": {
+      "dec28_l4_f28_l04_outcomes.py": "bc29d700b65f2f53a32cb0bfe0e13839f648f81f1872e772652e246fb5bb87a3",
+      "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+      "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+      "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+      "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+      "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae"
+    }
+  },
+  "code_commit": "84ba8dd1de5b6e8b35af4a29b8f8d77b0a81ba05",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "links": {
+    "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+    "stage_sha256": "05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339",
+    "norm_sha256": "48a12fac17a1babe85bab71eccc916d9fe1e11345021775268778a2f67871b87",
+    "seal_sha256": "7896378ebe55b2fb6a19e10d75fc403b31a45022e15968c9b7ff69b36c038cba",
+    "hold_sha256": "ba5cec9156e6e5968cb1f881b2193fe8c1dd664d8fd2a057af4af6e37fce6363",
+    "code_commit": "84ba8dd1de5b6e8b35af4a29b8f8d77b0a81ba05"
+  },
+  "cohorts": {
+    "CLEAN": {
+      "role": "ALT",
+      "cohort": "ALT",
+      "condition": "CLEAN",
+      "path_role": "EPISODE_126_64",
+      "private_scale": 1.0,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 122,
+        "role": "ALT",
+        "first": 7262000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "b914fb0176b17919839596bd9f78fedbcc46ae6426a8f8fc4a95c909aeda4faa",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "4802c4944cda82702e511ac14f86b5642350c27b0c4f1206dd7025fd464c4f99",
+      "prefix_sha256": "be5f1628b344245281902513bc4274799149fa5262704e4833c27f91887b18e0",
+      "codes_sha256": {
+        "JEPA": "06eaca28ddacb81a3d66d220cb9a217c962500e5132956e97e3df33ba7e3ed1a",
+        "RECONSTRUCTION": "cd3709023b0673c9e72a77eb8d29b8daac2f6b90ffbbcdfc64fb7ffbf51163e1",
+        "SHUFFLED_JEPA": "d9572c66aa3e8128512a3b95e5c73ef33a67bf63a78a4e6a1ee01c3b8472a306",
+        "FROZEN_RANDOM": "389124f879b0f68aeab5c3d6cc4de887a84e6c2b07cbf13e30c50c990e1faaf0",
+        "PCA": "b8cdfd03fd042715ecaec04ede950d2de678845c820d0d4922efba672d259386"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "ALT",
+      "cohort": "ALT",
+      "condition": "PRIVATE_SCALE_X2",
+      "path_role": "EPISODE_126_64",
+      "private_scale": 2.0,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 122,
+        "role": "ALT",
+        "first": 7262000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "b914fb0176b17919839596bd9f78fedbcc46ae6426a8f8fc4a95c909aeda4faa",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "9e8a8ffc35e53431e78990be35f94e8458868a977e147555a1c7c0dec3918479",
+      "prefix_sha256": "be5f1628b344245281902513bc4274799149fa5262704e4833c27f91887b18e0",
+      "codes_sha256": {
+        "JEPA": "ba2a0d934cf21cecccdfd8b586351a50c56b94bdc2b839347e709ff8eb506035",
+        "RECONSTRUCTION": "74b3b30e16abf1b3c3ab72a50674a17b2bf63e2a985c0c3b2c793ddffb2a5c53",
+        "SHUFFLED_JEPA": "4b62518524ffc004d9099653dedc7f78d730d29979233eb45438782bbeff8406",
+        "FROZEN_RANDOM": "f04e1f531563ed7a45bcb7eb00933b4fb55d9421085a1fbeff134ce864ba58b6",
+        "PCA": "2c3ea5cf7dd19c0fff39b1880aadf42eb4e6a0e97efd852be2a891ba2d228408"
+      }
+    },
+    "PRIVATE_SCALE_X1_5": {
+      "role": "ALT",
+      "cohort": "ALT_X1_5",
+      "condition": "PRIVATE_SCALE_X1_5",
+      "path_role": "EPISODE_126_64",
+      "private_scale": 1.5,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 122,
+        "role": "ALT",
+        "first": 7264000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "b914fb0176b17919839596bd9f78fedbcc46ae6426a8f8fc4a95c909aeda4faa",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "ced801d12bfc60569c2d443917b31079b236cab8132f68acab5c7fa05519187b",
+      "prefix_sha256": "0d62ec07398297a1102718ddd41b2523812714a0aa95b92535caf6419ebd56f5",
+      "codes_sha256": {
+        "JEPA": "d3a5e3773c03b9189ca587b436f77a9325afbeba10e583d75c76df38d9ceae9f",
+        "RECONSTRUCTION": "247597d77ccb14a9585c01f8ee85891368d50353b74bdef5eaa88eb2be138b19",
+        "SHUFFLED_JEPA": "351b850426248a51611a78ea7c29902bd2299ae59fe99c4400bf814a4def27e1",
+        "FROZEN_RANDOM": "ed2c08447f6c113c1b51512f431c6279f7c5b1c3534378b87dc4f34290e77d9b",
+        "PCA": "cda7d5a42b9d6d915574ed33b1c1c3cf0509e0ac21704c133be5fdd850e3488e"
+      }
+    },
+    "PRIVATE_SCALE_X3": {
+      "role": "ALT",
+      "cohort": "ALT_X3",
+      "condition": "PRIVATE_SCALE_X3",
+      "path_role": "EPISODE_126_64",
+      "private_scale": 3.0,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 122,
+        "role": "ALT",
+        "first": 7266000,
+        "n_base": 128
+      },
+      "target": "MEAN",
+      "kl_alt_null": 0.2231435513142,
+      "target_sha256": "b914fb0176b17919839596bd9f78fedbcc46ae6426a8f8fc4a95c909aeda4faa",
+      "target_first_tick": 126,
+      "target_last_tick": 189,
+      "input_sha256": "8fed94fa47e73a8108a6bc45c88bb7563aabccdd21ee909a6cd7f700ac2b95ca",
+      "prefix_sha256": "82d3cfeaa8133e638bbe8aee7b522869706a2712277f8d3233d09b61b9cb994d",
+      "codes_sha256": {
+        "JEPA": "37ee5fa0115c50ff6e35f6dddf8827d86c174c9cd56300f96b4ecf92c92f1361",
+        "RECONSTRUCTION": "08b92ce5eb0ce7de242ab52ef37060dae688d079bb9cb1818111f708004f4c04",
+        "SHUFFLED_JEPA": "4d83d3ca7d113ac54b87c286819bc40e00a81a6d2278dd20a9a4c6b5ae3ef43b",
+        "FROZEN_RANDOM": "cd03089a4bd3954132b8aac59e6b4366b1ba6484ca6dd768e15222126805aefc",
+        "PCA": "3d3dc44305e4fb8bce3146686540c8b06ca7ec85ee5f7ec24011ce89015c30a5"
+      }
+    }
+  },
+  "csv_sha256": "413e203c4625cb67f1bd290b51eea90c7b5acc3d52454b6fb6d6600e94410801",
+  "rows": 912,
+  "first_hits_sha256": "f1147f9f9a0f68843d59773440f81f14ee8337b1a401c4e0125f6b4acfca7e7a",
+  "profile": {
+    "seconds": 68.8,
+    "peak_rss_kib": 1325704,
+    "peak_cuda_bytes": 184021504
+  }
+}

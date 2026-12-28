@@ -30,7 +30,7 @@ The [HOLD table](w121/HOLD.csv) contains 336 arm and contrast rows with 1,024 ba
 
 The [ALT table](w121/ALT.csv) contains 912 rows, with 128 bases per condition. The independent replay matched both first-hit digests, the 36 CAL cutoffs and all HOLD and ALT rows in 130.53 seconds. The [ALT record](w121/ALT.json) file SHA-256 is `e7d10e5f789a9f10086a54727074b26ed4bcc2f98dda0ab42c53f99bc43ac8a8`.
 
-At the primary single-orientation X2 operating points, JEPA has 0, 42 and 39 useful detections out of 128 for RAW, ODD_KNOWN and exploratory ODD_FIT1024. The corresponding HOLD counts are 63, 43 and 37 out of 1,024. The matched reconstruction yields 7, 50 and 43 useful detections with 52, 52 and 37 HOLD alarms. RAW PCA4 yields 109 useful detections and 41 HOLD alarms, and RAW PCA8 yields 58 and 39. The table retains paired intervals, both endpoints and the transported X1.5 and X3 results. This is the W121 mechanistic reading at attained risks, with W122 outcomes pending.
+At the primary single-orientation X2 operating points, JEPA has 0, 42 and 39 useful detections out of 128 for RAW, ODD_KNOWN and exploratory ODD_FIT1024. The corresponding HOLD counts are 63, 43 and 37 out of 1,024. The matched reconstruction yields 7, 50 and 43 useful detections with 52, 52 and 37 HOLD alarms. RAW PCA4 yields 109 useful detections and 41 HOLD alarms, and RAW PCA8 yields 58 and 39. The table retains paired intervals, both endpoints and the transported X1.5 and X3 results.
 
 ## W122 center and normalization
 
@@ -43,3 +43,21 @@ The [W122 CAL seal](w122/CAL.json) fixes 36 cutoffs across both endpoints. It us
 ## W122 attained HOLD risk
 
 The [W122 HOLD table](w122/HOLD.csv) contains 336 rows covering 1,024 bases in each of CLEAN, X2, X1.5 and X3. The independent replay matched all rows and the private first-hit digest in 117.88 seconds, with the frozen cutoffs for each endpoint. The [HOLD record](w122/HOLD.json) file SHA-256 is `ba5cec9156e6e5968cb1f881b2193fe8c1dd664d8fd2a057af4af6e37fce6363`.
+
+## W122 alternative outcomes and comparison
+
+The [W122 ALT table](w122/ALT.csv) contains 912 rows, with 128 bases per condition. A complete independent replay matched 36 CAL cutoffs, the 336 HOLD rows, the ALT rows and both first-hit digests in 130.35 seconds. The [W122 ALT record](w122/ALT.json) file SHA-256 is `fd99c9ccac3bf55f7c59b4341ad40461fa2474f4990963218f7c30307690c70c`. The [two-world table](WORLDS.csv) puts 1,824 readings side by side, with per-world estimates, paired intervals and attained risks. The [comparison receipt](WORLDS.json) binds both ALT and HOLD records.
+
+The table below gives useful hits out of 128 and HOLD alarms out of 1,024 under X2 at the primary single-orientation endpoint.
+
+| Arm | W121 hits / alarms | W122 hits / alarms |
+|---|---:|---:|
+| JEPA8 raw | 0 / 63 | 0 / 70 |
+| JEPA8 odd, known center | 42 / 43 | 102 / 43 |
+| JEPA8 odd, estimated center | 39 / 37 | 103 / 36 |
+| Reconstruction8 odd, known center | 50 / 52 | 77 / 60 |
+| Reconstruction8 odd, estimated center | 43 / 37 | 87 / 59 |
+| PCA8 raw | 58 / 39 | 51 / 48 |
+| PCA4 raw | 109 / 41 | 112 / 44 |
+
+Odd repair improves JEPA's useful recall in both worlds. Reconstruction also improves, and the JEPA minus reconstruction recall contrast at the known center changes from −6.25 percentage points in W121 to +19.53 in W122, at the attained risks above. Under held-out X3, raw JEPA alarms on all 1,024 HOLD bases in both worlds. Its known-center repair alarms on 31 in W121 and 96 in W122. This variation matters for calibration transport. Known-center results use privileged access, and estimated-center results are exploratory under the prospective F28-L02 decision. The table keeps each world and endpoint separate.
