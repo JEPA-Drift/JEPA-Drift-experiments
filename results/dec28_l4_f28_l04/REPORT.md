@@ -39,3 +39,7 @@ The [W122 NORM record](w122/NORM.json) binds a separate input-center fit of 1,02
 ## W122 calibration
 
 The [W122 CAL seal](w122/CAL.json) fixes 36 cutoffs across both endpoints. It uses 512 bases per condition and the same composite rule as W121. The independent replay reproduced all 36 cutoffs in 26.27 seconds. The CAL file SHA-256 is `7896378ebe55b2fb6a19e10d75fc403b31a45022e15968c9b7ff69b36c038cba`.
+
+## W122 attained HOLD risk
+
+The [W122 HOLD table](w122/HOLD.csv) contains 336 rows covering 1,024 bases in each of CLEAN, X2, X1.5 and X3. The independent replay matched all rows and the private first-hit digest in 117.88 seconds, with the frozen cutoffs for each endpoint. The [HOLD record](w122/HOLD.json) file SHA-256 is `ba5cec9156e6e5968cb1f881b2193fe8c1dd664d8fd2a057af4af6e37fce6363`.
