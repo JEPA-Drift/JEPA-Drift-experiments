@@ -1,0 +1,219 @@
+{
+  "schema": "R29_L03_NORMAL_SCORE_BASELINE_V1",
+  "work_item": "R29-L03",
+  "stage": "RUN",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "790f9df48409c985d1ec11fb055c7496724869301f32e394b2e2526a6a99bb06",
+  "code_commit": "04a3b76989934f6474ccf0d4b8a76c3eb91a6f7a",
+  "status": "COMPLETE",
+  "cal_sha256": "87f76619f43705e673a34c4b3e0f57a60d54f39fd7720804477c2f0f0d90e089",
+  "hold_sha256": "63c6e3108542368d645a66f87205c3bd1d797a12a471aa7041eaaf85059925a6",
+  "alt_sha256": "02d60e89e09b00e330a68a1010d745608464d20568c059cd84006d3e35ef7ab6",
+  "saturation_sha256": "aca86a64c2f961be5fcc1cb652c2139d498dd78f57c00848f3f3361f24197cbe",
+  "evidence": {
+    "status": "OWNER_REVIEW_BESIDE_ATTAINED_RISKS",
+    "points": [
+      {
+        "target": "MEAN",
+        "condition": "CLEAN",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -9.2109375,
+            "se": 2.7866132011535543,
+            "lo95": -14.672599013104836,
+            "hi95": -3.7492759868951646,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -15.140625,
+            "se": 3.0479827130368466,
+            "lo95": -21.1145613430529,
+            "hi95": -9.166688656947098,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 5.9296875,
+            "se": 1.6344058340367655,
+            "lo95": 2.7263109291657908,
+            "hi95": 9.133064070834209,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          }
+        ]
+      },
+      {
+        "target": "MEAN",
+        "condition": "PRIVATE_SCALE_X2",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -11.4375,
+            "se": 4.055118976234522,
+            "lo95": -19.3853871464446,
+            "hi95": -3.4896128535554016,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -17.1796875,
+            "se": 4.24957202560515,
+            "lo95": -25.50869561989502,
+            "hi95": -8.850679380104982,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 5.7421875,
+            "se": 2.0231268097442276,
+            "lo95": 1.7769318167438959,
+            "hi95": 9.707443183256103,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          }
+        ]
+      },
+      {
+        "target": "COVARIANCE",
+        "condition": "CLEAN",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -5.4375,
+            "se": 2.026878624550917,
+            "lo95": -9.410109105153879,
+            "hi95": -1.4648908948461203,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": -5.4375,
+            "se": 2.026878624550917,
+            "lo95": -9.410109105153879,
+            "hi95": -1.4648908948461203,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          }
+        ]
+      },
+      {
+        "target": "COVARIANCE",
+        "condition": "PRIVATE_SCALE_X2",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 2.390625,
+            "se": 3.0500708809491583,
+            "lo95": -3.587404076954705,
+            "hi95": 8.368654076954705,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 2.0078125,
+            "se": 2.769670524572157,
+            "lo95": -3.4206419772035863,
+            "hi95": 7.436266977203586,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 128,
+            "delta": 0.3828125,
+            "se": 1.7555144098602882,
+            "lo95": -3.057932517667252,
+            "hi95": 3.823557517667252,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "seconds": 332.28822193294764,
+    "stage_seconds": {
+      "CAL": 93.29869060218334,
+      "HOLD": 187.55437348783016,
+      "ALT": 47.322243217378855
+    },
+    "projected_final_stage_seconds": {
+      "CAL": 93.29869060218334,
+      "HOLD": 187.55437348783016,
+      "ALT": 47.322243217378855
+    },
+    "peak_rss_kib": 1112032,
+    "peak_cuda_bytes": 186770432
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  }
+}

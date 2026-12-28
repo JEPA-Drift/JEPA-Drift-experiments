@@ -1,0 +1,913 @@
+{
+  "schema": "R29_L03_NORMAL_SCORE_BASELINE_V1",
+  "work_item": "R29-L03",
+  "design": "FROZEN_NORMAL_SCORE_PCA_BESIDE_REPAIRED_CODES_IN_PAIRED_CELLS",
+  "scopes": {
+    "SYNTHETIC": "TOY_FIXTURE_NOT_EVIDENCE",
+    "DEV": "DEV_WITNESS_NOT_EVIDENCE",
+    "FINAL": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION"
+  },
+  "status": "LOCKED_BEFORE_NORM_CAL_HOLD_AND_ALT",
+  "n_independent_worlds": 1,
+  "roles": {
+    "FINAL": {
+      "CENTER_FIT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4940000,
+        "n_base": 1,
+        "base_range": [
+          4940000,
+          4940001
+        ],
+        "rows_per_base": 1024
+      },
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "NORM",
+        "first": 4941000,
+        "n_base": 32,
+        "base_range": [
+          4941000,
+          4941032
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "CAL",
+        "first": 4942000,
+        "n_base": 512,
+        "base_range": [
+          4942000,
+          4942512
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4944000,
+        "n_base": 1024,
+        "base_range": [
+          4944000,
+          4945024
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "ALT",
+        "first": 4946000,
+        "n_base": 128,
+        "base_range": [
+          4946000,
+          4946128
+        ],
+        "rows_per_base": 375
+      }
+    },
+    "DEV": {
+      "CENTER_FIT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4947000,
+        "n_base": 1,
+        "base_range": [
+          4947000,
+          4947001
+        ],
+        "rows_per_base": 1024
+      },
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "NORM",
+        "first": 4947100,
+        "n_base": 32,
+        "base_range": [
+          4947100,
+          4947132
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4947200,
+        "n_base": 40,
+        "base_range": [
+          4947200,
+          4947240
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4947300,
+        "n_base": 8,
+        "base_range": [
+          4947300,
+          4947308
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "ALT",
+        "first": 4947400,
+        "n_base": 4,
+        "base_range": [
+          4947400,
+          4947404
+        ],
+        "rows_per_base": 375
+      }
+    },
+    "SYNTHETIC": {
+      "CENTER_FIT": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "DIAG",
+        "first": 4948000,
+        "n_base": 1,
+        "base_range": [
+          4948000,
+          4948001
+        ],
+        "rows_per_base": 1024
+      },
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "NORM",
+        "first": 4948100,
+        "n_base": 4,
+        "base_range": [
+          4948100,
+          4948104
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "DIAG",
+        "first": 4948200,
+        "n_base": 40,
+        "base_range": [
+          4948200,
+          4948240
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "DIAG",
+        "first": 4948300,
+        "n_base": 8,
+        "base_range": [
+          4948300,
+          4948308
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "ALT",
+        "first": 4948400,
+        "n_base": 6,
+        "base_range": [
+          4948400,
+          4948406
+        ],
+        "rows_per_base": 375
+      }
+    }
+  },
+  "band": [
+    4940000,
+    4950000
+  ],
+  "cells": [
+    "LINEAR_SHARED",
+    "NONLINEAR_SHARED"
+  ],
+  "reuse": "CELLS_ARMS_CONDITIONS_AND_TARGETS_OF_A_ROLE_SHARE_BASES_AND_INNOVATIONS",
+  "stage_order": [
+    "NORM",
+    "CAL",
+    "FREEZE_CUTS",
+    "HOLD",
+    "ALT"
+  ],
+  "retuning": "NONE",
+  "conditions": [
+    "CLEAN",
+    "PRIVATE_SCALE_X2"
+  ],
+  "nuisance_first_tick": 126,
+  "targets": [
+    "MEAN",
+    "COVARIANCE"
+  ],
+  "kl_alt_null": 0.2231435513142,
+  "episode": {
+    "name": "EPISODE_126_64",
+    "first": 126,
+    "n_changed": 64,
+    "last": 189
+  },
+  "arms": {
+    "LINEAR_SHARED": {
+      "ODD_JEPA8": {
+        "view": "JEPA",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_RECONSTRUCTION8": {
+        "view": "RECONSTRUCTION",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_SHUFFLED_JEPA8": {
+        "view": "SHUFFLED_JEPA",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_FROZEN_RANDOM8": {
+        "view": "FROZEN_RANDOM",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "RAW_PCA8": {
+        "view": "PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "RAW_PCA4": {
+        "view": "PCA",
+        "kind": "RAW",
+        "width": 4,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "NORMAL_SCORE_PCA8": {
+        "view": "NORMAL_SCORE_PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "NORMAL_SCORE_PCA4": {
+        "view": "NORMAL_SCORE_PCA",
+        "kind": "RAW",
+        "width": 4,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "INVERSE_PCA8": {
+        "view": "PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "PRIVILEGED_IDENTITY_IS_RAW_PCA8"
+      }
+    },
+    "NONLINEAR_SHARED": {
+      "ODD_JEPA8": {
+        "view": "JEPA",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_RECONSTRUCTION8": {
+        "view": "RECONSTRUCTION",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_SHUFFLED_JEPA8": {
+        "view": "SHUFFLED_JEPA",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "ODD_FROZEN_RANDOM8": {
+        "view": "FROZEN_RANDOM",
+        "kind": "ODD",
+        "width": 8,
+        "input_center": "FIT1024",
+        "latent_center": "NOMINAL_ZERO",
+        "encoder_passes_per_row": 2,
+        "access": "OPERATIONAL"
+      },
+      "RAW_PCA8": {
+        "view": "PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "RAW_PCA4": {
+        "view": "PCA",
+        "kind": "RAW",
+        "width": 4,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "NORMAL_SCORE_PCA8": {
+        "view": "NORMAL_SCORE_PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "NORMAL_SCORE_PCA4": {
+        "view": "NORMAL_SCORE_PCA",
+        "kind": "RAW",
+        "width": 4,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "OPERATIONAL"
+      },
+      "INVERSE_PCA8": {
+        "view": "INVERSE_PCA",
+        "kind": "RAW",
+        "width": 8,
+        "input_center": "NONE",
+        "latent_center": "SEPARATE_NORM_MEAN",
+        "encoder_passes_per_row": 1,
+        "access": "PRIVILEGED_INVERSE"
+      }
+    }
+  },
+  "exposure": {
+    "PRETRAIN": "SAME_ROWS_FOR_ENCODERS_READOUTS_MARGINAL_MAP_AND_EVERY_PCA",
+    "PRE_DEV": "LOGGED_BY_TRAINED_ENCODERS_ONLY",
+    "CENTER_FIT": "ODD_ARMS_ONLY",
+    "NORM_CAL_HOLD_ALT": "SAME_BASES_FOR_EVERY_ARM"
+  },
+  "marginal_map": {
+    "commit": "9642de4c55a547148a09eff5caaff22dc06dd2ee",
+    "sha256": "7e7d65681d5f84653f269028c3f20d2cdf6fddff4d6a325016d4841aac93ee76"
+  },
+  "tick_ranges": {
+    "TICKS_1_125": [
+      1,
+      125
+    ],
+    "TICKS_126_189": [
+      126,
+      189
+    ],
+    "TICKS_190_375": [
+      190,
+      375
+    ]
+  },
+  "geometry": "DIAGONAL",
+  "normalization": "OWN_CODES_ON_ONE_CLEAN_NORM_COHORT_OF_THE_CELL",
+  "comparisons": [
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "RAW_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "RAW_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_SHUFFLED_JEPA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_FROZEN_RANDOM8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "INVERSE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ],
+      [
+        "LINEAR_SHARED",
+        "RAW_PCA4"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ],
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "RAW_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "RAW_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "ODD_SHUFFLED_JEPA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "ODD_FROZEN_RANDOM8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "INVERSE_PCA8"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "RAW_PCA4"
+      ]
+    ],
+    [
+      "WITHIN_CELL",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ],
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_JEPA8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_RECONSTRUCTION8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_SHUFFLED_JEPA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_SHUFFLED_JEPA8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "ODD_FROZEN_RANDOM8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "ODD_FROZEN_RANDOM8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "RAW_PCA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "RAW_PCA8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "RAW_PCA4"
+      ],
+      [
+        "LINEAR_SHARED",
+        "RAW_PCA4"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA8"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ],
+      [
+        "LINEAR_SHARED",
+        "NORMAL_SCORE_PCA4"
+      ]
+    ],
+    [
+      "PAIRED_CELLS",
+      [
+        "NONLINEAR_SHARED",
+        "INVERSE_PCA8"
+      ],
+      [
+        "LINEAR_SHARED",
+        "INVERSE_PCA8"
+      ]
+    ]
+  ],
+  "primary_pairs": [
+    [
+      "ODD_JEPA8",
+      "RAW_PCA8"
+    ],
+    [
+      "ODD_JEPA8",
+      "NORMAL_SCORE_PCA8"
+    ],
+    [
+      "NORMAL_SCORE_PCA8",
+      "RAW_PCA8"
+    ]
+  ],
+  "metrics": {
+    "BEFORE_OFFSET": "before_offset_recall",
+    "PREALARM": "prealarm_rate",
+    "USEFUL_LOSS": "useful_loss",
+    "EPISODE_LOSS": "episode_loss",
+    "LOSS": "b15_loss"
+  },
+  "loss_caps": {
+    "useful_loss": 125,
+    "episode_loss": 64
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "clock": {
+    "first_score_tick": 65,
+    "last_score_tick": 375,
+    "null_horizon_ticks": 375,
+    "clock_restart": "NONE"
+  },
+  "endpoint": "ORIENTATION_PLUS",
+  "alpha": 0.05,
+  "policy": "LARGER_OF_BOTH_CONDITION_CUTS_WITHOUT_CONDITION_INPUT",
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "reading": {
+    "cell": "NONLINEAR_SHARED",
+    "metric": "USEFUL_LOSS",
+    "contrasts": [
+      [
+        "ODD_JEPA8",
+        "RAW_PCA8"
+      ],
+      [
+        "ODD_JEPA8",
+        "NORMAL_SCORE_PCA8"
+      ],
+      [
+        "NORMAL_SCORE_PCA8",
+        "RAW_PCA8"
+      ]
+    ],
+    "interval": "POINTWISE_95_AS_RETURNED_OR_ABSENT",
+    "status": "OWNER_REVIEW_BESIDE_ATTAINED_RISKS",
+    "decision": "LEFT_TO_OWNER_WITH_ATTAINED_HOLD_RISKS"
+  },
+  "pilot": {
+    "LINEAR_SHARED": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+    "NONLINEAR_SHARED": "2e2bd5f6613fcb6aed086c3fe64e44de0d637601324cd8f071ebcd6a04b95938"
+  },
+  "encoders": {
+    "LINEAR_SHARED": {
+      "JEPA": {
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "SHUFFLED_JEPA": {
+        "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "d5982bd3c3c488dc18d2368cf11c8928b7bfa9f818d69103c93b6f2239b660ec",
+        "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+      },
+      "FROZEN_RANDOM": {
+        "state_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+        "readout_sha256": "0b55def09a7cc7cfa8d3440183195a53a9869c53fcbee8b01ff4fdd92335ebfe"
+      },
+      "PCA": {
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    },
+    "NONLINEAR_SHARED": {
+      "JEPA": {
+        "state_sha256": "c187b931fccf6c811645556fd13341bcbc6124f59a87dd643ed9076c6c2221ca",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "d230842e4ac0c4575895c4ca26c77e524458a2f3f00bbd87dc0004a14a8e55da",
+        "readout_sha256": "9f048eada1f1f3f00bd114c7d473d44810e2cefbe80f9da138cfeea2a6bdfa4d"
+      },
+      "RECONSTRUCTION": {
+        "state_sha256": "e5b1c0cd19c444fad0a0694f125fa6d96348b4c9fb62579f21de6a9fed3876f0",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "d230842e4ac0c4575895c4ca26c77e524458a2f3f00bbd87dc0004a14a8e55da",
+        "readout_sha256": "2558f42c42056dada06f0183a79dcc65bc3f3ec8e2b22474e0e7b6678ab131fd"
+      },
+      "SHUFFLED_JEPA": {
+        "state_sha256": "702bc766dbd9a5f27e2f034f08e65e5d6561d77cead2de3f2cfbe22886e2a8e5",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "fd36255e83486a3bb5252485936ca8c75cea05980ae62c3eeba29444fdf985c7",
+        "readout_sha256": "904f6d1bec3e70d5d64c965a48a7a8da443168a97eb2ae1fa01e8b6f884ea552"
+      },
+      "FROZEN_RANDOM": {
+        "state_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "initial_encoder_sha256": "95332d71ed403cc2f4d387be34d91dc114ce249346709984eac7185827d0ac3a",
+        "fitted_pretrain_sha256": "d230842e4ac0c4575895c4ca26c77e524458a2f3f00bbd87dc0004a14a8e55da",
+        "readout_sha256": "2ffecf4061f6e6b63df33e98a7451c75d6731143ee226210be83d66406f07a2d"
+      },
+      "PCA": {
+        "state_sha256": "a1e570243f39d7a0a05da52d3e4024d6356b732655bee2c80f3d89de6d3e924b"
+      }
+    }
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  },
+  "sources": {
+    "dec28_l4_normal_score_baseline.py": "e6e2634e86fc52762fa0c4a7b3de78a5f574297604a9225d7cc06a41eda825ce",
+    "dec26_l4_l03.py": "6fb78a1d8bb4afdc63ff3d956d1f6e17855fe46a15e33e9089a827a558d66282",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l13.py": "952b0b63943da44b589aaa44fa6b8e5467a43ceabd105f52903e82e600efd44e",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+    "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+    "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+    "dec28_l4_tangent.py": "ff741a2bca5d15e433c176406773c66599aa90d213712c78d326d6b454894c7f",
+    "dec28_l4_tangent_power.py": "4a632e8e08d7c90674b10ea5c58711b2aebb71822a2ec268bb0a87de4bf24222",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_linear.py": "f43a4d877dcdd1fcc475151d9175354272b4593e616c83e41758263e969c3d5e",
+    "masked_night_mask_ablation.py": "7f637304198796bdd00e5bc9220d19cf17a745993ae82edc68d39f8c3cad9672",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_readout_ablation.py": "9d349c087175321cb97bc4e0617f824d727737d930d2cc1f943151abfb624686",
+    "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38",
+    "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+    "masked_night_train.py": "40b92d6e9124909f427f4dfff9dc85f218fffd634076243800fc9b76feb697dd",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+    "normal_scores.py": "7e7d65681d5f84653f269028c3f20d2cdf6fddff4d6a325016d4841aac93ee76"
+  },
+  "lock_sha256": "790f9df48409c985d1ec11fb055c7496724869301f32e394b2e2526a6a99bb06"
+}

@@ -485,3 +485,7 @@ The R29-L04 [ALT CSV](../results/dec28_l4_r29_l04/ALT.csv) records the mean and 
 ### R29 locked operating-point frontier on W101
 
 For R29-L06, the fixed levels and ranks are in the [protocol lock](../results/dec28_l4_r29_l06/LOCK.json) and the [CAL record](../results/dec28_l4_r29_l06/CAL.json). The [HOLD CSV](../results/dec28_l4_r29_l06/HOLD.csv) records condition-specific `risk_n_alarm_base`, `risk_n_base` and `hold_risk_max`. Use `ARM` rows in the [ALT CSV](../results/dec28_l4_r29_l06/ALT.csv) for useful hits and `USEFUL_LOSS` contrast rows for `delta`, `lo95` and `hi95`, indexed by `alpha`, arm and condition. The [frontier source](../experiments/dec28_l4_frontier.py) produces the tables, and CAL's `cost.views` records the timing scope.
+
+### R29 paired W101 normal-score baseline
+
+Use the `NONLINEAR_SHARED`, `MEAN`, `PRIMARY`, `USEFUL_LOSS` contrast rows in the [ALT CSV](../results/dec28_l4_r29_l03/ALT.csv) for `delta`, `lo95` and `hi95` in the manuscript. Match `arm` and `reference_arm` by condition to `risk_n_alarm_base` and `risk_n_base` in the [HOLD CSV](../results/dec28_l4_r29_l03/HOLD.csv). The ALT `ARM` rows contain the useful-hit and prealarm partitions, with `access` marking the privileged inverse reference. The [saturation CSV](../results/dec28_l4_r29_l03/SATURATION.csv) records clipping counts and denominators by coordinate and role. The [experiment source](../experiments/dec28_l4_normal_score_baseline.py) generates these tables under the [published lock](../results/dec28_l4_r29_l03/LOCK.json).

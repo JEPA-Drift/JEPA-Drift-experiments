@@ -1,0 +1,219 @@
+{
+  "schema": "R29_L03_NORMAL_SCORE_BASELINE_V1",
+  "work_item": "R29-L03",
+  "stage": "RUN",
+  "plan": "DEV",
+  "scope": "DEV_WITNESS_NOT_EVIDENCE",
+  "lock_sha256": "790f9df48409c985d1ec11fb055c7496724869301f32e394b2e2526a6a99bb06",
+  "code_commit": "04a3b76989934f6474ccf0d4b8a76c3eb91a6f7a",
+  "status": "COMPLETE",
+  "cal_sha256": "3c52a86af875791365567a87aef6687f3772d8197ef6d709fe5c289f4488e1aa",
+  "hold_sha256": "5101b3e343e54a4014a0ef65d0bdff885637ce63c7dc9079d53453369203e40e",
+  "alt_sha256": "ec08f9ddf64b2bfd3fdfcaa9e2fe4bf886f8014a7e699f33f521202d425d799c",
+  "saturation_sha256": "bf9c9f0e1fcc4c3907919d77a9564c8b718912059959377535102780967a5c46",
+  "evidence": {
+    "status": "OWNER_REVIEW_BESIDE_ATTAINED_RISKS",
+    "points": [
+      {
+        "target": "MEAN",
+        "condition": "CLEAN",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 16.0,
+            "se": 16.0,
+            "lo95": -15.359423752640865,
+            "hi95": 47.359423752640865,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 16.0,
+            "se": 16.0,
+            "lo95": -15.359423752640865,
+            "hi95": 47.359423752640865,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          }
+        ]
+      },
+      {
+        "target": "MEAN",
+        "condition": "PRIVATE_SCALE_X2",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 15.75,
+            "se": 15.75,
+            "lo95": -15.119432756505852,
+            "hi95": 46.61943275650585,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 16.0,
+            "se": 16.0,
+            "lo95": -15.359423752640865,
+            "hi95": 47.359423752640865,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": -0.25,
+            "se": 0.25,
+            "lo95": -0.7399909961350135,
+            "hi95": 0.2399909961350135,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "ASYMPTOTIC_WALD_CONDITIONAL_ON_FIT_CAL_AND_BANK"
+          }
+        ]
+      },
+      {
+        "target": "COVARIANCE",
+        "condition": "CLEAN",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          }
+        ]
+      },
+      {
+        "target": "COVARIANCE",
+        "condition": "PRIVATE_SCALE_X2",
+        "contrasts": [
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          },
+          {
+            "arm": "ODD_JEPA8",
+            "reference_arm": "NORMAL_SCORE_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          },
+          {
+            "arm": "NORMAL_SCORE_PCA8",
+            "reference_arm": "RAW_PCA8",
+            "status": "COMPLETE",
+            "n_pairs": 4,
+            "delta": 0.0,
+            "se": null,
+            "lo95": null,
+            "hi95": null,
+            "discordant_up": null,
+            "discordant_down": null,
+            "interval": "DEGENERATE_NO_INTERVAL"
+          }
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "seconds": 14.671316228806973,
+    "stage_seconds": {
+      "CAL": 7.349094428122044,
+      "HOLD": 1.5247315876185894,
+      "ALT": 1.702586255967617
+    },
+    "projected_final_stage_seconds": {
+      "CAL": 94.06840867996216,
+      "HOLD": 195.16564321517944,
+      "ALT": 54.482760190963745
+    },
+    "peak_rss_kib": 1116560,
+    "peak_cuda_bytes": 186770432
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1"
+  }
+}
