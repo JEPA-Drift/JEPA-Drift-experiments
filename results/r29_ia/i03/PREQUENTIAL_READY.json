@@ -1,0 +1,259 @@
+{
+  "api": {
+    "call": "score_prequential_logistic(labels, *, p0, features, event_days, arrival_days, horizon, mixture_starts, p0_access)",
+    "conventions": {
+      "capital": "equal weights over l2 in (0.01, 0.1) and over starts; an unopened start keeps capital one",
+      "claim": "only p0 declared as generator truth is exact; any other p0 is EMPIRICAL_EPOCH_ONLY, no lifetime claim",
+      "features": "fixed before their label is revealed, each coordinate in [-1, 1]; out-of-range values are rejected",
+      "null": "mean one needs p0 = P(label = 1 | prior reveals, features and clock); clipping q never alters p0",
+      "prediction": "log-odds logit(p0) + x @ w, clipped to +-logit(1 - 1e-6); stored before its label is consumed",
+      "reveal": "strictly increasing one-based arrivals; arrival 0 or after the horizon is unrevealed and never read",
+      "shapes": "labels and p0 are (paths, events), features (paths, events, 8); all paths share one clock",
+      "sharing": "one learner per l2 runs from the first reveal and serves every start; no score reads an onset",
+      "stability": "step 0.25 is below 1 / (2 + l2), the inverse curvature bound for |x|^2 <= 8, and |w_i| <= 1 / l2",
+      "update": "w = 0 at first, then w <- (1 - 0.25 * l2) * w + 0.25 * (y - q) * x once per reveal, with no tuning"
+    },
+    "feature_dimension": 8,
+    "import": "from jepadrift.monitors.prequential_bernoulli import score_prequential_logistic",
+    "outputs": {
+      "claim": "declared scope",
+      "label_arrived": "Boolean mask, shape (horizon,)",
+      "log_mixture_by_l2": "natural-log complete capital, shape (2, paths, horizon)",
+      "log_start_mixture": "natural-log complete capital, shape (paths, horizon)",
+      "p0_access": "declared access",
+      "q": "shape (2, paths, events), committed before reveal; NaN if unrevealed"
+    },
+    "probability_floor": 1e-06,
+    "regularization_values": [
+      0.01,
+      0.1
+    ],
+    "regularization_weights": [
+      0.5,
+      0.5
+    ],
+    "update_step": 0.25
+  },
+  "conditional_null_fixture": {
+    "absolute_tolerance": 1e-12,
+    "arrival_days": [
+      2,
+      3,
+      0,
+      6,
+      7
+    ],
+    "declared_revealed_event_columns_zero_based": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "event_days": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "expected_mean_capital_all_ticks": [
+      0.9999999999999996,
+      0.9999999999999996,
+      0.9999999999999997,
+      0.9999999999999997,
+      0.9999999999999997,
+      0.9999999999999998,
+      1.0,
+      1.0
+    ],
+    "expected_mean_capital_by_l2": [
+      [
+        0.9999999999999996,
+        0.9999999999999996,
+        0.9999999999999997,
+        0.9999999999999997,
+        0.9999999999999997,
+        0.9999999999999996,
+        0.9999999999999998,
+        0.9999999999999998
+      ],
+      [
+        0.9999999999999996,
+        0.9999999999999996,
+        0.9999999999999997,
+        0.9999999999999997,
+        0.9999999999999997,
+        0.9999999999999999,
+        1.0,
+        1.0
+      ]
+    ],
+    "horizon": 8,
+    "largest_explicit_start_mixture_error": 4.440892098500626e-16,
+    "largest_prefix_conditional_mean_error": 2.220446049250313e-16,
+    "mixture_starts": [
+      1,
+      3,
+      7
+    ],
+    "paths": 16,
+    "possible_labels": [
+      0,
+      1
+    ],
+    "tree_recipe": {
+      "enumeration": "All binary strings y0, y1, y2, y3 in lexicographic order.",
+      "features": "Coordinate 0 is 1. Coordinate 3 is [0.4,-0.8,1,-1]. At reveals 1 and 2, coordinate 1 is y0 and y0-y1. At reveal 3, coordinate 2 is 0.5*y2. Reveal indices and coordinates are zero-based. Other coordinates are zero. Unrevealed inputs can be NaN.",
+      "null_probabilities": [
+        "0.3",
+        "0.6 if y0=1 else 0.2",
+        "0.7 if y1=1 else 0.4",
+        "0.15 if y0=y2 else 0.55"
+      ]
+    }
+  },
+  "conditional_null_proof": {
+    "capital": "An unopened start retains one unit. Mix complete capital paths with fixed weights across starts and regularization values. No-arrival days leave capital unchanged.",
+    "claim": "Exact under the stipulated true reveal-filtration p0. Fitted-p0 output is empirical epoch only.",
+    "condition": "p0 is the true Bernoulli probability given the information before the observed reveal, including predictable features and the reveal mechanism; q is measurable there.",
+    "factor": "q / p0 when y = 1; (1 - q) / (1 - p0) when y = 0.",
+    "identity": "p0 * (q / p0) + (1 - p0) * ((1 - q) / (1 - p0)) = 1."
+  },
+  "finance_access": "FINANCE_TRANSFER_BLOCKED",
+  "fixed_fixture": {
+    "absolute_tolerance": 1e-12,
+    "arrival_days": [
+      1,
+      2,
+      3
+    ],
+    "event_days": [
+      1,
+      2,
+      3
+    ],
+    "features": [
+      [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    ],
+    "horizon": 3,
+    "labels": [
+      [
+        1.0,
+        1.0,
+        0.0
+      ]
+    ],
+    "log_mixture_by_l2": [
+      [
+        [
+          0.0,
+          0.03073226237437232,
+          -0.097506109461865
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.03073226237437232,
+          -0.09593158293164772
+        ]
+      ]
+    ],
+    "log_start_mixture": [
+      [
+        0.0,
+        0.03073226237437232,
+        -0.096718536305064
+      ]
+    ],
+    "mixture_starts": [
+      1,
+      3
+    ],
+    "p0": [
+      [
+        0.5,
+        0.5,
+        0.5
+      ]
+    ],
+    "p0_access": "generator_truth",
+    "q": [
+      [
+        [
+          0.5,
+          0.5312093733737563,
+          0.560178164062908
+        ]
+      ],
+      [
+        [
+          0.5,
+          0.5312093733737563,
+          0.559485107438817
+        ]
+      ]
+    ]
+  },
+  "provenance": {
+    "author_model": "claude-opus-5-6",
+    "focused_and_pinned_tests_passed": 123,
+    "implementation_job_id": "24327615-0d9c-454e-a1ef-1fe18a5c76c6",
+    "numpy": "2.4.4",
+    "opus_patch_sha256": "8dc6fe9d9c350e6a828b8b4fdabb089bdb3e0277813f41afc7cdbec84754b6c0",
+    "pinned_factor_path": "jepadrift/monitors/bernoulli_tilt.py",
+    "pinned_factor_sha256": "bce2489721b8d53fb77c7233b86666c35b0e1ea1894edf4fe67276b273bd264a",
+    "python": "3.12.9",
+    "source_parent": "9642de4c55a547148a09eff5caaff22dc06dd2ee",
+    "source_path": "jepadrift/monitors/prequential_bernoulli.py",
+    "source_sha256": "7b1f3c6decbf5d451106b5a83eb9f457c6b4be51727b9d2b80332c66ca3c309a",
+    "test_path": "tests/test_r29_ia_i03.py",
+    "test_sha256": "aa444802f03b07ad6a370b4f6146dd72ac040eeabac00cd7982cd806da991389"
+  },
+  "schema": "R29_IA_PREQUENTIAL_READY_V1",
+  "status": "READY",
+  "synthetic_cost": {
+    "features": 8,
+    "median_ms": 10.726106,
+    "paths": 32,
+    "peak_python_rss_mib": 42.51953125,
+    "repetitions": 5,
+    "reveals_per_path": 128,
+    "seed_root": 2026122803,
+    "seed_spawn_key": [
+      3
+    ]
+  },
+  "task": "R29-I03"
+}

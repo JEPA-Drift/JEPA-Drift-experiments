@@ -696,3 +696,7 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 ## IA frozen marginal normal scores (R29-I02)
 
 `NORMAL_SCORE_READY.json` records the NumPy API, source and test digests, frozen TRAIN convention, synthetic input/output example, clipping counts and measured cost. The nonlinear-source detection comparison uses this contract as a baseline for a separate experiment. [READY contract](../results/r29_ia/i02/NORMAL_SCORE_READY.json) [Implementation](../jepadrift/representations/normal_scores.py) [Focused fixtures](../tests/test_r29_ia_i02.py)
+
+## IA past-reveal Bernoulli alternative (R29-I03)
+
+`PREQUENTIAL_READY.json` records the fixed update, reveal clock, access tags, proof assumptions, complete-capital fixture and synthetic cost. Its 16-path tree exercises delayed and absent labels, a predictable conditional null and three fixed starts. [READY contract](../results/r29_ia/i03/PREQUENTIAL_READY.json) [Implementation](../jepadrift/monitors/prequential_bernoulli.py) [Focused fixtures](../tests/test_r29_ia_i03.py)
