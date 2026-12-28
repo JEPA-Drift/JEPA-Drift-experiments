@@ -14,6 +14,8 @@ Production DEV completed in 71.48 seconds and verified the repeated FIT and 279 
 
 The staged outcome delivery from the targeted Opus retry passed Pyflakes and 24 focused tests in 67.78 seconds. The standalone synthetic CAL/HOLD/ALT smoke verified all 24 readings and the independent two-base scoring replay at each stage. The production preflight matched the published design, FIT and DEV records and the fixed 16-base batch before authorizing the 512-base CAL role.
 
+Production CAL completed in 275.89 seconds and verified all 24 composite cutoffs from 512 bases per condition, the full cohort digests and the independent two-base scoring replay. X2 binds all 24 readings. CAL file SHA-256 `870d625aab493f2099d1aeaeb6088066096415153b2e6feaa1d51278606e9be5`.
+
 ## Errors and Dead Ends
 
 No C08 FIT arm was refused on the production FIT, and every DEV score cell was complete.
@@ -30,4 +32,4 @@ Keep the fixed same-row fallback after nonpositive variance, any refused arms, a
 
 ## Recommendations
 
-Keep the 16-base batch and reproduce the approved FIT before any production outcome. Open CAL, HOLD and ALT in order and verify each predecessor.
+Keep the 16-base batch and use the exact approved CAL seal for HOLD. Verify HOLD before opening ALT.

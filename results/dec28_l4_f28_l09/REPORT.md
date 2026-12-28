@@ -8,4 +8,8 @@ The [FIT table](FIT.csv) and [receipt](FIT.json) bind 32 NORM bases and a separa
 
 The [DEV table](DEV.csv) records the exact FIT repeat, 72 completed score checks, 198 timing rows and nine projections. Null and alternative paths matched over the first 125 ticks in every score check. Batch sizes 4, 8 and 16 gave identical scores in the DEV timing witness. These scores were discarded before calibration.
 
-The production batch is fixed at 16 independent bases. It had the lowest projected total cost, about 884 seconds against 904 and 897 seconds for batches of 4 and 8. The 16-base peak traced allocation was 22.56 MB and observed process peak RSS was about 1.04 GiB. Projected stage times are 253 seconds for CAL, 505 for HOLD and 126 for ALT. The [DEV receipt](DEV.json) file SHA-256 is `d8e08442355fa280a669bbd82d529b0cc95fdb130705ab60fe9b750a3cd770f2`. Production thresholds and outcomes are pending.
+The production batch is fixed at 16 independent bases. It had the lowest projected total cost, about 884 seconds against 904 and 897 seconds for batches of 4 and 8. The 16-base peak traced allocation was 22.56 MB and observed process peak RSS was about 1.04 GiB. Projected stage times are 253 seconds for CAL, 505 for HOLD and 126 for ALT. The [DEV receipt](DEV.json) file SHA-256 is `d8e08442355fa280a669bbd82d529b0cc95fdb130705ab60fe9b750a3cd770f2`.
+
+## Production calibration
+
+The [CAL seal](CAL.json) fixes 24 composite thresholds across six raw/odd arms, two detectors and two endpoints. Each condition contributes 512 independent bases with paired signs. X2 binds every cutoff. The verifier reproduced the CAL cohort digests, reconstructed the 48 condition-specific thresholds from the complete saved maxima and independently rescored the first two bases per cell. CAL took 275.89 seconds, including 233.35 seconds in C08 after the role opened. The CAL file SHA-256 is `870d625aab493f2099d1aeaeb6088066096415153b2e6feaa1d51278606e9be5`.
