@@ -35,3 +35,7 @@ At the primary single-orientation X2 operating points, JEPA has 0, 42 and 39 use
 ## W122 center and normalization
 
 The [W122 NORM record](w122/NORM.json) binds a separate input-center fit of 1,024 unreflected rows and normalization on 32 independent bases. A separate replay verified the center and all 18 transforms from its five saved code arrays, using the W122 fit lineage and role keys. The NORM file SHA-256 is `48a12fac17a1babe85bab71eccc916d9fe1e11345021775268778a2f67871b87`.
+
+## W122 calibration
+
+The [W122 CAL seal](w122/CAL.json) fixes 36 cutoffs across both endpoints. It uses 512 bases per condition and the same composite rule as W121. The independent replay reproduced all 36 cutoffs in 26.27 seconds. The CAL file SHA-256 is `7896378ebe55b2fb6a19e10d75fc403b31a45022e15968c9b7ff69b36c038cba`.
