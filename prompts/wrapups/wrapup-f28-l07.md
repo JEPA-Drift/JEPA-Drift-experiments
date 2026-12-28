@@ -16,6 +16,8 @@ The staged outcome delivery from effective Opus 5.6 passed Pyflakes and 31 focus
 
 Production CAL completed in 34.46 seconds and verified all 37 strict path-maximum cutoffs at 512 bases, including the independent four-base scoring replay. CAL file SHA-256 `70ffcc5bade2cf5a56e59f213f73542a764929e7432efc53931d7bf9aceaef5a`.
 
+Production HOLD completed in 57.96 seconds. Verification reconstructed 124 aggregate rows from sealed first hits and rescored the first four bases across all 37 cells. The primary Page arms attained 74, 27, 80 and 53 alarms among 1,024 valid bases for JEPA, reconstruction, PCA and RAW projection. HOLD file SHA-256 `88341c0fe85243ccb2aea22db7c25d312c43ec09121b62eecec2b7e75b560b5d`.
+
 ## Errors and Dead Ends
 
 The smoke test emitted one Pandas warning for the inherited round-trip parser option.
@@ -30,4 +32,4 @@ Record basis and label access, the fixed tilt grid, the joint search and each sc
 
 ## Recommendations
 
-Use the approved CAL seal for HOLD, then verify HOLD before ALT. Retain the paired contrasts, separate attained risks and access labels.
+Use the approved CAL and HOLD seals for ALT. Retain the paired contrasts, separate attained risks and access labels.
