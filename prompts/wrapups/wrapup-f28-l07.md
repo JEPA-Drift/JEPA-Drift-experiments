@@ -8,6 +8,8 @@ The bounded W101 pilot compares frozen JEPA8, reconstruction8, PCA8 and a fixed 
 
 The effective Opus 5.6 delivery passed Pyflakes and 86 focused and upstream C03 tests in 5.96 seconds. Its standalone synthetic smoke produced 55 DEV rows, CSV SHA-256 `80aa3d55de2549d263ea06e424f037333b3e27677f5912825aefd8a0007cf2c3`. The design content SHA-256 is `a44998ec4d45521652eaab85a89012b07483c687b907379a0873e3bdb4687e28`. The C03 file is byte-identical to `78122b3bc195c9cbeea57d2ce7b7426ff0d258ef`, SHA-256 `bce2489721b8d53fb77c7233b86666c35b0e1ea1894edf4fe67276b273bd264a`.
 
+Production FIT completed in 4.32 seconds. The audit verified the pinned W101 representation lineage, the B04 conditional direction digest, the two prechange roles with 8,192 training and 2,048 development labels, the four basis digests and the private seal. FIT file SHA-256 `38cbccf2b017c489e6ccd771f6abff764b99dd0d13c0294d9eb472e5f0c4a6cb`.
+
 ## Errors and Dead Ends
 
 The smoke test emitted one Pandas warning for the inherited round-trip parser option.
@@ -22,4 +24,4 @@ Record basis and label access, the fixed tilt grid, the joint search and each sc
 
 ## Recommendations
 
-Verify the production FIT seal on the pinned CUDA device before DEV. Compare the direction digest and twin invariants with B04, and keep the negative controls in the later outcome report.
+Open DEV on the pinned CUDA device with the published FIT seal and source commit. Verify the twin invariants and retain the negative controls in the later outcome report.
