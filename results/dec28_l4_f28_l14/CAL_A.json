@@ -1,0 +1,125 @@
+{
+  "schema": "F28_L14_V1",
+  "stage": "CAL_A",
+  "scope": "PRODUCTION",
+  "links": {
+    "design_sha256": "9d8e8f92abee73e73cb5110bb19f07643588da267f9f33a675de11f40d6198f1"
+  },
+  "code_commit": "f64c9395e62a0d4ef759ff49c87a8fe2c7b60432",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "cohorts": {
+    "CLEAN": {
+      "role": "CAL",
+      "cohort": "CAL_A",
+      "condition": "CLEAN",
+      "path_role": "NULL_PATH",
+      "private_scale": 1.0,
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8400000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "766a6d24b8a912ababef2eb45333700924a2bb20dc976a72476e25a321e88084",
+      "prefix_sha256": "a04b345e7e2f55cce89f662c299dd3f9b41ace68f9c80944deb2c7d576409f09",
+      "codes_sha256": {
+        "JEPA": "f892f86a6a23ccc9a109a8c7d4ce5bf6f21b7bf3e9628f0657ea5e0ecea2403b",
+        "RECONSTRUCTION": "9b668c56661c8fc7c769800ee5f9adeb87dcf4b265780f16c241966ce7b0ee14"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "CAL",
+      "cohort": "CAL_A",
+      "condition": "PRIVATE_SCALE_X2",
+      "path_role": "NULL_PATH",
+      "private_scale": 2.0,
+      "signs": [
+        1
+      ],
+      "centers": [
+        "TRUE_CENTER"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 8400000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "5aed8bb78d1d3c4de6203a08b7023d4d2d98258e6a8129b4be7cb16e61d7f53f",
+      "prefix_sha256": "a04b345e7e2f55cce89f662c299dd3f9b41ace68f9c80944deb2c7d576409f09",
+      "codes_sha256": {
+        "JEPA": "7a65f761a4537672b165eb9ce523375ebbc10abf2463a2d5992e5935a42ad0a2",
+        "RECONSTRUCTION": "3cb4b4725baa7e7d495d423a5f39d7ec4137dba1bd766fa2d0087c6807d2a265"
+      }
+    }
+  },
+  "cuts": [
+    {
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 9.07878240575374,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.07878240575374,
+          "PRIVATE_SCALE_X2": 8.561633001482994
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "cut": {
+        "boundary": 7.398392216805905,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.340352030269343,
+          "PRIVATE_SCALE_X2": 7.398392216805905
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "profile": {
+    "open_seconds": 4.06,
+    "work_seconds": 19.74,
+    "peak_rss_kib": 1112328,
+    "peak_cuda_bytes": 184021504
+  }
+}
