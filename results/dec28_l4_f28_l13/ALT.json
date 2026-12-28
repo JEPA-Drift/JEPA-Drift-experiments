@@ -1,0 +1,65 @@
+{
+  "schema": "F28_L13_V1",
+  "stage": "ALT",
+  "scope": "W101_PRODUCTION",
+  "links": {
+    "design_sha256": "2cb49664373d3578ec3f20f9a2949bbe2ef74fc506c88bc213de68c59d982c41",
+    "fit_sha256": "88d08ecfc63860ecae5bc0f08559f69137483ba9261aa71f80267d1d782765ea",
+    "cal_sha256": "4fa5e2cda16aae217c74c28756789760bde64733539ec0e6d31242a77a8941ee",
+    "hold_sha256": "783834661e05441668796b9e2721c3becf455bd679a0d91a1424a8ac623a1f55"
+  },
+  "code_commit": "79e3762d87cedb3d7e8e61d58c5999e6f499f4cb",
+  "inputs": {
+    "CLEAN": "0a784807c7c65e5642d2392fdb38af4b9b519ba07d5dc7d483355fbd03058b61",
+    "PRIVATE_SCALE_X2": "7cd8bb5a0e09a0629c47014e8149bf7995b8fc07a215e7960b29777c1ee62af8"
+  },
+  "cost": {
+    "encoder_passes": {
+      "RAW": 1,
+      "ODD": 2
+    },
+    "views": {
+      "JEPA": {
+        "seconds_x": 2.103900458663702,
+        "seconds_reflection": 2.189283709973097,
+        "paths_x": 512,
+        "paths_reflection": 512,
+        "two_pass_over_one_pass": 2.040583313225582
+      },
+      "RECONSTRUCTION": {
+        "seconds_x": 2.08874723687768,
+        "seconds_reflection": 2.1846043951809406,
+        "paths_x": 512,
+        "paths_reflection": 512,
+        "two_pass_over_one_pass": 2.0458921771916025
+      },
+      "PCA": {
+        "seconds_x": 0.07515890896320343,
+        "seconds_reflection": 0.10224445909261703,
+        "paths_x": 512,
+        "paths_reflection": 512,
+        "two_pass_over_one_pass": 2.36037710636106
+      }
+    },
+    "transform_and_score_seconds": {
+      "rms": 0.12969481572508812,
+      "RAW": 0.932025134563446,
+      "ODD": 0.9228301830589771
+    },
+    "floored_divisors": {
+      "CLEAN": 0,
+      "PRIVATE_SCALE_X2": 0
+    },
+    "rms_state_values": 2048
+  },
+  "first_hits_sha256": "820287d193ef8a8630129369110a5ca91198473f8c3bd6bad90e35c70b5553cd",
+  "tables": {
+    "ALT.csv": "861842766544a5d5e6ca4336bb6c4e7cb3a036f4dd7fb84f275b86bf71b230ab",
+    "ALT_SIGNAL.csv": "cdeeb0e0d2cd6214286025537fcac461c2e2bd3a576b598505dd7d2a320e7581"
+  },
+  "profile": {
+    "seconds": 16.28,
+    "peak_rss_kib": 1111768,
+    "peak_cuda_bytes": 184021504
+  }
+}

@@ -14,13 +14,15 @@ The CAL audit regenerated both inputs, reconstructed the 24 rank-488 cuts from 5
 
 The HOLD audit regenerated both 1,024-base inputs and reconstructed all 24 risks and 30 paired contrasts, retaining the four risks for each factorial comparison. No first-hit record was invalid. For JEPA8, CLEAN/scale alarm counts were 0/54 for raw without RMS, 50/53 for odd without RMS, 54/55 for raw with RMS and 46/49 for odd with RMS. HOLD record SHA-256 `783834661e05441668796b9e2721c3becf455bd679a0d91a1424a8ac623a1f55`. HOLD table SHA-256 `bc80ac58a096e789f1a2873fd5a87bbb0e347170edbc29edf0ae559aa6d9646e`.
 
+The ALT audit regenerated both 128-base inputs, rebuilt the 24 arm outcomes and 90 paired contrasts from the first hits, and reproduced all 16 null-twin signal rows byte for byte. The X2 useful-loss interaction is +72.33 ticks for JEPA8, +55.02 for reconstruction8 and +0.59 for PCA8. The report retains the four attained risks and the near-zero PCA contrast. ALT record SHA-256 `a26f954e5640342a2906e1b31e10a18215118dfa0e3cf3088dc6e4522856f7e6`. ALT table SHA-256 `861842766544a5d5e6ca4336bb6c4e7cb3a036f4dd7fb84f275b86bf71b230ab`. ALT signal table SHA-256 `cdeeb0e0d2cd6214286025537fcac461c2e2bd3a576b598505dd7d2a320e7581`.
+
 ## Errors and Dead Ends
 
 The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-Production FIT, CAL and HOLD are verified. ALT uses the approved predecessor seals.
+Production FIT, CAL, HOLD and ALT are complete and verified.
 
 ## Vigilance Points
 
@@ -28,4 +30,4 @@ RMS is applied before the frozen encoder in physical units. Its gain uses the 32
 
 ## Recommendations
 
-Audit ALT first hits, paired loss contrasts and the null-twin signal diagnostic at the frozen cutoffs.
+Carry the bounded neural interaction, PCA control and attained risks into the manuscript. Close the reserve without expansion.
