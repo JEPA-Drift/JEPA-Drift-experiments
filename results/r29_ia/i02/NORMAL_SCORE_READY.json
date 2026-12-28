@@ -1,0 +1,194 @@
+{
+  "api": {
+    "clipping_counts": "Strictly below and above the TRAIN support per column; equality at the probability limits does not increment the counters.",
+    "domain_limits": "An empty query is supported. A constant TRAIN column maps its constant to zero and out-of-support values to the corresponding cap. Conversion can merge integers beyond 2**53. Within-rank and clipped tail magnitudes are lost.",
+    "fit": "fit_normal_scores(train) -> NormalScoreTransform",
+    "fitted_state": "Immutable float64 sorted TRAIN columns. Transform applies the same state to each row independently.",
+    "import": "from jepadrift.representations.normal_scores import fit_normal_scores",
+    "input": "Unmasked finite real numeric NumPy matrix in fixed TRAIN column order; n_train >= 2 and width >= 1. Values are converted to binary64.",
+    "output": "z is float64 of shape (query_rows, width); clipping counts are integer arrays of shape (width,).",
+    "scope": "Marginal baseline for the frozen input order. Fit uses TRAIN only. No known inverse-source map enters the transform.",
+    "tail_rule": "ndtri(clip(u, 0.5 / n_train, 1 - 0.5 / n_train))",
+    "tie_rule": "u = (count(train < query) + count(train <= query)) / (2 * n_train) per column",
+    "transform": "fitted.transform(query) -> NormalScores(z, lower_clipped, upper_clipped)"
+  },
+  "finance_access": "FINANCE_TRANSFER_BLOCKED",
+  "fixture": {
+    "float_tolerance_absolute": 1e-12,
+    "lower_clipped": [
+      1,
+      1,
+      1
+    ],
+    "order": [
+      "tied",
+      "nonconstant",
+      "constant"
+    ],
+    "query": [
+      [
+        0.0,
+        -1.0,
+        5.0
+      ],
+      [
+        2.0,
+        1.0,
+        4.0
+      ],
+      [
+        4.0,
+        10.0,
+        6.0
+      ],
+      [
+        3.0,
+        1e+300,
+        5.0
+      ],
+      [
+        1.5,
+        -1e+300,
+        5.0
+      ]
+    ],
+    "train": [
+      [
+        2.0,
+        -1.0,
+        5.0
+      ],
+      [
+        1.0,
+        0.0,
+        5.0
+      ],
+      [
+        4.0,
+        3.0,
+        5.0
+      ],
+      [
+        2.0,
+        10.0,
+        5.0
+      ]
+    ],
+    "upper_clipped": [
+      0,
+      1,
+      1
+    ],
+    "z": [
+      [
+        -1.1503493803760079,
+        -1.1503493803760079,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.1503493803760079
+      ],
+      [
+        1.1503493803760079,
+        1.1503493803760079,
+        1.1503493803760079
+      ],
+      [
+        0.6744897501960817,
+        1.1503493803760079,
+        0.0
+      ],
+      [
+        -0.6744897501960817,
+        -1.1503493803760079,
+        0.0
+      ]
+    ]
+  },
+  "provenance": {
+    "author_model": "claude-opus-5-6",
+    "implementation_job_id": "77cb991a-a5ea-48a1-840f-50a5a10b7718",
+    "implementation_patch_sha256": "3c86489f4983802e4b092cb0a67878bea7e7d0bc4e69b98323cf45968c363881",
+    "numpy": "2.4.4",
+    "python": "3.12.9",
+    "repair_job_id": "32ca80c5-66a4-4a6b-94dc-b50a4c82bb28",
+    "repair_patch_sha256": "161795a710e1bd303a257147e3c9228870d9e8a5ca3084e40a3f7ebfcb8b0ac5",
+    "scipy": "1.17.1",
+    "source_parent": "ae955435d89e48f1375f810597637a910b2a43c3",
+    "source_path": "jepadrift/representations/normal_scores.py",
+    "source_sha256": "7e7d65681d5f84653f269028c3f20d2cdf6fddff4d6a325016d4841aac93ee76",
+    "test_path": "tests/test_r29_ia_i02.py",
+    "test_sha256": "5873cbffef1b82b7635afb5d20c9f1929768e01f0f8565a7cbe7d388d200b687"
+  },
+  "schema": "R29_IA_NORMAL_SCORE_READY_V1",
+  "status": "READY",
+  "synthetic_cost": {
+    "fit_ms_median": 2.311373,
+    "forced_extrapolation": "Magnitudes 1e100 and 1e300 on the same side of each TRAIN range produced identical scores.",
+    "lower_clipped_by_column": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    "python_process_peak_rss_mib": 65.16796875,
+    "query_entries": 40960,
+    "query_shape": [
+      2048,
+      20
+    ],
+    "seed_root": 2026122802,
+    "seed_spawn_key": [
+      2
+    ],
+    "tails_cap_abs_z": 3.6683292851213234,
+    "total_clipped": 25,
+    "train_shape": [
+      4096,
+      20
+    ],
+    "transform_ms_median": 8.701288,
+    "upper_clipped_by_column": [
+      2,
+      4,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1,
+      2,
+      0
+    ],
+    "workload": "Independent standard Gaussian arrays with separate SeedSequence children; one warm-up and seven measured repetitions."
+  },
+  "task": "R29-I02"
+}
