@@ -1,0 +1,110 @@
+{
+  "data": "SYNTHETIC_ONLY",
+  "fit_sha256": "10b344c73bc903481d4ab4a181517d80ce8f85fc21c363137df8204cba0e5d82",
+  "limits": "ONE FIT, ONE AR COEFFICIENT, ONE MIXTURE AND ONE PULSE; NO UNIVERSAL KERNEL OR TRANSPORT CLAIM",
+  "lineage": {
+    "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+    "design_fingerprint": "de99bdf385f31ce8cd1a9fdd22d7d2430a4dfea099218df0d000d5f8c9004bcd",
+    "files": {
+      "CALIBRATION.csv": "ece727205b26e702d5e274a51a4d1a7ef862ea77562a36fd01ec5235b12ab76c",
+      "COST.csv": "bc05452638e83240c38ac9aa04438f29adfb3d9fbd476c7686b9c0f9dd32e0cb",
+      "DESIGN.json": "1d9c7ca8054b8e90c24235a946d556bbb8130310b414aeb5d55d861dcfe7eafd",
+      "FIT.csv": "b197eed8a7b8f3b74abe548da75242218928853af698414139e51f236090033e",
+      "HOLD.csv": "ba4a111972055ae8552a755005df11a0c76c70a95c09369807c5f242eabfd263",
+      "HOLD_PAIRED.csv": "2cfd22b78ab05f4a50513f3c76ecdec3066f78ad0b71ac70ca6b8cdf099d050c",
+      "MOMENTS.csv": "a4c57e88043113abc1cb27e92d07bc2759b27df0a3b79f2c6782b83a74194d77",
+      "OUTCOMES.csv": "91d16a47a80ff2a6ac96df519a4a14226321ceae28b8051945880b8ac333b124",
+      "PAIRED.csv": "7afe83c0e8715a7b333e3bc22e02c9f581e0b85df6c560453ba5a11eb40cd81d"
+    },
+    "pilot_commit": "65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4",
+    "seal_sha256": "5c9c944cd580f308bdaff883e6956e622a8ca89d462dc9d9012994eca4f1277e"
+  },
+  "readings": [
+    {
+      "arm": "C08_AUTHOR_MAXIMUM",
+      "cutoff": 3.526499227260872,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "hold_risk_estimate": 0.0625,
+      "hold_risk_events": 64,
+      "hold_risk_lower": 0.0492467927826125,
+      "hold_risk_upper": 0.07902343575240299,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "IID_GAUSSIAN",
+      "reading": "IID_SANITY_CHECK",
+      "scope": "EMPIRICAL_EPOCH_CONDITIONAL_ON_THE_REALIZED_FIT"
+    },
+    {
+      "arm": "PAGE_MOMENT_MAXIMUM",
+      "cutoff": 61.73366517254235,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "hold_risk_estimate": 0.0380859375,
+      "hold_risk_events": 39,
+      "hold_risk_lower": 0.027984296104463142,
+      "hold_risk_upper": 0.05164029786219383,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "IID_GAUSSIAN",
+      "reading": "IID_SANITY_CHECK",
+      "scope": "EMPIRICAL_EPOCH_CONDITIONAL_ON_THE_REALIZED_FIT"
+    },
+    {
+      "arm": "C08_AUTHOR_MAXIMUM",
+      "cutoff": 7.682164015900702,
+      "cutoff_source": "MATCHED_AR_CAL",
+      "hold_risk_estimate": 0.029296875,
+      "hold_risk_events": 30,
+      "hold_risk_lower": 0.020597534519865342,
+      "hold_risk_upper": 0.041514631002182556,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "GAUSSIAN_AR1",
+      "reading": "PRIMARY_MATCHED_CALIBRATION",
+      "scope": "EMPIRICAL_EPOCH_UNDER_THIS_GAUSSIAN_AR_GIVEN_THE_REALIZED_FIT"
+    },
+    {
+      "arm": "C08_AUTHOR_MAXIMUM",
+      "cutoff": 3.526499227260872,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "hold_risk_estimate": 1.0,
+      "hold_risk_events": 1024,
+      "hold_risk_lower": 0.9962625959599825,
+      "hold_risk_upper": 1.0,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "GAUSSIAN_AR1",
+      "reading": "TRANSPORT_STRESS",
+      "scope": "DESCRIPTIVE_ONLY_THE_CUTOFF_WAS_FITTED_UNDER_ANOTHER_LAW"
+    },
+    {
+      "arm": "PAGE_MOMENT_MAXIMUM",
+      "cutoff": 82.65988987281419,
+      "cutoff_source": "MATCHED_AR_CAL",
+      "hold_risk_estimate": 0.0498046875,
+      "hold_risk_events": 51,
+      "hold_risk_lower": 0.038082004115288476,
+      "hold_risk_upper": 0.06489249444418058,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "GAUSSIAN_AR1",
+      "reading": "PRIMARY_MATCHED_CALIBRATION",
+      "scope": "EMPIRICAL_EPOCH_UNDER_THIS_GAUSSIAN_AR_GIVEN_THE_REALIZED_FIT"
+    },
+    {
+      "arm": "PAGE_MOMENT_MAXIMUM",
+      "cutoff": 61.73366517254235,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "hold_risk_estimate": 0.298828125,
+      "hold_risk_events": 306,
+      "hold_risk_lower": 0.271586002259695,
+      "hold_risk_upper": 0.32757396889703094,
+      "n_base": 1024,
+      "n_invalid": 0,
+      "null_law": "GAUSSIAN_AR1",
+      "reading": "TRANSPORT_STRESS",
+      "scope": "DESCRIPTIVE_ONLY_THE_CUTOFF_WAS_FITTED_UNDER_ANOTHER_LAW"
+    }
+  ],
+  "status": "READY",
+  "task": "F28-I02"
+}

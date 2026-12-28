@@ -1,0 +1,2 @@
+source,pilot_commit,fit_sha256,largest_relative_gap,bit_identical,n_fit,reference_blocks,reference_rows,warm_start_rows,active_memory_days,active_state_floats,first_day_without_warm_start,fit_pairs,fit_pair_bytes,fit_peak_bytes_estimate,bandwidth,peak_rss_mib
+ACCEPTED_F28_I01_FIT_KEY,65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4,10b344c73bc903481d4ab4a181517d80ce8f85fc21c363137df8204cba0e5d82,0,True,128,3,48,15,16,2304,80,8128,65024,195072,3.9427730499340625,207.81640625

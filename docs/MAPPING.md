@@ -672,3 +672,7 @@ The fragment traces selected empirical operating points to the reviewed experime
 ## IA nuisance–target identifiability (F28-I12)
 
 `GAUSSIAN_LAWS.csv` records the exact overlapping private-variance and nuisance laws and the distinct common covariance case. The audit traces the hybrid and type-blind target dictionaries and their access to committed source. [Exact laws](../results/dec28_ia/f28_i12_identifiability/GAUSSIAN_LAWS.csv) [Audit](sections/dec28_ia_f28_i12.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i12.md)
+
+## IA C08 calibration transport and equal-moment alternative (F28-I02)
+
+`MOMENTS.csv` traces the exact AR covariance and innovation mixture. `CALIBRATION.csv`, `HOLD.csv` and `HOLD_PAIRED.csv` distinguish matched AR calibration, the IID sanity panel and descriptive cutoff transport. `OUTCOMES.csv` and `PAIRED.csv` preserve both orientations, prealarms, useful and late counts, capped loss and conditional delay. [Runner](../experiments/dec28_ia_f28_i02.py) [Report](sections/dec28_ia_f28_i02.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i02.md)

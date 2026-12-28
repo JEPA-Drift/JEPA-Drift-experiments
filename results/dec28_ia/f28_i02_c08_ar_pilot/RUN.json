@@ -1,0 +1,41 @@
+{
+  "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+  "ceiling_mib": 512.0,
+  "ceiling_seconds": 120.0,
+  "committed_inputs": "MATCH",
+  "elapsed_seconds": 54.420762008056045,
+  "files": {
+    "CALIBRATION.csv": "ece727205b26e702d5e274a51a4d1a7ef862ea77562a36fd01ec5235b12ab76c",
+    "COST.csv": "bc05452638e83240c38ac9aa04438f29adfb3d9fbd476c7686b9c0f9dd32e0cb",
+    "DESIGN.json": "1d9c7ca8054b8e90c24235a946d556bbb8130310b414aeb5d55d861dcfe7eafd",
+    "FIT.csv": "b197eed8a7b8f3b74abe548da75242218928853af698414139e51f236090033e",
+    "HOLD.csv": "ba4a111972055ae8552a755005df11a0c76c70a95c09369807c5f242eabfd263",
+    "HOLD_PAIRED.csv": "2cfd22b78ab05f4a50513f3c76ecdec3066f78ad0b71ac70ca6b8cdf099d050c",
+    "MOMENTS.csv": "a4c57e88043113abc1cb27e92d07bc2759b27df0a3b79f2c6782b83a74194d77",
+    "OUTCOMES.csv": "91d16a47a80ff2a6ac96df519a4a14226321ceae28b8051945880b8ac333b124",
+    "PAIRED.csv": "7afe83c0e8715a7b333e3bc22e02c9f581e0b85df6c560453ba5a11eb40cd81d",
+    "READY.json": "586f0143b725cc61dc6a08bf1e202c0b73117c5093c8fdaf673d5a5db52e0097"
+  },
+  "fingerprint": "de99bdf385f31ce8cd1a9fdd22d7d2430a4dfea099218df0d000d5f8c9004bcd",
+  "invalid_paths": {
+    "ALT": {
+      "C08_AUTHOR_MAXIMUM": 0,
+      "PAGE_MOMENT_MAXIMUM": 0
+    },
+    "HOLD_AR": {
+      "C08_AUTHOR_MAXIMUM": 0,
+      "PAGE_MOMENT_MAXIMUM": 0
+    },
+    "HOLD_IID": {
+      "C08_AUTHOR_MAXIMUM": 0,
+      "PAGE_MOMENT_MAXIMUM": 0
+    }
+  },
+  "pilot_commit": "65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4",
+  "process_peak_rss_mib": 212.69140625,
+  "refusal": null,
+  "seal_sha256": "5c9c944cd580f308bdaff883e6956e622a8ca89d462dc9d9012994eca4f1277e",
+  "stage": "pilot",
+  "status": "PILOT_COMPLETE",
+  "task": "F28-I02"
+}

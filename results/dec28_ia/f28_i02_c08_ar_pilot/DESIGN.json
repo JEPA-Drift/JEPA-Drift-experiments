@@ -1,0 +1,496 @@
+{
+  "accepted": {
+    "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+    "cutoff_read": "ROUND-TRIP DOUBLES, EQUAL TO READY.JSON",
+    "cutoffs": {
+      "C08_AUTHOR_MAXIMUM": 3.526499227260872,
+      "PAGE_MOMENT_MAXIMUM": 61.73366517254235
+    },
+    "directory": "results/dec28_ia/f28_i01_c08_pilot",
+    "fit_key": {
+      "entropy": [
+        2026122801,
+        4600376
+      ],
+      "spawn_key": [
+        4,
+        0
+      ]
+    },
+    "fit_relative_tolerance": 1e-12,
+    "fit_sha256": "10b344c73bc903481d4ab4a181517d80ce8f85fc21c363137df8204cba0e5d82",
+    "independence": "THE F28-I01 FIT AND CAL SHARE NO KEY WITH ANY ROLE HERE",
+    "pilot_commit": "65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4",
+    "sha256": {
+      "CALIBRATION.csv": "7f0654856c4fe017fab9c9cee15e0b2dac674e83bfc14e20b26051c9535af736",
+      "DESIGN.json": "25697a5e36606f8463d550d7fbfae0e9af2983a93e28af994299451d62c29ab9",
+      "FIT.csv": "d2aaa23a950edb9f44b57089428dbaa11daf23e433a73e5e36a631e26b8abf7c",
+      "READY.json": "c10cb06b6b4303b861497e35244446f399f0ad4f4dbd274ffab851a2c00c12cd"
+    }
+  },
+  "access": "SCORES READ THE FROZEN FIT AND ROWS FROM DAY 65; NO REGIME, LABEL, SIGN, ONSET OR AR COEFFICIENT",
+  "batch_bases": 16,
+  "calibration": {
+    "alpha": 0.05,
+    "rule": "STRICT CUTOFF AT RANK CEIL((N + 1)(1 - ALPHA)) OF FULL-PATH MAXIMA",
+    "selection": "NO CUTOFF OR SCORE CHOICE READS HOLD OR ALT"
+  },
+  "clock": {
+    "cap": 64,
+    "first_score": 65,
+    "horizon": 375,
+    "loss": "DAY - 125 FOR A USEFUL FIRST HIT, ELSE THE CAP",
+    "onset_reset": false,
+    "useful": [
+      126,
+      189
+    ]
+  },
+  "contrasts": [
+    [
+      "KERNEL_MINUS_MOMENT",
+      [
+        "C08_AUTHOR_MAXIMUM",
+        "MATCHED_AR_CAL"
+      ],
+      [
+        "PAGE_MOMENT_MAXIMUM",
+        "MATCHED_AR_CAL"
+      ]
+    ],
+    [
+      "KERNEL_MINUS_MOMENT",
+      [
+        "C08_AUTHOR_MAXIMUM",
+        "HISTORICAL_F28_I01_IID_CAL"
+      ],
+      [
+        "PAGE_MOMENT_MAXIMUM",
+        "HISTORICAL_F28_I01_IID_CAL"
+      ]
+    ],
+    [
+      "HISTORICAL_MINUS_MATCHED_CUTOFF",
+      [
+        "C08_AUTHOR_MAXIMUM",
+        "HISTORICAL_F28_I01_IID_CAL"
+      ],
+      [
+        "C08_AUTHOR_MAXIMUM",
+        "MATCHED_AR_CAL"
+      ]
+    ],
+    [
+      "HISTORICAL_MINUS_MATCHED_CUTOFF",
+      [
+        "PAGE_MOMENT_MAXIMUM",
+        "HISTORICAL_F28_I01_IID_CAL"
+      ],
+      [
+        "PAGE_MOMENT_MAXIMUM",
+        "MATCHED_AR_CAL"
+      ]
+    ]
+  ],
+  "controls": {
+    "cells": [
+      {
+        "mean": 0.5,
+        "sign": "PLUS",
+        "target": "LOCATION",
+        "variance": 1.0
+      },
+      {
+        "mean": -0.5,
+        "sign": "MINUS",
+        "target": "LOCATION",
+        "variance": 1.0
+      },
+      {
+        "mean": 0.0,
+        "sign": "PLUS",
+        "target": "SHAPE",
+        "variance": 2.0
+      },
+      {
+        "mean": 0.0,
+        "sign": "MINUS",
+        "target": "SHAPE",
+        "variance": 0.5
+      }
+    ],
+    "space": "OBSERVATION COORDINATE ZERO ON THE AR BACKGROUND, DAYS 126..189, NO RESET"
+  },
+  "environment": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.6",
+    "python": "3.12.9"
+  },
+  "hold_unit": "ONE INDEPENDENT 375-DAY PATH PER BASE, CROSSINGS ON DAYS 65..375",
+  "invalid": "CAL FAILS CLOSED; HOLD AND ALT KEEP THE PATH IN EVERY DENOMINATOR AS NO ALARM AND COUNT IT",
+  "key": "SEEDSEQUENCE([SEED, NAMESPACE], SPAWN_KEY=(ROLE, BASE, STREAM)); CODES FROM 1",
+  "namespace": 1177696306,
+  "nulls": {
+    "GAUSSIAN_AR1": {
+      "coefficient": 0.4,
+      "coordinates": "INDEPENDENT",
+      "initial": "N(0, I8)",
+      "innovation_gain": 0.916515138991168,
+      "inputs": "ROWS ENTER THE SCORES ON THEIR MARGINAL SCALE, NOT WHITENED",
+      "marginal": "N(0, I8) ON EVERY DAY"
+    },
+    "IID_GAUSSIAN": "INDEPENDENT N(0, I8) ROWS, ONE FRESH HOLD AT THE HISTORICAL CUTOFF ONLY"
+  },
+  "order": [
+    "DESIGN",
+    "DEV",
+    "REVIEW",
+    "ACCEPTED_FIT",
+    "CAL",
+    "HOLD_IID",
+    "HOLD_AR",
+    "ALT"
+  ],
+  "readings": [
+    {
+      "alpha": 0.05,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "name": "IID_SANITY_CHECK",
+      "null_law": "IID_GAUSSIAN",
+      "scope": "EMPIRICAL_EPOCH_CONDITIONAL_ON_THE_REALIZED_FIT"
+    },
+    {
+      "alpha": 0.05,
+      "cutoff_source": "MATCHED_AR_CAL",
+      "name": "PRIMARY_MATCHED_CALIBRATION",
+      "null_law": "GAUSSIAN_AR1",
+      "scope": "EMPIRICAL_EPOCH_UNDER_THIS_GAUSSIAN_AR_GIVEN_THE_REALIZED_FIT"
+    },
+    {
+      "alpha": null,
+      "cutoff_source": "HISTORICAL_F28_I01_IID_CAL",
+      "name": "TRANSPORT_STRESS",
+      "null_law": "GAUSSIAN_AR1",
+      "scope": "DESCRIPTIVE_ONLY_THE_CUTOFF_WAS_FITTED_UNDER_ANOTHER_LAW"
+    }
+  ],
+  "reference": {
+    "active_memory_days": 16,
+    "active_state_floats": 2304,
+    "bandwidth": 3.9427730499340625,
+    "block_sizes": [
+      4,
+      8,
+      16
+    ],
+    "direction": "BOTH ARMS ALARM ON LARGE VALUES; UNCHANGED FROM F28-I01",
+    "first_day_without_warm_start": 80,
+    "fit_pair_bytes": 65024,
+    "fit_pairs": 8128,
+    "fit_peak_bytes_estimate": 195072,
+    "kernel_evaluations_per_row": 64,
+    "kernel_memory": "FIXED 16-ROW WINDOW",
+    "moment_center": [
+      0.0909298458200518,
+      -0.06338510999088114,
+      0.03688241778640056,
+      0.21637726452461628,
+      0.08319128508839636,
+      -0.034315990231609535,
+      0.059523480813193336,
+      -0.07544410318996417
+    ],
+    "moment_drifts": {
+      "raw": 0.125,
+      "square": 0.25
+    },
+    "moment_memory": "PAGE STATES SINCE DAY 65, NO RESET",
+    "moment_scale": [
+      0.9929220633518546,
+      1.175742193810737,
+      0.9442492990781236,
+      1.016374051559404,
+      0.947236769056121,
+      0.964751372787873,
+      1.0269790507143888,
+      1.037855993735338
+    ],
+    "moment_state_floats": 32,
+    "n_fit": 128,
+    "reference_blocks": 3,
+    "reference_rows": 48,
+    "units": {
+      "C08_AUTHOR_MAXIMUM": "RBF U-STATISTIC OVER ITS AUTHOR STANDARD DEVIATION, MAXIMUM OVER BLOCK SIZES; DIMENSIONLESS",
+      "PAGE_MOMENT_MAXIMUM": "CUMULATED FIT-STANDARDIZED VALUE OR SQUARE MINUS ONE, LESS ITS DAILY DRIFT; UNWEIGHTED MAXIMUM"
+    },
+    "variance": [
+      0.005667423466655865,
+      0.0012144478857119712,
+      0.0002833711733327933
+    ],
+    "warm_start_rows": 15
+  },
+  "repeats": 3,
+  "roles": {
+    "ALT": 7,
+    "CAL": 4,
+    "DEV_ALT": 3,
+    "DEV_NULL_AR": 1,
+    "DEV_NULL_IID": 2,
+    "HOLD_AR": 6,
+    "HOLD_IID": 5
+  },
+  "seed": 2026122802,
+  "sizes": {
+    "ALT": 128,
+    "CAL": 512,
+    "DEV": 16,
+    "HOLD_AR": 1024,
+    "HOLD_IID": 1024
+  },
+  "source_sha256": {
+    "experiments/audit_shape_runner.py": "fadb679de77f79c70d829df01d69b39aed8bb25437bc91d4dc7ad4f6116f7f32",
+    "experiments/dec26_ia_i09.py": "eff0daaae32d8046711191ca6e890c84fdea26d9c9eb216caeedd0cf87b0c98d",
+    "experiments/dec27_ia_c16.py": "a57fb54147e03e8613c48831152aa09b8dcbedfee41fffbe0ef889fe5024112a",
+    "experiments/dec27_ia_c17.py": "e0a7e7770f73244ee6194faa8d6e25db59e89494707838306ff902b72d6ababb",
+    "experiments/dec28_ia_f28_i01.py": "da65d2805511913fd9b089fce5f77127829b5b51a61c2d908482fa94f902ab83",
+    "experiments/dec28_ia_f28_i02.py": "1b9e948426c616e61bc1b2e4e5cf5c0220d0f8a68b65c5d3f08c0e25ee6b4ea8",
+    "experiments/pca_ia_continuous.py": "f1b1c278b2887126a47f514485e2232d9f97b7cd85a199c936d60f3b1ed4325a",
+    "experiments/pca_info_direction.py": "02ff2c8aedc54a3fef4dbf68d01a7a5c6f09d265fcbdf186082729a1f9a9733c",
+    "experiments/pca_info_direction_run.py": "e84a267c0af144dc69e26af863b8a8dd25003c8da10b2444e1aa60fb5d5d4641",
+    "jepadrift/monitors/cusum.py": "ac1444fa8006471fb4aab9f827ca4986f133fc7dd49b3f7ee9b4aa69f65d9b53",
+    "jepadrift/monitors/online_kernel_cusum.LICENSE": "8a3bae20f1af97b6f73eaf8b13624152baf61ea5a6236981da9a05cb7dde9d86",
+    "jepadrift/monitors/online_kernel_cusum.py": "5d85326c3d17b7fe1ef27656436f0c909d1e28189bf0c769bea5c7a852d47a08",
+    "jepadrift/pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9",
+    "jepadrift/stats/intervals.py": "c4f848d40568cde4fdbc2800ad7efa76d5decee5bd93bd138c46ac92074ca921"
+  },
+  "streams": {
+    "NORMAL": 1,
+    "REGIME": 2
+  },
+  "target": {
+    "after_offset": "NULL INNOVATIONS; THE AR STATE IS NOT RESET",
+    "coordinate": 0,
+    "covariance": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+    "days": [
+      126,
+      189
+    ],
+    "innovation": "GAIN * SQRT(MULTIPLIER) * NORMAL, INDEPENDENT OVER DAYS",
+    "label": "ANTITHETIC SIGN OF THE PULSE NORMALS; BOTH ORIENTATIONS HAVE ONE LAW, SO IT IS NO EFFECT SIGN",
+    "moments": [
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 125,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 126,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 127,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 189,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 190,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 191,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 375,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "GAUSSIAN_AR1",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 125,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 126,
+        "innovation_excess_kurtosis": 1.6875,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 1.1907,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 127,
+        "innovation_excess_kurtosis": 1.6875,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 1.22118192,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 189,
+        "innovation_excess_kurtosis": 1.6875,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 1.2219827586206897,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 190,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.03128275862068966,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 191,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 0.0008008386206896555,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      },
+      {
+        "coordinate": 0,
+        "covariance_scope": "COV(X_S, X_T) = 0.4 ** |S - T| * I8 FOR ALL DAYS, REGIMES AVERAGED OUT",
+        "day": 375,
+        "innovation_excess_kurtosis": 0.0,
+        "innovation_mean": 0.0,
+        "innovation_variance": 0.84,
+        "lag_one_covariance": 0.4,
+        "law": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+        "reading": "ANALYTIC",
+        "row_excess_kurtosis": 1.0464021573095255e-296,
+        "row_mean": 0.0,
+        "row_variance": 1.0
+      }
+    ],
+    "multipliers": [
+      0.25,
+      1.75
+    ],
+    "name": "EQUAL_MOMENT_INNOVATION_MIXTURE",
+    "odds": [
+      0.5,
+      0.5
+    ],
+    "orientations": {
+      "ANTITHETIC_MINUS": -1.0,
+      "ANTITHETIC_PLUS": 1.0
+    },
+    "pairing": "ORIENTATIONS SHARE REGIMES AND DAYS 1..125, HENCE THEIR PREALARMS"
+  },
+  "task": "F28-I02",
+  "uncertainty": "WILSON 95 FOR HOLD RATES; NORMAL 95 OVER BASES AFTER AVERAGING SIGNS; NO MULTIPLICITY CORRECTION"
+}

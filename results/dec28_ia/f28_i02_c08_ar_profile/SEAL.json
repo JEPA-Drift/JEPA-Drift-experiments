@@ -1,0 +1,26 @@
+{
+  "c08_commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+  "committed_inputs": "MATCH",
+  "elapsed_seconds": 7.301935847848654,
+  "files": {
+    "DESIGN.json": "1d9c7ca8054b8e90c24235a946d556bbb8130310b414aeb5d55d861dcfe7eafd",
+    "DEV_FIT.csv": "d7ade4117603c878f57f7eb9d4595b425abf8cce547b7b8f4d9cf5fd0a2d70a5",
+    "MOMENTS.csv": "a4c57e88043113abc1cb27e92d07bc2759b27df0a3b79f2c6782b83a74194d77",
+    "PROFILE.csv": "40514e2a8ebc55cfc9d7baf4a20540edf02be4ab940e7633b23be38d10581a4d",
+    "PROJECTION.csv": "609bcec31775a169679af1e4f59aa352ef3511bb0eb525611498f1d5268897a9"
+  },
+  "fingerprint": "de99bdf385f31ce8cd1a9fdd22d7d2430a4dfea099218df0d000d5f8c9004bcd",
+  "largest_process_peak_rss_mib": 210.890625,
+  "pilot_commit": "65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4",
+  "process_peak_rss_mib": 210.890625,
+  "projected_seconds": 53.9734338670969,
+  "projected_seconds_by_workload": {
+    "ALT": 12.404582753777504,
+    "CAL": 8.317566275596619,
+    "HOLD_AR": 16.684271454811096,
+    "HOLD_IID": 16.567013382911682
+  },
+  "stage": "profile",
+  "status": "PROFILE_COMPLETE",
+  "task": "F28-I02"
+}
