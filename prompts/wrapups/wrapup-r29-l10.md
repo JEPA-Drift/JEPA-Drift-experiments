@@ -10,13 +10,15 @@ Claude Code used effective `claude-opus-5-6` for the diagnostic, tests and corre
 
 The canonical lock digest is `a974d161adbd8d8428fa69d0d70089ab7c006fbbd2c7917ce22612b39e9d237b`. The lock file SHA-256 is `dffa18600f882e73ed12f717814ea4025cb97e188c5d0ee350fa95d1274ba3e9`.
 
+The final audit matched all 153 code rows and 213 score rows, the saved path digest, the paired score intervals and every arm's pre-onset prefix. Relative odd–tangent JEPA8 RMS in the unshifted episode is 1.168 CLEAN and 1.200 X2. Reconstruction8 is 0.439 and 0.432. The PCA8 gap is below 3 × 10⁻¹⁶. `CODES.csv` SHA-256 `f7b806a302a04613bb39b70ff108cdbedbc62cf2954bdfffccb8c02ba61e54e1`. `SCORES.csv` SHA-256 `9e5eb4e20c78851633d3bee80878e6c4312c65c0f42009bcaa0b6cdc13f239e0`.
+
 ## Errors and Dead Ends
 
 The correction removed three inline source comments and made the projection unavailable for a zero generator tangent direction. It added a regression check for the degenerate case.
 
 ## Current State
 
-The preregistered DIAG band remains unopened. The single bounded calculation can run when the L4 GPU is available to reload the registered checkpoints. The run must first match the 11 published R29-L02 NORM transform digests. The manuscript also records the closed IA direction-learning DEV gate.
+The single bounded calculation repeated all 11 published R29-L02 NORM transform digests before taking the locked DIAG rows. It ran under source `1e60780712ed90e81c6ea1d3d74c5fd048156c51` in 11.18 seconds wall time. The small public artifacts are under `results/dec28_l4_r29_l10/`. Private paths stay local. The manuscript records the mechanism results and the closed IA direction-learning DEV gate.
 
 ## Vigilance Points
 

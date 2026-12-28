@@ -1,0 +1,530 @@
+{
+  "schema": "R29_L10_MECHANISM_V1",
+  "work_item": "R29-L10",
+  "status": "COMPLETE",
+  "plan": "FINAL",
+  "scope": "DIAGNOSTIC_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "a974d161adbd8d8428fa69d0d70089ab7c006fbbd2c7917ce22612b39e9d237b",
+  "code_commit": "1e60780712ed90e81c6ea1d3d74c5fd048156c51",
+  "device": "cuda:0",
+  "claims": {
+    "attribution": "NOT_ATTEMPTED_FOR_PUBLISHED_POWER_DIFFERENCES",
+    "encoded_kl": "NOT_ESTIMATED",
+    "fit_replication": "NOT_ESTABLISHED",
+    "originality": "PENDING_IA_I08_REVIEW"
+  },
+  "limitations": [
+    "The data are one synthetic world, one initialization, one NORM cohort and 32 DIAG bases.",
+    "Intervals are pointwise over those bases. They do not cover other fits or worlds, and rows share bases and are dependent.",
+    "The mean response and the generator direction use the generator shift, which no deployed method has.",
+    "Norms, covariances and drifts describe finite samples. None is an encoded KL, a likelihood ratio or a detection probability.",
+    "Page scores of two arms have their own NORM scales and are not matched in risk. No cut, first hit, recall or attained risk is computed.",
+    "F28-L09 and R29-L04 have other endpoints, centers, roles and attained risks. A pattern here is no causal explanation of their power differences.",
+    "Theory originality is pending the IA I08 review."
+  ],
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "DIAG",
+    "first": 5051000,
+    "n_base": 32,
+    "base_range": [
+      5051000,
+      5051032
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "CLEAN NO_SHIFT": "8192b4b9cefe92461054cab9ce8637c16b500b413173613fac622e8593e1194f",
+      "CLEAN MEAN_SHIFT": "a2c8ca313de3b5af330145c803a0b6e77e9984bef6c6517f68ba968c7ba49148",
+      "PRIVATE_SCALE_X2 NO_SHIFT": "3ace1db15b9cdc0a8ac0b38bc2d13c0079c646ba7d449df0677666e5683ee7b4",
+      "PRIVATE_SCALE_X2 MEAN_SHIFT": "53d7552768a19b1fabdb3ba5c3dfd8ba25effdf291419381a0e2677b290ce20a"
+    }
+  },
+  "norm": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "NORM",
+    "first": 4910000,
+    "n_base": 32,
+    "base_range": [
+      4910000,
+      4910032
+    ],
+    "rows_per_base": 375,
+    "condition": "CLEAN",
+    "input_sha256": "3130e78381c0d00e7d7ff2bf7995d7837d1e64d418691d9bd3b5cf4b6fffa5cb",
+    "transforms": {
+      "RAW_JEPA8": "8311969681f9dac78259eff397e8ea60d4b49df276606c6dbb8e1b0b612eba76",
+      "ODD_JEPA8": "5354ada87c5dfef419cd24610ad7a2430e19b0e4ab15be9507dd529544f53715",
+      "TANGENT_JEPA8": "ec0682c3ad43aca305fd7c92342d04ab772338a29d0918d788f31697834504ed",
+      "RAW_RECONSTRUCTION8": "26ee310e0fe3e2fb0cdcc38455e3bc89f0221217358acc078a98910c313794be",
+      "ODD_RECONSTRUCTION8": "4ca857927cf396524eed49e2869a30cd1b0f41dff727f86c3f09edab051a53f2",
+      "TANGENT_RECONSTRUCTION8": "663aa157c0b0e0da148de4ae83d6548cc25cc972160f558c6a69cad17bf66d5e",
+      "RAW_SHUFFLED_JEPA8": "ecf734c3156526a77eaa378ae3a771a63a55e505bb1b4124ba1af178dcf3c703",
+      "ODD_SHUFFLED_JEPA8": "e4a881408f5779bef16435d09439785a5c1f876d632605d1bb5102b2d6836a33",
+      "TANGENT_SHUFFLED_JEPA8": "7c5777c8bf2cc888925bbed6c745c54da174a3c49af644e883ebae0e161d5249",
+      "RAW_PCA8": "3222a367378f9bf06075877f8addd21370e29325a4f56e4a0b0da4d26078b893",
+      "RAW_PCA4": "05cc71c7e4ce13ae9f54228a3fec2807fa7885583a475d92aefece96b4b31475"
+    }
+  },
+  "norm_repeats_r29_l02": true,
+  "arms": {
+    "RAW_JEPA8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        -0.12861597341794717,
+        -0.09970762432318035,
+        0.026234395098741932,
+        0.1552007756836182,
+        -0.011262976544894932,
+        -0.07325833989998169,
+        -0.04939376567297688,
+        0.009168581370942029
+      ],
+      "scale": [
+        11.607945367632771,
+        10.69821714873533,
+        6.925826609702473,
+        5.89255138106739,
+        5.142465730378014,
+        3.069476192282962,
+        2.6802832295064425,
+        2.6699922379616847
+      ],
+      "transform_sha256": "8311969681f9dac78259eff397e8ea60d4b49df276606c6dbb8e1b0b612eba76"
+    },
+    "ODD_JEPA8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        8.274204876398347,
+        10.642392682623578,
+        6.796334691547417,
+        5.745045198122001,
+        3.7452644011405085,
+        0.6012721944106584,
+        0.6999036924876503,
+        0.4226137007283402
+      ],
+      "transform_sha256": "5354ada87c5dfef419cd24610ad7a2430e19b0e4ab15be9507dd529544f53715"
+    },
+    "TANGENT_JEPA8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        7.646444953925939,
+        11.911260868742154,
+        8.122149796344841,
+        7.639671817066227,
+        5.886395352462164,
+        1.6336332944221212,
+        0.53845415753503,
+        0.6433485291323734
+      ],
+      "transform_sha256": "ec0682c3ad43aca305fd7c92342d04ab772338a29d0918d788f31697834504ed"
+    },
+    "RAW_RECONSTRUCTION8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        0.013453586715114848,
+        -0.019517235995306775,
+        -0.0631653594518051,
+        0.06871169760058551,
+        -0.0147615623601513,
+        -0.013256875308689667,
+        0.0031919452474059675,
+        -0.0029399252542127627
+      ],
+      "scale": [
+        3.9263820776484692,
+        3.5915191288801602,
+        3.3908476296994094,
+        3.2754332306986673,
+        1.4405356137946908,
+        0.8520429823284671,
+        0.8346863528311852,
+        0.7944687329150031
+      ],
+      "transform_sha256": "26ee310e0fe3e2fb0cdcc38455e3bc89f0221217358acc078a98910c313794be"
+    },
+    "ODD_RECONSTRUCTION8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.9220198006082465,
+        3.589583833809625,
+        3.393506959096319,
+        3.2739667463442768,
+        0.19852394612425128,
+        0.8262031595219181,
+        0.3039820473502911,
+        0.7316180738459677
+      ],
+      "transform_sha256": "4ca857927cf396524eed49e2869a30cd1b0f41dff727f86c3f09edab051a53f2"
+    },
+    "TANGENT_RECONSTRUCTION8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        4.413583881831788,
+        4.138009046835946,
+        3.6182527616029843,
+        3.6733007059931793,
+        0.26834744778385544,
+        0.7278348585908292,
+        0.2843324021406099,
+        0.6614062605343554
+      ],
+      "transform_sha256": "663aa157c0b0e0da148de4ae83d6548cc25cc972160f558c6a69cad17bf66d5e"
+    },
+    "RAW_PCA8": {
+      "origin": "R29_L02_ARM",
+      "center": [
+        -0.05991602933947422,
+        0.022861179768649174,
+        -0.042775701152112364,
+        0.04115576328955697,
+        -0.014600906997035227,
+        -0.011505864206421334,
+        0.0253469950725196,
+        -0.03506078817971364
+      ],
+      "scale": [
+        3.285358959906442,
+        3.1772823595201087,
+        2.9568368432076104,
+        2.930729575934877,
+        0.9996029805705302,
+        0.9923974110394471,
+        1.0084751689898588,
+        1.00237402879439
+      ],
+      "transform_sha256": "3222a367378f9bf06075877f8addd21370e29325a4f56e4a0b0da4d26078b893"
+    },
+    "ODD_PCA8": {
+      "origin": "SAME_RULE_AND_NORM_NOT_AN_R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2853589599064423,
+        3.1772823595201087,
+        2.9568368432076104,
+        2.930729575934877,
+        0.9996029805705302,
+        0.9923974110394472,
+        1.008475168989859,
+        1.0023740287943899
+      ],
+      "transform_sha256": "3bc1b754000286f4e70c3308c2a52787f41ae55dc87afa3362c013ac58befcdd"
+    },
+    "TANGENT_PCA8": {
+      "origin": "SAME_RULE_AND_NORM_NOT_AN_R29_L02_ARM",
+      "center": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        3.2853589599064423,
+        3.1772823595201087,
+        2.95683684320761,
+        2.9307295759348766,
+        0.9996029805705302,
+        0.9923974110394472,
+        1.0084751689898588,
+        1.00237402879439
+      ],
+      "transform_sha256": "7d7f468c6316f6a3db9dbe8d6719d261f0ead9925ca88ba56dd375144ff985d7"
+    }
+  },
+  "center_sha256": "caf48671498743b12dcfa2b82a525cf5244214aa80e68917b26b84edbf72bcfc",
+  "tangents": {
+    "JEPA": "123ea4b276e9d322fa152c4d9f6fcbb51ce348091b2665aa2c8d7c3b7931071d",
+    "RECONSTRUCTION": "2374f19fc40663f7faf90016999ed6288dc6c71f75776e15a841282c87923011",
+    "PCA": "7b6370ee7c9ff2126e7862943dbc8f763cd49a7cd0de9f2623d2e29e93835472"
+  },
+  "generator_directions": {
+    "JEPA": [
+      0.11189379116955075,
+      0.08671544109465057,
+      -0.40072642788975743,
+      0.7986807895090646,
+      -0.1740814171129328,
+      -1.348384272512166,
+      -0.24390310394364748,
+      0.6332119368966748
+    ],
+    "RECONSTRUCTION": [
+      -0.05152299444470748,
+      0.3518389213019169,
+      -0.6333206054090454,
+      0.02053464301787427,
+      -0.24762742141998448,
+      -0.048026343689010126,
+      0.06484245079321282,
+      0.08823825931429748
+    ],
+    "PCA": [
+      -0.01904284503599378,
+      -0.12204584434020195,
+      -0.6562329782430768,
+      0.0034542991242366788,
+      -0.005604333520705762,
+      0.003923396394836017,
+      -0.0008639271822818947,
+      -0.006472624833350369
+    ]
+  },
+  "published": {
+    "F28-L09": {
+      "subject": "ODD_MINUS_RAW_UNDER_PAGE_AND_UNDER_C08",
+      "condition": "PRIVATE_SCALE_X2",
+      "endpoint": "EITHER_SIGN_OF_A_BASE",
+      "useful_unit": "SIGNED_PATH",
+      "odd_center": "KNOWN_ZERO",
+      "roles": "OWN_NORM_CAL_HOLD_AND_ALT_OF_F28_L09",
+      "relation": "CONTEXT_ONLY_NOT_RECOMPUTED",
+      "rows": [
+        {
+          "X2 arm, primary base-any calibration": "Raw JEPA8 Page",
+          "Location useful / 256": "0",
+          "Shared-covariance useful / 256": "0",
+          "HOLD alarms / 1,024": "45",
+          "Location capped loss": "125.00"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Odd JEPA8 Page",
+          "Location useful / 256": "178",
+          "Shared-covariance useful / 256": "6",
+          "HOLD alarms / 1,024": "49",
+          "Location capped loss": "65.36"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw JEPA8 C08",
+          "Location useful / 256": "70",
+          "Shared-covariance useful / 256": "29",
+          "HOLD alarms / 1,024": "49",
+          "Location capped loss": "100.17"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Odd JEPA8 C08",
+          "Location useful / 256": "14",
+          "Shared-covariance useful / 256": "5",
+          "HOLD alarms / 1,024": "59",
+          "Location capped loss": "120.52"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw PCA8 Page",
+          "Location useful / 256": "94",
+          "Shared-covariance useful / 256": "12",
+          "HOLD alarms / 1,024": "58",
+          "Location capped loss": "94.36"
+        },
+        {
+          "X2 arm, primary base-any calibration": "Raw PCA8 C08",
+          "Location useful / 256": "2",
+          "Shared-covariance useful / 256": "3",
+          "HOLD alarms / 1,024": "42",
+          "Location capped loss": "124.29"
+        }
+      ],
+      "statement": "The interaction is +79.99 ticks, with a pointwise paired 95% interval of 69.50 to 90.47.",
+      "report_sha256": "e05bcc6272b859220648bfe050f33473e558c6b694c2379cafb1f68ccc555bc8"
+    },
+    "R29-L04": {
+      "subject": "ODD_PAGE_RAW_C08_AND_TWO_COMBINED_RULES",
+      "condition": "CLEAN_AND_X2",
+      "endpoint": "POSITIVE_ORIENTATION",
+      "useful_unit": "BASE",
+      "odd_center": "FIT1024",
+      "roles": "OWN_NORM_SCORE_FIT_CAL_HOLD_AND_ALT_OF_R29_L04",
+      "relation": "CONTEXT_ONLY_NOT_RECOMPUTED",
+      "rows": [
+        {
+          "View": "JEPA8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "102 / 1",
+          "CLEAN HOLD": "48",
+          "X2 useful": "110 / 2",
+          "X2 HOLD": "58",
+          "X2 worst loss": "123.42"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "13 / 2",
+          "CLEAN HOLD": "30",
+          "X2 useful": "27 / 12",
+          "X2 HOLD": "49",
+          "X2 worst loss": "116.41"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "97 / 3",
+          "CLEAN HOLD": "40",
+          "X2 useful": "104 / 7",
+          "X2 HOLD": "54",
+          "X2 worst loss": "119.68"
+        },
+        {
+          "View": "JEPA8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "97 / 3",
+          "CLEAN HOLD": "40",
+          "X2 useful": "104 / 8",
+          "X2 HOLD": "58",
+          "X2 worst loss": "119.06"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "67 / 0",
+          "CLEAN HOLD": "9",
+          "X2 useful": "68 / 3",
+          "X2 HOLD": "70",
+          "X2 worst loss": "122.61"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "1 / 0",
+          "CLEAN HOLD": "0",
+          "X2 useful": "19 / 10",
+          "X2 HOLD": "58",
+          "X2 worst loss": "118.24"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "28 / 0",
+          "CLEAN HOLD": "1",
+          "X2 useful": "37 / 4",
+          "X2 HOLD": "22",
+          "X2 worst loss": "122.13"
+        },
+        {
+          "View": "Reconstruction8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "43 / 0",
+          "CLEAN HOLD": "4",
+          "X2 useful": "52 / 7",
+          "X2 HOLD": "56",
+          "X2 worst loss": "120.30"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Odd Page",
+          "CLEAN useful": "80 / 0",
+          "CLEAN HOLD": "3",
+          "X2 useful": "59 / 6",
+          "X2 HOLD": "58",
+          "X2 worst loss": "119.95"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Raw C08",
+          "CLEAN useful": "0 / 0",
+          "CLEAN HOLD": "0",
+          "X2 useful": "3 / 2",
+          "X2 HOLD": "67",
+          "X2 worst loss": "123.91"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Joint tail maximum",
+          "CLEAN useful": "69 / 0",
+          "CLEAN HOLD": "3",
+          "X2 useful": "55 / 5",
+          "X2 HOLD": "65",
+          "X2 worst loss": "120.84"
+        },
+        {
+          "View": "PCA8",
+          "Rule": "Alpha-allocation union",
+          "CLEAN useful": "52 / 0",
+          "CLEAN HOLD": "2",
+          "X2 useful": "39 / 4",
+          "X2 HOLD": "62",
+          "X2 worst loss": "121.69"
+        }
+      ],
+      "statement": "An equal-risk comparison remains unresolved.",
+      "report_sha256": "55c0ad2c101684194d3239fe61a9fc2307fcfe5a2b1bfb9490b6375a53bcb57f"
+    }
+  },
+  "tables": {
+    "CODES": {
+      "file": "CODES.csv",
+      "rows": 153,
+      "sha256": "f7b806a302a04613bb39b70ff108cdbedbc62cf2954bdfffccb8c02ba61e54e1"
+    },
+    "SCORES": {
+      "file": "SCORES.csv",
+      "rows": 213,
+      "sha256": "9e5eb4e20c78851633d3bee80878e6c4312c65c0f42009bcaa0b6cdc13f239e0"
+    }
+  },
+  "usage": {
+    "seconds": 4.637137111276388,
+    "peak_rss_kib": 1095052,
+    "peak_cuda_bytes": 184021504
+  },
+  "private": {
+    "file": "diag.npz",
+    "sha256": "9df7d43b2c22414f81d2a099126e552ec80e121cf0243b3f7975cc1fb7fb5f25"
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}
