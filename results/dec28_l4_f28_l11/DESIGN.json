@@ -1,0 +1,1473 @@
+{
+  "schema": "F28_L11_V1",
+  "design": "BOUNDED_NUISANCE_DOSE_AND_SKEWNESS_MAP",
+  "status": "LOCKED_BEFORE_ANY_NEW_DRAW",
+  "contracts": [
+    "F28-L11",
+    "B14"
+  ],
+  "snapshot": "de3317aef8a4fca89e4a87c60f0432f0db5448dd",
+  "parent": {
+    "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+    "records_sha256": {
+      "NORM": "1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98",
+      "CAL": "fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2",
+      "HOLD": "f4db861d2063301932d0f744f8b9e435fdde71191175948ef8fb8756f0f0dbc4",
+      "ALT": "e7d10e5f789a9f10086a54727074b26ed4bcc2f98dda0ab42c53f99bc43ac8a8"
+    },
+    "stage_sha256": "17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc"
+  },
+  "world": {
+    "seed": 20261225,
+    "world_id": 121,
+    "init_id": 0,
+    "cell": "LINEAR_SHARED"
+  },
+  "operational_finalist": null,
+  "estimated_centers": {
+    "commit": "b3eba354cf73bbc8a178aa7b3c919e61f278c43e",
+    "finding": "ZERO_VARIANTS_ADVANCE"
+  },
+  "methods": [
+    {
+      "input": "JEPA",
+      "width": 8,
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "center": null,
+      "latent": "SEPARATE_NORM_MEAN"
+    },
+    {
+      "input": "JEPA",
+      "width": 8,
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "center": "TRUE_CENTER",
+      "latent": "NOMINAL_ZERO"
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "width": 8,
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "center": "TRUE_CENTER",
+      "latent": "NOMINAL_ZERO"
+    },
+    {
+      "input": "PCA",
+      "width": 8,
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "center": null,
+      "latent": "SEPARATE_NORM_MEAN"
+    }
+  ],
+  "doses": {
+    "CLEAN": {
+      "scale": 1.0,
+      "coefficient": 0.0,
+      "columns": [],
+      "moments": {
+        "mean": 0.0,
+        "variance": 1.0,
+        "skewness": 0.0,
+        "excess_kurtosis": 0.0
+      }
+    },
+    "PRIVATE_SCALE_X1_25": {
+      "scale": 1.25,
+      "coefficient": 0.0,
+      "columns": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "moments": {
+        "mean": 0.0,
+        "variance": 1.5625,
+        "skewness": 0.0,
+        "excess_kurtosis": 0.0
+      }
+    },
+    "PRIVATE_SCALE_X2_5": {
+      "scale": 2.5,
+      "coefficient": 0.0,
+      "columns": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "moments": {
+        "mean": 0.0,
+        "variance": 6.25,
+        "skewness": 0.0,
+        "excess_kurtosis": 0.0
+      }
+    },
+    "PRIVATE_SKEW_C0_10": {
+      "scale": 1.0,
+      "coefficient": 0.1,
+      "columns": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "moments": {
+        "mean": 0.0,
+        "variance": 1.0,
+        "skewness": 0.5902055942449197,
+        "excess_kurtosis": 0.46597462514417526
+      }
+    },
+    "PRIVATE_SKEW_C0_20": {
+      "scale": 1.0,
+      "coefficient": 0.2,
+      "columns": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "moments": {
+        "mean": 0.0,
+        "variance": 1.0,
+        "skewness": 1.1261894139748254,
+        "excess_kurtosis": 1.7119341563786004
+      }
+    }
+  },
+  "nuisance_first_tick": 126,
+  "crossing_of_scale_and_skew": "NONE",
+  "alternative": {
+    "target": "MEAN",
+    "kl_alt_null": 0.2231435513142,
+    "space": "LINEAR_SOURCE",
+    "first_tick": 126,
+    "last_tick": 189
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "clock": {
+    "ticks": 375,
+    "first_score_tick": 65,
+    "generator_onset": 125,
+    "onset_tick": 126,
+    "useful_last_tick": 250,
+    "loss_cap": 125
+  },
+  "alpha": 0.05,
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "endpoint": "ORIENTATION_PLUS",
+  "signs": [
+    1
+  ],
+  "policies": {
+    "TRANSPORTED": "FROZEN_F28_L04_COMPOSITE_WITHOUT_CONDITION_INPUT",
+    "MATCHED_NULL_DIAGNOSTIC": "DECLARED_CONDITION_PRIVILEGE_NOT_DEPLOYABLE"
+  },
+  "primary_policy": "TRANSPORTED",
+  "primary_readings": [
+    [
+      "HOLD",
+      "ALARM"
+    ],
+    [
+      "ALT",
+      "USEFUL_LOSS",
+      "REPAIR_GAIN"
+    ]
+  ],
+  "contrasts": [
+    [
+      "REPAIR_GAIN",
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "REPAIR_GAIN",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_RECONSTRUCTION",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "JEPA_MINUS_AFFINE_PCA",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "TRANSPORTED",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "TRANSPORTED",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X1_25",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SCALE_X2_5",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_10",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ]
+    ],
+    [
+      "NUISANCE_CHANGE",
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "PRIVATE_SKEW_C0_20",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "MATCHED_NULL_DIAGNOSTIC",
+        "CLEAN",
+        [
+          "PCA",
+          "RAW"
+        ]
+      ]
+    ]
+  ],
+  "metrics": {
+    "HOLD": [
+      "ALARM"
+    ],
+    "ALT": [
+      "BEFORE_OFFSET",
+      "USEFUL_LOSS",
+      "LOSS",
+      "PREALARM"
+    ]
+  },
+  "interval_scope": "POINTWISE_95_CONDITIONAL_ON_ONE_WORLD_FIT_NORM_AND_REALIZED_CUTOFFS",
+  "risk_state": "WILSON_95_INTERVAL_OF_THE_HOLD_RISK_AGAINST_ALPHA",
+  "invalid_paths": "COUNTED_AND_WITHHELD_NEVER_CAPPED",
+  "roles": {
+    "PRODUCTION": {
+      "CAL": {
+        "role": "CAL",
+        "first": 8500000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 8510000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8520000,
+        "n_base": 128
+      }
+    },
+    "TOY_SMOKE": {
+      "NORM": {
+        "role": "DIAG",
+        "first": 8590000,
+        "n_base": 4
+      },
+      "TOY_FREEZE": {
+        "role": "DIAG",
+        "first": 8591000,
+        "n_base": 40
+      },
+      "CAL": {
+        "role": "DIAG",
+        "first": 8592000,
+        "n_base": 40
+      },
+      "HOLD": {
+        "role": "DIAG",
+        "first": 8593000,
+        "n_base": 8
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8594000,
+        "n_base": 4
+      }
+    }
+  },
+  "resources": {
+    "paths": {
+      "CAL": 2560,
+      "HOLD": 5120,
+      "ALT": 640
+    },
+    "encoder_rows_per_view": 6240000,
+    "views": 3,
+    "private_code_bytes": 1198080000
+  },
+  "stop": "FOUR_DOSES_NO_SWEEP_NO_SELECTION",
+  "sources": {
+    "dec28_l4_f28_l04_outcomes.py": "bc29d700b65f2f53a32cb0bfe0e13839f648f81f1872e772652e246fb5bb87a3",
+    "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+    "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+    "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+    "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+    "dec28_l4_f28_l11.py": "9c7d42588b5b17f27be81f097ee46123da1ee4a5fba9c291bab3d2f8b61e9652",
+    "dec27_l4_parity_asymmetric.py": "1cff426a7e64bf8865a596f036b070bb3af435fde9fc7c89c751d709f302227a"
+  }
+}
