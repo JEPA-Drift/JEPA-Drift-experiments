@@ -12,13 +12,15 @@ The aggregate attribution replay reproduced all 304 rows byte for byte. CSV SHA-
 
 Production FIT completed in 4.88 seconds. Verification reopened the sealed 16 finite probes, checked their digests and matched the F28-L05 study, NORM and transform lineage. FIT used 4,096 independent raw rows paired across CLEAN and X2. The independent TEST role was closed. FIT file SHA-256 `933da963fa6584c8bd3acb6dadc2660485ce0298c8c707b4170d7086bb854da2`.
 
+Production TEST completed in 4.98 seconds. The audit reconstructed estimates and intervals on all 414 rows, with maximum numerical difference `2.2e-16`. TEST key 7310000 was disjoint from FIT key 7300000. RECOVERY CSV SHA-256 `b51b0c33f97ce88726fa76a3a09f1e08448b1489312f1957e710dc77a9533a29`.
+
 ## Errors and Dead Ends
 
 The focused tests emitted eight Pandas warnings about the inherited round-trip parser option.
 
 ## Current State
 
-The aggregate detector attribution is complete. The W101 production diagnostics use separate FIT and TEST roles under the same registered contract. The standalone smoke used its separate development split.
+The aggregate detector attribution and W101 production diagnostics are complete. The standalone smoke used its separate development split.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ Interpret recovery fractions as generator-side diagnostics. Preserve the width-m
 
 ## Recommendations
 
-Use the approved FIT digest for independent TEST, and keep the attribution tied to the published F28-L05 operating points.
+Use both parts of the result together, preserving the privileged diagnostic access and the original F28-L05 detector operating points.
