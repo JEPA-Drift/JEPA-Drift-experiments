@@ -10,13 +10,15 @@ The final Opus correction has exact diff SHA-256 `53c6057264fbe7eeae08d07a62af7f
 
 The production FIT replay reproduced all 12 DEV rows byte for byte and matched all nonprofiling seal fields. It verified the B12 filter lineage, scalar lag 0.602013, 12 NORM transforms, causal and parity diagnostics, and four raw information budgets matched at 7.266112 nats through tick 250. The AR observed-level shift carries an additional 0.125518 nats at its offset. FIT JSON SHA-256 `5c25cd8d71efc480a18f57573f61df38faf10fcd2ec8f0e00cef9b9234510c92` and CSV SHA-256 `2b836a6b1400eefeb7f0d163b685d179493dd69bd6e8a31466d1fc4a4da56d0d`.
 
+The CAL audit regenerated both 512-base inputs, checked the sealed maxima and independently reconstructed all 12 calibration rows under the strict rule. Filtered PCA8 is degenerate on the martingale null with 512 zero maxima. Filtered JEPA8 and reconstruction8 remain eligible at zero cutoffs, with 24 and one strictly positive maxima, respectively. CAL file SHA-256 `114af566f89fa2d22fcb1a35baa30161fcda10bfd41561f5f94a4473f765b882`.
+
 ## Errors and Dead Ends
 
 The first delivery stopped on the all-zero filtered martingale toy maxima instead of sealing their status. The correction preserves the scores, calibration rule and observed degeneracy. The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-Production FIT is verified. Production CAL consumes the approved FIT seal and can retain unusable arms and continue with the eligible arms after approval.
+Production FIT and CAL are verified. The HOLD design retains the unavailable filtered PCA8 martingale row and evaluates the other 11 arms.
 
 ## Vigilance Points
 
@@ -24,4 +26,4 @@ The fitted AR lag induces negative dependence when applied to martingale differe
 
 ## Recommendations
 
-Report all CAL statuses and rank ties from the sealed maxima. Preserve unavailable contrasts.
+Report all attained HOLD risks and preserve unavailable contrasts before opening ALT.
