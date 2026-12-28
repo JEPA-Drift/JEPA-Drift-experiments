@@ -1,0 +1,421 @@
+{
+  "schema": "F28_L13_V1",
+  "stage": "FIT",
+  "scope": "W101_PRODUCTION",
+  "links": {
+    "design_sha256": "2cb49664373d3578ec3f20f9a2949bbe2ef74fc506c88bc213de68c59d982c41"
+  },
+  "code_commit": "de7f5e579ac8befecb2f3ae00e92875cae91c0e7",
+  "study": {
+    "versions": {
+      "torch": "2.6.0+cu124",
+      "numpy": "2.4.4"
+    },
+    "states": {
+      "JEPA": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "RECONSTRUCTION": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "PCA": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+    },
+    "shift_norm": 2.3381653079279703,
+    "rms_fit": {
+      "mean_square_sha256": "0b9c9e861c51a63ebe81d643acfd86ecbca20704578afd688c314fd76b9c227c",
+      "smallest": 0.37457347979483147,
+      "largest": 1.8870098210670498
+    },
+    "norm_sha256": "5869277da239df1b064bb44df6d1636f725c83a2f53788baca082e06541e11f2",
+    "transforms": [
+      [
+        "JEPA",
+        "RMS_OFF",
+        "RAW",
+        "COMPLETE",
+        "8ba4b8c44a8e5ec78a60ee667b9e0785c71254249515fec8a180d860d6c57b2f"
+      ],
+      [
+        "JEPA",
+        "RMS_OFF",
+        "ODD",
+        "COMPLETE",
+        "3125e5163e3b957c59275b9b70e14f1d7df57b9506d3da8cd81bc0d83415b797"
+      ],
+      [
+        "JEPA",
+        "RMS_ON",
+        "RAW",
+        "COMPLETE",
+        "c2b0a9e06bfedb65e691aaa77c97a40c9726c86ba619cf00fbfc7a7689b45759"
+      ],
+      [
+        "JEPA",
+        "RMS_ON",
+        "ODD",
+        "COMPLETE",
+        "b2de52e95ea27d30baae17347cf8cbdbaf5cc1ad7db874bd968f4a6802fac730"
+      ],
+      [
+        "RECONSTRUCTION",
+        "RMS_OFF",
+        "RAW",
+        "COMPLETE",
+        "c23821ddf2401aa22802cedd0a275ad8073906cc378795cd074163544ebe1552"
+      ],
+      [
+        "RECONSTRUCTION",
+        "RMS_OFF",
+        "ODD",
+        "COMPLETE",
+        "ffb9021c3b8371e7a3356e6ca1248a563d56cc483883bbad60a7ead11ec77b4e"
+      ],
+      [
+        "RECONSTRUCTION",
+        "RMS_ON",
+        "RAW",
+        "COMPLETE",
+        "1a115bc804451d549975e901ce73d4ba1cee3b1becb0c94e4d005fd4281ac0e1"
+      ],
+      [
+        "RECONSTRUCTION",
+        "RMS_ON",
+        "ODD",
+        "COMPLETE",
+        "8295ccb7f29607406f2f908567b445ecd939d1244a2d6e379a0df76fe4bae7ad"
+      ],
+      [
+        "PCA",
+        "RMS_OFF",
+        "RAW",
+        "COMPLETE",
+        "4c168b6bf8ca6d6c94685ed8f6ff977dd18ab316c15c6fa914c9cf3e7c430063"
+      ],
+      [
+        "PCA",
+        "RMS_OFF",
+        "ODD",
+        "COMPLETE",
+        "e4abfce46b6f76fcacb59ffe2f7258b1e4681a1893f0597a7bc8febbcf71dc05"
+      ],
+      [
+        "PCA",
+        "RMS_ON",
+        "RAW",
+        "COMPLETE",
+        "6c9490009c3a589ceafd67531446228d66ef48f4d62f0d507238e364482d4378"
+      ],
+      [
+        "PCA",
+        "RMS_ON",
+        "ODD",
+        "COMPLETE",
+        "99928a288e6ed3c978fd48b4fbf8607e174967fb7c50de0ed25855e2ed504b28"
+      ]
+    ]
+  },
+  "dev": [
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "strictly_lagged": true,
+      "fit_padding": true,
+      "physical_units": true,
+      "commutes_with_reflection": true,
+      "median_divisor_after_onset": 1.0
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "JEPA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "JEPA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "RECONSTRUCTION",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "RECONSTRUCTION",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "PCA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_OFF",
+      "view": "PCA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "strictly_lagged": true,
+      "fit_padding": true,
+      "physical_units": true,
+      "commutes_with_reflection": true,
+      "median_divisor_after_onset": 0.9936501317440456
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "JEPA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "JEPA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "RECONSTRUCTION",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "RECONSTRUCTION",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "PCA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "CLEAN",
+      "rms": "RMS_ON",
+      "view": "PCA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "strictly_lagged": true,
+      "fit_padding": true,
+      "physical_units": true,
+      "commutes_with_reflection": true,
+      "median_divisor_after_onset": 1.0
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "JEPA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "JEPA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "RECONSTRUCTION",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "RECONSTRUCTION",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "PCA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_OFF",
+      "view": "PCA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "strictly_lagged": true,
+      "fit_padding": true,
+      "physical_units": true,
+      "commutes_with_reflection": true,
+      "median_divisor_after_onset": 1.0483786988750872
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "JEPA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "JEPA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "RECONSTRUCTION",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "RECONSTRUCTION",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "PCA",
+      "oddness": "RAW",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    },
+    {
+      "condition": "PRIVATE_SCALE_X2",
+      "rms": "RMS_ON",
+      "view": "PCA",
+      "oddness": "ODD",
+      "finite": true,
+      "silent_before_first_score": true,
+      "causal_prefix": true,
+      "odd_under_reflection": true,
+      "status": "COMPLETE"
+    }
+  ],
+  "tables": {},
+  "profile": {
+    "seconds": 6.39,
+    "peak_rss_kib": 1111484,
+    "peak_cuda_bytes": 184021504
+  }
+}
