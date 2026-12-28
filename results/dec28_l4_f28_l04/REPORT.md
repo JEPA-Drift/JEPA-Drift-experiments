@@ -17,3 +17,7 @@ The [fit summary](w122/fit.csv), [interface probes](w122/dev.csv), [diagnostic t
 ## W121 center and normalization
 
 The [NORM record](w121/NORM.json) binds the input center estimated from 1,024 unreflected CENTER_FIT rows and the transforms fitted on 32 independent NORM bases. A separate replay checked the two raw streams, five finite code arrays and all 18 transforms, including their center-access labels. CAL uses these frozen transforms. The record file SHA-256 is `1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98`.
+
+## W121 calibration
+
+The [CAL seal](w121/CAL.json) fixes 36 cutoffs across 18 input and center combinations and two endpoints. Calibration used 512 independent bases per condition for CLEAN and PRIVATE_SCALE_X2. The composite cutoff is the maximum of the two condition-specific cutoffs, with rank 25 of 513 in each condition. An independent replay reproduced all 36 cutoffs in 26.19 seconds. The seal file SHA-256 is `fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2`.

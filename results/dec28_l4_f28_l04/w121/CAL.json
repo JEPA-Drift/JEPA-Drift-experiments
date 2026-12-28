@@ -1,0 +1,1294 @@
+{
+  "stage": "CAL",
+  "plan": {
+    "schema": "F28_L04_OUTCOMES_V1",
+    "world_id": 121,
+    "init_id": 0,
+    "design_sha256": "a509e2854800ba317036fe317d22642600711813da049a48d096a10d219cee98",
+    "stages": {
+      "121": "17882170aa3764edbc9a6a2b9f75aa28e8528414925fadc96f17e5da678565cc",
+      "122": "05c9c2ed20fd9c41a7de8823783ea79d5168ba0a8debe62033ae1a61ea9ee339"
+    },
+    "roles": {
+      "CENTER_FIT": {
+        "role": "DIAG",
+        "first": 7200000,
+        "n_base": 1
+      },
+      "NORM": {
+        "role": "NORM",
+        "first": 7202000,
+        "n_base": 32
+      },
+      "CAL": {
+        "role": "CAL",
+        "first": 7204000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 7206000,
+        "n_base": 1024
+      },
+      "HOLD_X1_5": {
+        "role": "HOLD",
+        "first": 7208000,
+        "n_base": 1024
+      },
+      "HOLD_X3": {
+        "role": "HOLD",
+        "first": 7210000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 7212000,
+        "n_base": 128
+      },
+      "ALT_X1_5": {
+        "role": "ALT",
+        "first": 7214000,
+        "n_base": 128
+      },
+      "ALT_X3": {
+        "role": "ALT",
+        "first": 7216000,
+        "n_base": 128
+      }
+    },
+    "cohorts": {
+      "NORM": {
+        "CLEAN": "NORM"
+      },
+      "CAL": {
+        "CLEAN": "CAL",
+        "PRIVATE_SCALE_X2": "CAL"
+      },
+      "HOLD": {
+        "CLEAN": "HOLD",
+        "PRIVATE_SCALE_X2": "HOLD",
+        "PRIVATE_SCALE_X1_5": "HOLD_X1_5",
+        "PRIVATE_SCALE_X3": "HOLD_X3"
+      },
+      "ALT": {
+        "CLEAN": "ALT",
+        "PRIVATE_SCALE_X2": "ALT",
+        "PRIVATE_SCALE_X1_5": "ALT_X1_5",
+        "PRIVATE_SCALE_X3": "ALT_X3"
+      }
+    },
+    "scales": {
+      "CLEAN": 1.0,
+      "PRIVATE_SCALE_X2": 2.0,
+      "PRIVATE_SCALE_X1_5": 1.5,
+      "PRIVATE_SCALE_X3": 3.0
+    },
+    "endpoints": {
+      "ORIENTATION_PLUS": "PRIMARY",
+      "BASE_ANY": "SECONDARY"
+    },
+    "contrasts": [
+      [
+        "arm_minus_raw",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "RECONSTRUCTION",
+          "ODD_FIT1024"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "SHUFFLED_JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "SHUFFLED_JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "FROZEN_RANDOM",
+          "ODD_KNOWN"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "FROZEN_RANDOM",
+          "ODD_FIT1024"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA4",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA4",
+          "RAW"
+        ]
+      ],
+      [
+        "arm_minus_raw",
+        [
+          "PCA4",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA4",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "RECONSTRUCTION",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "RECONSTRUCTION",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "RECONSTRUCTION",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "SHUFFLED_JEPA",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "FROZEN_RANDOM",
+          "ODD_FIT1024"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "RAW"
+        ],
+        [
+          "PCA",
+          "RAW"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_KNOWN"
+        ],
+        [
+          "PCA",
+          "ODD_KNOWN"
+        ]
+      ],
+      [
+        "jepa_minus_matched_control",
+        [
+          "JEPA",
+          "ODD_FIT1024"
+        ],
+        [
+          "PCA",
+          "ODD_FIT1024"
+        ]
+      ]
+    ],
+    "metrics": {
+      "HOLD": [
+        "ALARM"
+      ],
+      "ALT": [
+        "BEFORE_OFFSET",
+        "USEFUL_LOSS",
+        "LOSS",
+        "PREALARM"
+      ]
+    },
+    "cutoff": "LARGER_OF_THE_X1_AND_X2_RANK_CUTOFFS_PER_WORLD_INPUT_ARM_AND_ENDPOINT",
+    "transport": "NO_RECALIBRATION_AND_NO_CLAIM_OF_CONTROL_AT_UNSEEN_SCALES",
+    "invalid_paths": "WITHHELD_NEVER_CAPPED",
+    "sources": {
+      "dec28_l4_f28_l04_outcomes.py": "bc29d700b65f2f53a32cb0bfe0e13839f648f81f1872e772652e246fb5bb87a3",
+      "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+      "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+      "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+      "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+      "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae"
+    }
+  },
+  "code_commit": "96a0524b488d95c79f75c29a28b4780bc10baf10",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "norm_sha256": "1d237bf6bfd03532ebece6064281025678aa92c0e7fc6410b3f06de1adaadf98",
+  "cohorts": {
+    "CLEAN": {
+      "role": "CAL",
+      "cohort": "CAL",
+      "condition": "CLEAN",
+      "path_role": "NULL_PATH",
+      "private_scale": 1.0,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 7204000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "c843203102981fded15a239eae0e2dd996240de72d25619b4d44363665995d14",
+      "prefix_sha256": "60df6571e48b74d3971ee66b9d74efe9886907b467dd1e0a98eb4eaf12ad2e5a",
+      "codes_sha256": {
+        "JEPA": "b1708fc26e5bfbaf7ddeccf5ff22ec88be88318cd63dd69c30ef138b3e853de2",
+        "RECONSTRUCTION": "cf9ac86545b85c82df0eedec7be5bbd6df34daf54b5ddc22749011787300cd93",
+        "SHUFFLED_JEPA": "9c0dc5b25b8fefa984c03cf6b50199ddd9f4599e1d384e733cf4d0cd1ce51ea9",
+        "FROZEN_RANDOM": "c50375d882fe31774feb2fb87ce35eb2e091936310f23cabeebe76daa53ed962",
+        "PCA": "5ed555be1f05006c75f34e68292a600dc11d6d36b992eb1737a6b795adfe8062"
+      }
+    },
+    "PRIVATE_SCALE_X2": {
+      "role": "CAL",
+      "cohort": "CAL",
+      "condition": "PRIVATE_SCALE_X2",
+      "path_role": "NULL_PATH",
+      "private_scale": 2.0,
+      "signs": [
+        1,
+        -1
+      ],
+      "centers": [
+        "TRUE_CENTER",
+        "FIT1024"
+      ],
+      "generator": {
+        "seed": 20261225,
+        "world_id": 121,
+        "role": "CAL",
+        "first": 7204000,
+        "n_base": 512
+      },
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "target_first_tick": null,
+      "target_last_tick": null,
+      "input_sha256": "f921751c061d44d75e0791f0622333ef9adb37bac947cf0120d60484af272664",
+      "prefix_sha256": "60df6571e48b74d3971ee66b9d74efe9886907b467dd1e0a98eb4eaf12ad2e5a",
+      "codes_sha256": {
+        "JEPA": "88e8462a17290382f95d4b524b407b4db92ff92bce31592901e57353a83eb390",
+        "RECONSTRUCTION": "15559f27e471078c6743e3740759e0be37e251788512d3551e0a8b096ab7ee15",
+        "SHUFFLED_JEPA": "3d4dde12b5e96e72a16b3a66d76d62b2e207d50ad22581e334fc52f7bd7e4b28",
+        "FROZEN_RANDOM": "bd4bf56d42a2221abbcf0306c36ade9510612a31b928867c1b3e9fe92bb7d307",
+        "PCA": "bffc988b4bbbd8455571d8712426e5cbbb8a20f609c82d577d70eea54a89dcb9"
+      }
+    }
+  },
+  "cuts": [
+    {
+      "input": "JEPA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 48.2735495833327,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.663786314165669,
+          "PRIVATE_SCALE_X2": 48.2735495833327
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "JEPA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 51.15172246665947,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.241699578796942,
+          "PRIVATE_SCALE_X2": 51.15172246665947
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 8.608284718689601,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.608284718689601,
+          "PRIVATE_SCALE_X2": 8.226952052152557
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "JEPA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 8.608284718689601,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.608284718689601,
+          "PRIVATE_SCALE_X2": 8.226952052152557
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "JEPA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 9.44062298598816,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.44062298598816,
+          "PRIVATE_SCALE_X2": 9.081257717479524
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "JEPA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 10.11373301067091,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 10.11373301067091,
+          "PRIVATE_SCALE_X2": 9.324706431641033
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 18.807837935307983,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.747904549815113,
+          "PRIVATE_SCALE_X2": 18.807837935307983
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 19.97638779504127,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.11272611841018,
+          "PRIVATE_SCALE_X2": 19.97638779504127
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.471733936526904,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.180820642177843,
+          "PRIVATE_SCALE_X2": 7.471733936526904
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.471733936526904,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.180820642177843,
+          "PRIVATE_SCALE_X2": 7.471733936526904
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 9.46508951104489,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.175653405961535,
+          "PRIVATE_SCALE_X2": 9.46508951104489
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "RECONSTRUCTION",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 10.382258682666313,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 9.912886575563602,
+          "PRIVATE_SCALE_X2": 10.382258682666313
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 15.863586635384099,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.337249443945963,
+          "PRIVATE_SCALE_X2": 15.863586635384099
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 17.669185061173657,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.9106678452325765,
+          "PRIVATE_SCALE_X2": 17.669185061173657
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 6.312320593327545,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.521426423020254,
+          "PRIVATE_SCALE_X2": 6.312320593327545
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 6.312320593327545,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.521426423020254,
+          "PRIVATE_SCALE_X2": 6.312320593327545
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.546205094658269,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.546205094658269,
+          "PRIVATE_SCALE_X2": 7.209531591573729
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "SHUFFLED_JEPA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 8.7681180946993,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.7681180946993,
+          "PRIVATE_SCALE_X2": 8.459735183258628
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.646258003988136,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.281728492970098,
+          "PRIVATE_SCALE_X2": 7.646258003988136
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 8.53711588827744,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.635755375990177,
+          "PRIVATE_SCALE_X2": 8.53711588827744
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 6.528678531034813,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.189903633292051,
+          "PRIVATE_SCALE_X2": 6.528678531034813
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 6.528678531034813,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.189903633292051,
+          "PRIVATE_SCALE_X2": 6.528678531034813
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.008416570282946,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.807503474896331,
+          "PRIVATE_SCALE_X2": 7.008416570282946
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "FROZEN_RANDOM",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.548815636105754,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.565271905945535,
+          "PRIVATE_SCALE_X2": 7.548815636105754
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.878895806230424,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.138918868010578,
+          "PRIVATE_SCALE_X2": 7.878895806230424
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.91923476934427,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.29136234314258,
+          "PRIVATE_SCALE_X2": 7.91923476934427
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.795494868316859,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.028035971956601,
+          "PRIVATE_SCALE_X2": 7.795494868316859
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.795494868316859,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.028035971956601,
+          "PRIVATE_SCALE_X2": 7.795494868316859
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 8.01572534667596,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.812658411830123,
+          "PRIVATE_SCALE_X2": 8.01572534667596
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 9.01719096105673,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.300765258755375,
+          "PRIVATE_SCALE_X2": 9.01719096105673
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 5.521321149475461,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.497794831481976,
+          "PRIVATE_SCALE_X2": 5.521321149475461
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "RAW",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 5.775741234032645,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.749688404948318,
+          "PRIVATE_SCALE_X2": 5.775741234032645
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 5.484118439224651,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.468814847465687,
+          "PRIVATE_SCALE_X2": 5.484118439224651
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "ODD_KNOWN",
+      "access": "PRIVILEGED_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 5.484118439224651,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.468814847465687,
+          "PRIVATE_SCALE_X2": 5.484118439224651
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "ORIENTATION_PLUS",
+      "endpoint_rank": "PRIMARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 6.856344776585929,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.82998226268582,
+          "PRIVATE_SCALE_X2": 6.856344776585929
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "input": "PCA4",
+      "arm": "ODD_FIT1024",
+      "access": "NO_TRUE_CENTER",
+      "endpoint": "BASE_ANY",
+      "endpoint_rank": "SECONDARY",
+      "role": "CAL",
+      "path_role": "NULL_PATH",
+      "cut": {
+        "boundary": 7.286126031902189,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 7.286126031902189,
+          "PRIVATE_SCALE_X2": 7.28291115045017
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ],
+  "profile": {
+    "seconds": 133.5,
+    "peak_rss_kib": 2018352,
+    "peak_cuda_bytes": 184021504
+  }
+}

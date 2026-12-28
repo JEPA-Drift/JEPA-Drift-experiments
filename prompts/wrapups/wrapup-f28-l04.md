@@ -24,7 +24,7 @@ The combined regression command reached its 240-second limit after the 28 F28-L0
 
 ## Current State
 
-Both worlds are qualified under the same locked design. W121 CENTER_FIT and NORM are verified. The later roles require the verified NORM, CAL and HOLD gates. Keep neural weights, encoded arrays and first hits local.
+Both worlds are qualified under the same locked design. W121 CENTER_FIT, NORM and CAL are verified. The independent CAL replay reproduced all 36 cutoffs in 26.19 seconds. The CAL file SHA-256 is `fe1f042e6726e1ad732449ccc5f333e27e71c878d99beba904df8001071c86e2`. Keep neural weights, encoded arrays and first hits local.
 
 ## Vigilance Points
 
@@ -32,4 +32,4 @@ Report both worlds with their own bases and attained risks. Preserve the F28-L03
 
 ## Recommendations
 
-Use the approved W121 NORM record for CAL. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.
+Use the approved W121 CAL seal for HOLD. Retain the distinct world receipts and separate endpoint cutoffs throughout the staged evaluation.
