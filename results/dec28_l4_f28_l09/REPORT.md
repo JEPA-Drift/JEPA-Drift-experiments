@@ -3,3 +3,9 @@
 The [design](DESIGN.json) fixes the W101 location and shared-covariance interventions, raw and known-zero odd views, and independent calibration for the historical base-any and positive-orientation endpoints. Diagonal Page and C08 receive the same mapped observations within each arm. The known-zero center is specific to the synthetic model.
 
 The [FIT table](FIT.csv) and [receipt](FIT.json) bind 32 NORM bases and a separate 128-row kernel FIT. All six C08 states have positive variance estimates at block sizes 4, 8 and 16 on the first attempt. Each uses 48 reference rows and a 15-row warm-up. The fitted bandwidths range from 3.818 to 4.016 in the common arm-specific NORM coordinates. FIT file SHA-256 `bbd1b3f435f7dcb1e9bb78b8fa6789890e1b49c8a804d7bcf724f0ea2d6d3e73`. DEV will repeat these digests and profile the path scoring cost.
+
+## DEV profile and batch lock
+
+The [DEV table](DEV.csv) records the exact FIT repeat, 72 completed score checks, 198 timing rows and nine projections. Null and alternative paths matched over the first 125 ticks in every score check. Batch sizes 4, 8 and 16 gave identical scores in the DEV timing witness. These scores were discarded before calibration.
+
+The production batch is fixed at 16 independent bases. It had the lowest projected total cost, about 884 seconds against 904 and 897 seconds for batches of 4 and 8. The 16-base peak traced allocation was 22.56 MB and observed process peak RSS was about 1.04 GiB. Projected stage times are 253 seconds for CAL, 505 for HOLD and 126 for ALT. The [DEV receipt](DEV.json) file SHA-256 is `d8e08442355fa280a669bbd82d529b0cc95fdb130705ab60fe9b750a3cd770f2`. Production thresholds and outcomes are pending.

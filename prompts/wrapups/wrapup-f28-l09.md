@@ -10,9 +10,11 @@ The effective Opus 5.6 delivery passed Pyflakes and 42 focused tests in 14.91 se
 
 Production FIT completed in 4.47 seconds. The audit verified the design and both FIT role keys, all 12 table rows and all six C08 state digests. Every C08 arm qualified on its first attempt with 48 reference rows and 15 warm-up rows. FIT file SHA-256 `bbd1b3f435f7dcb1e9bb78b8fa6789890e1b49c8a804d7bcf724f0ea2d6d3e73`.
 
+Production DEV completed in 71.48 seconds and verified the repeated FIT and 279 profiling and witness rows. The three candidate batch sizes had zero DEV score gaps. A 16-base batch is fixed before CAL from the lowest projected total of 883.87 seconds with 22.56 MB peak traced allocation. DEV CSV SHA-256 `9aa51227fc9938cf7437efdf38adb697add65ae2c906fecb4a9a2869ef9f8586`.
+
 ## Errors and Dead Ends
 
-Production DEV remains pending.
+No C08 FIT arm was refused on the production FIT, and every DEV score cell was complete.
 
 ## Current State
 
@@ -24,4 +26,4 @@ Keep the fixed same-row fallback after nonpositive variance, any refused arms, a
 
 ## Recommendations
 
-Repeat the production FIT seal in DEV and profile all candidate batch sizes before admitting any final cohort.
+Keep the 16-base batch and reproduce the approved FIT before any production outcome. Open CAL, HOLD and ALT in order and verify each predecessor.
