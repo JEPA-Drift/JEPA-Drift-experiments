@@ -1,0 +1,303 @@
+{
+  "schema": "F28_L09_V1",
+  "design": "KERNEL_REFERENCE_ON_RAW_AND_ODD_CODES",
+  "snapshot": "9a3c0618bc31198dafa640bf1c9d26e72f3317b1",
+  "c08": {
+    "commit": "c4917839d50863d80a2a514235211bbc5f2095e4",
+    "files": {
+      "online_kernel_cusum.py": "5d85326c3d17b7fe1ef27656436f0c909d1e28189bf0c769bea5c7a852d47a08",
+      "online_kernel_cusum.LICENSE": "8a3bae20f1af97b6f73eaf8b13624152baf61ea5a6236981da9a05cb7dde9d86"
+    }
+  },
+  "ready": {
+    "commit": "65ef1e8daee819a2f7f8ee72fb5ba50f89abe2c4",
+    "sha256": "c10cb06b6b4303b861497e35244446f399f0ad4f4dbd274ffab851a2c00c12cd"
+  },
+  "seed": 20261225,
+  "world_id": 101,
+  "init_id": 0,
+  "region": [
+    7900000,
+    7999999
+  ],
+  "plans": {
+    "W101_FIT_DEV": {
+      "NORM": {
+        "role": "NORM",
+        "first": 7900000,
+        "n_base": 32
+      },
+      "KERNEL_FIT": {
+        "role": "NORM",
+        "first": 7901000,
+        "n_base": 1
+      },
+      "DEV_NULL": {
+        "role": "DIAG",
+        "first": 7902000,
+        "n_base": 16
+      },
+      "DEV_EPISODE": {
+        "role": "ALT",
+        "first": 7903000,
+        "n_base": 4
+      },
+      "CAL": {
+        "role": "CAL",
+        "first": 7910000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 7920000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 7930000,
+        "n_base": 128
+      }
+    },
+    "TOY_WITNESS_NOT_EVIDENCE": {
+      "NORM": {
+        "role": "NORM",
+        "first": 7990000,
+        "n_base": 4
+      },
+      "KERNEL_FIT": {
+        "role": "NORM",
+        "first": 7991000,
+        "n_base": 1
+      },
+      "DEV_NULL": {
+        "role": "DIAG",
+        "first": 7992000,
+        "n_base": 4
+      },
+      "DEV_EPISODE": {
+        "role": "ALT",
+        "first": 7993000,
+        "n_base": 2
+      }
+    }
+  },
+  "open": {
+    "FIT": [
+      "NORM",
+      "KERNEL_FIT"
+    ],
+    "DEV": [
+      "DEV_NULL",
+      "DEV_EPISODE"
+    ]
+  },
+  "closed": [
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "gates": {
+    "CAL": [
+      "APPROVED_FIT_JSON",
+      "APPROVED_DEV_JSON",
+      "BATCH_SIZE_FIXED",
+      "SEPARATE_DELIVERY"
+    ],
+    "HOLD": [
+      "APPROVED_CAL_JSON_WITH_EVERY_CUTOFF"
+    ],
+    "ALT": [
+      "APPROVED_HOLD_JSON"
+    ]
+  },
+  "arms": [
+    {
+      "arm": "RAW_JEPA8",
+      "view": "JEPA",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "view": "JEPA",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "view": "RECONSTRUCTION",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "view": "RECONSTRUCTION",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2
+    },
+    {
+      "arm": "RAW_PCA8",
+      "view": "PCA",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1
+    },
+    {
+      "arm": "ODD_PCA8",
+      "view": "PCA",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2
+    }
+  ],
+  "detectors": [
+    "DIAGONAL_LR_JS",
+    "C08_AUTHOR_MAXIMUM"
+  ],
+  "observations": "BOTH_DETECTORS_READ_THE_SAME_CODES_IN_NORM_SCALES_OF_THE_ARM",
+  "page": {
+    "fit": "NONE_BEYOND_THE_NORM_MAP",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "memory": {
+      "mean_rows": 128,
+      "variance_rows": 64,
+      "accumulator": "PAGE_SINCE_FIRST_SCORE_TICK"
+    },
+    "history_ticks": [
+      1,
+      64
+    ]
+  },
+  "kernel": {
+    "fit": "BANDWIDTH_BLOCKS_AND_VARIANCE_ON_MAPPED_KERNEL_FIT_ROWS_OF_SIGN_PLUS",
+    "fit_rows": 128,
+    "block_sizes": [
+      4,
+      8,
+      16
+    ],
+    "block_budgets": [
+      3,
+      1
+    ],
+    "bandwidth": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+    "fallback": "AFTER_A_VARIANCE_REFUSAL_ON_SAME_ROWS",
+    "refused_arm": "KEPT_AS_REFUSED_WITHOUT_SCORES_REDRAW_FLOOR_OR_RIDGE",
+    "unequal_budgets": "CONTRASTS_OF_ARMS_WITH_UNEQUAL_BLOCK_COUNTS_ARE_LABELED",
+    "output": "AUTHOR_MAXIMUM_OVER_BLOCK_SIZES",
+    "first_tick_without_fit_rows": 80
+  },
+  "clock": {
+    "first_score_tick": 65,
+    "last_score_tick": 375,
+    "null_horizon_ticks": 375,
+    "clock_restart": "NONE"
+  },
+  "regimes": [
+    "CLEAN",
+    "PRIVATE_SCALE_X2"
+  ],
+  "nuisance_ticks": [
+    126,
+    375
+  ],
+  "targets": {
+    "MEAN": "LOCATION",
+    "COVARIANCE": "SHARED_COVARIANCE"
+  },
+  "kl_alt_null": 0.2231435513142,
+  "target_space": "LINEAR_SOURCE_ROWS",
+  "case": [
+    "EPISODE_126_64",
+    126,
+    64,
+    189
+  ],
+  "useful_window": [
+    126,
+    189
+  ],
+  "loss_cap": 125,
+  "metrics": [
+    "BEFORE_OFFSET",
+    "USEFUL_LOSS",
+    "LOSS",
+    "PREALARM"
+  ],
+  "primary_metric": "USEFUL_LOSS",
+  "endpoints": {
+    "BASE_ANY": [
+      "PRIMARY_HISTORICAL",
+      "BASE_MAXIMUM_OVER_WINDOWS_TICKS_AND_BOTH_SIGNS"
+    ],
+    "ORIENTATION_PLUS": [
+      "SEPARATE_READING_WITH_ITS_OWN_CAL_RANK",
+      "BASE_MAXIMUM_OVER_WINDOWS_AND_TICKS_OF_SIGN_COLUMN_0"
+    ]
+  },
+  "alpha": 0.05,
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "cutoff": "LARGER_OF_BOTH_REGIME_RANK_CUTOFFS_PER_ARM_DETECTOR_AND_ENDPOINT",
+  "risk": "OWN_HOLD_RISK_OF_EVERY_ARM_DETECTOR_ENDPOINT_AND_REGIME",
+  "contrasts": {
+    "DETECTOR": "C08_MINUS_PAGE_ON_THE_SAME_CODES_OF_ONE_ARM",
+    "REPAIR": "ODD_MINUS_RAW_OF_ONE_VIEW_UNDER_ONE_DETECTOR",
+    "INTERACTION": "REPAIR_UNDER_C08_MINUS_REPAIR_UNDER_PAGE_OF_ONE_VIEW"
+  },
+  "multiplicity": "NOT_CORRECTED",
+  "selection": "NONE_AND_EVERY_ACCEPTED_ARM_ADVANCES",
+  "batch_candidates": [
+    4,
+    8,
+    16
+  ],
+  "batch_rule": "OWNER_FIXES_ONE_SIZE_FROM_COST_ROWS_BEFORE_CAL_FOR_ALL_CLOSED_ROLES",
+  "repeats": 3,
+  "expansion": "AT_MOST_ONCE_AT_FRESH_KEYS_IN_A_SEPARATE_DELIVERY",
+  "risk_equivalence": "NOT_ESTABLISHED",
+  "anytime_validity": "NOT_ESTABLISHED",
+  "sources": {
+    "dec26_l4_l12": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "dec27_l4_b01": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_b15": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "dec27_l4_f28_l03": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec27_l4_parity": "91975bdd55ad16b30a24d5f831c2f86986deb997e668f11c18edc425385419bf",
+    "dec27_l4_parity_control": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec28_l4_f28_l05_outcomes": "8969eb11dc12201ba273c6f132a00674e02a62f649915eeb6a0e2267c16d13bb",
+    "dec28_l4_f28_l07": "459e7bd16c4b83d4f99adceb87b0e64282bbe4cce95a25068b97cfd7221bc178",
+    "dec28_l4_f28_l09": "270d09db5882974bd7bdb913745f8638f97e0b93a19d8850cc1a59d2e52e1c51",
+    "jepa_cond/audit_metrics": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+    "masked_night_data": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_linear": "f43a4d877dcdd1fcc475151d9175354272b4593e616c83e41758263e969c3d5e",
+    "masked_night_monitor": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_run": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337"
+  },
+  "design_sha256": "e6a909ab31b7aa35adcce11cbfdaed440d0c66a31e7a896113fa89f1b752f568"
+}
