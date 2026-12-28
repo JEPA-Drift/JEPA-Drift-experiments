@@ -10,6 +10,8 @@ The effective Opus 5.6 delivery passed Pyflakes and all eight focused tests. The
 
 The aggregate attribution replay reproduced all 304 rows byte for byte. CSV SHA-256 `6b96978f48a156c8b6759e895d4a56e6a7ae6e6d97c3272cfc24ee07ffaa5037`. All five CAL, HOLD and ALT input file digests matched their pins. The report retains the shared-target loss and private-target gains at the original attained risks.
 
+Production FIT completed in 4.88 seconds. Verification reopened the sealed 16 finite probes, checked their digests and matched the F28-L05 study, NORM and transform lineage. FIT used 4,096 independent raw rows paired across CLEAN and X2. The independent TEST role was closed. FIT file SHA-256 `933da963fa6584c8bd3acb6dadc2660485ce0298c8c707b4170d7086bb854da2`.
+
 ## Errors and Dead Ends
 
 The focused tests emitted eight Pandas warnings about the inherited round-trip parser option.
@@ -24,4 +26,4 @@ Interpret recovery fractions as generator-side diagnostics. Preserve the width-m
 
 ## Recommendations
 
-Verify the production FIT receipt before independent TEST, and keep the attribution tied to the published F28-L05 operating points.
+Use the approved FIT digest for independent TEST, and keep the attribution tied to the published F28-L05 operating points.
