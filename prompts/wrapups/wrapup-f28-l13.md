@@ -12,13 +12,15 @@ The production GPU FIT replay matched every nonprofiling seal field. It reproduc
 
 The CAL audit regenerated both inputs, reconstructed the 24 rank-488 cuts from 512 maxima per condition and verified all 12 composite cutoffs. The scale nuisance binds every composite cutoff. Odd encoding requires two passes, with 2,048 paths per view and per pass in this comparison. The measured two-pass encoder time was 2.04 times the single-pass time for JEPA and reconstruction and 2.09 times for PCA. CAL file SHA-256 `4fa5e2cda16aae217c74c28756789760bde64733539ec0e6d31242a77a8941ee`.
 
+The HOLD audit regenerated both 1,024-base inputs and reconstructed all 24 risks and 30 paired contrasts, retaining the four risks for each factorial comparison. No first-hit record was invalid. For JEPA8, CLEAN/scale alarm counts were 0/54 for raw without RMS, 50/53 for odd without RMS, 54/55 for raw with RMS and 46/49 for odd with RMS. HOLD record SHA-256 `783834661e05441668796b9e2721c3becf455bd679a0d91a1424a8ac623a1f55`. HOLD table SHA-256 `bc80ac58a096e789f1a2873fd5a87bbb0e347170edbc29edf0ae559aa6d9646e`.
+
 ## Errors and Dead Ends
 
 The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-Production FIT and CAL are verified. HOLD uses the approved predecessor seals.
+Production FIT, CAL and HOLD are verified. ALT uses the approved predecessor seals.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ RMS is applied before the frozen encoder in physical units. Its gain uses the 32
 
 ## Recommendations
 
-Rebuild the attained risks from the HOLD first hits before opening ALT.
+Audit ALT first hits, paired loss contrasts and the null-twin signal diagnostic at the frozen cutoffs.
