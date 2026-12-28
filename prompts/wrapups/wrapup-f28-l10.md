@@ -10,9 +10,11 @@ The effective Opus 5.6 delivery passed Pyflakes and 34 focused tests in 9.17 sec
 
 Production FIT completed in 53.34 seconds. The audit reconstructed all four private map digests, checked 24 aggregate rows and verified 512 separate SCORE_FIT bases in each of CLEAN and X2. FIT file SHA-256 `7325abd9370d99a9964f4495bc8898a32b0fa90aaef4a0b4c08047db664b501f`.
 
+Production DEV completed in 6.75 seconds in the runner. The audit verified all 24 check rows, six cell identities, 31 total rows, FIT lineage and CSV and JSON digests. DEV file SHA-256 `21781f8e69719d5587ceb5fcfd1be17178e0d6b2eadb3e0c250691884ce76c9e`. DEV CSV SHA-256 `5ca5dff2118ac831e683e4f80cfce3c383dd94166a00749ba8789c59e6a9d651`.
+
 ## Errors and Dead Ends
 
-Production DEV is pending.
+No cutoff was computed on production DEV.
 
 ## Current State
 
@@ -24,4 +26,4 @@ The historical scale and the tail map have different FIT budgets and null covera
 
 ## Recommendations
 
-Use the approved FIT seal to profile DEV while keeping all final roles closed.
+Require both approved FIT and DEV seals in the staged outcome runner before opening CAL.

@@ -1,0 +1,201 @@
+{
+  "schema": "F28_L10_V1",
+  "stage": "DEV",
+  "scope": "W101_FIT_DEV",
+  "design_sha256": "ca158d9ee64655c6723e105587f4c41287cfa4ebc73caa82a44e9e586e37cb36",
+  "code_commit": "c1b61ae95d6e98fe6f4124d020e4f93ae5986297",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "closed_roles": [
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "rows": 31,
+  "csv_sha256": "5ca5dff2118ac831e683e4f80cfce3c383dd94166a00749ba8789c59e6a9d651",
+  "study": {
+    "scales_sha256": "88581ca017858a3d73133782aa45169a52760143d8d1360e003443eeec3f12f3",
+    "lineage": {
+      "source": {
+        "profile": "DEC26_L4",
+        "cell": "LINEAR_SHARED",
+        "seed": 20261225,
+        "world_id": 101,
+        "init_id": 0,
+        "device": "cuda:0",
+        "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+        "n_pretrain": 8192,
+        "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+        "n_pre_dev": 2048,
+        "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+        "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+        "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+      },
+      "views": {
+        "JEPA": {
+          "array": "JEPA.npy",
+          "readout": "TOKEN_PCA",
+          "width": 8,
+          "checkpoint_epoch": 40,
+          "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+          "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+          "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+        },
+        "RECONSTRUCTION": {
+          "array": "RECONSTRUCTION.npy",
+          "readout": "TOKEN_PCA",
+          "width": 8,
+          "checkpoint_epoch": 40,
+          "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+          "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+          "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+        },
+        "SHUFFLED_JEPA": {
+          "array": "SHUFFLED_JEPA.npy",
+          "readout": "TOKEN_PCA",
+          "width": 8,
+          "checkpoint_epoch": 40,
+          "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+          "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+          "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0"
+        },
+        "PCA": {
+          "array": "PCA.npy",
+          "readout": "DIRECT",
+          "width": 8,
+          "checkpoint_epoch": null,
+          "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+        }
+      }
+    },
+    "norm": {
+      "role": "NORM",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3290000,
+        3290032
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "7514c076bbd35acb738de938a73e704cb9ecd88053349edf7aec596b1aa06052",
+      "prefix_sha256": "89348b64c40efa8fd1d4287ef35c4df011909fc11a6da0c8f734dcdac7388412",
+      "codes_sha256": {
+        "JEPA": "f61859c240cd7cdbe0e9df4a2c276c56f71d8c2f53329b9eabb7e0a26cef891f",
+        "RECONSTRUCTION": "6fc085099d463f02c0eb7e4c3158a4b9644442aa59a7ec9c87d14b5abee7554b",
+        "SHUFFLED_JEPA": "ded9e7e466660dd84f927474faa1d993edb7df519d1330edb786fa5b8b8d49bd",
+        "PCA": "a3c0b7b782bd25e8527ba3e8c5251dd34df740d3ce14c490248bf62b00f26c24"
+      }
+    },
+    "dev": {
+      "role": "DEV",
+      "stratum": "CLEAN",
+      "target": "NONE",
+      "kl_alt_null": null,
+      "target_sha256": null,
+      "base_range": [
+        3270000,
+        3270004
+      ],
+      "code_commit": "2dd662eb829277a621655caac95988fbaeb7e2fb",
+      "input_sha256": "6d735a90615bf459ba9bc63a8d8934de5d219433707142b23493dcfd3888c423",
+      "prefix_sha256": "a6d6622a34c9fe9b8a092176565f26265bc0597af98826e105e4055cc876154c",
+      "codes_sha256": {
+        "JEPA": "6221b52a8217b6d8368e65252d56f3c68152833d617e4418df704d17e7b2cb28",
+        "RECONSTRUCTION": "5bacc21eff73db4f31e4591f9db9c3cc5d7157caaaf27f1e6a8f813d29ebb2c6",
+        "SHUFFLED_JEPA": "d89f6b07f6a02f6cee3f5252740ffa26cb4da389a9f49f4ee6abd96a4663e4bd",
+        "PCA": "15ff218f7da5478974c9af5e827c3d50137357ef5331dfa686bc648da423b5be"
+      }
+    },
+    "transforms": {
+      "JEPA": {
+        "geometry": "DIAGONAL",
+        "transform_sha256": "760d8040bc98739a0618057247eed47a6a25d47219b2a40625772153b7ae7381",
+        "n_active": 8,
+        "n_rows": 24000,
+        "norm_rows_sha256": "1b49e9f9ccffe5caf409908ec21faa4770ae0636de37b4a37713e0d366b23922"
+      },
+      "RECONSTRUCTION": {
+        "geometry": "DIAGONAL",
+        "transform_sha256": "f10e77be42e88efc8754af526b4fd0cfe7f0db331101175a324bc70daad0640c",
+        "n_active": 8,
+        "n_rows": 24000,
+        "norm_rows_sha256": "47f453d95d4b3fde5ff1fba5a2a61823840c0a26988ff4bb4327bc0b70d18d3e"
+      },
+      "SHUFFLED_JEPA": {
+        "geometry": "DIAGONAL",
+        "transform_sha256": "2d08f4c26ce094d98de1926a194d32514682a21693b738e2af2cf1e588cd218d",
+        "n_active": 8,
+        "n_rows": 24000,
+        "norm_rows_sha256": "833816ca38ddf8ee6a4dea50fa189c3ab79664d411b4658ab00fb1dabec27d78"
+      },
+      "PCA": {
+        "geometry": "DIAGONAL",
+        "transform_sha256": "abe6320655934c153159dcc21d25382a29151be53b187c4b643d2706b05ff370",
+        "n_active": 8,
+        "n_rows": 24000,
+        "norm_rows_sha256": "40e30717ad1a7d263d97b970d23776c079b2d39b13d4cb153a318757b0d29763"
+      }
+    },
+    "target_sha256": {
+      "MEAN": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+      "COVARIANCE": "300cf9f48c3ac7c3a1c0e1817a54aad1a6a7ae5c4b58e99c43d7227242854588"
+    }
+  },
+  "fit_sha256": "7325abd9370d99a9964f4495bc8898a32b0fa90aaef4a0b4c08047db664b501f",
+  "cohorts": {
+    "DEV_NULL NONE CLEAN": {
+      "role": "DIAG",
+      "first": 8002000,
+      "n_base": 16,
+      "input_sha256": "1fb761e739cf0bd1b420eb4cae4939f719830bcd0a62f77b9552132a2ce82326"
+    },
+    "DEV_NULL NONE PRIVATE_SCALE_X2": {
+      "role": "DIAG",
+      "first": 8002000,
+      "n_base": 16,
+      "input_sha256": "a4718a1365427ff8a825a5d8253a15e6593769c8a45192361ec2700de3bd483c"
+    },
+    "DEV_CHANGE MEAN CLEAN": {
+      "role": "ALT",
+      "first": 8003000,
+      "n_base": 4,
+      "input_sha256": "3084625c6a8bac62852c38a5e36f16b4b0f1b1d2f5efda34af281ea7bbd1f38a"
+    },
+    "DEV_CHANGE MEAN PRIVATE_SCALE_X2": {
+      "role": "ALT",
+      "first": 8003000,
+      "n_base": 4,
+      "input_sha256": "96a37afc04f876674494f533ea57b56a36176d5b8f9058906d2375696ec96268"
+    },
+    "DEV_CHANGE COVARIANCE CLEAN": {
+      "role": "ALT",
+      "first": 8003000,
+      "n_base": 4,
+      "input_sha256": "ed8d35390d8288d61a9f436c6df6c78e3b88da4b294ee86a5f5eb33de80e6ffc"
+    },
+    "DEV_CHANGE COVARIANCE PRIVATE_SCALE_X2": {
+      "role": "ALT",
+      "first": 8003000,
+      "n_base": 4,
+      "input_sha256": "bb1e13848103192f5e7008f035f27e238d0e75b6d3ab78d69a57f0e548be292e"
+    }
+  },
+  "cutoffs": "NONE_COMPUTED",
+  "content_sha256": "68ac9e94fdcbb664c6cf86aee2910ba7eaf0d4cdff073191fe03336ad41de115",
+  "profile": {
+    "seconds": 6.753407366573811,
+    "seconds_by_part": {
+      "DRAW": 0.021000295877456665,
+      "ENCODE": 1.2029639407992363,
+      "SCORE": 1.115819651633501,
+      "MAP": 0.009362321346998215
+    },
+    "peak_rss_kib": 1113772,
+    "peak_cuda_bytes": 184021504
+  }
+}
