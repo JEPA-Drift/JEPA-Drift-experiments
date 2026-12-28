@@ -44,3 +44,5 @@ Financial transfer remains blocked. The D3 reader's 56 tests used synthetic fixt
 ## Release record
 
 The opening draft, LaTeX source, core text and evidence map are preserved in the verified F28 handoff checkpoint. The R29 main evidence cutoff is 2026-12-29 16:30 UTC, and draft delivery is 2026-12-29 20:00 UTC. Use reconciled results available by the evidence cutoff. Record late completions in a dated addendum. The opening published commit is `ad18002b5aee1936883c44d90fcb303c952b4b26`.
+
+The [main evidence manifest](r29_l4_evidence_manifest.md) records accepted scope, provenance and excluded work.
