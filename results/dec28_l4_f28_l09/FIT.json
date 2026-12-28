@@ -1,0 +1,281 @@
+{
+  "schema": "F28_L09_V1",
+  "stage": "FIT",
+  "scope": "W101_FIT_DEV",
+  "design_sha256": "e6a909ab31b7aa35adcce11cbfdaed440d0c66a31e7a896113fa89f1b752f568",
+  "code_commit": "264fe6fb66bdba5177aeac1a55873d3a5afc8dd7",
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4",
+    "pandas": "3.1.2"
+  },
+  "closed_roles": [
+    "CAL",
+    "HOLD",
+    "ALT"
+  ],
+  "rows": 12,
+  "csv_sha256": "d70795d2f398b093e18ea2e973c9e3c2a30639172cc9d0221fae563a8919debd",
+  "study": {
+    "lineage": {
+      "profile": "DEC26_L4",
+      "cell": "LINEAR_SHARED",
+      "seed": 20261225,
+      "world_id": 101,
+      "init_id": 0,
+      "device": "cuda:0",
+      "recipe_sha256": "978b696703520cec74d15540392dac3c63150f5987f6416432b3bb02d770496f",
+      "n_pretrain": 8192,
+      "pretrain_sha256": "659b9390c0dd64b28e0caadf4b1498f2eb03dd1d95419a0eac32bb8d679c7cd8",
+      "n_pre_dev": 2048,
+      "pre_dev_sha256": "c5169bbf3c1b93d20b3d48315ed987e98e60d6df84858a17b2311fe40b086e33",
+      "source_csv_sha256": "d185e9bb12703d0d207ec4a7de76fb8534dee1f2a09979a262da608333bfcb78",
+      "manifest_sha256": "6009b63a1e8cea7db066dc7ee925f1220cac9edb605aff419ff608622b23b524"
+    },
+    "views": {
+      "JEPA": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458"
+      },
+      "RECONSTRUCTION": {
+        "readout": "TOKEN_PCA",
+        "width": 8,
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040"
+      },
+      "PCA": {
+        "readout": "DIRECT",
+        "width": 8,
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6"
+      }
+    },
+    "target_sha256": {
+      "MEAN": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+      "COVARIANCE": "300cf9f48c3ac7c3a1c0e1817a54aad1a6a7ae5c4b58e99c43d7227242854588"
+    }
+  },
+  "arms": {
+    "RAW_JEPA8": {
+      "arm": "RAW_JEPA8",
+      "view": "JEPA",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1,
+      "transform_sha256": "5f782bf01d6ca91bc17483a36cfc086a145231facf16bf262bd9560560f73750",
+      "norm_rows_sha256": "b48d2cfd1df2456fca13b5df1d18a2db736e9652b2be478e76f1bc042462bbbe",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "2996fffcc58bf379f469c3d162a35cbe677a5debda999ada85145263079c13a1",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 4.016243725756569,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.008710010697462732,
+      "variance_b8": 0.001866430863742014,
+      "variance_b16": 0.0004355005348731366,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "40208e6bd18db6fc124e50c4ccaead9ed380c62a2d0832efe3c651348bf8e833"
+    },
+    "ODD_JEPA8": {
+      "arm": "ODD_JEPA8",
+      "view": "JEPA",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2,
+      "transform_sha256": "d20a3a3bdc8117d0eb6bcb811308b08609c140def3e7bbe078d1f2c84a014c27",
+      "norm_rows_sha256": "3295f5d5f95778cc6d79fcd13aa0fbf276a0c947537f769a721db8d07e45cea1",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "40da536f328ff057b687f90a45dc5a5408acb042b9fe11c92d02871ce9160c6e",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 3.8176609509304074,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.00830503793666307,
+      "variance_b8": 0.0017796509864278008,
+      "variance_b16": 0.00041525189683315353,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "d2ef06653b7a15de596e619a1f4dd9e0dfd19a379b8f31e1071e19dbc0e44db1"
+    },
+    "RAW_RECONSTRUCTION8": {
+      "arm": "RAW_RECONSTRUCTION8",
+      "view": "RECONSTRUCTION",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1,
+      "transform_sha256": "cf415f54663a27cf455fbab4c3eb229958f33e9e546bd5fd5b999fd29ddd974e",
+      "norm_rows_sha256": "be03582f921399e9e8dfcb050c6da2f1643a50f09b64163e6bb41bc3ccbbedce",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "d202272a2c84c37e57bc934cc1542faa068fdce80e1d3fcc9632ed9393828145",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 3.884444581366533,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.004990764328923807,
+      "variance_b8": 0.0010694494990551016,
+      "variance_b16": 0.0002495382164461904,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "3f58ca5efee716776283c01c70162ca24fe1a75ca6c154bb4f1795a37e935848"
+    },
+    "ODD_RECONSTRUCTION8": {
+      "arm": "ODD_RECONSTRUCTION8",
+      "view": "RECONSTRUCTION",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2,
+      "transform_sha256": "d40bbbb8ae01fa77914ce7e6b4ba3ad1442b2299ce08ea5ca48eaee2f4048198",
+      "norm_rows_sha256": "6bbce2646682b7b3c955e57a5acd6fec7d9413d2c5e8ad02e7439691d4c834a4",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "83059908aad9ab7c974fb73b1bda6b62618464e494f7ac0728b62f7f329dc263",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 3.925590870935938,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.004480818461683213,
+      "variance_b8": 0.0009601753846464027,
+      "variance_b16": 0.00022404092308416063,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "4d6ec1eb11b6bc04a0442a09e3a01a05ed9a056ed10ff41ebd64cb68a679d321"
+    },
+    "RAW_PCA8": {
+      "arm": "RAW_PCA8",
+      "view": "PCA",
+      "component": "RAW",
+      "width": 8,
+      "center": "NORM_MEAN",
+      "center_access": "NORM_ROWS_ONLY",
+      "encoder_passes_per_row": 1,
+      "transform_sha256": "7f6fdf67accbbbf9ddf1bc20430a2fe1cef0b31bd7176f100bc8f291d3eacf34",
+      "norm_rows_sha256": "bdfa294d99eb034d2b618b3adac4ea2117a4d45383fcb61de2dcb1273b96967a",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "bc7ad310ff8f15be56530a8bfbc76220a4b1393ece69816b81b505113c7056db",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 3.9111640514871633,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.004645125452630229,
+      "variance_b8": 0.0009953840255636206,
+      "variance_b16": 0.0002322562726315115,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "7c95b5baccc0d90f7cc11ff8a03b21f2291e4cd1934e2ddf2cc6b06d3e47d2be"
+    },
+    "ODD_PCA8": {
+      "arm": "ODD_PCA8",
+      "view": "PCA",
+      "component": "ODD",
+      "width": 8,
+      "center": "KNOWN_ZERO_FROM_SYNTHETIC_SYMMETRY_AND_ODD_ARITHMETIC",
+      "center_access": "PRIVILEGED_SYNTHETIC_CENTER",
+      "encoder_passes_per_row": 2,
+      "transform_sha256": "e6f583984d4bcfc52245d61a0bacb33d9500a4cf90879c05d4c8057a59626fbf",
+      "norm_rows_sha256": "47d4ecf3f7548cf1e61dabcbdf61a3e018614c8d209f290408050a2f7d5fee65",
+      "norm_rows": 24000,
+      "norm_bases": 32,
+      "kernel_rows_sha256": "a3b597f20e2d7440545362a3b8f54858729fc60f265901cf9f853d44104a5966",
+      "kernel_status": "ACCEPTED",
+      "attempts": [
+        {
+          "attempt": 1,
+          "reference_blocks": 3,
+          "status": "ACCEPTED",
+          "reason": "NONE"
+        }
+      ],
+      "bandwidth": 3.9111640514871624,
+      "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+      "variance_b4": 0.004645125452630232,
+      "variance_b8": 0.000995384025563621,
+      "variance_b16": 0.0002322562726315116,
+      "reference_rows": 48,
+      "warm_start_rows": 15,
+      "active_state_floats": 2304,
+      "kernel_sha256": "711b961499e80465bc2de296248271114fe71717483f705108b21f05853bc4fe"
+    }
+  },
+  "cohorts": {
+    "NORM": {
+      "role": "NORM",
+      "first": 7900000,
+      "n_base": 32,
+      "ticks": 375,
+      "x_sha256": "2d1676879f403f738015f27a1c70a36b10c039a3e19075098ee50d0bf11a7a21"
+    },
+    "KERNEL_FIT": {
+      "role": "NORM",
+      "first": 7901000,
+      "n_base": 1,
+      "ticks": 128,
+      "x_sha256": "92c5678f3f91837fc038d7d7918abb5d784a603216cca5c05226247cea30ef46"
+    }
+  },
+  "refused_kernel_arms": [],
+  "content_sha256": "504a23429e3a9b9d5eb659cc92e405209ea933f2c58416edac4a14cb376819a2",
+  "profile": {
+    "seconds": 4.466982513666153,
+    "peak_rss_kib": 1093748,
+    "peak_cuda_bytes": 184021504
+  }
+}
