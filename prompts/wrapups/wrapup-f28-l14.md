@@ -14,13 +14,15 @@ The CAL_B replay matched both raw cohort digests and both composite thresholds o
 
 The HOLD audit regenerated both inputs, replayed the first hits at all four thresholds and rebuilt the 12 table rows. Each condition used 1,024 shared bases with zero invalid paths. JEPA8 and reconstruction8 alarm counts are 40 and 21 in CLEAN and 37 and 46 in X2 for panel A. They are 60 and 21 in CLEAN and 46 and 43 in X2 for panel B. HOLD JSON SHA-256 `aa0bff131bdc60d64f16b5f79f3642dee04c3eec3c207cfaf81568c16128621b` and CSV SHA-256 `43d2c2f59e58954d6c18d2a491befa901f180a80172d40c3d7a34829036e8671`.
 
+The full replay rebuilt both CAL seals, every HOLD and ALT first hit, all 24 ALT rows and the 10 ranking rows. Under X2, the primary JEPA8 minus reconstruction8 useful-loss contrast is +10.70 ticks [4.01, 17.40] with panel A and +5.34 [−1.81, 12.50] with B. X2 HOLD risk and both CLEAN loss point estimates change ordering between panels. ALT JSON SHA-256 `d11e220b9c97c291092565be3094e968dcfe44356016bac1ff2b7d46dcb8cf17`, ALT CSV SHA-256 `1161b978f8e08241e743054dfadbfbbb20cf1be1d0ec66f92e08a1492afcc6a5` and ranking CSV SHA-256 `add5554ecea93a027180cc2987b4f21e6e62d47cdf9438831cf87f1c448911cd`.
+
 ## Errors and Dead Ends
 
 The focused tests emitted the inherited Pandas round-trip parser warning.
 
 ## Current State
 
-Both production calibration seals and the shared HOLD cohort are verified on the pinned W121 states and normalization. ALT opens with the three approved seals.
+F28-L14 completed both registered panels with the common fresh HOLD and ALT cohorts on the pinned W121 states and normalization.
 
 ## Vigilance Points
 
@@ -28,4 +30,4 @@ HOLD and ALT are shared between the two panel cutoffs. The contrast estimates ke
 
 ## Recommendations
 
-Verify both panels' outcomes and their paired contrasts. Report the attained HOLD risks alongside the two rankings.
+Carry both panels and their attained risks into the manuscript. The two-panel sensitivity analysis is complete.
