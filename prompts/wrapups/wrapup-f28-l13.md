@@ -10,13 +10,15 @@ The effective Opus 5.6 delivery has diff SHA-256 `3601af5c29d549c6f4f03fa6efc2f9
 
 The production GPU FIT replay matched every nonprofiling seal field. It reproduced the frozen W101 states, the RMS padding digest from 4,096 FIT rows, all 12 complete NORM transforms and all 28 DEV diagnostics. FIT file SHA-256 `88d08ecfc63860ecae5bc0f08559f69137483ba9261aa71f80267d1d782765ea`.
 
+The CAL audit regenerated both inputs, reconstructed the 24 rank-488 cuts from 512 maxima per condition and verified all 12 composite cutoffs. The scale nuisance binds every composite cutoff. Odd encoding requires two passes, with 2,048 paths per view and per pass in this comparison. The measured two-pass encoder time was 2.04 times the single-pass time for JEPA and reconstruction and 2.09 times for PCA. CAL file SHA-256 `4fa5e2cda16aae217c74c28756789760bde64733539ec0e6d31242a77a8941ee`.
+
 ## Errors and Dead Ends
 
 The inherited Pandas round-trip parser emitted a deprecation warning.
 
 ## Current State
 
-Production FIT is verified. CAL, HOLD and ALT require the approved predecessor seals.
+Production FIT and CAL are verified. HOLD uses the approved predecessor seals.
 
 ## Vigilance Points
 
@@ -24,4 +26,4 @@ RMS is applied before the frozen encoder in physical units. Its gain uses the 32
 
 ## Recommendations
 
-Rebuild the CAL ranks from the sealed maxima and verify the two-pass accounting before opening HOLD.
+Rebuild the attained risks from the HOLD first hits before opening ALT.
