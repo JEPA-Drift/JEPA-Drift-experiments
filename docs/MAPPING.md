@@ -664,3 +664,7 @@ The fixtures trace the IA-CENTER single-direction limit, general known-covarianc
 ## IA independent local bridge review (F28-I10)
 
 `SIGN_RISK.csv` traces selected signed ALT counts, base-any and sign-average HOLD risk, useful endpoints and capped loss to the frozen B03 tables. The report traces B07 interactions to the four sealed B03 terms and records the local scope of I21. [Selected rows](../results/dec28_ia/f28_i10_bridge_review/SIGN_RISK.csv) [Report](sections/dec28_ia_f28_i10.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i10.md)
+
+## IA manuscript fragment (F28-I14)
+
+The fragment traces selected empirical operating points to the reviewed experiment reports and their signed tables. It links the exact analytic assumptions and useful-window KL accounting. [Fragment](sections/dec28_ia_f28_i14.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i14.md)

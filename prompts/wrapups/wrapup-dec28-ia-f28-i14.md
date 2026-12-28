@@ -1,20 +1,20 @@
-# F28-I14 | Initial IA manuscript fragment
+# F28-I14 | IA manuscript fragment before the evidence freeze
 
 ## Context
 
-The new mandate solicits a theory, statistics and related-work fragment for the L4 manuscript. This initial version uses the verified C17/C18 publication as its IA source base.
+The first fragment used the verified C17/C18 publication as its IA source base. The current revision carries that evidence forward and adds the reviewed F28 results available before the freeze.
 
 ## Validated Results
 
-The fragment records the conditional rank, calibration-realization, bounded-factor, lifetime and run-length readings. Two evidence tables retain their original operating points and endpoint scopes. Local report references resolve at the audited parent. Primary source access is recorded in the fragment. Its SHA-256 is `f040bcb00468258ab211a6974c1bae9ee7b69590a76a70ec7e9ee0470470677d`. [Fragment](../../docs/sections/dec28_ia_f28_i14.md)
+The fragment records the conditional rank, calibration-realization, bounded-factor, lifetime and run-length readings. It incorporates the F28-I08 local linear efficacy proof, the F28-I09 endpoint accounting and the F28-I10 bridge audit. Its two evidence tables retain the attained risks, useful-hit denominators and original operating points. The report SHA-256 is `60ded891d3ede0fa3b3304a62ab3ec3cb04e72c1edd71fb1415e0809ded7c973`. [Fragment](../../docs/sections/dec28_ia_f28_i14.md)
 
 ## Errors and Dead Ends
 
-Some recent references were available through primary abstracts. The scope of each citation follows the accessible record.
+Some recent references were available through primary abstracts. The scope of each citation follows the accessible record. F28-I02 remains pending after a subscription refusal.
 
 ## Current State
 
-The pre-F28 fragment is available for L4 integration. The F28-I01 implementation receipt remains pending.
+The revised fragment is available for L4 integration before the freeze. Initial publication remains traceable at `55bea0ca69d654c9a2e06858d0e25e3c0ec5b871`.
 
 ## Vigilance Points
 
@@ -22,4 +22,4 @@ The empirical statements concern synthetic paths and their deployed score clocks
 
 ## Recommendations
 
-Update the fragment from reviewed F28 evidence and retain the precise calibration assumptions and denominator in each comparison.
+At the evidence freeze, retain the precise calibration assumptions and denominator in each comparison and include only reviewed evidence.
