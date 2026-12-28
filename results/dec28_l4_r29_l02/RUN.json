@@ -1,0 +1,28 @@
+{
+  "schema": "R29_L02_TANGENT_POWER_V1",
+  "work_item": "R29-L02",
+  "stage": "RUN",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "267eda80e4b11014f0bfff27d014b73f415f24e4ed036c4dfe60312621ba6369",
+  "code_commit": "124bb8e5f8ebe2630d23ac30bf02af98089d81e7",
+  "status": "COMPLETE",
+  "cal_sha256": "cdbdcb858884c24248af24914c0e12839a5c4bfb0f3ac32b8fec07f807f032e2",
+  "hold_sha256": "f9e3e4fd5d5b1b64ae9c56fa7ce70915f3af76151f6a43eb8f26433b750e3c23",
+  "alt_sha256": "c97be8910ecb0cf44d033ebe618136974afb9a3e537e78db0bbf9df9d2923c5c",
+  "witness_equal_ticks": null,
+  "usage": {
+    "seconds": 112.05836065486073,
+    "stage_seconds": {
+      "CAL": 33.91621359810233,
+      "HOLD": 68.07365548238158,
+      "ALT": 8.585240472108126
+    },
+    "peak_rss_kib": 1094728,
+    "peak_cuda_bytes": 184021504
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  }
+}

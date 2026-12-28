@@ -1,0 +1,31 @@
+{
+  "schema": "R29_L02_TANGENT_POWER_V1",
+  "work_item": "R29-L02",
+  "stage": "ALT",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "267eda80e4b11014f0bfff27d014b73f415f24e4ed036c4dfe60312621ba6369",
+  "code_commit": "124bb8e5f8ebe2630d23ac30bf02af98089d81e7",
+  "cal_sha256": "cdbdcb858884c24248af24914c0e12839a5c4bfb0f3ac32b8fec07f807f032e2",
+  "hold_sha256": "f9e3e4fd5d5b1b64ae9c56fa7ce70915f3af76151f6a43eb8f26433b750e3c23",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "ALT",
+    "first": 4916000,
+    "n_base": 128,
+    "base_range": [
+      4916000,
+      4916128
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "CLEAN": "b6c9eb9c9ca09b501e76eb7ec784f49de5e0fe5c50af8cac752477a31518f43d",
+      "PRIVATE_SCALE_X2": "023d5f375e381362e731a7fe2f181bff6e08c783db4ecd9902586ccb62cfb70b"
+    }
+  },
+  "target_sha256": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+  "private_sha256": "15e9ca904723ca4c463d2c16b5ca93b42e9bc0149c6bc06284f854fee7f41798",
+  "csv_sha256": "dc59d5bf98410340c3c598dd0fcec30bcf249313476e67539e3e713f8e82e7de",
+  "rows": 162
+}

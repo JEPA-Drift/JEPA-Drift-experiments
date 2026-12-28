@@ -471,3 +471,9 @@ The [report](../results/dec27_l4_b12/REPORT.md) traces the raw KL matched constr
 ### B11 type-blind joint bank
 
 The [report](../results/dec27_l4_b11/REPORT.md) maps the scaled joint maximum to the [DEV scale artifact](../results/dec27_l4_b11/SCALES.json), [CAL seal](../results/dec27_l4_b11/SEAL.json) and [score implementation](../experiments/dec27_l4_b11.py). The [runner](../experiments/dec27_l4_b11_run.py) verifies these inputs and the original matched-type thresholds. The [HOLD](../results/dec27_l4_b11/HOLD.csv) and [ALT](../results/dec27_l4_b11/ALT.csv) aggregates retain the exact attained risks, useful hits, and paired comparisons for persistent MEAN and COVARIANCE.
+
+### R29 frozen tangent controls on W101
+
+The R29-L01 FIT1024 gap and Jacobian rank appear in `gap_relative` and `jacobian_effective_rank` in the [diagnostic CSV](../results/dec28_l4_r29_l01/TANGENT_DIAGNOSTICS.csv). The [qualification source](../experiments/dec28_l4_tangent.py) generates that table and its [manifest](../results/dec28_l4_r29_l01/TANGENT_READY.json).
+
+The R29-L02 W101 manuscript counts use `n_useful` in the `ARM` rows of the [ALT CSV](../results/dec28_l4_r29_l02/ALT.csv) and `risk_n_alarm_base` in the `ARM` rows of the [HOLD CSV](../results/dec28_l4_r29_l02/HOLD.csv), with the matching arm and condition. The X2 loss contrast uses `delta`, `lo95` and `hi95` in the `PRIMARY` odd-versus-tangent JEPA8 `USEFUL_LOSS` row of ALT. Code costs use `cost.views` in the [CAL record](../results/dec28_l4_r29_l02/CAL.json). The [outcome source](../experiments/dec28_l4_tangent_power.py) produces all three files.

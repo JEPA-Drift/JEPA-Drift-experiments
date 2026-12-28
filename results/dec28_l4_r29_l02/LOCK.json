@@ -1,0 +1,506 @@
+{
+  "schema": "R29_L02_TANGENT_POWER_V1",
+  "work_item": "R29-L02",
+  "design": "RAW_ODD_AND_TANGENT_CODES_AT_ONE_COMPOSITE_PAGE_CUT",
+  "scopes": {
+    "SYNTHETIC": "TOY_FIXTURE_NOT_EVIDENCE",
+    "DEV": "DEV_WITNESS_NOT_EVIDENCE",
+    "FINAL": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION"
+  },
+  "status": "LOCKED_BEFORE_NORM_CAL_HOLD_AND_ALT",
+  "roles": {
+    "FINAL": {
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "NORM",
+        "first": 4910000,
+        "n_base": 32,
+        "base_range": [
+          4910000,
+          4910032
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "CAL",
+        "first": 4912000,
+        "n_base": 512,
+        "base_range": [
+          4912000,
+          4912512
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "HOLD",
+        "first": 4914000,
+        "n_base": 1024,
+        "base_range": [
+          4914000,
+          4915024
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "ALT",
+        "first": 4916000,
+        "n_base": 128,
+        "base_range": [
+          4916000,
+          4916128
+        ],
+        "rows_per_base": 375
+      }
+    },
+    "DEV": {
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "NORM",
+        "first": 4911000,
+        "n_base": 32,
+        "base_range": [
+          4911000,
+          4911032
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4911100,
+        "n_base": 40,
+        "base_range": [
+          4911100,
+          4911140
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "DIAG",
+        "first": 4911200,
+        "n_base": 8,
+        "base_range": [
+          4911200,
+          4911208
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "ALT",
+        "first": 4911300,
+        "n_base": 4,
+        "base_range": [
+          4911300,
+          4911304
+        ],
+        "rows_per_base": 375
+      },
+      "WITNESS": {
+        "seed": 20261225,
+        "world_id": 101,
+        "role": "ALT",
+        "first": 4911400,
+        "n_base": 2,
+        "base_range": [
+          4911400,
+          4911402
+        ],
+        "rows_per_base": 375
+      }
+    },
+    "SYNTHETIC": {
+      "NORM": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "NORM",
+        "first": 4919000,
+        "n_base": 4,
+        "base_range": [
+          4919000,
+          4919004
+        ],
+        "rows_per_base": 375
+      },
+      "CAL": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "DIAG",
+        "first": 4919100,
+        "n_base": 40,
+        "base_range": [
+          4919100,
+          4919140
+        ],
+        "rows_per_base": 375
+      },
+      "HOLD": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "DIAG",
+        "first": 4919200,
+        "n_base": 8,
+        "base_range": [
+          4919200,
+          4919208
+        ],
+        "rows_per_base": 375
+      },
+      "ALT": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "ALT",
+        "first": 4919300,
+        "n_base": 6,
+        "base_range": [
+          4919300,
+          4919306
+        ],
+        "rows_per_base": 375
+      },
+      "WITNESS": {
+        "seed": 20261225,
+        "world_id": 990001,
+        "role": "ALT",
+        "first": 4919400,
+        "n_base": 2,
+        "base_range": [
+          4919400,
+          4919402
+        ],
+        "rows_per_base": 375
+      }
+    }
+  },
+  "band": [
+    4910000,
+    4920000
+  ],
+  "reuse": {
+    "bases": "ALL_ARMS_AND_BOTH_CONDITIONS_OF_A_ROLE_SHARE_BASES_AND_INNOVATIONS",
+    "reflection": "2C_MINUS_X_IS_A_FUNCTION_OF_THE_SAME_ROW_AND_NO_NEW_BASE",
+    "alt_null_twin": "SAME_ALT_DRAW_FOR_GENERATOR_AND_CAUSAL_CHECKS_NEVER_AS_HOLD",
+    "center_fit": "HISTORICAL_F28_L01_STREAM_THROUGH_THE_R29_L01_TANGENT",
+    "target": "SAME_W101_MEAN_TARGET_AS_B03_B15_AND_F28"
+  },
+  "not_run": {
+    "two_window_detector": "OPTIONAL_DIAGNOSTIC_SKIPPED",
+    "frozen_random": "DIAGNOSTIC_STAYS_IN_R29_L01"
+  },
+  "stage_order": [
+    "NORM",
+    "CAL",
+    "FREEZE_CUTS",
+    "HOLD",
+    "ALT"
+  ],
+  "retuning": "NONE",
+  "conditions": [
+    "CLEAN",
+    "PRIVATE_SCALE_X2"
+  ],
+  "nuisance_first_tick": 126,
+  "kl_alt_null": 0.2231435513142,
+  "episode": {
+    "name": "EPISODE_126_64",
+    "first": 126,
+    "n_changed": 64,
+    "last": 189,
+    "target": "MEAN"
+  },
+  "arms": {
+    "RAW_JEPA8": {
+      "view": "JEPA",
+      "kind": "RAW",
+      "width": 8,
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_JEPA8": {
+      "view": "JEPA",
+      "kind": "ODD",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_JEPA8": {
+      "view": "JEPA",
+      "kind": "TANGENT",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    },
+    "RAW_RECONSTRUCTION8": {
+      "view": "RECONSTRUCTION",
+      "kind": "RAW",
+      "width": 8,
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_RECONSTRUCTION8": {
+      "view": "RECONSTRUCTION",
+      "kind": "ODD",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_RECONSTRUCTION8": {
+      "view": "RECONSTRUCTION",
+      "kind": "TANGENT",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    },
+    "RAW_SHUFFLED_JEPA8": {
+      "view": "SHUFFLED_JEPA",
+      "kind": "RAW",
+      "width": 8,
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "ODD_SHUFFLED_JEPA8": {
+      "view": "SHUFFLED_JEPA",
+      "kind": "ODD",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 2
+    },
+    "TANGENT_SHUFFLED_JEPA8": {
+      "view": "SHUFFLED_JEPA",
+      "kind": "TANGENT",
+      "width": 8,
+      "input_center": "FIT1024",
+      "latent_center": "NOMINAL_ZERO",
+      "encoder_passes_per_row": 0
+    },
+    "RAW_PCA8": {
+      "view": "PCA",
+      "kind": "RAW",
+      "width": 8,
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    },
+    "RAW_PCA4": {
+      "view": "PCA",
+      "kind": "RAW",
+      "width": 4,
+      "input_center": "NONE",
+      "latent_center": "SEPARATE_NORM_MEAN",
+      "encoder_passes_per_row": 1
+    }
+  },
+  "normalization": "OWN_CODES_ON_ONE_CLEAN_NORM_COHORT",
+  "geometry": "DIAGONAL",
+  "pairs": [
+    [
+      "ODD_JEPA8",
+      "TANGENT_JEPA8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8",
+      "TANGENT_RECONSTRUCTION8"
+    ],
+    [
+      "ODD_SHUFFLED_JEPA8",
+      "TANGENT_SHUFFLED_JEPA8"
+    ],
+    [
+      "ODD_JEPA8",
+      "RAW_JEPA8"
+    ],
+    [
+      "TANGENT_JEPA8",
+      "RAW_JEPA8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8",
+      "RAW_RECONSTRUCTION8"
+    ],
+    [
+      "TANGENT_RECONSTRUCTION8",
+      "RAW_RECONSTRUCTION8"
+    ],
+    [
+      "ODD_SHUFFLED_JEPA8",
+      "RAW_SHUFFLED_JEPA8"
+    ],
+    [
+      "TANGENT_SHUFFLED_JEPA8",
+      "RAW_SHUFFLED_JEPA8"
+    ],
+    [
+      "ODD_JEPA8",
+      "ODD_RECONSTRUCTION8"
+    ],
+    [
+      "ODD_JEPA8",
+      "ODD_SHUFFLED_JEPA8"
+    ],
+    [
+      "ODD_JEPA8",
+      "RAW_PCA8"
+    ],
+    [
+      "TANGENT_JEPA8",
+      "RAW_PCA8"
+    ],
+    [
+      "RAW_PCA4",
+      "RAW_PCA8"
+    ]
+  ],
+  "primary_pairs": [
+    [
+      "ODD_JEPA8",
+      "TANGENT_JEPA8"
+    ],
+    [
+      "ODD_RECONSTRUCTION8",
+      "TANGENT_RECONSTRUCTION8"
+    ],
+    [
+      "ODD_SHUFFLED_JEPA8",
+      "TANGENT_SHUFFLED_JEPA8"
+    ]
+  ],
+  "metrics": {
+    "BEFORE_OFFSET": "before_offset_recall",
+    "PREALARM": "prealarm_rate",
+    "USEFUL_LOSS": "useful_loss",
+    "EPISODE_LOSS": "episode_loss",
+    "LOSS": "b15_loss"
+  },
+  "loss_caps": {
+    "useful_loss": 125,
+    "episode_loss": 64
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "clock": {
+    "first_score_tick": 65,
+    "last_score_tick": 375,
+    "null_horizon_ticks": 375,
+    "clock_restart": "NONE"
+  },
+  "endpoint": "ORIENTATION_PLUS",
+  "alpha": 0.05,
+  "rank_and_n_cal": {
+    "FINAL": [
+      25,
+      512
+    ],
+    "DEV": [
+      2,
+      40
+    ],
+    "SYNTHETIC": [
+      2,
+      40
+    ]
+  },
+  "policy": "LARGER_OF_BOTH_CONDITION_CUTS_WITHOUT_CONDITION_INPUT",
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "cost_scope": "CODES_OF_ONE_BATCH_WITH_HOST_TRANSFER_WITHOUT_PAGE_SCORE_OR_OFFLINE_JACOBIAN",
+  "tangent": {
+    "evidence_commit": "d9a830412b5a6e2b6d63da8f56d3e2bb3acaf475",
+    "ready_sha256": "57e31929251dd4888aab3f188e0239e63e3cc8238ad73edcf9d7ecaeca420574",
+    "center": "FIT1024",
+    "lock_sha256": "a111b193af21ac01fd2cc878348b5e8e61aa7f383e88eb461786a99ca3a4c04d",
+    "arrays_sha256": "6da9c20af838d8c9fc4b0c44a30f949c8475a158c40c5061350b837728dcd267",
+    "center_sha256": "caf48671498743b12dcfa2b82a525cf5244214aa80e68917b26b84edbf72bcfc",
+    "tangents": {
+      "JEPA": "123ea4b276e9d322fa152c4d9f6fcbb51ce348091b2665aa2c8d7c3b7931071d",
+      "RECONSTRUCTION": "2374f19fc40663f7faf90016999ed6288dc6c71f75776e15a841282c87923011",
+      "SHUFFLED_JEPA": "640a8a463aee8c78b220348291d8fd0aef34c7719f9d3814a6381ec459e2fcd8"
+    }
+  },
+  "encoders": {
+    "JEPA": {
+      "readout": "TOKEN_PCA",
+      "checkpoint_epoch": 40,
+      "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458",
+      "verified_by": "F28_L01_LOCK"
+    },
+    "RECONSTRUCTION": {
+      "readout": "TOKEN_PCA",
+      "checkpoint_epoch": 40,
+      "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+      "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+      "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040",
+      "verified_by": "F28_L01_LOCK"
+    },
+    "SHUFFLED_JEPA": {
+      "readout": "TOKEN_PCA",
+      "checkpoint_epoch": 40,
+      "state_sha256": "8876b52b93ef048bac6e62a4169cac3cf5b9eb13af0c2f32e5d02a2c007b93b6",
+      "normalizer_sha256": "ce7d176c4cc1bacf5eec04098387cec30a2cfa38acfbd2ead60bc110e7954d4a",
+      "readout_sha256": "e717eb4c31bbea071de4eb1c36af7de46cebb78d9d9981dcb5ec96c538030cc0",
+      "verified_by": "F28_L01_LOCK"
+    },
+    "PCA": {
+      "readout": "DIRECT",
+      "checkpoint_epoch": null,
+      "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+      "normalizer_sha256": null,
+      "readout_sha256": null,
+      "verified_by": "F28_L01_LOCK"
+    }
+  },
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "sources": {
+    "dec28_l4_tangent_power.py": "4a632e8e08d7c90674b10ea5c58711b2aebb71822a2ec268bb0a87de4bf24222",
+    "dec28_l4_tangent.py": "ff741a2bca5d15e433c176406773c66599aa90d213712c78d326d6b454894c7f",
+    "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+    "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+    "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+    "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+    "dec27_l4_parity_transfer.py": "ac881a176dbe376acd028674e23d96c9fd4a6b1c1422f5831841a1fc42acf289",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430"
+  },
+  "lock_sha256": "267eda80e4b11014f0bfff27d014b73f415f24e4ed036c4dfe60312621ba6369"
+}

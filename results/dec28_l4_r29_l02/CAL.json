@@ -1,0 +1,284 @@
+{
+  "schema": "R29_L02_TANGENT_POWER_V1",
+  "work_item": "R29-L02",
+  "stage": "CAL",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "267eda80e4b11014f0bfff27d014b73f415f24e4ed036c4dfe60312621ba6369",
+  "code_commit": "124bb8e5f8ebe2630d23ac30bf02af98089d81e7",
+  "norm": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "NORM",
+    "first": 4910000,
+    "n_base": 32,
+    "base_range": [
+      4910000,
+      4910032
+    ],
+    "rows_per_base": 375,
+    "condition": "CLEAN",
+    "input_sha256": "3130e78381c0d00e7d7ff2bf7995d7837d1e64d418691d9bd3b5cf4b6fffa5cb",
+    "transforms": {
+      "RAW_JEPA8": "8311969681f9dac78259eff397e8ea60d4b49df276606c6dbb8e1b0b612eba76",
+      "ODD_JEPA8": "5354ada87c5dfef419cd24610ad7a2430e19b0e4ab15be9507dd529544f53715",
+      "TANGENT_JEPA8": "ec0682c3ad43aca305fd7c92342d04ab772338a29d0918d788f31697834504ed",
+      "RAW_RECONSTRUCTION8": "26ee310e0fe3e2fb0cdcc38455e3bc89f0221217358acc078a98910c313794be",
+      "ODD_RECONSTRUCTION8": "4ca857927cf396524eed49e2869a30cd1b0f41dff727f86c3f09edab051a53f2",
+      "TANGENT_RECONSTRUCTION8": "663aa157c0b0e0da148de4ae83d6548cc25cc972160f558c6a69cad17bf66d5e",
+      "RAW_SHUFFLED_JEPA8": "ecf734c3156526a77eaa378ae3a771a63a55e505bb1b4124ba1af178dcf3c703",
+      "ODD_SHUFFLED_JEPA8": "e4a881408f5779bef16435d09439785a5c1f876d632605d1bb5102b2d6836a33",
+      "TANGENT_SHUFFLED_JEPA8": "7c5777c8bf2cc888925bbed6c745c54da174a3c49af644e883ebae0e161d5249",
+      "RAW_PCA8": "3222a367378f9bf06075877f8addd21370e29325a4f56e4a0b0da4d26078b893",
+      "RAW_PCA4": "05cc71c7e4ce13ae9f54228a3fec2807fa7885583a475d92aefece96b4b31475"
+    }
+  },
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "CAL",
+    "first": 4912000,
+    "n_base": 512,
+    "base_range": [
+      4912000,
+      4912512
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "CLEAN": "f031816da816b5e341485256fbd975ca22da190e893a707333cd70868857a16c",
+      "PRIVATE_SCALE_X2": "99777aa1ff8d2d352e9d72e10176528bd7d76c6a9f58e8e26cb7a30643527a77"
+    }
+  },
+  "cost": {
+    "JEPA": {
+      "rows": 1024,
+      "repeats": 5,
+      "raw_view_passes": 1,
+      "raw_median_seconds": 0.010351937264204025,
+      "odd_view_passes": 2,
+      "odd_median_seconds": 0.022520609200000763,
+      "tangent_view_passes": 0,
+      "tangent_multiply_adds_per_row": 512,
+      "tangent_median_seconds": 9.286031126976013e-05
+    },
+    "RECONSTRUCTION": {
+      "rows": 1024,
+      "repeats": 5,
+      "raw_view_passes": 1,
+      "raw_median_seconds": 0.011369440704584122,
+      "odd_view_passes": 2,
+      "odd_median_seconds": 0.02255413681268692,
+      "tangent_view_passes": 0,
+      "tangent_multiply_adds_per_row": 512,
+      "tangent_median_seconds": 9.234994649887085e-05
+    },
+    "SHUFFLED_JEPA": {
+      "rows": 1024,
+      "repeats": 5,
+      "raw_view_passes": 1,
+      "raw_median_seconds": 0.01136397197842598,
+      "odd_view_passes": 2,
+      "odd_median_seconds": 0.022930487990379333,
+      "tangent_view_passes": 0,
+      "tangent_multiply_adds_per_row": 512,
+      "tangent_median_seconds": 9.382888674736023e-05
+    },
+    "PCA": {
+      "rows": 1024,
+      "repeats": 5,
+      "raw_view_passes": 1,
+      "raw_median_seconds": 0.00020973756909370422
+    }
+  },
+  "cost_scope": "CODES_OF_ONE_BATCH_WITH_HOST_TRANSFER_WITHOUT_PAGE_SCORE_OR_OFFLINE_JACOBIAN",
+  "private_sha256": "6ca7211b28097a1c64142bf2f19e17990db361c02eea4881b070c8cb2af22c6c",
+  "cuts": [
+    {
+      "arm": "RAW_JEPA8",
+      "cut": {
+        "boundary": 52.71681475363697,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.4963074162750445,
+          "PRIVATE_SCALE_X2": 52.71681475363697
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_JEPA8",
+      "cut": {
+        "boundary": 9.128217209421676,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 8.953847618029403,
+          "PRIVATE_SCALE_X2": 9.128217209421676
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "TANGENT_JEPA8",
+      "cut": {
+        "boundary": 15.720160265763173,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "CLEAN"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 15.720160265763173,
+          "PRIVATE_SCALE_X2": 15.523946404682302
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_RECONSTRUCTION8",
+      "cut": {
+        "boundary": 37.011663536621725,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.320004495607443,
+          "PRIVATE_SCALE_X2": 37.011663536621725
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_RECONSTRUCTION8",
+      "cut": {
+        "boundary": 9.097643878003382,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.213932863427579,
+          "PRIVATE_SCALE_X2": 9.097643878003382
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "TANGENT_RECONSTRUCTION8",
+      "cut": {
+        "boundary": 8.82320058263595,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 6.90417532162178,
+          "PRIVATE_SCALE_X2": 8.82320058263595
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_SHUFFLED_JEPA8",
+      "cut": {
+        "boundary": 20.845221006017308,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.024495556154866,
+          "PRIVATE_SCALE_X2": 20.845221006017308
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "ODD_SHUFFLED_JEPA8",
+      "cut": {
+        "boundary": 6.27281492825526,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.2702980129380785,
+          "PRIVATE_SCALE_X2": 6.27281492825526
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "TANGENT_SHUFFLED_JEPA8",
+      "cut": {
+        "boundary": 8.881558400478312,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.509897557196915,
+          "PRIVATE_SCALE_X2": 8.881558400478312
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA8",
+      "cut": {
+        "boundary": 8.270599374067057,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.153446583251839,
+          "PRIVATE_SCALE_X2": 8.270599374067057
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    },
+    {
+      "arm": "RAW_PCA4",
+      "cut": {
+        "boundary": 5.440889605445833,
+        "alpha": 0.05,
+        "rank_level": 0.04873294346978557,
+        "binding": [
+          "PRIVATE_SCALE_X2"
+        ],
+        "stratum_boundaries": {
+          "CLEAN": 5.4343185916210475,
+          "PRIVATE_SCALE_X2": 5.440889605445833
+        },
+        "n_base": 512,
+        "ticks": 375
+      }
+    }
+  ]
+}
