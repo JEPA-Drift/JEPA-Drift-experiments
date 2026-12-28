@@ -10,13 +10,15 @@ The effective Opus 5.6 delivery passed Pyflakes and nine focused tests, includin
 
 The W121 smoke verified both calibration seals and replayed all 12 HOLD and 24 ALT rows at separate smoke keys. Production CAL_A drew 512 bases per regime with paired prefixes, and the audit regenerated the input digests, checked the four code array digests and reproduced the two composite thresholds. JEPA8 binds on CLEAN at 9.07878240575374 and reconstruction8 binds on PRIVATE_SCALE_X2 at 7.398392216805905. CAL_A file SHA-256 `dba136afc98b12f83a2100bd2b733aca3359c523612e0c2dd1db4790e8f603d0`.
 
+The CAL_B replay matched both raw cohort digests and both composite thresholds on a disjoint panel of 512 bases per regime. JEPA8 binds on CLEAN at 8.43965372287384 and reconstruction8 binds on PRIVATE_SCALE_X2 at 7.529759563847123. CAL_B file SHA-256 `4beaee1656e958a9ca3b36edeb2d55c18f183ce8388374aa6c911f7446d78eb8`. The two-panel replay reproduced all four thresholds.
+
 ## Errors and Dead Ends
 
 The focused tests emitted the inherited Pandas round-trip parser warning.
 
 ## Current State
 
-Production CAL_A is verified on the pinned W121 states and normalization. CAL_B uses its own disjoint base keys. Both approved calibration seals are required to open HOLD.
+Both production calibration seals are verified on the pinned W121 states and normalization. HOLD uses both seals on one shared set of fresh paths.
 
 ## Vigilance Points
 
@@ -24,4 +26,4 @@ HOLD and ALT are shared between the two panel cutoffs. The contrast estimates ke
 
 ## Recommendations
 
-Replay CAL_B and confirm its disjoint base range and role before opening HOLD.
+Verify both panels' HOLD risk rows and the common first-hit cohort before opening ALT.
