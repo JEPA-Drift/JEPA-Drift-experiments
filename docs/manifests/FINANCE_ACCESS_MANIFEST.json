@@ -1,0 +1,104 @@
+{
+  "schema": "FINANCE_ACCESS_MANIFEST_V1",
+  "mandate": "JEPA_SCOPE_NATIVE_20261228",
+  "host": "IA",
+  "decision": "BLOCKED",
+  "disposition": "FINANCE_TRANSFER_BLOCKED",
+  "last_permitted_observation_if_ready": "2019-12-31",
+  "selected_source": null,
+  "native_values_read": 0,
+  "inventory": {
+    "path": "data/derived/MANIFEST.json",
+    "sha256": "7bf9f22d6e091281b9a1020c575f020437ce849073bf568baab9d23676a4c543",
+    "article_b_commit": "a05f0d9c654b6692e626080c298acebc0f0a0b5c"
+  },
+  "sources": [
+    {
+      "id": "d1_etf4",
+      "local_directory": "data/derived/d1_etf4",
+      "available_on_ia": true,
+      "return_file_expected_sha256": "a2a2730a5fff70392d89c444743aac078a448afdaa9691f167721f804e1d7bb1",
+      "documented_schema": "Daily float64 returns for SPY, PFF, VNQ and BWX in the assets.json column order; staggered starts and missing values before coverage.",
+      "provenance": "Article B pinned FirstRate-derived daily R01 records and historical R16 catalogues.",
+      "universe": "Fixed four funds outside a point-in-time market membership design. The point-in-time corporate-action convention is unverified.",
+      "rights_status": "UNVERIFIED",
+      "rights_evidence": "Article B README documents reproducibility using derived daily records. No source-specific research-use grant for this run was found in the pinned records.",
+      "reader_status": "UNVERIFIED_VALUE_BOUNDARY",
+      "reader": "experiments/pca_ia_matched_transfer.py::_public_d1_inputs",
+      "reader_limitation": "The reader maps the full calendar and return array and then slices at 2020-01-01. The inventory establishes a logical prefix, with no verified physical exclusion of the sealed suffix.",
+      "authorized_period": null
+    },
+    {
+      "id": "d2_us97",
+      "local_directory": "data/derived/d2_us97",
+      "available_on_ia": true,
+      "return_file_expected_sha256": "333d2b079e7048fe3f996884c1fad4d987218017b3fe2be47b92630a72d04b33",
+      "documented_schema": "Daily float64 log returns for 97 US equity survivors, inherited column mapping, no prices in the R15 source.",
+      "provenance": "Article B pinned data/derived_equities/R15_panel_logreturns.csv.",
+      "universe": "Fixed survivors with no point-in-time historical membership or delisting-return record established. Exported in_universe flags remain true on its grid.",
+      "rights_status": "UNVERIFIED",
+      "rights_evidence": "The input and checksum are documented. No source-specific research-use grant for this run was found.",
+      "reader_status": "UNBOUNDED",
+      "reader": "jepadrift/data_loader/articleB.py::load_d2",
+      "reader_limitation": "The available ordinary reader loads the complete return array. No qualified period-bounded D2 reader was found.",
+      "authorized_period": null
+    },
+    {
+      "id": "d3_239",
+      "local_directory": "data/derived/d3_239",
+      "available_on_ia": true,
+      "return_file_expected_sha256": "a266fbab1d62c2562b7ff59a6bac33b0c9fa909efbae2a17205a0f45ce6a8f9a",
+      "documented_schema": "Daily float64 log returns on adjacent observed adjusted closes. Missing pairs remain missing. Column order is the derived parent-panel order, tracked in assets.json.",
+      "provenance": "Yahoo Finance via yfinance 1.7.0, October 2026 Wikipedia composition, and the long-history rule with recorded selection metadata.",
+      "universe": "239 long-history current S&P 500 constituents, survivorship and long-history selection, with no point-in-time membership or complete delisting record.",
+      "rights_status": "HISTORICAL_ONE_RUN_SCOPE_ONLY",
+      "rights_evidence": "The signed Stream 32 VI2 decision and receipt apply to its one identified execution; repository provenance does not establish a source-use grant for this repaired-pipeline pilot.",
+      "reader_status": "QUALIFIED_ONLY_FOR_HISTORICAL_VI2",
+      "reader": "tools/ops/stream32_native_production_source.py::read_source",
+      "reader_limitation": "Existing positioned reads enforce the VI2 source layout, read-only isolated context, dates before 2020 and the three signed row ranges. No compatible qualified reader for this pilot's independent role split was found.",
+      "historical_physical_spans_half_open": [[1821, 2571], [3275, 4025], [4090, 5031]],
+      "authorized_period": null
+    }
+  ],
+  "descriptive_design_candidate": {
+    "state": "PROPOSED_ONLY_SOURCE_GATE_BLOCKED",
+    "source": "d1_etf4",
+    "target": "LOCATION_IN_DAILY_RETURNS",
+    "horizon_sessions": 375,
+    "alarm_action": "RESEARCH_ALERT_ONLY",
+    "proposed_half_open_calendar_roles": {
+      "TRAIN": ["2008-01-01", "2011-01-01"],
+      "DEV": ["2011-01-01", "2012-01-01"],
+      "NORM": ["2012-01-01", "2013-01-01"],
+      "CAL": ["2013-04-08", "2016-01-01"],
+      "HOLD": ["2016-04-07", "2018-01-01"],
+      "SENSITIVITY_BACKGROUND": ["2018-04-06", "2020-01-01"]
+    },
+    "eligibility": "Use the four fixed D1 columns, decided before final values. Preserve missingness and measurement time. Restrict any fitting or reference to role-local data and declared frozen parameters.",
+    "support_and_embargo": "One-day return support requires two same-role consecutive closes. Within each 375-session epoch reserve the first 64 usable rows for causal references, with no cross-role reference. Future label support is zero. Retain the historical CAL, HOLD and background embargo already reflected in the calendar starts.",
+    "dependence": "Track dated nonoverlapping blocks and calendar clusters; four contemporaneous returns and paired injections contribute no additional time exposures.",
+    "nuisance_scope": "Observed volatility, serial dependence and calendar or corporate-action effects remain part of the background. Missing or invalid rows cause a recorded refusal. Known null episodes are unavailable."
+  },
+  "historical_exposure": {
+    "path": "results/pca_audit_next_20261220T215208Z/EXPOSURE.csv",
+    "sha256": "8599894a33d3c7b78b88d2675e39461505a5e1d96a6aeef60adc36e176f59126",
+    "horizon_sessions": 375,
+    "cal_complete_rows": 691,
+    "hold_complete_rows": 438,
+    "cal_disjoint_epochs": 1,
+    "hold_disjoint_epochs": 1,
+    "independent_null_epochs_established": false
+  },
+  "statuses": {
+    "DATA_READY": "BLOCKED",
+    "HISTORICAL_REPLAY": "NOT_RUN",
+    "SEMISYNTHETIC_SENSITIVITY": "NOT_RUN",
+    "SHADOW_NOT_RUN": "NOT_RUN"
+  },
+  "handoff": {
+    "destination": "L4",
+    "type": "FIN_READY_METADATA_ONLY",
+    "neural_transfer": "UNAVAILABLE",
+    "publication": "This manifest, historical aggregate exposure and scope report. Source values, arrays and checkpoints stay on their authorized host."
+  }
+}

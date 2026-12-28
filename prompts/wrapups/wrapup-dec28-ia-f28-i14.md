@@ -6,7 +6,7 @@ The first fragment used the verified C17/C18 publication as its IA source base. 
 
 ## Validated Results
 
-The fragment records the conditional rank, calibration-realization, bounded-factor, lifetime and run-length readings. It incorporates the F28-I02 cutoff transport result, F28-I08 local linear efficacy proof, F28-I09 endpoint accounting, F28-I10 bridge audit and F28-I12 identifiability witness. Its two evidence tables retain the attained risks, useful-hit denominators and original operating points. The report SHA-256 is `569e3e7878833ff1890d12d860989339950eb4084e47b181c9a34585f0840c32`. [Fragment](../../docs/sections/dec28_ia_f28_i14.md)
+The fragment records the conditional rank, calibration-realization, bounded-factor, lifetime and run-length readings. It incorporates the F28-I02 cutoff transport result, F28-I08 local linear efficacy proof, F28-I09 endpoint accounting, F28-I10 bridge audit, F28-I12 identifiability witness and metadata-only FIN-READY decision. Its two evidence tables retain the attained risks, useful-hit denominators and original operating points. The report SHA-256 is `be61c3c82a298674b14c100c68f5d3d32464a1e7885c0acdf3bbc5e55e613537`. [Fragment](../../docs/sections/dec28_ia_f28_i14.md)
 
 ## Errors and Dead Ends
 

@@ -676,3 +676,7 @@ The fragment traces selected empirical operating points to the reviewed experime
 ## IA C08 calibration transport and equal-moment alternative (F28-I02)
 
 `MOMENTS.csv` traces the exact AR covariance and innovation mixture. `CALIBRATION.csv`, `HOLD.csv` and `HOLD_PAIRED.csv` distinguish matched AR calibration, the IID sanity panel and descriptive cutoff transport. `OUTCOMES.csv` and `PAIRED.csv` preserve both orientations, prealarms, useful and late counts, capped loss and conditional delay. [Runner](../experiments/dec28_ia_f28_i02.py) [Report](sections/dec28_ia_f28_i02.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i02.md)
+
+## IA historical finance readiness
+
+The access manifest records source provenance, the bounded-reader and rights gates, the proposed calendar and the blocked readiness decision. The report traces historical D1 exposure to the existing aggregates and specifies unexecuted historical and shadow protocols. [Manifest](manifests/FINANCE_ACCESS_MANIFEST.json) [Report](sections/dec28_ia_finance_readiness.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-fin-ready.md)
