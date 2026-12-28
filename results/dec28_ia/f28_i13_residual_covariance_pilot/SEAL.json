@@ -1,0 +1,20 @@
+{
+  "cutoffs": {
+    "reference_diagonal": 5.959568620247244,
+    "reference_full": 5.823148965291127,
+    "reference_identity": 5.991393954037269,
+    "rotation_diagonal": 7.516753136889172,
+    "rotation_full": 6.831733845382122,
+    "rotation_identity": 19.221623217759365
+  },
+  "design_hash": "0dfc08154c045302233c34cef88afef5bd10ae546e104dd1e2b168603bda48a2",
+  "files": {
+    "CALIBRATION.csv": "4dc39fc2c2480d3a7f8d31763cd4411d39d3b63bcaace45280e4317287263639",
+    "DESIGN.json": "ad0e8d399ffe2c9dba43954fa1a642beeede26c2132abddc44e9bf6f7e12aae4",
+    "GEOMETRY.csv": "288a79fb18a64099c67c569536b2b3ed33c8aff36292dab259791564ad6c5c65",
+    "HOLD.csv": "1fcb3d6db4e7e37a21ab0e93f91c88f87a226ec414addb938d80d3ba4a6ca00b",
+    "HOLD_PAIRED.csv": "b0fe94bed37ac4096ba4526e5d1623714b1f38344385ff269a1b0e216b863062",
+    "INFORMATION.csv": "0b2e6235de44302d76699f7b8db95bb786a1847e4671ab589da27b83003e46f5"
+  },
+  "status": "CUTOFFS_AND_NULL_PANELS_SAVED_BEFORE_ALT"
+}

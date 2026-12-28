@@ -680,3 +680,7 @@ The fragment traces selected empirical operating points to the reviewed experime
 ## IA historical finance readiness
 
 The access manifest records source provenance, the bounded-reader and rights gates, the proposed calendar and the blocked readiness decision. The report traces historical D1 exposure to the existing aggregates and specifies unexecuted historical and shadow protocols. [Manifest](manifests/FINANCE_ACCESS_MANIFEST.json) [Report](sections/dec28_ia_finance_readiness.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-fin-ready.md)
+
+## IA covariance rotation after causal RMS (F28-I13)
+
+`INFORMATION.csv` traces the common raw shift and frame-specific generator-law KL. `GEOMETRY.csv` traces the raw, static-map and conditional post-RMS covariance changes. `CALIBRATION.csv`, `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` preserve the matched calibration scopes, attained risks, both orientations and the rotation-by-metric loss contrast. [Runner](../experiments/dec28_ia_f28_i13.py) [Report](sections/dec28_ia_f28_i13.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i13.md)

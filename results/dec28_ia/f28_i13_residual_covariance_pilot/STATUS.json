@@ -1,0 +1,32 @@
+{
+  "elapsed_seconds": 60.66054989956319,
+  "files": {
+    "CALIBRATION.csv": "4dc39fc2c2480d3a7f8d31763cd4411d39d3b63bcaace45280e4317287263639",
+    "COST.csv": "9386f14ba622ced99065b4d5e0eba040d526602b21073543986acafb88ed9991",
+    "DELIVERED.csv": "a365ba9f1028a2a617279e247cc4b5822193449168eef1a48bb5a68dfe806004",
+    "DESIGN.json": "ad0e8d399ffe2c9dba43954fa1a642beeede26c2132abddc44e9bf6f7e12aae4",
+    "GEOMETRY.csv": "288a79fb18a64099c67c569536b2b3ed33c8aff36292dab259791564ad6c5c65",
+    "HOLD.csv": "1fcb3d6db4e7e37a21ab0e93f91c88f87a226ec414addb938d80d3ba4a6ca00b",
+    "HOLD_PAIRED.csv": "b0fe94bed37ac4096ba4526e5d1623714b1f38344385ff269a1b0e216b863062",
+    "INFORMATION.csv": "0b2e6235de44302d76699f7b8db95bb786a1847e4671ab589da27b83003e46f5",
+    "OUTCOMES.csv": "550cf04741a7160d774246b754c71e061c0cc826e7add6295f12212a8d7ca143",
+    "PAIRED.csv": "4cfa15d196b8124e48bef48129e319783fe1cb165de28975cf03b727039728e9",
+    "SEAL.json": "b91467fcc4bce2d071e8d17198d8af5d31246f56ed07087d2a97f4accef1f4f8"
+  },
+  "gate": {
+    "elapsed_seconds": 0.0034604035317897797,
+    "max_rss_mb": 768.0,
+    "max_seconds": 150.0,
+    "passed": true,
+    "projected_rss_mb": 315.125,
+    "projected_seconds": 60.804784996435046
+  },
+  "invocation": {
+    "binding_sha256": "459fc960215431bf02109c27911b10c58f0b5faadd0a5e5fe001b241f3c197bc",
+    "design_sha256": "ad0e8d399ffe2c9dba43954fa1a642beeede26c2132abddc44e9bf6f7e12aae4",
+    "mode": "pilot"
+  },
+  "peak_rss_mb": 320.2265625,
+  "status": "COMPLETE",
+  "stopped": null
+}
