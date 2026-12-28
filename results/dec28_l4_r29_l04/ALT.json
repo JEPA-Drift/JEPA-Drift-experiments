@@ -1,0 +1,42 @@
+{
+  "schema": "R29_L04_COMPLEMENT_V1",
+  "work_item": "R29-L04",
+  "stage": "ALT",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "a9a840db9a1d3e6a1fbe631932dfb004692c12d5e9a1a7b02b6a0e1ec018005d",
+  "code_commit": "d3cb7287c85b5e7ec22522eacb4f6f108aef180a",
+  "cal_sha256": "3e06a89733344cfa931ecb0319435e362c06f851b1bf941cdb66eb03dbab8653",
+  "hold_sha256": "3d41bf4413e3c86a22fcf2e283ca493b0094de4502c78f668a8d8560a5c5cc6b",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "ALT",
+    "first": 4964000,
+    "n_base": 128,
+    "base_range": [
+      4964000,
+      4964128
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "MEAN CLEAN": "8ec832246862ab229a099d69d1aff5f0492b0c7423eded5c47794875439baba0",
+      "MEAN PRIVATE_SCALE_X2": "5e2e1d691e5658b7ba7487179af36bf2c363e38266bf906153ff7182bb74e588",
+      "COVARIANCE CLEAN": "938468f869554a123b0c26f5142956b226c580111ebcf9bc0d969feeff654758",
+      "COVARIANCE PRIVATE_SCALE_X2": "3c7c258cfc8a69b94c1435e7c87dec518eff5e857ae9e484efc4ef9cb4008420"
+    }
+  },
+  "hit_columns": [
+    "PAGE_ODD",
+    "C08_RAW",
+    "JOINT_TAIL_MAXIMUM",
+    "ALPHA_HALF_UNION",
+    "JOINT_PAGE",
+    "JOINT_C08",
+    "UNION_PAGE",
+    "UNION_C08"
+  ],
+  "private_sha256": "a95a701b26682e3721794afcd00912cad573088c7c762b86733e97b4862cba33",
+  "rows": 510,
+  "csv_sha256": "21654b95c868319b0b29b13c6c15d007996cf8c6cd730057839678a3cda332b2"
+}

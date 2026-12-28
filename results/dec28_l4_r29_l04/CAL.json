@@ -1,0 +1,269 @@
+{
+  "schema": "R29_L04_COMPLEMENT_V1",
+  "work_item": "R29-L04",
+  "stage": "CAL",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "a9a840db9a1d3e6a1fbe631932dfb004692c12d5e9a1a7b02b6a0e1ec018005d",
+  "code_commit": "d3cb7287c85b5e7ec22522eacb4f6f108aef180a",
+  "fit_sha256": "108cf030476b5b734ffbc2eef5ea4cbad37ef3a60706dd67b4795b1d1b760a7b",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "CAL",
+    "first": 4961000,
+    "n_base": 512,
+    "base_range": [
+      4961000,
+      4961512
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "NONE CLEAN": "b500686c5206f93aa00c40036f67acbf93b0708f4736d29bfdd0a4dbf0c4b498",
+      "NONE PRIVATE_SCALE_X2": "f825e25b6a3b991c9440fcfc91b9ab0dddad0c438c408245a9fadf9ee6b6f739"
+    }
+  },
+  "cuts": [
+    {
+      "view": "JEPA",
+      "cut": "PAGE_ALPHA",
+      "boundary": 9.393368441441558,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "CLEAN"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 9.393368441441558,
+        "PRIVATE_SCALE_X2": 9.199745521597194
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "JEPA",
+      "cut": "C08_ALPHA",
+      "boundary": 4.790465790027788,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.5947781979809355,
+        "PRIVATE_SCALE_X2": 4.790465790027788
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "JEPA",
+      "cut": "JOINT_ALPHA",
+      "boundary": 3.469634543215384,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 3.246490991901174,
+        "PRIVATE_SCALE_X2": 3.469634543215384
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "JEPA",
+      "cut": "PAGE_HALF",
+      "boundary": 10.776844557582653,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "CLEAN"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 10.776844557582653,
+        "PRIVATE_SCALE_X2": 10.239799532912198
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "JEPA",
+      "cut": "C08_HALF",
+      "boundary": 5.072986833182258,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.877600130734693,
+        "PRIVATE_SCALE_X2": 5.072986833182258
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "cut": "PAGE_ALPHA",
+      "boundary": 8.555126547199404,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 6.176792584015763,
+        "PRIVATE_SCALE_X2": 8.555126547199404
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "cut": "C08_ALPHA",
+      "boundary": 8.441880952989633,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.686316861048029,
+        "PRIVATE_SCALE_X2": 8.441880952989633
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "cut": "JOINT_ALPHA",
+      "boundary": 4.45046379622711,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 2.181780254908746,
+        "PRIVATE_SCALE_X2": 4.45046379622711
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "cut": "PAGE_HALF",
+      "boundary": 9.913685398861249,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 6.787921740799338,
+        "PRIVATE_SCALE_X2": 9.913685398861249
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "cut": "C08_HALF",
+      "boundary": 9.361282188978207,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 5.067404255496684,
+        "PRIVATE_SCALE_X2": 9.361282188978207
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "PCA",
+      "cut": "PAGE_ALPHA",
+      "boundary": 8.595370901560493,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 5.409722580869987,
+        "PRIVATE_SCALE_X2": 8.595370901560493
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "PCA",
+      "cut": "C08_ALPHA",
+      "boundary": 11.458965851155316,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.579886006468266,
+        "PRIVATE_SCALE_X2": 11.458965851155316
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "PCA",
+      "cut": "JOINT_ALPHA",
+      "boundary": 4.162781723775329,
+      "alpha": 0.05,
+      "rank_level": 0.04873294346978557,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 1.7648864509769586,
+        "PRIVATE_SCALE_X2": 4.162781723775329
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "PCA",
+      "cut": "PAGE_HALF",
+      "boundary": 10.510879365118281,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 6.180275528454419,
+        "PRIVATE_SCALE_X2": 10.510879365118281
+      },
+      "n_base": 512,
+      "ticks": 375
+    },
+    {
+      "view": "PCA",
+      "cut": "C08_HALF",
+      "boundary": 12.005512073875478,
+      "alpha": 0.025,
+      "rank_level": 0.023391812865497075,
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "stratum_boundaries": {
+        "CLEAN": 4.983836059472162,
+        "PRIVATE_SCALE_X2": 12.005512073875478
+      },
+      "n_base": 512,
+      "ticks": 375
+    }
+  ],
+  "private_sha256": "41f61a3d70824a66b6de01be94eb903cac5f0ca3b485c980a22c8e47d4eb1eb1"
+}

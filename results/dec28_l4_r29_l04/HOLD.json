@@ -1,0 +1,305 @@
+{
+  "schema": "R29_L04_COMPLEMENT_V1",
+  "work_item": "R29-L04",
+  "stage": "HOLD",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "a9a840db9a1d3e6a1fbe631932dfb004692c12d5e9a1a7b02b6a0e1ec018005d",
+  "code_commit": "d3cb7287c85b5e7ec22522eacb4f6f108aef180a",
+  "cal_sha256": "3e06a89733344cfa931ecb0319435e362c06f851b1bf941cdb66eb03dbab8653",
+  "cohort": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "HOLD",
+    "first": 4962000,
+    "n_base": 1024,
+    "base_range": [
+      4962000,
+      4963024
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "NONE CLEAN": "54d70552785e547e3fb67f13bc40a315a28a7b291475c995987144142590ba3d",
+      "NONE PRIVATE_SCALE_X2": "f69d35eac97a11a016c145766104bc3334cba43485905e13b85d38accba08423"
+    }
+  },
+  "hit_columns": [
+    "PAGE_ODD",
+    "C08_RAW",
+    "JOINT_TAIL_MAXIMUM",
+    "ALPHA_HALF_UNION",
+    "JOINT_PAGE",
+    "JOINT_C08",
+    "UNION_PAGE",
+    "UNION_C08"
+  ],
+  "private_sha256": "a1268d3b2733fc9e6629806a19c879adf77e3223d7c757cbc53a426024d500b2",
+  "rows": 54,
+  "csv_sha256": "5582625cee8b80c382dae5eba537b68d6b037e9f42f102485d318cab97af8e56",
+  "risks": [
+    {
+      "view": "JEPA",
+      "condition": "CLEAN",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 48,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.046875
+    },
+    {
+      "view": "JEPA",
+      "condition": "CLEAN",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 30,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.029296875
+    },
+    {
+      "view": "JEPA",
+      "condition": "CLEAN",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 40,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0390625
+    },
+    {
+      "view": "JEPA",
+      "condition": "CLEAN",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 40,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0390625
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "CLEAN",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 9,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0087890625
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "CLEAN",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 0,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "CLEAN",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 1,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0009765625
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "CLEAN",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 4,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.00390625
+    },
+    {
+      "view": "PCA",
+      "condition": "CLEAN",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 3,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0029296875
+    },
+    {
+      "view": "PCA",
+      "condition": "CLEAN",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 0,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0
+    },
+    {
+      "view": "PCA",
+      "condition": "CLEAN",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 3,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0029296875
+    },
+    {
+      "view": "PCA",
+      "condition": "CLEAN",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 2,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.001953125
+    },
+    {
+      "view": "JEPA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 58,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.056640625
+    },
+    {
+      "view": "JEPA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 49,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0478515625
+    },
+    {
+      "view": "JEPA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 54,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.052734375
+    },
+    {
+      "view": "JEPA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 58,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.056640625
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 70,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.068359375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 58,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.056640625
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 22,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.021484375
+    },
+    {
+      "view": "RECONSTRUCTION",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 56,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0546875
+    },
+    {
+      "view": "PCA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "PAGE_ODD",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 58,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.056640625
+    },
+    {
+      "view": "PCA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "C08_RAW",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 67,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0654296875
+    },
+    {
+      "view": "PCA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "JOINT_TAIL_MAXIMUM",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 65,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.0634765625
+    },
+    {
+      "view": "PCA",
+      "condition": "PRIVATE_SCALE_X2",
+      "rule": "ALPHA_HALF_UNION",
+      "risk_n_base": 1024,
+      "risk_n_alarm_base": 62,
+      "risk_n_invalid_base": 0,
+      "risk_role": "HOLD",
+      "risk_status": "COMPLETE",
+      "attained_risk": 0.060546875
+    }
+  ]
+}

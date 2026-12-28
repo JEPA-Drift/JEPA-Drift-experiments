@@ -1,0 +1,170 @@
+{
+  "schema": "R29_L04_COMPLEMENT_V1",
+  "work_item": "R29-L04",
+  "stage": "FIT",
+  "plan": "FINAL",
+  "scope": "SCREEN_OF_ONE_WORLD_AND_ONE_INITIALIZATION",
+  "lock_sha256": "a9a840db9a1d3e6a1fbe631932dfb004692c12d5e9a1a7b02b6a0e1ec018005d",
+  "code_commit": "d3cb7287c85b5e7ec22522eacb4f6f108aef180a",
+  "study": {
+    "encoders": {
+      "JEPA": {
+        "readout": "TOKEN_PCA",
+        "checkpoint_epoch": 40,
+        "state_sha256": "7820588d09561425ba65659702c92afeb4bd246d62ba5b0cdb78ac34252c65d2",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "0b98085c7a89dc0975c4b199e74cb412f1bbe4a2ffdb481cd4b4d8dcf8f99458",
+        "verified_by": "F28_L01_LOCK"
+      },
+      "RECONSTRUCTION": {
+        "readout": "TOKEN_PCA",
+        "checkpoint_epoch": 40,
+        "state_sha256": "2575a2986101676a3e59f80bb6dd2021b1bc531f5f153c9e85aa7237b9b62b4a",
+        "normalizer_sha256": "f45a7bff1bb76f821e924c69ec8dc9e4f3a5b4a558057220cc7bd1c5008ca40b",
+        "readout_sha256": "506da2efc0d2e15d5e99af5f6b23fa76d71bae272781778b56ffcde69492c040",
+        "verified_by": "F28_L01_LOCK"
+      },
+      "PCA": {
+        "readout": "DIRECT",
+        "checkpoint_epoch": null,
+        "state_sha256": "7b303213bc618e3ea21f30608cdd070044ebbbcfa4c6339bc66c8ecf061ef6a6",
+        "normalizer_sha256": null,
+        "readout_sha256": null,
+        "verified_by": "F28_L01_LOCK"
+      }
+    },
+    "target_sha256": {
+      "MEAN": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+      "COVARIANCE": "300cf9f48c3ac7c3a1c0e1817a54aad1a6a7ae5c4b58e99c43d7227242854588"
+    }
+  },
+  "members": {
+    "inputs": {
+      "norm_sha256": "e5c2abc94b2f2a366af9cd1f6b3f87c06a02f5c78dfe1a8e7d91d746b524fd30",
+      "kernel_fit_sha256": "964f2846cc5a0a3db929bd328a51db865f145e68b0d3861d7646f9a603a251c5"
+    },
+    "views": {
+      "JEPA": {
+        "odd_transform_sha256": "6590428933b9ed8ead41845f4c4152de70a6f3f92052189ef7e9b4961a7036be",
+        "raw_transform_sha256": "558f55dc81cf10dc9f3aaf1892379500efeb96237dca65973f1cf35818588e78",
+        "norm_rows": 12000,
+        "kernel_fit_rows": 128,
+        "kernel_fit_pairs": 8128,
+        "kernel_attempts": [
+          {
+            "attempt": 1,
+            "reference_blocks": 3,
+            "status": "ACCEPTED",
+            "reason": "NONE"
+          }
+        ],
+        "bandwidth": 4.109081533666066,
+        "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+        "variance_b4": 0.004945099342304019,
+        "variance_b8": 0.0010596641447794327,
+        "variance_b16": 0.00024725496711520094,
+        "reference_rows": 48,
+        "warm_start_rows": 15,
+        "active_state_floats": 2304,
+        "kernel_sha256": "32247eef1da3ee86a781c71bd934d6035d9be265ce5466d0268545ddf43c9dbb"
+      },
+      "RECONSTRUCTION": {
+        "odd_transform_sha256": "e28f9d7f41cc1465c744a63aa4f1499bbf6f4e037941bfad8ce39264f1419639",
+        "raw_transform_sha256": "e516079704889ead7adf943dbb8b7fc0c27902536f0e9d6bc3fb39db05226066",
+        "norm_rows": 12000,
+        "kernel_fit_rows": 128,
+        "kernel_fit_pairs": 8128,
+        "kernel_attempts": [
+          {
+            "attempt": 1,
+            "reference_blocks": 3,
+            "status": "ACCEPTED",
+            "reason": "NONE"
+          }
+        ],
+        "bandwidth": 3.911340327192061,
+        "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+        "variance_b4": 0.00411916499342637,
+        "variance_b8": 0.0008826782128770792,
+        "variance_b16": 0.00020595824967131846,
+        "reference_rows": 48,
+        "warm_start_rows": 15,
+        "active_state_floats": 2304,
+        "kernel_sha256": "180c83473815ca0db69508c6af97f861d6ff5a4982fbc48d2ced04893f395f1a"
+      },
+      "PCA": {
+        "odd_transform_sha256": "16c3adb92f7e3dd1b7a54ee70e038b136ba8cb3fd2dbea4e1744f8aa2b54d826",
+        "raw_transform_sha256": "1030917d5a50c36fdfc4dd8737fe0f36bec122b15186841cfbf2adfbab66c479",
+        "norm_rows": 12000,
+        "kernel_fit_rows": 128,
+        "kernel_fit_pairs": 8128,
+        "kernel_attempts": [
+          {
+            "attempt": 1,
+            "reference_blocks": 3,
+            "status": "ACCEPTED",
+            "reason": "NONE"
+          }
+        ],
+        "bandwidth": 3.8510804869577724,
+        "bandwidth_source": "median pairwise Euclidean distance of the FIT rows (campaign choice, not upstream)",
+        "variance_b4": 0.005111506128876321,
+        "variance_b8": 0.0010953227419020688,
+        "variance_b16": 0.00025557530644381603,
+        "reference_rows": 48,
+        "warm_start_rows": 15,
+        "active_state_floats": 2304,
+        "kernel_sha256": "501a27e5c4250b7117bcf653229369acf43687d5beaafd7c227156aa1b0111a8"
+      }
+    }
+  },
+  "tail_maps": {
+    "JEPA": "bdc61cfcc6a4f5d5c9529ede3fa5fcd1bcc1ca9ce293a4960e4056cd045cb15c",
+    "RECONSTRUCTION": "1c461674673ad242ead8f9ad2b03dca511d6b476be5dd1fdca864d31a3bc53a3",
+    "PCA": "cdc87ecc0fe6d865305f584a9edb990365ff2fa8baae31e88630078e931ab53e"
+  },
+  "score_fit": {
+    "seed": 20261225,
+    "world_id": 101,
+    "role": "DIAG",
+    "first": 4960200,
+    "n_base": 256,
+    "base_range": [
+      4960200,
+      4960456
+    ],
+    "rows_per_base": 375,
+    "input_sha256": {
+      "NONE CLEAN": "983571797b8f983bce58447975377deb3df0517ab25d2040a27d597a19328eb0",
+      "NONE PRIVATE_SCALE_X2": "5ffd37259cc30c01c26f54a106fc1eccb149c1372127fdba7aa58008e7768065"
+    }
+  },
+  "cost": {
+    "JEPA": {
+      "encode_raw": 0.00421864353120327,
+      "encode_both": 0.008462438825517893,
+      "page": 0.0008269730024039745,
+      "c08": 0.019650323316454887,
+      "tail": 3.1945761293172836e-05,
+      "c08_traced_bytes": 433864
+    },
+    "RECONSTRUCTION": {
+      "encode_raw": 0.004220402333885431,
+      "encode_both": 0.008509580045938492,
+      "page": 0.0008336203172802925,
+      "c08": 0.019585509784519672,
+      "tail": 3.236159682273865e-05,
+      "c08_traced_bytes": 433864
+    },
+    "PCA": {
+      "encode_raw": 0.00013836147263646126,
+      "encode_both": 0.00028026243671774864,
+      "page": 0.0008405940607190132,
+      "c08": 0.019800697918981314,
+      "tail": 3.0619557946920395e-05,
+      "c08_traced_bytes": 433864
+    }
+  },
+  "cost_scope": "MEDIAN_WALL_TIME_PER_PATH_OF_ONE_BATCH_WITHOUT_DRAWING_OR_CUT_COMPARISON",
+  "private_sha256": "c683440536bebb41f3b115ffac93f3a13a15772e6fc3a3f5670f216e6747c0ab"
+}
