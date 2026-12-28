@@ -1,0 +1,546 @@
+{
+  "schema": "F28_L12_V2",
+  "design": "ODD_CODES_UNDER_PREDICTABLE_DEPENDENCE",
+  "status": "LOCKED_BEFORE_ANY_NEW_DRAW",
+  "contract": "F28-L12",
+  "snapshot": "bf83cb5e0ee9e928ef2b56e5806b9c5965116f61",
+  "seed": 20261225,
+  "worlds": {
+    "W101_PRODUCTION": 101,
+    "TOY_SMOKE": 990001
+  },
+  "parent": {
+    "seal_sha256": "6967d007c75a2b109833011189c2d7ff5980cc04dca54d3708582cf7b9b39b68",
+    "filter_sha256": "de23c01e389729e0852e1b0b0e327514f57186b61eedd8dfe5e77e27e8ea4c37",
+    "lag_coefficient": 0.6020127023878418,
+    "filter_fit": {
+      "role": "HEAD_TRAIN",
+      "cohort": "AR_NULL",
+      "n_base": 32,
+      "first_replicate": 5730000,
+      "base_sha256": "dfa4b39530b8ba448fe9cd00d5fbb02283f63d74d09281541f95e346a4136116",
+      "rows_sha256": "f61be8321a62a5576ea992b19208ecbe0ec651674c9bc5ed904aeb49eb4cb04f"
+    },
+    "target_sha256": "a169d5d817f1a96214cdb9d10fe20858fe60770f7bc7171fcbca3272c9101759",
+    "shift_sha256": "5cb037ee72c5e61f96ee028f0503f999dfc1202448584e1596dd013ad6e43e31"
+  },
+  "regimes": {
+    "GAUSSIAN_AR1": {
+      "data_law": "GAUSSIAN_AR1_WITH_A_NONZERO_CONDITIONAL_MEAN",
+      "ar_phi": 0.6
+    },
+    "SYMMETRIC_MDS": {
+      "data_law": "GAUSSIAN_MARTINGALE_DIFFERENCE_WITH_AN_ALTERNATING_PREDICTABLE_VARIANCE",
+      "variance_of_the_first_two_ticks": [
+        1.5,
+        0.5
+      ],
+      "excluded": "L18_VOL_HAS_AN_UNBOUNDED_VARIANCE"
+    }
+  },
+  "regime_pairing": "SAME_INNOVATION_BASES_PER_ROLE_NEVER_POOLED",
+  "marginal_law": "SYMMETRIC_ABOUT_ZERO_BY_THE_SIGN_SYMMETRY_OF_THE_WHOLE_PATH",
+  "conditional_law": [
+    [
+      "GAUSSIAN_AR1",
+      "UNFILTERED",
+      "RAW_ROW_SYMMETRIC_ABOUT_PHI_TIMES_ITS_PREDECESSOR_NOT_ABOUT_ZERO"
+    ],
+    [
+      "GAUSSIAN_AR1",
+      "ODD_LAG_FILTERED",
+      "CENTERING_NOT_ESTABLISHED_FITTED_LAG_AND_NONLINEAR_CODES"
+    ],
+    [
+      "SYMMETRIC_MDS",
+      "UNFILTERED",
+      "SYMMETRIC_ABOUT_ZERO_GIVEN_THE_PAST_BY_CONSTRUCTION"
+    ],
+    [
+      "SYMMETRIC_MDS",
+      "ODD_LAG_FILTERED",
+      "CENTERED_AT_MINUS_GAIN_LAG_TIMES_THE_PREVIOUS_ODD_CODE"
+    ]
+  ],
+  "views": [
+    "JEPA",
+    "RECONSTRUCTION",
+    "PCA"
+  ],
+  "width": 8,
+  "code": "HALF_OF_THE_CODE_AT_X_MINUS_THAT_AT_MINUS_X",
+  "center": {
+    "value": 0.0,
+    "kind": "TRUE_GENERATOR_MEAN",
+    "access": "PRIVILEGED_TRUE_CENTER",
+    "used_by": [
+      "ODD_CODE",
+      "FILTER",
+      "NORM_TRANSFORM"
+    ]
+  },
+  "filters": {
+    "UNFILTERED": "NONE",
+    "ODD_LAG_FILTERED": "B12_RAW_FITTED_SCALAR_LAG_AND_GAIN_ON_ODD_CODES_ABOUT_ZERO"
+  },
+  "filter_inputs": "CURRENT_AND_PREVIOUS_ODD_CODE_AND_THE_FROZEN_FIT",
+  "origin_row": "KEPT_UNCHANGED",
+  "normalization": "OWN_NORM_SCALE_PER_REGIME_AND_ARM",
+  "episode": {
+    "first_tick": 126,
+    "last_tick": 250,
+    "direction": "B12_MEAN_TARGET"
+  },
+  "accounting": {
+    "conditioning": "UNCHANGED_PREFIX_THROUGH_TICK_125",
+    "law": "EXACT_RAW_GAUSSIAN_GIVEN_PREFIX",
+    "encoded": "UNAVAILABLE",
+    "cells": [
+      [
+        "GAUSSIAN_AR1",
+        "OBSERVED_STEP",
+        {
+          "shift_scale": 1.0,
+          "window_raw_kl": 7.266111889668638,
+          "outside_window_raw_kl": 0.12551824761423747,
+          "level_gain_first": 1.0,
+          "level_gain_last": 1.0
+        }
+      ],
+      [
+        "GAUSSIAN_AR1",
+        "INNOVATION_SHIFT",
+        {
+          "shift_scale": 0.5103920062069938,
+          "window_raw_kl": 7.266111889668638,
+          "outside_window_raw_kl": 0.0,
+          "level_gain_first": 0.40831360496559505,
+          "level_gain_last": 1.0207840124139873
+        }
+      ],
+      [
+        "SYMMETRIC_MDS",
+        "OBSERVED_STEP",
+        {
+          "shift_scale": 0.4411310616424746,
+          "window_raw_kl": 7.266111889668639,
+          "outside_window_raw_kl": 0.0,
+          "level_gain_first": 0.4411310616424746,
+          "level_gain_last": 0.4411310616424746
+        }
+      ],
+      [
+        "SYMMETRIC_MDS",
+        "INNOVATION_SHIFT",
+        {
+          "shift_scale": 0.5103920062069938,
+          "window_raw_kl": 7.266111889668638,
+          "outside_window_raw_kl": 0.0,
+          "level_gain_first": 0.3609016486523718,
+          "level_gain_last": 0.3609016486523718
+        }
+      ]
+    ]
+  },
+  "detector": "DIAGONAL_LR_JS",
+  "windows": [
+    16,
+    32,
+    64,
+    128
+  ],
+  "clock": {
+    "ticks": 375,
+    "first_score_tick": 65,
+    "generator_onset": 125,
+    "onset_tick": 126,
+    "useful_last_tick": 250,
+    "loss_cap": 125
+  },
+  "alpha": 0.05,
+  "crossing": "SCORE_STRICTLY_ABOVE_BOUNDARY",
+  "cutoff": "RANK_OF_COMPLETE_NULL_PATH_MAXIMA_PER_DECLARED_REGIME_AND_ARM",
+  "threshold_transport": "NOT_RUN",
+  "metrics": {
+    "HOLD": [
+      "ALARM"
+    ],
+    "ALT": [
+      "LOSS",
+      "USEFUL",
+      "PREALARM"
+    ]
+  },
+  "contrasts": [
+    "FILTER_MINUS_UNFILTERED",
+    "INNOVATION_MINUS_OBSERVED_MATCHED_RAW_KL"
+  ],
+  "invalid_paths": "WITHHELD_NEVER_CAPPED",
+  "unusable_calibration": "STATUS_KEPT_WITHOUT_A_CUTOFF_AND_THE_ARM_IS_NEVER_OPENED",
+  "roles": {
+    "W101_PRODUCTION": {
+      "NORM": {
+        "role": "NORM",
+        "first": 8601000,
+        "n_base": 32
+      },
+      "DEV": {
+        "role": "DIAG",
+        "first": 8602000,
+        "n_base": 16
+      },
+      "CAL": {
+        "role": "CAL",
+        "first": 8610000,
+        "n_base": 512
+      },
+      "HOLD": {
+        "role": "HOLD",
+        "first": 8620000,
+        "n_base": 1024
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8630000,
+        "n_base": 128
+      }
+    },
+    "TOY_SMOKE": {
+      "FILTER_FIT": {
+        "role": "DIAG",
+        "first": 8690000,
+        "n_base": 8
+      },
+      "NORM": {
+        "role": "DIAG",
+        "first": 8691000,
+        "n_base": 4
+      },
+      "DEV": {
+        "role": "DIAG",
+        "first": 8692000,
+        "n_base": 4
+      },
+      "CAL": {
+        "role": "DIAG",
+        "first": 8693000,
+        "n_base": 40
+      },
+      "HOLD": {
+        "role": "DIAG",
+        "first": 8694000,
+        "n_base": 8
+      },
+      "ALT": {
+        "role": "ALT",
+        "first": 8695000,
+        "n_base": 4
+      }
+    }
+  },
+  "gates": {
+    "FIT": [],
+    "CAL": [
+      "FIT"
+    ],
+    "HOLD": [
+      "FIT",
+      "CAL"
+    ],
+    "ALT": [
+      "FIT",
+      "CAL",
+      "HOLD"
+    ]
+  },
+  "columns": {
+    "FIT": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "ticks",
+      "first_score_tick",
+      "generator_onset",
+      "onset_tick",
+      "useful_last_tick",
+      "loss_cap",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "independent_unit",
+      "interval_scope",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "status",
+      "regime",
+      "data_law",
+      "shift",
+      "shift_scale",
+      "window_raw_kl",
+      "outside_window_raw_kl",
+      "raw_kl_status",
+      "encoded_kl_status",
+      "input_sha256",
+      "view",
+      "width",
+      "filter",
+      "access",
+      "marginal_law",
+      "conditional_law",
+      "filter_lag",
+      "filter_lookback_rows",
+      "filter_state_values",
+      "encoder_passes",
+      "state_sha256",
+      "transform_sha256",
+      "origin_row_kept",
+      "finite",
+      "silent_before_first_score",
+      "causal_prefix",
+      "zero_filter_identity",
+      "odd_under_path_reflection",
+      "marginal_mean_norm",
+      "marginal_mean_noise_floor",
+      "lag_one_slope",
+      "lag_one_slope_se",
+      "lag_one_slope_lo95",
+      "lag_one_slope_hi95",
+      "affine_reference_slope"
+    ],
+    "HOLD": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "ticks",
+      "first_score_tick",
+      "generator_onset",
+      "onset_tick",
+      "useful_last_tick",
+      "loss_cap",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "independent_unit",
+      "interval_scope",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "record",
+      "status",
+      "regime",
+      "data_law",
+      "shift",
+      "shift_scale",
+      "window_raw_kl",
+      "outside_window_raw_kl",
+      "raw_kl_status",
+      "encoded_kl_status",
+      "input_sha256",
+      "view",
+      "width",
+      "filter",
+      "access",
+      "marginal_law",
+      "conditional_law",
+      "filter_lag",
+      "filter_lookback_rows",
+      "filter_state_values",
+      "encoder_passes",
+      "state_sha256",
+      "transform_sha256",
+      "cal_status",
+      "boundary",
+      "rank_level",
+      "n_cal",
+      "hold_status",
+      "hold_n_base",
+      "hold_n_alarm",
+      "hold_n_invalid",
+      "hold_risk",
+      "hold_risk_lo95",
+      "hold_risk_hi95",
+      "contrast",
+      "metric",
+      "n_pairs",
+      "deff",
+      "delta",
+      "se",
+      "lo95",
+      "hi95",
+      "discordant_up",
+      "discordant_down",
+      "interval",
+      "reference_shift",
+      "reference_shift_scale",
+      "reference_outside_window_raw_kl",
+      "reference_input_sha256",
+      "reference_filter",
+      "reference_conditional_law",
+      "reference_transform_sha256",
+      "reference_cal_status",
+      "reference_boundary",
+      "reference_rank_level",
+      "reference_n_cal",
+      "reference_hold_status",
+      "reference_hold_n_base",
+      "reference_hold_n_alarm",
+      "reference_hold_n_invalid",
+      "reference_hold_risk",
+      "reference_hold_risk_lo95",
+      "reference_hold_risk_hi95"
+    ],
+    "ALT": [
+      "schema",
+      "scope",
+      "design_sha256",
+      "fit_sha256",
+      "cal_sha256",
+      "hold_sha256",
+      "code_commit",
+      "seed",
+      "world_id",
+      "ticks",
+      "first_score_tick",
+      "generator_onset",
+      "onset_tick",
+      "useful_last_tick",
+      "loss_cap",
+      "detector",
+      "windows",
+      "alpha",
+      "crossing",
+      "independent_unit",
+      "interval_scope",
+      "risk_equivalence",
+      "anytime_validity",
+      "role",
+      "generator_role",
+      "first_replicate",
+      "n_base",
+      "record",
+      "status",
+      "regime",
+      "data_law",
+      "shift",
+      "shift_scale",
+      "window_raw_kl",
+      "outside_window_raw_kl",
+      "raw_kl_status",
+      "encoded_kl_status",
+      "input_sha256",
+      "view",
+      "width",
+      "filter",
+      "access",
+      "marginal_law",
+      "conditional_law",
+      "filter_lag",
+      "filter_lookback_rows",
+      "filter_state_values",
+      "encoder_passes",
+      "state_sha256",
+      "transform_sha256",
+      "cal_status",
+      "boundary",
+      "rank_level",
+      "n_cal",
+      "hold_status",
+      "hold_n_base",
+      "hold_n_alarm",
+      "hold_n_invalid",
+      "hold_risk",
+      "hold_risk_lo95",
+      "hold_risk_hi95",
+      "n_alarm",
+      "n_no_alarm",
+      "n_invalid",
+      "n_prealarm",
+      "n_useful",
+      "n_late",
+      "useful_recall",
+      "useful_recall_lo95",
+      "useful_recall_hi95",
+      "prealarm_rate",
+      "mean_loss",
+      "mean_loss_lo95",
+      "mean_loss_hi95",
+      "mean_delay",
+      "mean_delay_se",
+      "mean_loss_se",
+      "useful_recall_se",
+      "prealarm_rate_se",
+      "contrast",
+      "metric",
+      "n_pairs",
+      "deff",
+      "delta",
+      "se",
+      "lo95",
+      "hi95",
+      "discordant_up",
+      "discordant_down",
+      "interval",
+      "reference_shift",
+      "reference_shift_scale",
+      "reference_outside_window_raw_kl",
+      "reference_input_sha256",
+      "reference_filter",
+      "reference_conditional_law",
+      "reference_transform_sha256",
+      "reference_cal_status",
+      "reference_boundary",
+      "reference_rank_level",
+      "reference_n_cal",
+      "reference_hold_status",
+      "reference_hold_n_base",
+      "reference_hold_n_alarm",
+      "reference_hold_n_invalid",
+      "reference_hold_risk",
+      "reference_hold_risk_lo95",
+      "reference_hold_risk_hi95"
+    ]
+  },
+  "sources": {
+    "dec28_l4_f28_l12.py": "4a22d3c647f82694a2be1128f8764d59149699769dfd3125a0e659bf2201eb92",
+    "dec26_l4_innov.py": "fa41776efae5bd2f418d07f0db1c5137bc619f6e77f10d78c727496c0ef13f2b",
+    "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+    "dec26_l4_l18.py": "65d6275471c25b11aaf4ed9bf4dc996d2d30522c03ce1c08b558dc0d6da31b02",
+    "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+    "dec26_l4_temp.py": "a0ba1a97f035ea39bb120389fb45e47dad3282668a339399b66c07eefc1de6fa",
+    "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+    "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+    "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+    "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+    "dec27_l4_b12.py": "b3ad0c36c7d93ff92c197eff9c2e0a0dd1c80079b34427004f300237b62cf70d",
+    "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+    "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+    "dec28_l4_center_outcomes.py": "e0a215a4a0becbeeea5428553a96615d06cb96cc8f2a30ad1defa0db74a5c496",
+    "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+    "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+    "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+    "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430"
+  }
+}
