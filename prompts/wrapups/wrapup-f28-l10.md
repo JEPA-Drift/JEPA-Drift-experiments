@@ -16,6 +16,8 @@ The bounded Opus 5.6 recovery delivered the staged CAL, HOLD, ALT and replay mod
 
 Production CAL completed in 57.04 seconds. The independent audit regenerated both 512-base cohorts and reconstructed all 36 arm-by-view entries and 60 member records from retained maxima. It also replayed the two stored score bases per cell, preserving rank ties and saturation. CAL file SHA-256 `1628ec4749146d13d0024de85b47b1e6e79a6861ddff6360fdb9e8a22a969db8`.
 
+Production HOLD completed in 106.86 seconds. The replay matched the regenerated cohorts, the saved score witnesses and the 224 reconstructed table rows. All 72 risk entries are complete with zero invalid paths. HOLD JSON SHA-256 `6615c2f98354e9086cbfbfeec274009e3240c0924c47d120d63c1ae22240bf39` and CSV SHA-256 `5a87cbc7ae422b22de63ef607eb36b4ef23da9c18c3d9babf812856a4e179917`.
+
 ## Errors and Dead Ends
 
 No cutoff was computed on production DEV.
@@ -23,7 +25,7 @@ The first outcome-source attempt reached its worker limit without a complete dif
 
 ## Current State
 
-The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. Production CAL is verified. HOLD consumes the approved CAL seal and ALT also requires the approved HOLD seal.
+The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. The CAL and HOLD seals are verified and required for ALT.
 
 ## Vigilance Points
 
@@ -31,4 +33,4 @@ The historical scale and the tail map have different FIT budgets and null covera
 
 ## Recommendations
 
-Rebuild HOLD risks and paired contrasts from the saved member ticks before opening ALT.
+Report each target's paired contrast and attained HOLD risk alongside the worst-target loss. Preserve separate first-member and tie counts.
