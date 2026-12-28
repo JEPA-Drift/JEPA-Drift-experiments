@@ -12,13 +12,15 @@ The W121 smoke verified both calibration seals and replayed all 12 HOLD and 24 A
 
 The CAL_B replay matched both raw cohort digests and both composite thresholds on a disjoint panel of 512 bases per regime. JEPA8 binds on CLEAN at 8.43965372287384 and reconstruction8 binds on PRIVATE_SCALE_X2 at 7.529759563847123. CAL_B file SHA-256 `4beaee1656e958a9ca3b36edeb2d55c18f183ce8388374aa6c911f7446d78eb8`. The two-panel replay reproduced all four thresholds.
 
+The HOLD audit regenerated both inputs, replayed the first hits at all four thresholds and rebuilt the 12 table rows. Each condition used 1,024 shared bases with zero invalid paths. JEPA8 and reconstruction8 alarm counts are 40 and 21 in CLEAN and 37 and 46 in X2 for panel A. They are 60 and 21 in CLEAN and 46 and 43 in X2 for panel B. HOLD JSON SHA-256 `aa0bff131bdc60d64f16b5f79f3642dee04c3eec3c207cfaf81568c16128621b` and CSV SHA-256 `43d2c2f59e58954d6c18d2a491befa901f180a80172d40c3d7a34829036e8671`.
+
 ## Errors and Dead Ends
 
 The focused tests emitted the inherited Pandas round-trip parser warning.
 
 ## Current State
 
-Both production calibration seals are verified on the pinned W121 states and normalization. HOLD uses both seals on one shared set of fresh paths.
+Both production calibration seals and the shared HOLD cohort are verified on the pinned W121 states and normalization. ALT opens with the three approved seals.
 
 ## Vigilance Points
 
@@ -26,4 +28,4 @@ HOLD and ALT are shared between the two panel cutoffs. The contrast estimates ke
 
 ## Recommendations
 
-Verify both panels' HOLD risk rows and the common first-hit cohort before opening ALT.
+Verify both panels' outcomes and their paired contrasts. Report the attained HOLD risks alongside the two rankings.
