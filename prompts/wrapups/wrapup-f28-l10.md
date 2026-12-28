@@ -12,13 +12,16 @@ Production FIT completed in 53.34 seconds. The audit reconstructed all four priv
 
 Production DEV completed in 6.75 seconds in the runner. The audit verified all 24 check rows, six cell identities, 31 total rows, FIT lineage and CSV and JSON digests. DEV file SHA-256 `21781f8e69719d5587ceb5fcfd1be17178e0d6b2eadb3e0c250691884ce76c9e`. DEV CSV SHA-256 `5ca5dff2118ac831e683e4f80cfce3c383dd94166a00749ba8789c59e6a9d651`.
 
+The bounded Opus 5.6 recovery delivered the staged CAL, HOLD, ALT and replay module and its tests. The exact diff SHA-256 is `88cc88a9cbd88d619fb05506c06c8ef1304f8374eb7812a4a782f40c2de7299e`. Pyflakes and all 18 focused tests passed with the published fixtures, including an end-to-end toy run, independent replay, invalid-path checks, strict rank ties and predecessor guards. A production binding check verified the exact design, the approved FIT and DEV records and the private maps. It verified the 512-base CAL key and denied opening HOLD and ALT before approval of their prerequisites.
+
 ## Errors and Dead Ends
 
 No cutoff was computed on production DEV.
+The first outcome-source attempt reached its worker limit without a complete diff. The qualified recovery completed under effective Opus 5.6. The review rerun used the published FIT, DEV and peer READY fixtures after the initial isolated checkout omitted them.
 
 ## Current State
 
-The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. The code opens FIT and DEV. Production CAL, HOLD and ALT require a subsequent staged delivery.
+The registered design fixes 1,024 separate SCORE_FIT bases, split equally between CLEAN and X2, without regime input to the detector. Each map entry uses the maximum over both signs in one base. Production CAL is eligible under the staged runner. HOLD requires its approved calibration seal and ALT also requires the approved HOLD seal.
 
 ## Vigilance Points
 
