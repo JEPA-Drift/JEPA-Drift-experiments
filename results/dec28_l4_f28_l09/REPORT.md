@@ -17,3 +17,18 @@ The [CAL seal](CAL.json) fixes 24 composite thresholds across six raw/odd arms, 
 ## Attained HOLD risk
 
 The [HOLD table](HOLD.csv) contains 48 risk rows and 60 paired contrasts, with 1,024 bases in each of CLEAN and X2. The verification rebuilt all rows from sealed first hits and independently rescored two bases per cell. For the primary base-any endpoint under X2, raw and odd JEPA8 yield 45 and 49 Page alarms, and 49 and 59 C08 alarms, all out of 1,024. The corresponding CLEAN counts are 0 and 42 for Page, and 15 and 25 for C08. These risks accompany each ALT comparison. HOLD took 554.52 seconds, including 485.30 seconds in C08 after the role opened. The [HOLD record](HOLD.json) file SHA-256 is `6304d3493df7f9c9064ad4c2a48e5273c025489a9160d6e03012b806f2462cc9`.
+
+## Independent ALT
+
+The [ALT table](ALT.csv) contains 96 arm rows and 480 paired contrasts. There are 128 independent bases and 256 signed paths per target and condition. The audit rebuilt the whole table from the sealed first hits, verified the registered shared raw prefixes, and independently rescored two bases per cell. The [ALT record](ALT.json) file SHA-256 is `1f8f6da68c8d84c20cfaf78eb9c53001eb80067b7534635c81144ae6acbdcfa9`. ALT took 150.54 seconds, including 119.79 seconds in C08 after the role opened.
+
+| X2 arm, primary base-any calibration | Location useful / 256 | Shared-covariance useful / 256 | HOLD alarms / 1,024 | Location capped loss |
+|---|---:|---:|---:|---:|
+| Raw JEPA8 Page | 0 | 0 | 45 | 125.00 |
+| Odd JEPA8 Page | 178 | 6 | 49 | 65.36 |
+| Raw JEPA8 C08 | 70 | 29 | 49 | 100.17 |
+| Odd JEPA8 C08 | 14 | 5 | 59 | 120.52 |
+| Raw PCA8 Page | 94 | 12 | 58 | 94.36 |
+| Raw PCA8 C08 | 2 | 3 | 42 | 124.29 |
+
+Odd extraction changes JEPA location loss by −59.64 ticks under Page and +20.35 under C08. The interaction is +79.99 ticks, with a pointwise paired 95% interval of 69.50 to 90.47. Reconstruction shows the same direction of interaction at its four attained risks. The raw and odd PCA arms have the same X2 outcomes within each detector. C08 improves the raw JEPA location and shared-covariance results relative to Page at the attained risks shown. The odd repair's effect depends on the detector even when each detector reads exactly the same mapped observations per arm. C08 uses 128 independent FIT rows, including 48 reference rows and a 15-row warm-up. These scope and cost differences accompany the empirical operating points.

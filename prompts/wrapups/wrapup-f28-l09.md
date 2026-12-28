@@ -18,6 +18,8 @@ Production CAL completed in 275.89 seconds and verified all 24 composite cutoffs
 
 Production HOLD completed in 554.52 seconds. Verification reconstructed 108 aggregate rows and independently rescored two bases per cell. All 48 risk rows have 1,024 valid bases. HOLD file SHA-256 `6304d3493df7f9c9064ad4c2a48e5273c025489a9160d6e03012b806f2462cc9`.
 
+Production ALT completed in 150.54 seconds. Verification reconstructed all 576 rows, matched cohort digests and rescored two bases per cell. For JEPA under X2, the location loss interaction is +79.99 ticks with a pointwise paired 95% interval of 69.50 to 90.47. ALT file SHA-256 `1f8f6da68c8d84c20cfaf78eb9c53001eb80067b7534635c81144ae6acbdcfa9`.
+
 ## Errors and Dead Ends
 
 No C08 FIT arm was refused on the production FIT, and every DEV score cell was complete.
@@ -26,7 +28,7 @@ The first outcome-source attempt ended at the provider's five-hour limit. The by
 
 ## Current State
 
-The design binds fresh W101 role keys, FIT-only bandwidth and reference provenance, separate endpoints and the 126–189 target episode. The original source opens FIT and DEV. The outcome runner checks those digests and opens CAL, HOLD and ALT in sequence after approval of each predecessor.
+The design binds fresh W101 role keys, FIT-only bandwidth and reference provenance, separate endpoints and the 126–189 target episode. FIT, DEV, CAL, HOLD and ALT are complete and independently verified.
 
 ## Vigilance Points
 
@@ -34,4 +36,4 @@ Keep the fixed same-row fallback after nonpositive variance, any refused arms, a
 
 ## Recommendations
 
-Keep the 16-base batch and use the exact approved CAL and HOLD seals for ALT. Verify the complete outcome table and retained first-hit digests.
+Carry both the favorable raw C08 results and the adverse odd-repair results with their attained risks and reference costs. Keep raw and odd readings separated by detector, target and calibration endpoint.
