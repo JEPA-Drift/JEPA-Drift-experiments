@@ -684,3 +684,7 @@ The access manifest records source provenance, the bounded-reader and rights gat
 ## IA covariance rotation after causal RMS (F28-I13)
 
 `INFORMATION.csv` traces the common raw shift and frame-specific generator-law KL. `GEOMETRY.csv` traces the raw, static-map and conditional post-RMS covariance changes. `CALIBRATION.csv`, `HOLD.csv`, `OUTCOMES.csv` and `PAIRED.csv` preserve the matched calibration scopes, attained risks, both orientations and the rotation-by-metric loss contrast. [Runner](../experiments/dec28_ia_f28_i13.py) [Report](sections/dec28_ia_f28_i13.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-f28-i13.md)
+
+## IA bounded D3 reader preparation
+
+The preparation record traces the proposed role ranges and synthetic offset qualification. The report records historical reader scope and the remaining native admission gates. [Record](manifests/FIN_READY_D3_PREPARATION.json) [Report](sections/dec28_ia_fin_ready_d3_preparation.md) [Wrapup](../prompts/wrapups/wrapup-dec28-ia-fin-ready-d3.md)

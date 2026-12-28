@@ -1,0 +1,57 @@
+{
+  "schema": "FIN_READY_D3_PREPARATION_V1",
+  "state": "SYNTHETIC_READER_TESTS_PASSED",
+  "finance_access": "FINANCE_TRANSFER_BLOCKED",
+  "candidate": "d3_239",
+  "candidate_scope": "TECHNICAL_REUSE_ONLY",
+  "native_admission_authority": false,
+  "layout": {
+    "npy_version": "1.0",
+    "header_bytes": 128,
+    "shape": [6738, 239],
+    "panel_dtype": "<f8",
+    "panel_order": "FORTRAN",
+    "calendar_dtype": "<M8[D]",
+    "calendar_first_excluded_row": 5031,
+    "calendar_last_allowed_date": "2019-12-31"
+  },
+  "row_spans_half_open": {
+    "TRAIN": [1822, 2571],
+    "DEV": [3276, 3525],
+    "NORM": [3591, 4025],
+    "CAL_1": [4091, 4271],
+    "CAL_2": [4337, 4517],
+    "HOLD": [4594, 4774],
+    "SENSITIVITY": [4840, 5020]
+  },
+  "historical_evidence": {
+    "vi2_date_only_calendar_sha256": "0c40a8c71cbefd5c947e0f889b2e5df18f0405cf6184a373f269643a6052053e",
+    "vi2_reader": "tools/ops/stream32_native_production_source.py",
+    "mosum_reader_commit": "89cb4eaffe6efcc7381502aaa272f505fc23afb5",
+    "mosum_trace_disposition": "TRACE_INVALID_WITH_EXACT_AUTHORIZED_READ_LAYOUT"
+  },
+  "synthetic_qualification": {
+    "pytest_passed": 56,
+    "pyflakes": "PASS",
+    "calendar_requests": 2,
+    "panel_header_requests": 1,
+    "panel_value_requests": 1673,
+    "panel_value_bytes": 4114624,
+    "forbidden_requests": 0,
+    "observed_order_matches_literal_offsets": true,
+    "scope": "SYNTHETIC_FIXTURES_ONLY"
+  },
+  "native_gates": {
+    "PROVIDER_USE_SCOPE": "UNVERIFIED",
+    "RESEARCHER_EXECUTION_AUTHORIZATION": "NOT_GRANTED",
+    "PRODUCTION_SOURCE_AND_READER_BINDING": "UNVERIFIED",
+    "QUALIFIED_LOCAL_SOURCE_SCHEMA": "UNVERIFIED",
+    "AGGREGATE_PUBLICATION_SCOPE": "UNVERIFIED",
+    "L4_NATIVE_ACCESS": "UNVERIFIED"
+  },
+  "l4_handoff": {
+    "type": "FIN_READY_PREPARATION_METADATA_ONLY",
+    "report": "docs/sections/dec28_ia_fin_ready_d3_preparation.md",
+    "native_data_transfer": false
+  }
+}
