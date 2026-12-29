@@ -1,0 +1,331 @@
+{
+  "schema": "ECB29_L4_TRAIN_FIT_AGGREGATE_V1",
+  "task": "ECB29-L02",
+  "status": "COMPLETE_TRAIN_ONLY",
+  "source_attribution": "Source: ECB statistics. Derived calculations on the admitted IA canonical TRAIN array.",
+  "input_columns": 26,
+  "neural_code_width": 8,
+  "epochs_per_trained_state": 40,
+  "initializations": [
+    0,
+    1
+  ],
+  "default_batch_rows": 256,
+  "actual_batches_per_epoch": [
+    257,
+    256,
+    256
+  ],
+  "recipe": "AdamW and masking schedule fixed before the fit. Original TRAIN moments and TRAIN-only readouts for all arms.",
+  "shuffled_control": "Independent within-column permutations of TRAIN; reused historical shuffled-target control.",
+  "objective_note": "Teacher-latent loss and standardized raw-value loss use different targets. The in-sample objective checks are not held-out detection comparisons.",
+  "timing_note": "Median over seven all-TRAIN timing runs, including transfers for neural codes. Two-pass timing computes the reflected input, both code calls and their half difference.",
+  "flop_note": "Training and one-pass operations count matrix and attention products through the Torch FLOP counter; excludes elementwise operators. A two-pass neural code uses twice the one-pass matrix and attention count.",
+  "unavailable_arms": [],
+  "historical_replay": "NOT_RUN",
+  "injection_comparison": "NOT_RUN",
+  "code_source_sha256": "aecfb5a8da90d928f6913bb312d98b59b23490d3a5b8e5ac9656ca4c55087ea4",
+  "common_ready_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+  "rows": 769,
+  "stage_seconds": 10.808901824057102,
+  "peak_cuda_bytes": 107105792,
+  "manifest_sha256": "98d5c0425c8183e56306c1a71b7b9db0da58f65f30039edd0a91813b50d387f8",
+  "states": {
+    "FROZEN_RANDOM-0": {
+      "status": "COMPLETE",
+      "updates": 0,
+      "objective": "none, initial weights only",
+      "loss_units": "NOT_APPLICABLE",
+      "first_epoch_loss": null,
+      "last_epoch_loss": null,
+      "in_sample_score": null,
+      "fit_seconds": null,
+      "readout_rank": 8,
+      "token_rank": 159,
+      "token_effective_rank": 6.8132994531721724,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 3.7829478629659343,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.00419243797659874,
+        "two_pass_median_seconds": 0.00835416093468666
+      },
+      "reused_from_profile": false
+    },
+    "FROZEN_RANDOM-1": {
+      "status": "COMPLETE",
+      "updates": 0,
+      "objective": "none, initial weights only",
+      "loss_units": "NOT_APPLICABLE",
+      "first_epoch_loss": null,
+      "last_epoch_loss": null,
+      "in_sample_score": null,
+      "fit_seconds": null,
+      "readout_rank": 8,
+      "token_rank": 157,
+      "token_effective_rank": 6.305174936021107,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 3.607091335281472,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.0042934902012348175,
+        "two_pass_median_seconds": 0.009382504969835281
+      },
+      "reused_from_profile": false
+    },
+    "JEPA-0": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "EMA teacher latents on PRETRAIN",
+      "loss_units": "EMA_TEACHER_LATENT",
+      "first_epoch_loss": 0.6843505501747131,
+      "last_epoch_loss": 0.04194324463605881,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.042397630224325016,
+        "skill": 0.12964545738828115,
+        "viable": true
+      },
+      "fit_seconds": 2.2270500287413597,
+      "readout_rank": 8,
+      "token_rank": 198,
+      "token_effective_rank": 2.8432520816675217,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 2.0768373001765066,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.004171475768089294,
+        "two_pass_median_seconds": 0.008376486599445343
+      },
+      "reused_from_profile": true
+    },
+    "JEPA-1": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "EMA teacher latents on PRETRAIN",
+      "loss_units": "EMA_TEACHER_LATENT",
+      "first_epoch_loss": 0.5409052968025208,
+      "last_epoch_loss": 0.02925589121878147,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.028850888067788856,
+        "skill": 0.18125864898063315,
+        "viable": true
+      },
+      "fit_seconds": 1.6732279062271118,
+      "readout_rank": 8,
+      "token_rank": 188,
+      "token_effective_rank": 2.8993848325840266,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 2.040732254112321,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.004464581608772278,
+        "two_pass_median_seconds": 0.008879605680704117
+      },
+      "reused_from_profile": false
+    },
+    "RECONSTRUCTION-0": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "observed standardized raw values on PRETRAIN",
+      "loss_units": "STANDARDIZED_RAW_VALUE",
+      "first_epoch_loss": 1.2276475826899211,
+      "last_epoch_loss": 0.705802341302236,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.611397927308329,
+        "skill": 0.3886020710142917,
+        "viable": true
+      },
+      "fit_seconds": 1.9309780709445477,
+      "readout_rank": 8,
+      "token_rank": 205,
+      "token_effective_rank": 7.367212060474512,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 3.837483092619512,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.004140257835388184,
+        "two_pass_median_seconds": 0.008292939513921738
+      },
+      "reused_from_profile": false
+    },
+    "RECONSTRUCTION-1": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "observed standardized raw values on PRETRAIN",
+      "loss_units": "STANDARDIZED_RAW_VALUE",
+      "first_epoch_loss": 1.0471181869506836,
+      "last_epoch_loss": 0.7381668090820312,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.6583520029228731,
+        "skill": 0.34164799527092826,
+        "viable": true
+      },
+      "fit_seconds": 1.4669768698513508,
+      "readout_rank": 8,
+      "token_rank": 199,
+      "token_effective_rank": 4.835388828100597,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 2.8813529384693544,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.004164554178714752,
+        "two_pass_median_seconds": 0.008415445685386658
+      },
+      "reused_from_profile": false
+    },
+    "SHUFFLED_JEPA-0": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "EMA teacher latents on column-shuffled PRETRAIN",
+      "loss_units": "EMA_TEACHER_LATENT",
+      "first_epoch_loss": 0.6898661851882935,
+      "last_epoch_loss": 0.030770455797513325,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.029802103238633075,
+        "skill": -0.11970163135910172,
+        "viable": true
+      },
+      "fit_seconds": 1.6667770594358444,
+      "readout_rank": 8,
+      "token_rank": 137,
+      "token_effective_rank": 9.069653356997183,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 4.350116705303227,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.004186183214187622,
+        "two_pass_median_seconds": 0.008386053144931793
+      },
+      "reused_from_profile": false
+    },
+    "SHUFFLED_JEPA-1": {
+      "status": "COMPLETE",
+      "updates": 120,
+      "objective": "EMA teacher latents on column-shuffled PRETRAIN",
+      "loss_units": "EMA_TEACHER_LATENT",
+      "first_epoch_loss": 0.5420341094334921,
+      "last_epoch_loss": 0.03723576416571935,
+      "in_sample_score": {
+        "epoch": 40,
+        "mse": 0.037649487015781635,
+        "skill": -0.05842223706464367,
+        "viable": true
+      },
+      "fit_seconds": 1.6982991509139538,
+      "readout_rank": 8,
+      "token_rank": 162,
+      "token_effective_rank": 7.679021488249492,
+      "codes": {
+        "width": 8,
+        "finite": true,
+        "rank": 8,
+        "effective_rank": 3.9810200549678876,
+        "collapsed": false,
+        "one_pass_median_seconds": 0.0044748783111572266,
+        "two_pass_median_seconds": 0.009003128856420517
+      },
+      "reused_from_profile": false
+    }
+  },
+  "linear": {
+    "NORMAL_SCORE_PCA8": {
+      "convention": "CORRELATION_PCA_DDOF_0_OF_TRAIN_NORMAL_SCORES_WITH_UNSCALED_SCORES",
+      "width": 8,
+      "finite": true,
+      "rank": 8,
+      "effective_rank": 3.5774443355492447,
+      "collapsed": false,
+      "one_pass_median_seconds": 0.002859499305486679,
+      "two_pass_median_seconds": 0.005838550627231598
+    },
+    "PCA20": {
+      "convention": "SAMPLE_COVARIANCE_PCA_DDOF_1_WITH_SCORES_DIVIDED_BY_RETAINED_SCALES",
+      "width": 20,
+      "finite": true,
+      "rank": 20,
+      "effective_rank": 19.999999999999993,
+      "collapsed": false,
+      "one_pass_median_seconds": 0.00005424767732620239,
+      "two_pass_median_seconds": 0.00013535469770431519
+    },
+    "PCA4": {
+      "convention": "SAMPLE_COVARIANCE_PCA_DDOF_1_WITH_SCORES_DIVIDED_BY_RETAINED_SCALES",
+      "width": 4,
+      "finite": true,
+      "rank": 4,
+      "effective_rank": 4.000000000000001,
+      "collapsed": false,
+      "one_pass_median_seconds": 0.0000565648078918457,
+      "two_pass_median_seconds": 0.00013808533549308777
+    },
+    "PCA8": {
+      "convention": "SAMPLE_COVARIANCE_PCA_DDOF_1_WITH_SCORES_DIVIDED_BY_RETAINED_SCALES",
+      "width": 8,
+      "finite": true,
+      "rank": 8,
+      "effective_rank": 8,
+      "collapsed": false,
+      "one_pass_median_seconds": 0.00005553290247917175,
+      "two_pass_median_seconds": 0.0001448206603527069
+    }
+  },
+  "parameters": {
+    "FROZEN_RANDOM": {
+      "encoder": 102536,
+      "frozen": 102536,
+      "trained": 0
+    },
+    "JEPA": {
+      "encoder": 102536,
+      "frozen": 102536,
+      "trained": 117936
+    },
+    "RECONSTRUCTION": {
+      "encoder": 102536,
+      "frozen": 0,
+      "trained": 117945
+    },
+    "SHUFFLED_JEPA": {
+      "encoder": 102536,
+      "frozen": 102536,
+      "trained": 117936
+    }
+  },
+  "flops": {
+    "FROZEN_RANDOM": {
+      "fit": 0,
+      "one_pass_per_row": 5714944
+    },
+    "JEPA": {
+      "fit": 611912355840,
+      "one_pass_per_row": 5714944
+    },
+    "RECONSTRUCTION": {
+      "fit": 436132490240,
+      "one_pass_per_row": 5714944
+    },
+    "SHUFFLED_JEPA": {
+      "fit": 611912355840,
+      "one_pass_per_row": 5714944
+    }
+  }
+}

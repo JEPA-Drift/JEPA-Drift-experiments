@@ -1,0 +1,32 @@
+{
+  "schema": "ECB29_L4_ADMISSION_AGGREGATE_V1",
+  "task": "ECB29-L01",
+  "source": "ECB statistics",
+  "admitted_utc": "2026-12-29T03:50:20Z",
+  "common_ia_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+  "canonical_archive_notice_commit": "c1857c5a971841103d827bbd12c4fb28fd050961",
+  "SOURCE_EXACT_MATCH": "PASS",
+  "LOCAL_RETURN_NUMERICAL_EQUIVALENCE": "PASS",
+  "CANONICAL_REFERENCE_EXACT_MATCH": "PASS",
+  "ECB_L4_ADMISSION": "ADMITTED_ECB_ONLY",
+  "global_finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "source_digests_matched": 39,
+  "canonical_array_digests_matched": 16,
+  "independently_recomputed_returns_bitwise_equal": false,
+  "differing_recomputed_return_roles": ["CAL", "DEV", "HOLD", "NORM", "SENSITIVITY", "TRAIN"],
+  "derived_group_digest_mismatch": true,
+  "compared_return_entries": 71240,
+  "max_absolute_return_difference": 4.440892098500626e-16,
+  "max_absolute_return_difference_prespecified_bound": 1e-12,
+  "max_return_difference_over_frozen_train_sd": 7.955979333815652e-14,
+  "max_return_difference_over_frozen_train_sd_prespecified_bound": 1e-8,
+  "same_shapes_order_dates_masks": true,
+  "finite_values": true,
+  "exact_structural_zeros_for_refused_intervals": true,
+  "canonical_algebra": {
+    "covariance_rule": "RAW_TRAIN_SAMPLE_COVARIANCE",
+    "identities": 13,
+    "max_direct_residual": 1.5543122344752192e-15,
+    "max_inverse_residual": 8.881784197001252e-16
+  }
+}

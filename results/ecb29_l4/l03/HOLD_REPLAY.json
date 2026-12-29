@@ -1,0 +1,65 @@
+{
+  "schema": "ECB29_L4_HOLD_REPLAY_AGGREGATE_V1",
+  "task": "ECB29-L03",
+  "status": "COMPLETE_RETROSPECTIVE_HOLD",
+  "common_ready_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+  "l02_manifest_sha256": "98d5c0425c8183e56306c1a71b7b9db0da58f65f30039edd0a91813b50d387f8",
+  "producer_sha256": "ac27a7f519aa60726c256c30ce00e181fd35fc371b782820d4aa64930950d818",
+  "score_kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+  "private_aggregate_sha256": "bc4ee4a731342da13119acea7baf35c2f3d8e23b94ba948160ad41a1e7f7c7b3",
+  "policy": {
+    "metric": "DIAGONAL_LR_JS",
+    "centre": "TRAIN_ONLY",
+    "epoch_intervals": 180,
+    "first_scored_tick": 65,
+    "cal_epoch_count": 3,
+    "cutoff": "MAXIMUM_OF_THE_THREE_CAL_EPOCH_MAXIMA",
+    "alarm": "SCORE_STRICTLY_ABOVE_CUTOFF"
+  },
+  "unavailable_arms": [],
+  "exposure": {
+    "HOLD": {
+      "columns": 26,
+      "discarded_tail_intervals": 86,
+      "eligible_runs": 1,
+      "epoch_intervals": 360,
+      "epochs": 2,
+      "refused_intervals": 0,
+      "rows": 446,
+      "scored_sessions_per_epoch": 116
+    }
+  },
+  "labels": {
+    "assurance": "NO_POPULATION_FALSE_ALARM_RATE_AND_NO_ANYTIME_GUARANTEE",
+    "attribution": "Source: ECB statistics",
+    "dates": "EXPLORATORY_REUSED_DATES",
+    "null_status": "UNRESOLVED",
+    "values": "DERIVED_RETROSPECTIVE_CALCULATIONS"
+  },
+  "stage_seconds": 1.0866280309855938,
+  "peak_cuda_bytes": 24214016,
+  "seal_sha256": "a248d447acc0e0cca2bfd867c5755dc68e7460509cfd33d1286addf9b88a5ac7",
+  "pins_sha256": "75881fa6fc0c72b6b7e215e8a9b44934a7449c359d2bf2a7b4578ca1533b7a30",
+  "arms": {
+    "FROZEN_RANDOM-0-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "FROZEN_RANDOM-0-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "FROZEN_RANDOM-1-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "FROZEN_RANDOM-1-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-0-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-0-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-0-TANGENT": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-1-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-1-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "JEPA-1-TANGENT": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "PCA20_DIAGONAL": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "PCA8_DIAGONAL": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "RECONSTRUCTION-0-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":1,"epoch":2,"first_alarm_tick":98,"outcome":"ALARM","scored_sessions":116}],"status":"SCORED"},
+    "RECONSTRUCTION-0-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "RECONSTRUCTION-1-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "RECONSTRUCTION-1-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "SHUFFLED_JEPA-0-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "SHUFFLED_JEPA-0-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "SHUFFLED_JEPA-1-ODD": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"},
+    "SHUFFLED_JEPA-1-RAW": {"epochs":[{"above_cutoff_sessions":0,"epoch":1,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116},{"above_cutoff_sessions":0,"epoch":2,"first_alarm_tick":null,"outcome":"NO_ALARM","scored_sessions":116}],"status":"SCORED"}
+  }
+}

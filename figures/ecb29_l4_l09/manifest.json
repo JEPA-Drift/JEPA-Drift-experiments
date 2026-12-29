@@ -1,0 +1,26 @@
+{
+  "schema": "ECB29_L09_FIGURE_V1",
+  "sources": {
+    "experiments/figures/plot_ecb29_l09.py": "4d32dce9ce4773f1eca5c34eb8550bc81cebd1495ad6eb94340f827e494019ba",
+    "jepadrift/pipelines.py": "6eeffac88ee02cedd9c8e6c2739f0ae375aa951d8268c2609dc02a37a97771c9"
+  },
+  "inputs": {
+    "L03 HOLD_REPLAY.json": "5de6b822c86e10255ab03570c740cae3b02036c3ef16dcb6e7ef828478cbfbf3",
+    "L04 SENSITIVITY.json": "94f1d28ccb458e1a92aa29be295d1e0ff234ca37943c946b7b6e2ad61c3f8481"
+  },
+  "l03_seal_sha256": "a248d447acc0e0cca2bfd867c5755dc68e7460509cfd33d1286addf9b88a5ac7",
+  "outputs": {
+    "ecb29_l09_evidence.csv": "5e8b416b4ae8cef23514e0288d8337758739e311e4f36aa1d93b2985295fa7c5",
+    "ecb29_l09_evidence.pdf": "ab8901b9d59125f30876cac8b9a144bdfb40ef02156671ee7e6630637b2b0425",
+    "ecb29_l09_evidence.png": "cf77102bd1d00e425da8ca5eb8c6a93556e171f6b06a8f39091dac63a8dd7362"
+  },
+  "coverage": {
+    "arms": 12,
+    "targets": 6,
+    "table_rows": 156
+  },
+  "versions": {
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2"
+  }
+}

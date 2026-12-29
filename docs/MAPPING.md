@@ -497,3 +497,59 @@ In the [code diagnostics](../results/dec28_l4_r29_l10/CODES.csv), use `gap_relat
 ### R29 fixed tangent comparison on W151 and W152
 
 In each world's ALT CSV, use the `USEFUL_LOSS` contrast from `TANGENT_JEPA8` to `ODD_JEPA8`, with `reading_role` equal to `PRIMARY` for X2 and `COMPANION` for CLEAN. Use `delta`, `lo95` and `hi95` for the paired interval and the matched HOLD arm rows for `risk_n_alarm_base` and `risk_n_base`. The ALT arm rows provide the useful-hit and prealarm partitions, and CAL's `cost.JEPA` supplies code-generation times. [W151 ALT](../results/dec28_l4_r29_l07/w151/ALT.csv), [W151 HOLD](../results/dec28_l4_r29_l07/w151/HOLD.csv), [W152 ALT](../results/dec28_l4_r29_l07/w152/ALT.csv), [W152 HOLD](../results/dec28_l4_r29_l07/w152/HOLD.csv) and [experiment source](../experiments/dec28_l4_r29_l07.py).
+
+### Published IA ECB pilot cited in the L4 draft
+
+At commit `2460645edcbeffe88505e42d8599b699a3d3725b`, `CALIBRATION.json` supplies `rule` and `arms.*.cal_epochs`. The `arms` entries of `REPLAY.json` supply `epochs`, `epochs_alarmed` and `scored_sessions`. The `outcomes` entries of `SENSITIVITY.json` supply the `PLUS` and `MINUS` partitions for `PCA8_DIAGONAL` and `PCA20_DIAGONAL`. These are the aggregate records from the original historical pilot. [Aggregate records](https://github.com/JEPA-Drift/JEPA-Drift-experiments/tree/2460645edcbeffe88505e42d8599b699a3d3725b/results/r29_ia/ecb/pilot) and [producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/2460645edcbeffe88505e42d8599b699a3d3725b/experiments/r29_ia_ecb_pilot.py).
+
+For the L4 receiving check, the `contract.digests.source` and `contract.digests.derived` maps define the published inventory. The private audit receipt `ECB_L4_ADMISSION_BLOCKED.json`, produced from the L4 role validator's aggregate record, records `role_comparison.source_digest_matches` and `role_comparison.derived_digest_mismatches`. [Common IA READY](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/4a909c7b1c913ce758253aee6edfd2834b9e84ed/results/ecb29_ia/i01/ECB_COMMON_READY.json) and [IA digest producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/4a909c7b1c913ce758253aee6edfd2834b9e84ed/experiments/r29_ia_ecb_contract.py).
+
+The L4 admission aggregate gives the digest counts, the roles with differing local return hashes, both measured errors and their prespecified tolerances. The private admission and canonical receiver records bind the earlier archive attestation, common role comparator and fitted identities. The public IA notice binds the exact archive used for this check. [L4 admission aggregate](../results/ecb29_l4/l01/ADMISSION.json) and [canonical checksum notice](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/c1857c5a971841103d827bbd12c4fb28fd050961/results/ecb29_ia/exchange/ECB_CANONICAL_CHECKSUM.json).
+
+### L4 ECB matched TRAIN fit
+
+The L4 matched TRAIN counts and scope come from `rows`, `input_columns`, `epochs_per_trained_state` and `initializations`. The two JEPA and shuffled-control skill values use the corresponding `states.*.in_sample_score.skill` fields. Code ranks and timings use `states.*.codes` and `linear`. The aggregate pins the private scientific manifest and the reviewed `experiments/ecb29_l02_fit.py` producer by SHA-256. [L4 TRAIN aggregate](../results/ecb29_l4/l02/TRAIN_FIT.json).
+
+### L4 ECB historical alarm burden
+
+The L4 historical comparison uses `exposure.HOLD.epochs` and `exposure.HOLD.scored_sessions_per_epoch`. Read `arms.*.epochs[].outcome`, `first_alarm_tick` and `above_cutoff_sessions` for every arm on the same exposure. The L03 aggregate pins the verified CAL seal, the producer `experiments/ecb29_l03_replay.py` and the IA score kernel by SHA-256. [L4 historical HOLD replay](../results/ecb29_l4/l03/HOLD_REPLAY.json).
+
+### L4 ECB common injection battery
+
+For each target, count `outcome == "useful"` in `arms.*.variants`, grouped by `background` and `target`. The two mean capped-loss changes at initialization 0 use all 48 `loss_minus_twin` entries on each background. The unchanged epoch crossings use `arms.*.native_burden[].first_alarm_tick`. The `pca_comparison` fields verify exact I02 endpoint and twin correspondence, and `l03_seal_sha256` links the frozen threshold policy. `sources` records the SHA-256 of the producer `experiments/ecb29_l04_injection.py` and its accepted IA kernels. [L4 injection aggregate](../results/ecb29_l4/l04/SENSITIVITY.json).
+
+### L4 ECB calibration-policy comparison
+
+The L05 table uses `policies.*.HOLD.*.burden.epochs_alarmed` and counts `outcome == "useful"` in each policy's `SENSITIVITY.*.variants`, grouped by `background`. For raw JEPA on B2, average `capped_loss` and `twin.capped_loss` over the same 48 bootstrap variant rows. Read unchanged alarm ticks from `native_burden`. The registered rank, surrogate count and draw digest are in `design`, and the four endpoint reproduction checks are in `references`. [L4 calibration-policy aggregate](../results/ecb29_l4/l05/POLICY_COMPARISON.json).
+
+### L4 ECB DEV pretext
+
+The DEV comparison uses `states.*.mse` and the corresponding `states.*.masks`, with TRAIN and DEV exposure in `counts`. One-time Jacobian replay cost and the sealed derivative agreement use `tangents.*.construction_seconds` and `tangents.*.replay`. [DEV pretext aggregate](../results/ecb29_l4/l06/DEV_PRETEXT.json).
+
+### L4 ECB paired geometry
+
+For each initialization and background, align the PC1 odd and tangent `response` rows by target, strength, duration, sign and background. Take the median of the eight ratios of `rms_response` values in their common odd-code scale. Use `first_hit.useful_counts` for the registered detection readout and the L03 replay for the corresponding HOLD count. Code-generation timings use `arms.*.code_seconds` on the 98-epoch batch. [Geometry aggregate](../results/ecb29_l4/l06/GEOMETRY.json) and [HOLD replay](../results/ecb29_l4/l03/HOLD_REPLAY.json).
+
+### L4 ECB evidence figure
+
+The native HOLD column counts `ALARM` outcomes among the two L03 epochs for each displayed arm. The two background panels count `useful` outcomes among the eight L04 settings per target and background. The renderer writes the 156 verified counts to CSV and reads that table to draw both exports. The manifest records the input, source and export hashes. [Figure table](../results/ecb29_l4/l09/ecb29_l09_evidence.csv), [figure manifest](../figures/ecb29_l4_l09/manifest.json) and [renderer](../experiments/figures/plot_ecb29_l09.py).
+
+### L4 ECB third-initialization reserve
+
+Count HOLD alarms in `hold.*.epochs` and unchanged-background alarms in `sensitivity.*.native_burden`. Count `useful` in `sensitivity.*.variants` by background, with the PC1 reading restricted to `target == "PC1"`. Average `loss_minus_twin` within each background over its 48 registered variants. The aggregate pins the accepted L02 through L04 sources, the private reserve producer `experiments/ecb29_l07_reserve.py`, and the primary and reserve CAL seals. [Reserve aggregate](../results/ecb29_l4/l07/RESERVE.json) and [dated addendum](sections/r29_l4_ecb_reserve_20261229.md).
+
+### L4 ECB common volatility multiplier
+
+The identity arm counts come from L03 HOLD and L04 SENSITIVITY. Their treated counterparts come from `hold_arms.*.epochs`, `sensitivity_arms.*.variants` and `sensitivity_arms.*.unchanged_twin_burden`. For each background, count useful rows and average `loss_minus_twin` across its 48 settings. Use `conditional_counts` for prealarm-adjusted denominators and useful hits without a useful unchanged twin. The geometry uses `movement.SENSITIVITY.codes.*[].mean_displacement` in frozen TRAIN units, and `movement.*.raw[].covariance_trace_ratio` for the raw treatment witness. The aggregate pins the I06 source, private producer `experiments/ecb29_l08_nuisance.py`, qualification and both CAL seals. [Nuisance aggregate](../results/ecb29_l4/l08/NUISANCE.json) and [dated addendum](sections/r29_l4_ecb_reserve_20261229.md#common-volatility-multiplier).
+
+### IA ECB dimension and calibration-policy comparison
+
+For each width and target, count `outcome == "useful"` in `arms.*.variants` of the I02 `SENSITIVITY.json`. The corresponding I03 `COMPARISON.json` fields are `arms.*.sensitivity.variants[].historical.outcome` and `.bootstrap.outcome`, grouped by `target`. Use `exposure.epochs`, `exposure.scored_sessions` and `arms.*.epochs_alarmed` from I02 `HOLD.json` and I03 `BOOTSTRAP_HOLD.json`. `BOOTSTRAP_POLICY.json` gives `support.surrogate_epochs`. The I02 `DIAGNOSTICS.json` entries under `arms.PCA20.retained_information` give the TRAIN proxy shares by `target`. [I02 aggregate records](https://github.com/JEPA-Drift/JEPA-Drift-experiments/tree/92cb8ad3d78d81222543a735ed73731485d5014a/results/ecb29_ia/i02), [I02 producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/92cb8ad3d78d81222543a735ed73731485d5014a/experiments/r29_ia_ecb_dimension.py), [I03 aggregate records](https://github.com/JEPA-Drift/JEPA-Drift-experiments/tree/ec5c9fdd860973b079d89d241ee3b07c1c749a11/results/ecb29_ia/i03) and [I03 producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/ec5c9fdd860973b079d89d241ee3b07c1c749a11/experiments/r29_ia_ecb_calibration.py).
+
+### IA ECB influence and control comparisons
+
+The PCA20 cutoffs and useful partitions come from `primary` and the third `omit_one` record in I04. [Boundary influence](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/33449f14d1265ac070d5638f31cb0c126ef5d39c/results/ecb29_ia/i04/BOUNDARY_INFLUENCE.json) and [I04 producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/33449f14d1265ac070d5638f31cb0c126ef5d39c/experiments/r29_ia_ecb_influence.py).
+
+I05 gives `conditional_hold_risk` and `conditional_alt_paired_contrasts.PCA20_MINUS_PCA8.sign_paired_loss` in READY. The mean losses average the two signed `mean_capped_loss` outcomes per arm in ALT. [Gaussian READY](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/8faed1c09f3f2f236f269d3881a6664eee40b59d/results/ecb29_ia/i05/ECB_GAUSSIAN_READY.json), [ALT](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/8faed1c09f3f2f236f269d3881a6664eee40b59d/results/ecb29_ia/i05/ALT.json) and [I05 producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/8faed1c09f3f2f236f269d3881a6664eee40b59d/experiments/r29_ia_ecb_fitted_gaussian.py).
+
+I06 gives the paired PC1 outcomes in `arms.PCA8.rows[].loss_minus_twin.PC1_SIGN_AVERAGED` for identity and common scaling on each background. READY records `shape_conditional_misses` by arm. [Sensitivity](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/0285ef08d1a4f8f04103a56041d1501ea4b80a4c/results/ecb29_ia/i06/SENSITIVITY.json), [nuisance READY](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/0285ef08d1a4f8f04103a56041d1501ea4b80a4c/results/ecb29_ia/i06/ECB_NUISANCE_READY.json) and [I06 producer](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/0285ef08d1a4f8f04103a56041d1501ea4b80a4c/experiments/r29_ia_ecb_nuisance.py).
