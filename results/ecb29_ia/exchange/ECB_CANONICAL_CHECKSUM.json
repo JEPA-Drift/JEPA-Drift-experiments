@@ -1,0 +1,21 @@
+{
+  "schema": "ECB_CANONICAL_CHECKSUM_NOTICE_V1",
+  "disposition": "PRIVATE_ARCHIVE_READY_FOR_L4",
+  "authorized_destination": "L4",
+  "private_transfer_limit": 1,
+  "archive": {
+    "filename": "ECB_COMMON_CANONICAL.tar.gz",
+    "sha256": "3242b59ebdf89336aa78ec480781afcc8cdec06cf8ef5490686224b3fa77545b",
+    "bytes": 505908
+  },
+  "companion_files": [
+    "CANONICAL_READY.json",
+    "SHA256SUMS"
+  ],
+  "i01_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+  "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+  "canonical_digest_matches": 16,
+  "prepared_utc": "2026-12-29T03:22:33Z",
+  "l4_receiving_validation_required": true,
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED"
+}
