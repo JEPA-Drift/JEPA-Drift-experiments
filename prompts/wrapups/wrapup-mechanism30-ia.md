@@ -127,3 +127,13 @@ The separate one-coordinate block used 2,048 CAL, 4,096 HOLD and 256 ALT bases. 
 The focused suite passed 23 tests. Verification covered the full and primary manifests, executed source digests, role keys, signed partitions, rank calibration and paired intervals derived from the exported sums. See [the evidence note](../../results/mechanism30_ia/MI04_R_ARTICLE_FRAGMENT.md). The CAL_B sensitivity reuses HOLD and ALT and does not add independent replicates. The fixed-window results have no pathwise ordering claim.
 
 The READY pointer names MI04-R payload `a978288d968a73e2c45a692387b018178c86e064` and marks the primary risk gate as unestablished. It preserves the preceding MI09 synthesis pointer independently.
+
+## MI02 fixed-window radial checkpoint
+
+The fixed score is the squared norm of the inclusive 64-row sum divided by 64 at ticks 65–180. The comparison uses the unchanged predictable diagonal LR-JS Page bank at the same widths of 8 and 20. Both use common fresh Gaussian bases with shifts of ±0.5 on the first coordinate at ticks 81–144. Calibration uses an arm-specific rank of whole-path maxima. The excluded 64-base timing pilot selected 16,384 CAL, 16,384 HOLD and 1,024 ALT bases before the final draws.
+
+At nominal .05, the radial HOLD risks were 4.987% and 4.620% for widths 8 and 20. The JS risks were 4.498% and 5.103%. Both width contrasts and both within-width radial-versus-JS contrasts met the ±1-point equivalence criterion with pointwise 90% Tango intervals. The arm-level rank bounds are marginal over CAL draws.
+
+On ALT, the 20-minus-8 L64 contrasts were +4.667 ticks [4.136, 5.199] for radial and +5.555 [4.931, 6.179] for JS. The within-base interaction, radial width contrast minus JS width contrast, was −0.888 ticks [−1.551, −0.225]. The L125 interaction was −0.113 ticks [−2.042, 1.815]. The useful-probability interaction was −1.270 percentage points [−3.701, 1.162]. Within widths, radial had higher useful probability and higher L64 than JS, while its L125 was lower. These summaries condition on one CAL draw and the specified synthetic design. The score families differ in accumulation and window search as well as metric and shrinkage.
+
+The 32 focused tests passed. Verification matched the result manifest, four executed source digests, exact arm counts, the declared clock and the paired interval arithmetic. Tables are in `results/mechanism30_ia/mi02_radial64/`. The superseded 32-tick candidate remained private and did not contribute to any estimate.

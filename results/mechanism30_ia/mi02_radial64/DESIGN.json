@@ -1,0 +1,140 @@
+{
+  "alphas": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "alternative_interval": "Pointwise 95% paired t interval on sign-averaged bases",
+  "arms": {
+    "JS20": [
+      "JS",
+      20
+    ],
+    "JS8": [
+      "JS",
+      8
+    ],
+    "RADIAL20": [
+      "RADIAL",
+      20
+    ],
+    "RADIAL8": [
+      "RADIAL",
+      8
+    ]
+  },
+  "batch": 64,
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "restart": "NONE",
+    "shift": 0.5,
+    "signs": [
+      1.0,
+      -1.0
+    ]
+  },
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "cutoff": "strict >, ascending rank n+1-floor(alpha(n+1)), infinity when k=0",
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "interaction": [
+    "RADIAL20_MINUS_RADIAL8",
+    "JS20_MINUS_JS8"
+  ],
+  "js": {
+    "cap": 1.0,
+    "memory": 64,
+    "metric": "diagonal",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "miss_losses": {
+    "L125": 125.0,
+    "L64": 64.0
+  },
+  "native_fits": 0,
+  "notes": {
+    "conditioning": "HOLD and ALT intervals are conditional on one CAL draw; the Beta range describes redrawing CAL",
+    "estimator": "LR-JS means and metric use strictly past rows; the arms differ in more than one component",
+    "excluded": "PILOT bases time the code only; no I05 or earlier MI02 seed is used",
+    "law": "Synthetic law modeled on I05: independent N(0, I_26) ticks, known centre 0 and scale 1, no native fit",
+    "loss": "Nonuseful first alarms and misses cost 64 (L64) or 125 (L125); neither is a conditional delay",
+    "radial": "Q_t is the squared norm of the inclusive 64-row sum over 64: one fixed window, no Page recursion",
+    "risk": "Pointwise asymptotic Tango intervals; the interaction has a paired t interval and no equivalence test",
+    "unmeasured": "Known-time chi-square power, multi-window radial scores, metric and shrinkage ablations"
+  },
+  "numpy": "2.4.4",
+  "pairs": {
+    "JS20_MINUS_JS8": [
+      "JS20",
+      "JS8"
+    ],
+    "RADIAL20_MINUS_JS20": [
+      "RADIAL20",
+      "JS20"
+    ],
+    "RADIAL20_MINUS_RADIAL8": [
+      "RADIAL20",
+      "RADIAL8"
+    ],
+    "RADIAL8_MINUS_JS8": [
+      "RADIAL8",
+      "JS8"
+    ]
+  },
+  "parent": "c8ba9c8040a5a57c86821f0fd08dce64d6f87989",
+  "primary": {
+    "alpha": 0.05,
+    "contrasts": [
+      "RADIAL20_MINUS_RADIAL8",
+      "INTERACTION"
+    ],
+    "endpoint": "L64"
+  },
+  "radial": {
+    "includes_current_row": true,
+    "window": 64
+  },
+  "schema": "MI02_RADIAL64_V1",
+  "secondary_endpoints": [
+    "L125",
+    "USEFUL"
+  ],
+  "seeds": {
+    "bases": "0 to count-1 in every final role",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "role_codes": {
+      "ALT": 14,
+      "CAL": 12,
+      "HOLD": 13,
+      "PILOT": 11
+    },
+    "root": 202612293064,
+    "spawn_key": "(world, role code, calibration draw, base)",
+    "world": 1
+  },
+  "sha256": {
+    "adapter": "1fe4c546a1060a6d1eaa2fcd843937ec7ec3dabb2e0968459b7e4700f9ef911c",
+    "intervals": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  },
+  "strata": 1,
+  "tier": "PREFERRED"
+}
