@@ -1,0 +1,28 @@
+# Mechanism IA · MI02 reference checkpoint
+
+## Context
+
+MI02 compares the same LR-JS Page bank at nested widths 20 and 8. The 26-dimensional synthetic law uses independent standard normal ticks, known center and scale, and signed shifts of magnitude 0.5 along coordinate 1 from tick 81 through tick 144. The first eligible score is at tick 65 and the horizon is 180. The preferred count tier was selected using an excluded 64-base timing pilot before final draws.
+
+## Validated results
+
+- Independent bases comprised 16,384 CAL, 16,384 HOLD and 1,024 ALT. Both signs were averaged within each ALT base before paired inference. No invalid paths appeared in the primary tables.
+- At nominal α = .05, both cuts used ascending rank 15,566 and marginal rank bound 819/16,385. HOLD alarm rates were 5.164% at width 20 and 5.176% at width 8. The paired counts were 213 both, 633 width-20 only, 635 width-8 only and 14,903 neither. The 90% pointwise Tango interval for the risk difference was [−0.370, 0.346] percentage points, within the prespecified ±1-point margin for this fitted contrast.
+- The estimated width-20 minus width-8 difference in L64 was 5.312 ticks, with 95% paired interval [4.657, 5.967]. The useful-alarm probability difference was −20.166 percentage points, with 95% paired interval [−22.365, −17.967]. These estimates condition on one calibration draw.
+- The 18 focused tests in `tests/test_mechanism30_ia_mi02.py` passed. Source and clock pins are in `results/mechanism30_ia/mi02_reference/DESIGN.json`. The output digest manifest is `results/mechanism30_ia/mi02_reference/SHA256SUMS`.
+
+## Errors and dead ends
+
+The reference bundle contains only the unchanged adaptive-diagonal positive-part JS procedure. No native fit was executed.
+
+## Current state
+
+`experiments/mechanism30_ia_mi02.py` generates the primary and secondary contrasts, complete ALT alarm partitions and descriptive changed-window diagnostics. A separate READY pointer identifies the payload commit and its paths.
+
+## Vigilance points
+
+The rank bound is marginal over calibration. The Tango and loss intervals describe the fixed cuts and this specified path law. The axis-1 reference receives direction privilege and uses a different dimension. The results are exploratory and apply to one signal, horizon and score family.
+
+## Recommendations
+
+Retain the matched risk and loss reporting when adding the specified metric and shrinkage contrasts. An unchanged ALT twin and a radial benchmark are pending.

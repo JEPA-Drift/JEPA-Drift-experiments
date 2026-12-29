@@ -1,0 +1,97 @@
+{
+  "alphas": [
+    0.025,
+    0.05,
+    0.1
+  ],
+  "alternative_interval": "Pointwise 95% paired t interval on sign-averaged bases",
+  "arms": {
+    "AXIS1": 1,
+    "PCA20": 20,
+    "PCA8": 8
+  },
+  "batch": 64,
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "shift": 0.5
+  },
+  "contrasts": [
+    [
+      "PCA20",
+      "PCA8"
+    ],
+    [
+      "PCA8",
+      "AXIS1"
+    ],
+    [
+      "PCA20",
+      "AXIS1"
+    ]
+  ],
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "notes": {
+    "conditioning": "HOLD and ALT results are conditional on one CAL draw; the Beta range describes redrawing CAL",
+    "deferred": "Metric and shrinkage ablations, radial benchmark and estimated covariance: UNMEASURED",
+    "law": "Synthetic law modeled on I05: independent N(0, I_26) ticks, known centre 0 and scale 1, no native fit",
+    "loss": "L64 is T-80 for a useful alarm and 64 otherwise; it is not a conditional delay or a run length",
+    "readings": "Dependent changed ticks of every valid ALT path regardless of alarms; descriptive, no standard error",
+    "reference_axis": "AXIS1 is told the shifted axis and has no James-Stein shrinkage: not a pure angle cost",
+    "risk_interval": "Asymptotic Tango score intervals, pointwise; no joint or finite-sample claim"
+  },
+  "numpy": "2.4.4",
+  "primary": {
+    "alpha": 0.05,
+    "contrast": [
+      "PCA20",
+      "PCA8"
+    ],
+    "endpoint": "L64"
+  },
+  "schema": "MI02_REFERENCE_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "metric": "diagonal",
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "bases": "0 to count-1 in every final role",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "HOLD": 3,
+      "PILOT": 1
+    },
+    "root": 202612293002,
+    "spawn_key": "(world, role code, calibration draw, base)",
+    "training_draw": "NONE",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1"
+  },
+  "tier": "PREFERRED"
+}
