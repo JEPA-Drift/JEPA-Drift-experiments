@@ -1,0 +1,662 @@
+{
+  "cal_influence_sha256": "5b4f9a168c90c649f4ea1ab0fdbdb090e13cda995fccc8f89d5e1648c2644502",
+  "claims": {
+    "causal_decomposition": "NOT_CLAIMED",
+    "equal_risk_dominance": "NOT_CLAIMED",
+    "native_kl": "NOT_CLAIMED",
+    "scope": "Retrospective comparison conditional on two reused backgrounds"
+  },
+  "common_numeric_reference": {
+    "arms": {
+      "PCA20_DIAGONAL_PC1_MEAN": {
+        "boundary": 38.69840870255692,
+        "cases": [
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          }
+        ],
+        "partitions": {
+          "injected": {
+            "late": 0,
+            "miss": 4,
+            "prealarm": 0,
+            "useful": 0
+          },
+          "unchanged": {
+            "late": 0,
+            "miss": 2,
+            "prealarm": 0,
+            "useful": 0
+          }
+        },
+        "reading": "DIAGNOSTIC_READING_ON_A_DIFFERENT_SCORE_SCALE"
+      },
+      "PCA20_IDENTITY": {
+        "boundary": 38.69840870255692,
+        "cases": [
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          }
+        ],
+        "partitions": {
+          "injected": {
+            "late": 0,
+            "miss": 4,
+            "prealarm": 0,
+            "useful": 0
+          },
+          "unchanged": {
+            "late": 0,
+            "miss": 2,
+            "prealarm": 0,
+            "useful": 0
+          }
+        },
+        "reading": "DIAGNOSTIC_READING_ON_A_DIFFERENT_SCORE_SCALE"
+      },
+      "PCA8_DIAGONAL": {
+        "boundary": 38.69840870255692,
+        "cases": [
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": 1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B1",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          },
+          {
+            "background": "B2",
+            "capped_loss": 64,
+            "duration": 64,
+            "information_nats": 0.125,
+            "loss_minus_twin": 0,
+            "outcome": "miss",
+            "sign": -1,
+            "target": "PC1",
+            "twin": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "useful_delay": null
+          }
+        ],
+        "partitions": {
+          "injected": {
+            "late": 0,
+            "miss": 4,
+            "prealarm": 0,
+            "useful": 0
+          },
+          "unchanged": {
+            "late": 0,
+            "miss": 2,
+            "prealarm": 0,
+            "useful": 0
+          }
+        },
+        "reading": "DIAGNOSTIC_READING_ON_A_DIFFERENT_SCORE_SCALE"
+      }
+    },
+    "reading": "DIAGNOSTIC_READING_ON_A_DIFFERENT_SCORE_SCALE",
+    "source": "PCA20_DIAGONAL",
+    "value": 38.69840870255692
+  },
+  "design_sha256": "cf8f88ef32686ba59610f46d9f1eb232409fa9814688855e2aba5d7aa54b95ad",
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "layers": {
+    "information": "Retained TRAIN Gaussian proxy information of the representation, reused from the published I02 rows",
+    "score": "Estimation and score changes at a fixed batch, read as changed-interval means, not as a decomposition",
+    "threshold": "Omit-one boundaries read on the fixed PCA20 score trace, separate from every score movement"
+  },
+  "original_operating_points": {
+    "PCA20_DIAGONAL": {
+      "boundary": 38.69840870255692,
+      "cases": [
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        }
+      ],
+      "partitions": {
+        "injected": {
+          "late": 0,
+          "miss": 4,
+          "prealarm": 0,
+          "useful": 0
+        },
+        "unchanged": {
+          "late": 0,
+          "miss": 2,
+          "prealarm": 0,
+          "useful": 0
+        }
+      },
+      "reading": "PRIMARY_HISTORICAL_STRICT_MAX_OF_THREE"
+    },
+    "PCA8_DIAGONAL": {
+      "boundary": 5.294040297299326,
+      "cases": [
+        {
+          "background": "B1",
+          "capped_loss": 22,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -42,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 22
+        },
+        {
+          "background": "B2",
+          "capped_loss": 17,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -47,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 17
+        },
+        {
+          "background": "B1",
+          "capped_loss": 51,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -13,
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 51
+        },
+        {
+          "background": "B2",
+          "capped_loss": 28,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -36,
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 28
+        }
+      ],
+      "partitions": {
+        "injected": {
+          "late": 0,
+          "miss": 0,
+          "prealarm": 0,
+          "useful": 4
+        },
+        "unchanged": {
+          "late": 0,
+          "miss": 2,
+          "prealarm": 0,
+          "useful": 0
+        }
+      },
+      "reading": "PRIMARY_HISTORICAL_STRICT_MAX_OF_THREE"
+    }
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "6f6f21233d44b33e6b6f4fa91c7116f8ed63e50ee10dc40937ec02a0e5950f52",
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_code_matches_pilot": true,
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "numpy": "2.4.4",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "group_digests": {
+      "derived": "dd84391368e41e59857ba5e599b131577d9c6d9529377d1d0f0c320d181140b8",
+      "design": "729a3c0bc05242989cc14cabf611592d5c9a2206876c29b1bd8b432d61d76941",
+      "fitted": "9d4ce63d8dde60587cafc2a37a7de1e7ab7e692ce5c94c88272efd21485937ce",
+      "source": "e38bb0a6a18c5b7c6fac6a6a828bb9324aca4d515eef1a4d00d15bfaebec4c9c"
+    },
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_outputs_sha256": {
+      "CALIBRATION.json": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT.json": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "DIAGNOSTICS.json": "5f83a87c8305a48680f07e4cdcf3130cd60145624cf0d15ada83ce12f2ac751c",
+      "HOLD.json": "2ef5c3a2794e20cae31b9ab0cbe241ef500ad32a40a012fd4f62a72cf931bf0c",
+      "SENSITIVITY.json": "d559a06e9b3ee6b96eccf47c0e63b96f5491c82d9f8ddfe96e6fa6305fdcc554",
+      "STATUS.json": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4",
+    "ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3"
+  },
+  "retained_information": {
+    "PCA20": {
+      "information_nats": 0.125,
+      "retained_nats": 0.125,
+      "retained_share": 1.0,
+      "status": "RETAINED",
+      "target": "PC1"
+    },
+    "PCA8": {
+      "information_nats": 0.125,
+      "retained_nats": 0.125,
+      "retained_share": 1.0,
+      "status": "RETAINED",
+      "target": "PC1"
+    }
+  },
+  "risk": {
+    "analytic_guarantee": "NONE",
+    "empirical": "Retrospective first-hit counts on the stated epochs only; the native null status is unknown",
+    "model_based_risk": "NOT_COMPUTED; TRAIN Gaussian information is a scale proxy and no native KL"
+  },
+  "schema": "R29_ECB29_I04_INFLUENCE_ATTRIBUTION_V1",
+  "score_movement": {
+    "PCA20_DIAGONAL": {
+      "cases": [
+        {
+          "background": "B1",
+          "change_from_anchor": 0.0,
+          "mean_score": 6.06978458625078,
+          "own_minus_twin": 4.8084782109274755,
+          "sign": 1,
+          "twin_mean_score": 1.2613063753233047
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": 0.0,
+          "mean_score": 4.328031087821218,
+          "own_minus_twin": 4.281357206324668,
+          "sign": 1,
+          "twin_mean_score": 0.04667388149654949
+        },
+        {
+          "background": "B1",
+          "change_from_anchor": 0.0,
+          "mean_score": 2.136115222065181,
+          "own_minus_twin": 0.8748088467418764,
+          "sign": -1,
+          "twin_mean_score": 1.2613063753233047
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": 0.0,
+          "mean_score": 2.7114561455036705,
+          "own_minus_twin": 2.6647822640071213,
+          "sign": -1,
+          "twin_mean_score": 0.04667388149654949
+        }
+      ],
+      "js_excess_dimension": 18,
+      "reading": "ORIGINAL_SCORE",
+      "role": "ANCHOR"
+    },
+    "PCA20_DIAGONAL_PC1_MEAN": {
+      "cases": [
+        {
+          "background": "B1",
+          "change_from_anchor": -4.190428740747118,
+          "mean_score": 0.6180494701803583,
+          "own_minus_twin": 0.6180494701803583,
+          "sign": 1,
+          "twin_mean_score": 0.0
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": -1.5372910188824402,
+          "mean_score": 2.744066187442228,
+          "own_minus_twin": 2.744066187442228,
+          "sign": 1,
+          "twin_mean_score": 0.0
+        },
+        {
+          "background": "B1",
+          "change_from_anchor": -0.8455022280665755,
+          "mean_score": 0.029306618675300912,
+          "own_minus_twin": 0.029306618675300912,
+          "sign": -1,
+          "twin_mean_score": 0.0
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": -1.7665431464039438,
+          "mean_score": 0.8982391176031774,
+          "own_minus_twin": 0.8982391176031774,
+          "sign": -1,
+          "twin_mean_score": 0.0
+        }
+      ],
+      "js_excess_dimension": 18,
+      "reading": "PRIVILEGED_PC1_SUBSPACE_MEAN_ATTRIBUTION_ONLY",
+      "role": "MEAN_DIRECTION"
+    },
+    "PCA20_IDENTITY": {
+      "cases": [
+        {
+          "background": "B1",
+          "change_from_anchor": -3.263697339796087,
+          "mean_score": 1.73576946071201,
+          "own_minus_twin": 1.5447808711313886,
+          "sign": 1,
+          "twin_mean_score": 0.19098858958062148
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": -4.274507531177022,
+          "mean_score": 0.00684967514764621,
+          "own_minus_twin": 0.00684967514764621,
+          "sign": 1,
+          "twin_mean_score": 0.0
+        },
+        {
+          "background": "B1",
+          "change_from_anchor": -0.7963500093195672,
+          "mean_score": 0.2694474270029307,
+          "own_minus_twin": 0.07845883742230919,
+          "sign": -1,
+          "twin_mean_score": 0.19098858958062148
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": -2.664715873508997,
+          "mean_score": 6.639049812459963e-05,
+          "own_minus_twin": 6.639049812459963e-05,
+          "sign": -1,
+          "twin_mean_score": 0.0
+        }
+      ],
+      "js_excess_dimension": 18,
+      "reading": "ACCEPTED_IDENTITY_WORKING_METRIC",
+      "role": "VARIANCE"
+    },
+    "PCA8_DIAGONAL": {
+      "cases": [
+        {
+          "background": "B1",
+          "change_from_anchor": 0.4353041402165889,
+          "mean_score": 5.92010087518072,
+          "own_minus_twin": 5.243782351144064,
+          "sign": 1,
+          "twin_mean_score": 0.6763185240366554
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": 6.187729720426479,
+          "mean_score": 10.573549481531328,
+          "own_minus_twin": 10.469086926751148,
+          "sign": 1,
+          "twin_mean_score": 0.10446255478018072
+        },
+        {
+          "background": "B1",
+          "change_from_anchor": 1.08811517394873,
+          "mean_score": 2.639242544727262,
+          "own_minus_twin": 1.9629240206906065,
+          "sign": -1,
+          "twin_mean_score": 0.6763185240366554
+        },
+        {
+          "background": "B2",
+          "change_from_anchor": 4.027727309252041,
+          "mean_score": 6.796972128039344,
+          "own_minus_twin": 6.692509573259163,
+          "sign": -1,
+          "twin_mean_score": 0.10446255478018072
+        }
+      ],
+      "js_excess_dimension": 6,
+      "reading": "WIDTH_DEPENDENT_JS_DIMENSION_TERM",
+      "role": "PROJECTION_WIDTH"
+    }
+  }
+}

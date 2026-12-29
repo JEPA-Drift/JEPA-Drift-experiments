@@ -1,0 +1,100 @@
+{
+  "cache": "RECONSTRUCTED_IN_MEMORY_ONLY_NO_ACCEPTED_PINNED_CACHE_SUPPLIED",
+  "cal_influence_sha256": "5b4f9a168c90c649f4ea1ab0fdbdb090e13cda995fccc8f89d5e1648c2644502",
+  "case": {
+    "backgrounds": [
+      "B1",
+      "B2"
+    ],
+    "duration": 64,
+    "information_nats": 0.125,
+    "injected_paths": 4,
+    "onset_tick": 81,
+    "signs": [
+      1,
+      -1
+    ],
+    "target": "PC1",
+    "unchanged_twins": 2
+  },
+  "claims": {
+    "causal_decomposition": "NOT_CLAIMED",
+    "equal_risk_dominance": "NOT_CLAIMED",
+    "native_kl": "NOT_CLAIMED",
+    "scope": "Retrospective comparison conditional on two reused backgrounds"
+  },
+  "common_numeric_reference": {
+    "reading": "DIAGNOSTIC_READING_ON_A_DIFFERENT_SCORE_SCALE",
+    "source": "PCA20_DIAGONAL",
+    "value": 38.69840870255692
+  },
+  "contrasts": [
+    {
+      "kept": 20,
+      "metric": "diagonal",
+      "name": "PCA20_DIAGONAL",
+      "reading": "ORIGINAL_SCORE",
+      "role": "ANCHOR",
+      "width": 20
+    },
+    {
+      "kept": 8,
+      "metric": "diagonal",
+      "name": "PCA8_DIAGONAL",
+      "reading": "WIDTH_DEPENDENT_JS_DIMENSION_TERM",
+      "role": "PROJECTION_WIDTH",
+      "width": 8
+    },
+    {
+      "kept": 1,
+      "metric": "diagonal",
+      "name": "PCA20_DIAGONAL_PC1_MEAN",
+      "reading": "PRIVILEGED_PC1_SUBSPACE_MEAN_ATTRIBUTION_ONLY",
+      "role": "MEAN_DIRECTION",
+      "width": 20
+    },
+    {
+      "kept": 20,
+      "metric": "identity",
+      "name": "PCA20_IDENTITY",
+      "reading": "ACCEPTED_IDENTITY_WORKING_METRIC",
+      "role": "VARIANCE",
+      "width": 20
+    }
+  ],
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "layers": {
+    "information": "Retained TRAIN Gaussian proxy information of the representation, reused from the published I02 rows",
+    "score": "Estimation and score changes at a fixed batch, read as changed-interval means, not as a decomposition",
+    "threshold": "Omit-one boundaries read on the fixed PCA20 score trace, separate from every score movement"
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "6f6f21233d44b33e6b6f4fa91c7116f8ed63e50ee10dc40937ec02a0e5950f52",
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_outputs_sha256": {
+      "CALIBRATION.json": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT.json": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "DIAGNOSTICS.json": "5f83a87c8305a48680f07e4cdcf3130cd60145624cf0d15ada83ce12f2ac751c",
+      "HOLD.json": "2ef5c3a2794e20cae31b9ab0cbe241ef500ad32a40a012fd4f62a72cf931bf0c",
+      "SENSITIVITY.json": "d559a06e9b3ee6b96eccf47c0e63b96f5491c82d9f8ddfe96e6fa6305fdcc554",
+      "STATUS.json": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4",
+    "ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3"
+  },
+  "rules": {
+    "anchor": "Original PCA20 diagonal score",
+    "mean": "Only the causal mean is cut to its first TRAIN PC; it sees no injected sign, scale, onset or future row",
+    "movement": "Mean score over the 64 changed ticks, each injected path beside the unchanged twin of its background",
+    "reference": "The original PCA20 cutoff is the common numeric reference, fixed before scoring",
+    "variance": "Accepted identity metric on the same standardized PCA20 paths with mean, dimension and reset fixed",
+    "width": "Accepted PCA8 score on the same raw variants; its inherited JS dimension term depends on the width"
+  },
+  "schema": "R29_ECB29_I04_INFLUENCE_ATTRIBUTION_V1"
+}

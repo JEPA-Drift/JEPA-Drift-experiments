@@ -1,0 +1,70 @@
+{
+  "schema": "ECB_INFLUENCE_READY_V1",
+  "disposition": "ECB_INFLUENCE_READY",
+  "task": "ECB29-I04",
+  "scope": "L4_METADATA_CODE_AND_DERIVED_AGGREGATES",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "source": "Source: ECB statistics",
+  "values": "DERIVED",
+  "reading": "CAL_ORDINAL_INFLUENCE_AND_RETROSPECTIVE_PC1_ATTRIBUTION",
+  "runner": {
+    "module": "experiments.r29_ia_ecb_influence",
+    "path": "experiments/r29_ia_ecb_influence.py",
+    "sha256": "6f6f21233d44b33e6b6f4fa91c7116f8ed63e50ee10dc40937ec02a0e5950f52"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_influence.py",
+    "sha256": "5d70a63ba4f15541ea5b23334cd66e3390f49da18f120905bb60b20e1363c70b",
+    "focused_checks_passed": 127
+  },
+  "lineage": {
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "2512887f2a7114868c17967b42376cef65acb8f145bdaa6306c39d232e9d0975"
+  },
+  "design": {
+    "target": "PC1",
+    "information_nats": 0.125,
+    "duration": 64,
+    "onset_tick": 81,
+    "available_widths": [
+      "PCA4",
+      "PCA8",
+      "PCA20"
+    ],
+    "score_attribution_widths": [
+      "PCA8",
+      "PCA20"
+    ],
+    "cal_binding_ordinals": {
+      "PCA20": [
+        3
+      ],
+      "PCA4": [
+        3
+      ],
+      "PCA8": [
+        3
+      ]
+    },
+    "matched_primary_cases_per_width": 4,
+    "paired_backgrounds": 2,
+    "omit_one": "INFLUENCE_ONLY_NO_SELECTION_NO_DEPLOYMENT",
+    "primary_policy": "HISTORICAL_STRICT_MAX_OF_THREE_UNCHANGED"
+  },
+  "c02_replay": "MATCHED_ACCEPTED_KERNEL",
+  "stage_seals": {
+    "cal_influence_sha256": "5b4f9a168c90c649f4ea1ab0fdbdb090e13cda995fccc8f89d5e1648c2644502",
+    "design_sha256": "cf8f88ef32686ba59610f46d9f1eb232409fa9814688855e2aba5d7aa54b95ad"
+  },
+  "outputs_sha256": {
+    "CAL_INFLUENCE.json": "5b4f9a168c90c649f4ea1ab0fdbdb090e13cda995fccc8f89d5e1648c2644502",
+    "DESIGN.json": "cf8f88ef32686ba59610f46d9f1eb232409fa9814688855e2aba5d7aa54b95ad",
+    "TRACE_RECEIPT.json": "3031784b1ebb5566d6558104b5687f0dd22961dbef795a9c052501de686d6044",
+    "ATTRIBUTION.json": "eaa76595952ac7cf2c0b36adea35fe4cc4be0ae1413709d05dd08c1f3ac8a73e",
+    "BOUNDARY_INFLUENCE.json": "0709c274be6097f6c8e3340770be02231b34ea7564f0eb496b6ad545e18001cc",
+    "STATUS.json": "62208edc0bfc40075d708d2ce9ea321b3a2a4fe87704f4ab20b810a9ec10c5d5"
+  }
+}
