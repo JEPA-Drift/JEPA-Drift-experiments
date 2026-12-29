@@ -57,3 +57,5 @@ The cumulative READY pointer identifies factorial payload `8208c7b88be1e1a92e8b3
 ## MI06 local linear access checkpoint
 
 The variational argument covers singular covariance and shows when true-center reflection improves local linear access to an odd location score. At the true center the cubic has location access 0.6 despite its zero point derivative. For the quadratic log-scale code, reflection reduces access from 2 to 0. With a frozen center error of 0.3 standard deviations, the cubic has bias −1.008, location access 0.622 and log-scale access 0.161. An intercept removes constant bias on the reference law and leaves the even component. The independent FIT/HOLD probe reports conditional uncertainty on the variational value. The analytic note and 24-row synthetic table are in `results/mechanism30_ia/mi06/`. All 34 focused tests passed.
+
+The cumulative READY pointer also identifies MI06 payload `fb7def983415458e823fe5a6e95b0bffa97a18b1`. Its conditional linear-access quantities are separate from the sequential MI02 findings.

@@ -1,9 +1,9 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI02 reference and factorial, MI01 theory and incremental MI09 statistics",
+  "task": "MI02 reference and factorial, MI01 theory, MI06 local access and incremental MI09 statistics",
   "status": "PARTIAL",
-  "payload_commit": "8208c7b88be1e1a92e8b3a989b6b019bfaaf90fc",
+  "payload_commit": "fb7def983415458e823fe5a6e95b0bffa97a18b1",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
     "docs/sections/mechanism30_ia_statistics.md",
@@ -11,9 +11,11 @@
     "experiments/mechanism30_ia_mi01.py",
     "experiments/mechanism30_ia_mi02.py",
     "experiments/mechanism30_ia_mi02_cross.py",
+    "experiments/mechanism30_ia_mi06.py",
     "tests/test_mechanism30_ia_mi01.py",
     "tests/test_mechanism30_ia_mi02.py",
     "tests/test_mechanism30_ia_mi02_cross.py",
+    "tests/test_mechanism30_ia_mi06.py",
     "prompts/wrapups/wrapup-mechanism30-ia.md",
     "results/mechanism30_ia/mi01/SHA256SUMS",
     "results/mechanism30_ia/mi01/mi01_envelope.csv",
@@ -39,7 +41,10 @@
     "results/mechanism30_ia/mi02_reference/HOLD_CONTRASTS.csv",
     "results/mechanism30_ia/mi02_reference/HOLD_RISK.csv",
     "results/mechanism30_ia/mi02_reference/SHA256SUMS",
-    "results/mechanism30_ia/mi02_reference/STAGE_COST.csv"
+    "results/mechanism30_ia/mi02_reference/STAGE_COST.csv",
+    "results/mechanism30_ia/mi06/NOTE.md",
+    "results/mechanism30_ia/mi06/SHA256SUMS",
+    "results/mechanism30_ia/mi06/local_access.csv"
   ],
   "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
   "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
@@ -62,6 +67,7 @@
     "risk_equivalence": "Established in both ordinary-mean width contrasts, unestablished in both James–Stein width contrasts. All 8 within-width metric and gain contrasts met the margin.",
     "risk_table": "results/mechanism30_ia/mi02_cross/HOLD_CONTRASTS.csv"
   },
+  "local_access": "Analytic Gaussian references and a conditional held-out linear probe. This evidence concerns local linear score access, without a sequential alarm claim.",
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
     "One standardized Gaussian law and one signed-axis shift family. Reference and factorial use distinct calibration draws.",
