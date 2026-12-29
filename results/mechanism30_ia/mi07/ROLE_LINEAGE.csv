@@ -1,0 +1,5 @@
+order,role,world,role_code,draw,first_base,bases,seed_root,training_draw,initialization,purpose
+1,CAL_A,0,1,0,0,2048,202612293007,NONE,NONE,cutoff A only
+2,CAL_B,0,1,1,0,2048,202612293007,NONE,NONE,cutoff B only
+3,HOLD,0,2,0,0,4096,202612293007,NONE,NONE,null risk of both frozen cutoffs
+4,ALT,0,3,0,0,256,202612293007,NONE,NONE,paired endpoint loss of both frozen cutoffs

@@ -1,0 +1,119 @@
+{
+  "alpha": 0.05,
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "shift": 0.5
+  },
+  "counts": {
+    "ALT": 256,
+    "CAL_A": 2048,
+    "CAL_B": 2048,
+    "HOLD": 4096
+  },
+  "deff": 1.0,
+  "equivalence_margin": 0.01,
+  "loss_interval": "Pointwise 95% paired t interval on sign-averaged bases",
+  "notes": {
+    "atom": "A Page maximum can be exactly zero; CALIBRATION reports zero maxima and ties at the cutoff",
+    "conditioning": "HOLD and ALT intervals are conditional on the fixed score and both realized cutoffs",
+    "deferred": "TRAIN size 256, 769, 4096 and sample versus shrinkage covariance: DEFERRED, UNMEASURED",
+    "draws": "Two CAL draws illustrate the spread and cannot estimate its distribution",
+    "law": "Beta(k, n + 1 - k) is a reference for independent continuous maxima and one stratum, over redrawn CAL",
+    "loss": "L64 is T - 80 for a useful alarm and 64 otherwise; not a conditional delay or a run length",
+    "nesting": "One score with two cutoffs gives nested alarms, so at most one of a_only and b_only is positive",
+    "rank": "k = floor(alpha (n + 1)); cutoff = ascending 1-based rank n + 1 - k; strict >; k = 0 gives infinity",
+    "replication": "A and B share every HOLD and ALT base: threshold sensitivity, not independent replications",
+    "scope": "Synthetic N(0, I_8) ticks, known centre 0 and scale 1, width-8 diagonal LR-JS; no market data",
+    "tango": "Asymptotic Tango score intervals, pointwise; sparse or one-sided discordance weakens the approximation",
+    "ties": "Ties at the cutoff do not alarm: k / (n + 1) stays an upper bound and risk can fall below the Beta law"
+  },
+  "numpy": "2.4.4",
+  "primary": {
+    "contrast": [
+      "CAL_A",
+      "CAL_B"
+    ],
+    "endpoint": "L64"
+  },
+  "roles": [
+    {
+      "bases": 2048,
+      "draw": 0,
+      "first_base": 0,
+      "initialization": "NONE",
+      "order": 1,
+      "purpose": "cutoff A only",
+      "role": "CAL_A",
+      "role_code": 1,
+      "seed_root": 202612293007,
+      "training_draw": "NONE",
+      "world": 0
+    },
+    {
+      "bases": 2048,
+      "draw": 1,
+      "first_base": 0,
+      "initialization": "NONE",
+      "order": 2,
+      "purpose": "cutoff B only",
+      "role": "CAL_B",
+      "role_code": 1,
+      "seed_root": 202612293007,
+      "training_draw": "NONE",
+      "world": 0
+    },
+    {
+      "bases": 4096,
+      "draw": 0,
+      "first_base": 0,
+      "initialization": "NONE",
+      "order": 3,
+      "purpose": "null risk of both frozen cutoffs",
+      "role": "HOLD",
+      "role_code": 2,
+      "seed_root": 202612293007,
+      "training_draw": "NONE",
+      "world": 0
+    },
+    {
+      "bases": 256,
+      "draw": 0,
+      "first_base": 0,
+      "initialization": "NONE",
+      "order": 4,
+      "purpose": "paired endpoint loss of both frozen cutoffs",
+      "role": "ALT",
+      "role_code": 3,
+      "seed_root": 202612293007,
+      "training_draw": "NONE",
+      "world": 0
+    }
+  ],
+  "schema": "MI07_CALIBRATION_SPREAD_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "metric": "diagonal",
+    "width": 8,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "generator": "PCG64",
+    "root": 202612293007,
+    "spawn_key": "(world, role code, draw, base)"
+  },
+  "sha256": {
+    "adapter": "7322871d93a0116658cc3466a250c337f3754de9a1312662248ecff58750439f",
+    "intervals": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  }
+}

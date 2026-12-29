@@ -85,3 +85,15 @@ The nuisance cut binds the composite rule. At nominal α = .05, the rank guarant
 The generator is `experiments/mechanism30_ia_mi05.py`. The 30 focused and reference tests passed. Twelve aggregate outputs and their digest manifest are in `results/mechanism30_ia/mi05/`. Past-only RMS and context-oracle variants remain pending.
 
 The cumulative READY pointer identifies MI05 calibration payload `7e330baa30cc9471999adeeb74ec188f3d2270bf`.
+
+## MI04 direction prior checkpoint
+
+Seven procedures used one CAL draw of 2,048 bases, 4,096 HOLD bases and 256 sign-paired ALT bases per direction law. The first-eight direction law retained all of the 0.125 nats of per-tick information in eight coordinates. The full-sphere law retained a mean share of 0.308. Each ALT base used one fresh direction per law and shared innovations across laws and arms.
+
+The weighted-minus-isotropic Gaussian mixture scan reached an L64 difference of −5.29 ticks [−6.37, −4.22] for first-eight shifts and +0.73 [−0.23, +1.69] for full-sphere shifts. Its HOLD risks were 4.44% and 4.66%, with a paired pointwise 90% interval [−0.85, +0.41] percentage points, within the prespecified equivalence margin. Full-minus-truncated radial and LR-JS loss contrasts changed sign across the two direction laws, with risk equivalence unestablished for those width contrasts. The one-coordinate law is unmeasured, so the coordinate-maximum comparator supplies no sparse-shift performance claim. The 12 focused tests passed. Tables and digests are in `results/mechanism30_ia/mi04/`.
+
+## MI07 calibration spread checkpoint
+
+The strict maximum of three exchangeable calibration maxima gives a 25% marginal upper bound. With continuous independent maxima the realized-cut risk follows Beta(1,3). The standard 5% rule instead uses an infinite cutoff at that sample size. The theoretical table also gives exact continuous-law reference quantiles at 512, 2,048, 8,192 and 16,384 bases.
+
+Two disjoint 2,048-base CAL draws for one fixed width-8 LR-JS score yielded cutoffs 4.0647 and 4.2125. On the shared 4,096 HOLD bases, observed risks were 5.005% and 4.321%. Their paired difference was +0.684 percentage points, with an asymptotic pointwise 90% interval [+0.502, +0.930] and one-sided discordance. On the same 256 ALT bases for both cuts, pairing the two signs within base gave an A-minus-B L64 estimate of −0.576 ticks [−0.835, −0.317]. This measures sensitivity to the two thresholds. The training-size extension is unmeasured. The 11 focused tests passed. Results and digests are in `results/mechanism30_ia/mi07/`.

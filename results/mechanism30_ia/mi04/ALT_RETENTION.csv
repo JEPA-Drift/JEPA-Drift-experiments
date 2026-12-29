@@ -1,0 +1,3 @@
+law,bases,mean_full_information,mean_truncated_information,mean_retention,sd_retention,q05_retention,median_retention,q95_retention,law_mean_retention,mean_largest_coordinate_share
+UNIFORM_FIRST8,256,0.125,0.125,1,0,1,1,1,1,0.45343629300423083
+UNIFORM_SPHERE26,256,0.125,0.038447579514016311,0.30758063611213055,0.12482425699804704,0.11613237318460408,0.3030026680775163,0.51935266563934646,0.30769230769230771,0.2048218074681506
