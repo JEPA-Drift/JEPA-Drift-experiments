@@ -1,0 +1,31 @@
+{
+  "both_short_states_equal_source": true,
+  "budget_seconds": 181.76833879575133,
+  "budget_source_sha256": "0bdd69572cf8bd5c99b493c2fc6659337ae4450d03e11bad76b5ff7b32764f81",
+  "csv_rows": {
+    "arms": 120,
+    "contrasts": 24,
+    "trajectory": 240,
+    "work": 32
+  },
+  "diagnostic_uses_detector": false,
+  "fit_epochs": [
+    40,
+    120
+  ],
+  "fit_updates": [
+    1280,
+    3840
+  ],
+  "init_id": 0,
+  "n_dev_by_stage": 8192,
+  "n_train": 8192,
+  "probe_seconds": 16.826799504458904,
+  "probe_source_sha256": "f8a9e46a3adafc3f61208e1697966f8d4a88de5355916282c4ee718b2aa46008",
+  "schema": "MECHANISM30_L4_ML04_RELEASE_V1",
+  "scope": "ONE_WORLD_ONE_DRAW_ONE_INITIALIZATION",
+  "script": "experiments/dec29_l4_ml04.py",
+  "source_revision": "0253654ca4a9e309915d874658fa2c5651364ff2",
+  "train_draw": 0,
+  "world_id": 151
+}
