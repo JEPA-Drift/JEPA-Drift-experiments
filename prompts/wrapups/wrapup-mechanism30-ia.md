@@ -107,3 +107,11 @@ Two bilateral Page scores used the same revealed predictable state and axis. One
 The exact likelihood-ratio factor and the bounded odd bet have null conditional mean one under their stated assumptions. The fitted factor can differ from one, and both Page statistics use rank calibration. All 16 focused tests passed. Proof, tables and digests are in `results/mechanism30_ia/mi08/`.
 
 The cumulative READY pointer identifies MI08 payload `03642c7f9188d67c5afb1c2a955bd24250a6d79c`.
+
+## MI09 synthesis checkpoint
+
+The [MI09 addendum](../../results/mechanism30_ia/MI09_ADDENDUM.md) summarizes the accepted direction, width, calibration, transport and conditional-scale evidence. Its 17 links and numerical claims were checked against the released artifacts. The original statistics fragment links to the addendum. The synthesis retains the adverse cells and separates pathwise risk equivalence, nominal rank bounds and useful-alarm loss.
+
+The dedicated MI02 radial sequential and estimated-covariance extensions, the MI04 one-coordinate law, the MI05 RMS and oracle extensions, the MI07 TRAIN-size comparison and native reruns remain outside the completed evidence.
+
+The combined MI01–MI08 targeted suite passed 145 tests. All nine result manifests passed SHA-256 verification.

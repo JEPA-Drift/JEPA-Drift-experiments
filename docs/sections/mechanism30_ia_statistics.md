@@ -1,6 +1,6 @@
 # Statistical methods and reference evidence
 
-This fragment covers a historical synthetic comparison and one fresh synthetic reference contrast. It reports no native market outcome. All contrasts are first arm minus second arm, so a positive loss difference is unfavorable to the first arm.
+This fragment covers a historical synthetic comparison and one fresh synthetic reference contrast. It reports no native market outcome. All contrasts are first arm minus second arm, so a positive loss difference is unfavorable to the first arm. The [MI09 addendum](../../results/mechanism30_ia/MI09_ADDENDUM.md) summarizes the subsequent controls.
 
 ## Endpoints
 
