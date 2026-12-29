@@ -6,6 +6,8 @@ Source: ECB statistics. All detector measures below are derived calculations. Th
 
 TRY and RON were excluded under the registered denomination rule. ILS was outside the submitted freeze. The quoted histories describe one retrieval vintage and provide a retrospective case study. [Source and eligibility](dec28_ia_ecb_pilot.md)
 
+The initial IA–L4 comparison matched all 39 source digests. The six derived role-return digests differed with NumPy 2.4.4 on both hosts. The common contract ties bitwise agreement for derived and fitted arrays to the full numerical build. The private IA reference contains exactly 16 arrays whose digests match the published contract. The checksum notice identifies that archive. Private delivery and independent L4 receiving validation remain pending, so numerical equivalence remains unestablished. [Common contract and portability rule](../../results/ecb29_ia/i01/ECB_COMMON_READY.json) [Canonical checksum notice](../../results/ecb29_ia/exchange/ECB_CANONICAL_CHECKSUM.json)
+
 ## Statistical methods
 
 The pilot used the maximum of three disjoint CAL epoch maxima and a strict exceedance rule. Under joint exchangeability with a further null epoch, the probability of strict exceedance is at most 25%. The historical analysis assumes neither exchangeability of these market epochs nor symmetry of native signs. Each pilot arm recorded zero alarms in two dated HOLD epochs. Those counts describe alarm burden on the observed archive and leave a population 5% false-alarm rate unestablished. [Pilot calibration and exposure](dec28_ia_ecb_pilot.md)
@@ -66,4 +68,5 @@ The earlier R29-I04 synthetic direction-learning study closed at its prespecifie
 - I01 contract and I02 dimension comparison at `4a909c7b1c913ce758253aee6edfd2834b9e84ed` and `92cb8ad3d78d81222543a735ed73731485d5014a`. [I01](../../results/ecb29_ia/i01/ECB_COMMON_READY.json) [I02](../../results/ecb29_ia/i02/ECB_DIMENSION_READY.json)
 - I03 calibration and I04 attribution at `ec5c9fdd860973b079d89d241ee3b07c1c749a11` and `33449f14d1265ac070d5638f31cb0c126ef5d39c`. [I03](../../results/ecb29_ia/i03/ECB_CALIBRATION_READY.json) [I04](../../results/ecb29_ia/i04/ECB_INFLUENCE_READY.json)
 - I05 fitted-Gaussian control and I06 covariance nuisance control at `8faed1c09f3f2f236f269d3881a6664eee40b59d` and `0285ef08d1a4f8f04103a56041d1501ea4b80a4c`. [I05](../../results/ecb29_ia/i05/ECB_GAUSSIAN_READY.json) [I06](../../results/ecb29_ia/i06/ECB_NUISANCE_READY.json)
-- I08 exposure audit at `240e10ec6e236763966eac41741bfce58a6529a7`. R29-I04 closure at `c486ca19bb3e095d379426bb08e042468c8281b0`. [I08](dec29_ia_ecb_exposure_audit.md) [R29-I04](../../results/r29_ia/i04/dev/READY.json)
+- Revised I08 exposure audit at `052631484150afb2a724431bb8fd015152ba5300`. R29-I04 closure at `c486ca19bb3e095d379426bb08e042468c8281b0`. [I08](dec29_ia_ecb_exposure_audit.md) [R29-I04](../../results/r29_ia/i04/dev/READY.json)
+- IA canonical checksum notice at `c1857c5a971841103d827bbd12c4fb28fd050961`. [Authenticated metadata](../../results/ecb29_ia/exchange/ECB_CANONICAL_CHECKSUM.json)
