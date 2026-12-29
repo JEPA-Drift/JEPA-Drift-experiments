@@ -125,3 +125,5 @@ The locked primary contrast is the within-base interaction D(full sphere) minus 
 The separate one-coordinate block used 2,048 CAL, 4,096 HOLD and 256 ALT bases. The coordinate maximum minus multiscale radial contrast was −6.543 ticks [−7.809, −5.277], with equivalent paired HOLD risk. The weighted minus isotropic contrast was +0.357 ticks [−0.573, 1.287] across all coordinates. Stratum counts, fixed-64-row scores at tick 144 and the fixed-share companion are in the result bundle.
 
 The focused suite passed 23 tests. Verification covered the full and primary manifests, executed source digests, role keys, signed partitions, rank calibration and paired intervals derived from the exported sums. See [the evidence note](../../results/mechanism30_ia/MI04_R_ARTICLE_FRAGMENT.md). The CAL_B sensitivity reuses HOLD and ALT and does not add independent replicates. The fixed-window results have no pathwise ordering claim.
+
+The READY pointer names MI04-R payload `a978288d968a73e2c45a692387b018178c86e064` and marks the primary risk gate as unestablished. It preserves the preceding MI09 synthesis pointer independently.
