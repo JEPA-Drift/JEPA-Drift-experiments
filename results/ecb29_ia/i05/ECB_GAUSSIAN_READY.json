@@ -1,0 +1,228 @@
+{
+  "schema": "ECB_FINAL_IA_FITTED_GAUSSIAN_READY_V1",
+  "task": "ECB29-I05",
+  "disposition": "ECB_GAUSSIAN_READY",
+  "scope": "L4_METADATA_CODE_AND_FITTED_SYNTHETIC_AGGREGATES",
+  "reading": "CONDITIONAL_ON_ONE_FROZEN_TRAIN_GAUSSIAN_FIT",
+  "source": "Source: ECB statistics",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "lineage": {
+    "source_parent": "33449f14d1265ac070d5638f31cb0c126ef5d39c",
+    "publication_parent": "7943458c49b6d318a22270d7b4616cf9616e8d38",
+    "i01_ready_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "acquisition_manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "ia_source_admission_sha256": "957cd509bdafd6d4f2bf33b57b9a524f439d4b7be996be95afea4ba74bafa568",
+    "original_opus_source_snapshot_sha256": "67f52ce99eacd310e5aa229ec7dceaff3916bbfefdd1f8ed17dfafb7a69f7cf6",
+    "correction_source_snapshot_sha256": "395af8cec27795df57aa2b830fe70969f93cd60568c6fb10488997fbf1889788",
+    "native_source_snapshot_sha256": "fb5e9543a0fae5b383ed1b10f937d6c716f3460d7ea4059470bd97ca5890b711",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "4a4261f76a939da23f450c585d14daa33664f3c140a97080ce390ede1c96701e",
+    "opus_correction_diff_sha256": "b25d649ac5aa0fe0af5ac49816dba140c99cdc215b26e9252072219be3a9f1d3",
+    "opus_combined_diff_sha256": "8618a0aa1d92d042ad04ece3bf05f73d52afa6c55818448cac75bc1b77852c42"
+  },
+  "runner": {
+    "path": "experiments/r29_ia_ecb_fitted_gaussian.py",
+    "sha256": "b0a0b92840511f300ae39e0eb1d24f0d67d543ce15545902616d64fa2e1792c8",
+    "host_scope": "IA_REVIEWED_READ_ONLY_OFFLINE_FITTED_GAUSSIAN_TRAIN_ONLY"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_fitted_gaussian.py",
+    "sha256": "6d5e344387b341cfcc188f5b89a32e16f6ba0d8c947f95ad66357766ed493974",
+    "focused_checks_passed": 49,
+    "receipt_sha256": "7ebeaea863a3cc6957e1abefed63872fb4ce7b8b8599662e6f0974a0b57e9a09"
+  },
+  "design": {
+    "roles": {
+      "ALT": 128,
+      "CAL": 512,
+      "FIT": 128,
+      "HOLD": 1024
+    },
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "FIT": 1,
+      "HOLD": 3
+    },
+    "seed_words": [
+      20261229,
+      5
+    ],
+    "clock": {
+      "first_score_tick": 65,
+      "horizon": 180,
+      "last_changed_tick": 144,
+      "onset_tick": 81
+    },
+    "shift": {
+      "duration": 64,
+      "nats_per_tick": 0.125,
+      "target": "PC1",
+      "variants": {
+        "MINUS": -1.0,
+        "PLUS": 1.0,
+        "UNCHANGED": 0.0
+      }
+    },
+    "information": {
+      "episode_nats": 8.0,
+      "nats_per_tick": {
+        "PCA20": 0.125,
+        "PCA8": 0.125,
+        "PRIVILEGED_PC1_AXIS": 0.125,
+        "RAW": 0.125
+      }
+    },
+    "reference_arm": "PRIVILEGED_PC1_AXIS",
+    "reference_inputs": "Signed leading TRAIN axis only; shift sign, onset and magnitude are withheld",
+    "ordinary_mean_operational_comparison": "UNAVAILABLE",
+    "training_columns": 26,
+    "training_eligible_returns": 769,
+    "hold_design_effect": {
+      "deff": 1.0,
+      "independent_unit": "SIMULATED_HOLD_EPOCH"
+    },
+    "alt_design_effect": {
+      "deff": 1.0,
+      "independent_unit": "SIMULATED_ALT_BASE_WITH_SIGNS_AVERAGED"
+    }
+  },
+  "historical_policy": {
+    "reading": "HISTORICAL_STRICT_MAX_OF_THREE_UNCHANGED",
+    "i02_ready_commit": "92cb8ad3d78d81222543a735ed73731485d5014a"
+  },
+  "stage_seals": {
+    "calibration_sha256": "731f969e86d11378c2637f3b4cfb901cf2753b4b8018a0cab4118725dc7c7b5c",
+    "design_sha256": "705b2a70413ab953805725106e87921bbad7432cc42f230ed798ac7b1e1c54c7",
+    "cal_role_receipt_sha256": "98a3765767e742457db30e65abb342a5fbda9010a9fdfb5774350b0f4035553c",
+    "typed_cal_roles": {
+      "ALT": "NOT_REACHED",
+      "CAL": "SEALED",
+      "FIT": "WITNESSED",
+      "HOLD": "NOT_REACHED"
+    }
+  },
+  "calibration": {
+    "PCA20": {
+      "alpha": 0.05,
+      "cal_epochs": 512,
+      "cutoff": 4.019306701847462,
+      "rank": 488,
+      "width": 20
+    },
+    "PCA8": {
+      "alpha": 0.05,
+      "cal_epochs": 512,
+      "cutoff": 4.521177629471357,
+      "rank": 488,
+      "width": 8
+    },
+    "PRIVILEGED_PC1_AXIS": {
+      "alpha": 0.05,
+      "cal_epochs": 512,
+      "cutoff": 4.190508774716107,
+      "rank": 488,
+      "width": 1
+    }
+  },
+  "conditional_hold_risk": {
+    "PCA20": {
+      "attained_risk": 0.052734375,
+      "epochs": 1024,
+      "epochs_alarmed": 54,
+      "standard_error": 0.0069844596396828555
+    },
+    "PCA8": {
+      "attained_risk": 0.03125,
+      "epochs": 1024,
+      "epochs_alarmed": 32,
+      "standard_error": 0.005437269885576193
+    },
+    "PRIVILEGED_PC1_AXIS": {
+      "attained_risk": 0.03125,
+      "epochs": 1024,
+      "epochs_alarmed": 32,
+      "standard_error": 0.005437269885576193
+    }
+  },
+  "conditional_alt_paired_contrasts": {
+    "PCA20_MINUS_PCA8": {
+      "sign_paired_loss": {
+        "backgrounds": 128,
+        "equal": 45,
+        "larger": 59,
+        "mean_difference": 2.22265625,
+        "smaller": 24,
+        "standard_error": 0.8998989819481443
+      },
+      "sign_paired_loss_minus_twin": {
+        "backgrounds": 128,
+        "equal": 45,
+        "larger": 62,
+        "mean_difference": 3.12890625,
+        "smaller": 21,
+        "standard_error": 0.8044392337136979
+      }
+    },
+    "PCA20_MINUS_REFERENCE": {
+      "sign_paired_loss": {
+        "backgrounds": 128,
+        "equal": 0,
+        "larger": 123,
+        "mean_difference": 18.73046875,
+        "smaller": 5,
+        "standard_error": 1.0724536993484834
+      },
+      "sign_paired_loss_minus_twin": {
+        "backgrounds": 128,
+        "equal": 0,
+        "larger": 124,
+        "mean_difference": 18.87890625,
+        "smaller": 4,
+        "standard_error": 0.9929430204993406
+      }
+    },
+    "PCA8_MINUS_REFERENCE": {
+      "sign_paired_loss": {
+        "backgrounds": 128,
+        "equal": 0,
+        "larger": 124,
+        "mean_difference": 16.5078125,
+        "smaller": 4,
+        "standard_error": 0.9846881434650564
+      },
+      "sign_paired_loss_minus_twin": {
+        "backgrounds": 128,
+        "equal": 0,
+        "larger": 123,
+        "mean_difference": 15.75,
+        "smaller": 5,
+        "standard_error": 1.009398501408472
+      }
+    }
+  },
+  "estimator_diagnostics": {
+    "path": "ESTIMATION.json",
+    "reading": "Aggregate norm, angle and zero-gain readings of the past mean and its James-Stein rescaling"
+  },
+  "claims": {
+    "analytic_guarantee": "NONE",
+    "comparison": "A difference at the attained cutoffs does not identify the causal contribution of any mechanism",
+    "policy": "The original historical cutoffs and policy are unchanged",
+    "scope": "Fitted synthetic reference conditional on one TRAIN fit; no new native market history or native risk",
+    "thresholds": "Conditional-model order statistics of simulated CAL, separate from attained HOLD risk"
+  },
+  "outputs_sha256": {
+    "ALT.json": "3e950f04a20897d3bea652ffa222bd2c44d82f31794a02279d0544626704b481",
+    "CALIBRATION.json": "731f969e86d11378c2637f3b4cfb901cf2753b4b8018a0cab4118725dc7c7b5c",
+    "CAL_RECEIPT.json": "98a3765767e742457db30e65abb342a5fbda9010a9fdfb5774350b0f4035553c",
+    "DESIGN.json": "705b2a70413ab953805725106e87921bbad7432cc42f230ed798ac7b1e1c54c7",
+    "ESTIMATION.json": "60f0a5d55ad915164d90eba4be00b8bb5c0e28755e057a444d47eb9782a5bff6",
+    "HOLD.json": "dc196318ea30bf603b06d2d97f541ead16ce8c4da1869704443909b2510b74a8",
+    "WITNESS.json": "3b3e6d657102c86ced6a32ef91994f538320a1f78eca257365f661a7cdd37d6b",
+    "STATUS.json": "b8bbb068a540a63da3c858f3d5e7c03110093117b7cc307b89c2e9d10ff6c5eb"
+  }
+}

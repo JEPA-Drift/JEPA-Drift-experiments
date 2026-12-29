@@ -1,0 +1,97 @@
+{
+  "arms": {
+    "PCA20": 20,
+    "PCA8": 8,
+    "PRIVILEGED_PC1_AXIS": 1
+  },
+  "bases": {
+    "ALT": 128,
+    "CAL": 512,
+    "FIT": 128,
+    "HOLD": 1024
+  },
+  "batch_bases": 32,
+  "calibration": {
+    "alpha": 0.05,
+    "crossing": "SCORE STRICTLY ABOVE THE CUTOFF",
+    "rank": 488
+  },
+  "claims": {
+    "analytic_guarantee": "NONE",
+    "comparison": "A difference at the attained cutoffs does not identify the causal contribution of any mechanism",
+    "policy": "The original historical cutoffs and policy are unchanged",
+    "scope": "Fitted synthetic reference conditional on one TRAIN fit; no new native market history or native risk",
+    "thresholds": "Conditional-model order statistics of simulated CAL, separate from attained HOLD risk"
+  },
+  "clock": {
+    "first_score_tick": 65,
+    "horizon": 180,
+    "last_changed_tick": 144,
+    "onset_tick": 81
+  },
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "generator": "PCG64",
+  "information": {
+    "episode_nats": 8.0,
+    "nats_per_tick": {
+      "PCA20": 0.125,
+      "PCA8": 0.125,
+      "PRIVILEGED_PC1_AXIS": 0.125,
+      "RAW": 0.125
+    }
+  },
+  "key": "(seed words, role code, replicate)",
+  "label": "FITTED_SYNTHETIC",
+  "ordinary_mean": {
+    "operational_comparison": "UNAVAILABLE",
+    "reason": "NO_ACCEPTED_ORDINARY_MEAN_SCORER_AT_WIDTHS_8_AND_20_WITH_THE_C02_CLOCK_CAP_METRIC_AND_WINDOW_BANK",
+    "substitute": "Aggregate norm, angle and zero-gain readings of the past mean and its James-Stein rescaling"
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "b0a0b92840511f300ae39e0eb1d24f0d67d543ce15545902616d64fa2e1792c8",
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+    "numpy": "2.4.4",
+    "ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "unpinned_module_sha256": {
+      "covariance": "0af9e66ce8e32dd45b148c37b789cbd20393febbd22c4544407de627e75cda47",
+      "dimension": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+      "tail_bank": "86b0ca64f52c9364da331e75a45530e82106bed5b85ff6b21bdc80553d18fb18"
+    }
+  },
+  "reference_arm": "PRIVILEGED_PC1_AXIS",
+  "reference_inputs": "Signed leading TRAIN axis only; shift sign, onset and magnitude are withheld",
+  "role_codes": {
+    "ALT": 4,
+    "CAL": 2,
+    "FIT": 1,
+    "HOLD": 3
+  },
+  "schema": "R29_ECB29_I05_FITTED_GAUSSIAN_V1",
+  "seed_words": [
+    20261229,
+    5
+  ],
+  "shift": {
+    "duration": 64,
+    "nats_per_tick": 0.125,
+    "target": "PC1",
+    "variants": {
+      "MINUS": -1.0,
+      "PLUS": 1.0,
+      "UNCHANGED": 0.0
+    }
+  }
+}
