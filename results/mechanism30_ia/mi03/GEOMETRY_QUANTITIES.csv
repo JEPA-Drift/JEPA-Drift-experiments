@@ -1,0 +1,14 @@
+quantity,value
+condition_limit,10000
+map_condition,26.962912017836256
+rotation_largest_departure_from_identity,1.387966031910868
+plane_smallest_cosine,0.69063258027857655
+plane_largest_cosine,0.99999999999729861
+source_population_condition,8
+source_fitted_condition,8.0544285601373691
+source_transported_retained_share,0.33480753254801843
+source_refitted_retained_share,0.33480753254801843
+transformed_population_condition,1046.5270081752783
+transformed_fitted_condition,1036.4540256756352
+transformed_transported_retained_share,0.33480753254801848
+transformed_refitted_retained_share,0.29171388070239102

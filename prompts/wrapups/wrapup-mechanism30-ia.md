@@ -59,3 +59,11 @@ The cumulative READY pointer identifies factorial payload `8208c7b88be1e1a92e8b3
 The variational argument covers singular covariance and shows when true-center reflection improves local linear access to an odd location score. At the true center the cubic has location access 0.6 despite its zero point derivative. For the quadratic log-scale code, reflection reduces access from 2 to 0. With a frozen center error of 0.3 standard deviations, the cubic has bias −1.008, location access 0.622 and log-scale access 0.161. An intercept removes constant bias on the reference law and leaves the even component. The independent FIT/HOLD probe reports conditional uncertainty on the variational value. The analytic note and 24-row synthetic table are in `results/mechanism30_ia/mi06/`. All 34 focused tests passed.
 
 The cumulative READY pointer also identifies MI06 payload `fb7def983415458e823fe5a6e95b0bffa97a18b1`. Its conditional linear-access quantities are separate from the sequential MI02 findings.
+
+## MI03 synthetic transport checkpoint
+
+The 26-dimensional synthetic test used 4,096 FIT rows, 256 shared CAL bases, a separate 256-base CAL redraw, 256 HOLD bases and 128 ALT bases. The map, transported center and metric, orthogonal rotation after whitening and projected Gaussian information met their numerical tolerances. The covariant score variants differed by at most 2.14 × 10⁻¹³. With shared CAL, full isotropic whitening, the full adaptive whitened metric and the transported PCA8 projection gave the same alarm classifications and first ticks on the tested paths.
+
+At nominal α = .05, replacing shared CAL with a separate CAL draw changed the transported PCA8 cutoff from 4.2010 to 3.8746 and changed five HOLD alarm classifications. Under shared CAL, fitting a new PCA8 plane changed nine of 256 HOLD classifications and lowered retained information share from 0.3348 to 0.2917. Extracting the diagonal after rotation changed scores and cutoffs, with no HOLD classification change in this sample at α = .05. Shrinking before whitening changed 17 HOLD alarm classifications at the same α. These are diagnostic counts from one synthetic configuration.
+
+The generator is `experiments/mechanism30_ia_mi03.py`. All 15 focused tests and the numerical transport checks passed. The seven tables and their hash manifest are in `results/mechanism30_ia/mi03/`.

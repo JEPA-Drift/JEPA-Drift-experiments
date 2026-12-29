@@ -1,0 +1,35 @@
+field,value
+convention,"""Rows map as x L and columns as B x with B = L'; slot 7 becomes -x_7 and slot i becomes x_i - x_7"""
+covariant,"""Full whitening with the identity or full metric, and the projection carried as inverse(B)' A"""
+shrink_before,"""Kernel shrinker and full metric on centred unwhitened rows; FULL_ADAPTIVE shrinks after whitening"""
+same_cal,"""Both frames are calibrated on the same CAL bases, so a covariant arm reuses the same order statistic"""
+independent_cal,"""The transformed frame uses a separate CAL draw: a covariant arm then shows CAL redraw only"""
+ties,"""An alarm is strictly above the cutoff; near ties are paths with an eligible score within tolerance of it"""
+risk,"""Small algebraic sample: alarm counts are not risk estimates and support no risk-equivalence claim"""
+strata,"""One clean Gaussian stratum; no composite cutoff is formed"""
+historical,"""FULL26 CONDITION_ABOVE_LIMIT stays binding; the limit here concerns the synthetic matrices only"""
+unused_roles,"""PRETRAIN, DEV, NORM, NULL_PLAN and initialization: NOT_USED"""
+schema,"""MI03_TRANSPORT_V1"""
+counts,"{""CAL"": 256, ""HOLD"": 256, ""ALT"": 128, ""FIT_ROWS"": 4096}"
+generator,"""PCG64"""
+seed_root,202612293003
+spawn_key,"""(world, role code, training draw, calibration draw, base)"""
+world,0
+training_draw,0
+role_codes,"{""GEOMETRY"": 1, ""FIT"": 2, ""CAL"": 3, ""HOLD"": 4, ""ALT"": 5}"
+streams,"{""CAL_SHARED"": [""CAL"", 0], ""CAL_INDEPENDENT"": [""CAL"", 1], ""HOLD"": [""HOLD"", 0], ""ALT"": [""ALT"", 0]}"
+dimension,26
+slot,7
+width,8
+eigenvalues,"[4.0, 3.6807506024995007, 3.3869812494501086, 3.1166583186419996, 2.8679104960316546, 2.639015821545789, 2.428389768790094, 2.23457427614444, 2.056227653312133, 1.8921152934511918, 1.7411011265922482, 1.6021397551792442, 1.4742692172911014, 1.356604327447672, 1.248330548901612, 1.1486983549970349, 1.0570180405613805, 0.9726549474122858, 0.8950250709279725, 0.8235910172675733, 0.7578582832551991, 0.6973718331752028, 0.6417129487814521, 0.5904963307147653, 0.5433674312630292, 0.5]"
+centre,"[-1.0, -0.92, -0.84, -0.76, -0.6799999999999999, -0.6, -0.52, -0.43999999999999995, -0.36, -0.28, -0.19999999999999996, -0.12, -0.040000000000000036, 0.040000000000000036, 0.1200000000000001, 0.19999999999999996, 0.28, 0.3600000000000001, 0.43999999999999995, 0.52, 0.6000000000000001, 0.6799999999999999, 0.76, 0.8400000000000001, 0.9199999999999999, 1.0]"
+information_nats,0.125
+clock,"{""first_score"": 65, ""horizon"": 180, ""onset"": 81, ""duration"": 64}"
+alphas,"[0.025, 0.05, 0.1]"
+primary_alpha,0.05
+arms,"{""FULL_ISOTROPIC"": {""encoder"": ""WHITENED"", ""metric"": ""identity"", ""departure"": """"}, ""FULL_ADAPTIVE"": {""encoder"": ""WHITENED"", ""metric"": ""full"", ""departure"": """"}, ""PCA8_TRANSPORTED"": {""encoder"": ""TRANSPORTED"", ""metric"": ""diagonal"", ""departure"": """"}, ""PCA8_REFITTED"": {""encoder"": ""REFITTED"", ""metric"": ""diagonal"", ""departure"": ""TOP8_REFITTED_IN_NEW_COORDINATES""}, ""FULL_DIAGONAL"": {""encoder"": ""WHITENED"", ""metric"": ""diagonal"", ""departure"": ""DIAGONAL_EXTRACTED_AFTER_ROTATION""}, ""SHRINK_BEFORE_WHITENING"": {""encoder"": ""CENTRED"", ""metric"": ""full"", ""departure"": ""IDENTITY_TARGET_IN_UNWHITENED_COORDINATES""}}"
+geometry_tolerance,1e-09
+score_tolerance,1e-08
+condition_limit,10000.0
+numpy,"""2.4.4"""
+sha256,"{""runner"": ""03ed5bca22e0bb512d56ff2847ba2af24c1cd1f11d64d7a954394d24fd5d7310"", ""adapter"": ""c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"", ""kernel"": ""7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1""}"
