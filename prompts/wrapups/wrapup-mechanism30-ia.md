@@ -51,3 +51,5 @@ The eight-arm design crossed width (20 or 8), metric (adaptive diagonal or ident
 | Identity, ordinary mean | +5.40 [4.74, 6.06] | [−0.54, +0.18] | Established |
 
 Within-width metric and gain contrasts met the risk-equivalence criterion. Adaptive diagonal minus identity raised mean loss by 0.12 to 0.20 ticks. James–Stein minus ordinary mean lowered mean loss by 0.47 to 0.99 ticks. All six L64 interaction intervals included zero. These paired estimates are conditional on this calibration draw and support no additive attribution. In the adaptive-diagonal James–Stein arms, changed minus unchanged twin loss was −5.12 ticks at width 20 and −10.61 at width 8. The aggregate bundle also records all pre-Page increment terms, observed increments and complete alarm partitions. The radial sequential benchmark and estimated-covariance extension are pending.
+
+The cumulative READY pointer identifies factorial payload `8208c7b88be1e1a92e8b3a989b6b019bfaaf90fc` and preserves the earlier reference result commit.

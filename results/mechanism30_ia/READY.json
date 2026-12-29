@@ -1,23 +1,36 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI02 reference, MI01 theory and incremental MI09 statistics",
+  "task": "MI02 reference and factorial, MI01 theory and incremental MI09 statistics",
   "status": "PARTIAL",
-  "payload_commit": "28039c2ba9065fc6a94f582a90c934796e89fc0f",
+  "payload_commit": "8208c7b88be1e1a92e8b3a989b6b019bfaaf90fc",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
     "docs/sections/mechanism30_ia_statistics.md",
     "docs/sections/mechanism30_ia_theory.md",
     "experiments/mechanism30_ia_mi01.py",
     "experiments/mechanism30_ia_mi02.py",
+    "experiments/mechanism30_ia_mi02_cross.py",
     "tests/test_mechanism30_ia_mi01.py",
     "tests/test_mechanism30_ia_mi02.py",
+    "tests/test_mechanism30_ia_mi02_cross.py",
     "prompts/wrapups/wrapup-mechanism30-ia.md",
     "results/mechanism30_ia/mi01/SHA256SUMS",
     "results/mechanism30_ia/mi01/mi01_envelope.csv",
     "results/mechanism30_ia/mi01/mi01_power.csv",
     "results/mechanism30_ia/mi01/mi01_power.pdf",
     "results/mechanism30_ia/mi01/mi01_power.png",
+    "results/mechanism30_ia/mi02_cross/ALT_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_cross/ALT_INCREMENTS.csv",
+    "results/mechanism30_ia/mi02_cross/ALT_PARTITION.csv",
+    "results/mechanism30_ia/mi02_cross/ALT_TWIN_CHANGES.csv",
+    "results/mechanism30_ia/mi02_cross/ALT_TWIN_COUNTS.csv",
+    "results/mechanism30_ia/mi02_cross/CALIBRATION.csv",
+    "results/mechanism30_ia/mi02_cross/DESIGN.json",
+    "results/mechanism30_ia/mi02_cross/HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_cross/HOLD_RISK.csv",
+    "results/mechanism30_ia/mi02_cross/SHA256SUMS",
+    "results/mechanism30_ia/mi02_cross/STAGE_COST.csv",
     "results/mechanism30_ia/mi02_reference/ALT_CONTRASTS.csv",
     "results/mechanism30_ia/mi02_reference/ALT_PARTITION.csv",
     "results/mechanism30_ia/mi02_reference/ALT_READINGS.csv",
@@ -42,10 +55,17 @@
     "estimate": 5.31201171875,
     "interval_95_percent": [4.656584903303936, 5.967438534196064]
   },
+  "factorial": {
+    "completion_utc": "2026-12-29T17:47:54Z",
+    "sample_counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2, "unchanged_twins_per_ALT_base": 1},
+    "width_20_minus_8_L64_ticks": {"diagonal_JS": 5.849, "identity_JS": 5.889, "diagonal_mean": 5.343, "identity_mean": 5.403},
+    "risk_equivalence": "Established in both ordinary-mean width contrasts, unestablished in both James–Stein width contrasts. All 8 within-width metric and gain contrasts met the margin.",
+    "risk_table": "results/mechanism30_ia/mi02_cross/HOLD_CONTRASTS.csv"
+  },
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
-    "One standardized Gaussian law, one signed-axis shift family and one calibration draw.",
-    "Primary contrast completed. Metric and shrinkage ablations, unchanged ALT twins and the radial benchmark are pending.",
+    "One standardized Gaussian law and one signed-axis shift family. Reference and factorial use distinct calibration draws.",
+    "The radial sequential benchmark and estimated-covariance extension are pending. MI09 describes the earlier reference stage.",
     "AXIS1 is a privileged reference arm."
   ]
 }
