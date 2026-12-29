@@ -17,7 +17,7 @@ The reference bundle contains only the unchanged adaptive-diagonal positive-part
 
 ## Current state
 
-`experiments/mechanism30_ia_mi02.py` generates the primary and secondary contrasts, complete ALT alarm partitions and descriptive changed-window diagnostics. A separate READY pointer identifies the payload commit and its paths.
+`experiments/mechanism30_ia_mi02.py` generates the primary and secondary contrasts, complete ALT alarm partitions and descriptive changed-window diagnostics. The remote payload commit is `97a42a3237d6c28242e9ba40f2bed0d86c694079`. The separate READY pointer identifies the payload paths and the incomplete MI02 controls.
 
 ## Vigilance points
 

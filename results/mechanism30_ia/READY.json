@@ -1,0 +1,41 @@
+{
+  "host": "ia",
+  "generation": "mechanism-v2-ia",
+  "task": "MI02",
+  "status": "PARTIAL",
+  "payload_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
+  "approved_paths": [
+    "experiments/mechanism30_ia_mi02.py",
+    "tests/test_mechanism30_ia_mi02.py",
+    "prompts/wrapups/wrapup-mechanism30-ia.md",
+    "results/mechanism30_ia/mi02_reference/ALT_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_reference/ALT_PARTITION.csv",
+    "results/mechanism30_ia/mi02_reference/ALT_READINGS.csv",
+    "results/mechanism30_ia/mi02_reference/CALIBRATION.csv",
+    "results/mechanism30_ia/mi02_reference/DESIGN.json",
+    "results/mechanism30_ia/mi02_reference/HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_reference/HOLD_RISK.csv",
+    "results/mechanism30_ia/mi02_reference/SHA256SUMS",
+    "results/mechanism30_ia/mi02_reference/STAGE_COST.csv"
+  ],
+  "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
+  "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
+  "sample_counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2},
+  "observed_risks": {
+    "alpha": 0.05,
+    "PCA20": 0.0516357421875,
+    "PCA8": 0.0517578125,
+    "difference_90_percent": [-0.003700315783807812, 0.0034559757143859584],
+    "equivalence_margin": 0.01
+  },
+  "observed_L64_difference": {
+    "estimate": 5.31201171875,
+    "interval_95_percent": [4.656584903303936, 5.967438534196064]
+  },
+  "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
+  "limitations": [
+    "One standardized Gaussian law, one signed-axis shift family and one calibration draw.",
+    "Primary contrast completed. Metric and shrinkage ablations, unchanged ALT twins and the radial benchmark are pending.",
+    "AXIS1 is a privileged reference arm."
+  ]
+}
