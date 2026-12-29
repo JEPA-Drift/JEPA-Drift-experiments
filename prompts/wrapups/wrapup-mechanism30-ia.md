@@ -99,3 +99,9 @@ The strict maximum of three exchangeable calibration maxima gives a 25% marginal
 Two disjoint 2,048-base CAL draws for one fixed width-8 LR-JS score yielded cutoffs 4.0647 and 4.2125. On the shared 4,096 HOLD bases, observed risks were 5.005% and 4.321%. Their paired difference was +0.684 percentage points, with an asymptotic pointwise 90% interval [+0.502, +0.930] and one-sided discordance. On the same 256 ALT bases for both cuts, pairing the two signs within base gave an A-minus-B L64 estimate of −0.576 ticks [−0.835, −0.317]. This measures sensitivity to the two thresholds. The training-size extension is unmeasured. The 11 focused tests passed. Results and digests are in `results/mechanism30_ia/mi07/`.
 
 The cumulative READY pointer identifies MI04 and MI07 at `6e0962cd4ebcc9e440164904606b6ba441b7e4cc`.
+
+## MI08 conditional scale checkpoint
+
+Two bilateral Page scores used the same revealed predictable state and axis. One arm used exact state scales and the other used scales estimated from one independent 769-row FIT sample. The strict joint cuts used 2,048 CAL bases. On 4,096 common HOLD bases, observed fitted and exact alarm risks were 4.224% and 4.028%, with a paired pointwise 90% interval [−0.010, +0.419] percentage points within the equivalence margin. On 256 sign-paired ALT bases, fitted-minus-exact L64 was +0.574 ticks [0.256, 0.892]. The experiment conditions on one FIT and one CAL draw and the specified revealed-state law.
+
+The exact likelihood-ratio factor and the bounded odd bet have null conditional mean one under their stated assumptions. The fitted factor can differ from one, and both Page statistics use rank calibration. All 16 focused tests passed. Proof, tables and digests are in `results/mechanism30_ia/mi08/`.

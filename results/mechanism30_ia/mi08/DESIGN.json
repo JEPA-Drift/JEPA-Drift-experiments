@@ -1,0 +1,76 @@
+{
+  "alpha": 0.05,
+  "arms": [
+    "EXACT",
+    "FITTED"
+  ],
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "reset_at_onset": "NONE",
+    "shift": 0.5
+  },
+  "counts": {
+    "ALT": 256,
+    "CAL": 2048,
+    "FIT": 769,
+    "HOLD": 4096
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "fixed_default": true,
+  "law": {
+    "scales": [
+      1.0,
+      1.5
+    ],
+    "state_probability": 0.5
+  },
+  "notes": {
+    "access": "Both arms read the same rows and the state revealed before each tick; neither is told sign or onset",
+    "change": "Only the scale differs: exact (1, 1.5) or one frozen state-wise fit on an independent earlier sample",
+    "conditioning": "HOLD and ALT results are conditional on one FIT draw and one CAL draw",
+    "law": "Synthetic: X_t = s(A_t) e_t, A_t fair and independent, e_t independent N(0, 1), known centre 0",
+    "loss": "L64 is T-80 for a useful alarm and 64 otherwise; it is not a conditional delay or a run length",
+    "martingale": "Conditional mean one holds for single exact-LR factors; not for fitted factors, resets or maxima",
+    "risk_interval": "Pointwise: Clopper-Pearson per arm, asymptotic Tango score for the pair; no joint claim",
+    "unchanged": "On HOLD the useful and late cells are chance references on the target clock, not detections"
+  },
+  "numpy": "2.4.4",
+  "primary": {
+    "endpoint": "L64",
+    "risk": "HOLD FITTED minus EXACT"
+  },
+  "schema": "MI08_SCALE_V1",
+  "seeds": {
+    "bases": "0 to count-1; FIT is base 0 only",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "FIT": 1,
+      "HOLD": 3
+    },
+    "root": 202612293008,
+    "spawn_key": "(world, role code, draw, base, stream code)",
+    "stream_codes": {
+      "INNOVATION": 1,
+      "STATE": 2
+    },
+    "training_draw": 0,
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "95b7e92ad225ea4e14a2e2cce87240b86e01446062dba02666ec04c99be7902d",
+    "nuisance": "ac4b53889aac3e17f220d3329dd96fb72db74c0d5e08e5a71f8d6338c0b2df34",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  }
+}

@@ -1,0 +1,5 @@
+arm,sign,paths,prealarm,useful,late,miss,invalid
+EXACT,1,256,0,187,13,56,0
+EXACT,-1,256,0,203,9,44,0
+FITTED,1,256,0,180,18,58,0
+FITTED,-1,256,0,201,10,45,0
