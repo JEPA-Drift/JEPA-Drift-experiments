@@ -1,0 +1,114 @@
+{
+  "alpha": 0.05,
+  "batch": 64,
+  "change": {
+    "multiplier": 1.5,
+    "raw_shift": 0.5,
+    "scale_adjusted_shift": 0.75
+  },
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "nuisance_first": 81,
+    "nuisance_last": 144,
+    "onset": 81,
+    "reset": "NONE"
+  },
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "families": {
+    "RAW_SHIFT": "PRIMARY",
+    "SCALE_ADJUSTED_SHIFT": "SECONDARY",
+    "TWIN": "REFERENCE"
+  },
+  "notes": {
+    "composite": "One numerical cutoff in both strata; the single-stratum Beta law is not applied to it",
+    "conditioning": "HOLD and ALT results are conditional on one CAL draw",
+    "information": "Nominal Gaussian shift^2 / (2 multiplier^2) per tick for a known axis and scale; derived, not measured",
+    "law": "Synthetic law modeled on I05: independent N(0, I_26) ticks, first 8 scored, known centre and scale",
+    "loss": "L64 is T-80 for a useful alarm and 64 otherwise; it is not a conditional delay or a run length",
+    "marginal": "Fixed equal weights on the two potential strata of each base; the base is the independent unit",
+    "mixture": "One fair label per CAL base selects one stratum once; no policy sees a label on HOLD or ALT",
+    "nuisance": "All deviations times 1.5 on ticks 81 to 144, the target clock; the raw shift is added after scaling",
+    "pending": "Past-only RMS normalization, context oracle, gain and cap readings, other alphas: UNMEASURED",
+    "risk": "Finite-horizon alarm probability on the two declared nulls only; no general robustness or native-risk claim",
+    "risk_interval": "Clopper-Pearson by stratum, base t interval for the marginal, Tango score for paired contrasts",
+    "unchanged": "On HOLD and TWIN paths useful and L64 are chance references for ticks 81 to 144, not detections"
+  },
+  "numpy": "2.4.4",
+  "paths_per_base": {
+    "ALT": 8,
+    "CAL": 2,
+    "HOLD": 2
+  },
+  "policies": [
+    "CLEAN_ONLY",
+    "MIXTURE",
+    "MAX_OF_STRATA"
+  ],
+  "policy_pairs": [
+    [
+      "CLEAN_ONLY",
+      "MAX_OF_STRATA"
+    ],
+    [
+      "MIXTURE",
+      "MAX_OF_STRATA"
+    ],
+    [
+      "CLEAN_ONLY",
+      "MIXTURE"
+    ]
+  ],
+  "primary": {
+    "endpoint": "L64",
+    "family": "RAW_SHIFT"
+  },
+  "schema": "MI05_NUISANCE_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "metric": "diagonal",
+    "width": 8,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "bases": "0 to count-1 in every final role",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "mixture": "MIXTURE stream of the same CAL base index",
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "HOLD": 3,
+      "MIXTURE": 5,
+      "PILOT": 1
+    },
+    "root": 202612293005,
+    "spawn_key": "(world, role code, calibration draw, base)",
+    "training_draw": "NONE",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "ac4b53889aac3e17f220d3329dd96fb72db74c0d5e08e5a71f8d6338c0b2df34",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  },
+  "tier": "PREFERRED"
+}

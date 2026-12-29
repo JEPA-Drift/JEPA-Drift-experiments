@@ -69,3 +69,17 @@ At nominal α = .05, replacing shared CAL with a separate CAL draw changed the t
 The generator is `experiments/mechanism30_ia_mi03.py`. All 15 focused tests and the numerical transport checks passed. The seven tables and their hash manifest are in `results/mechanism30_ia/mi03/`.
 
 The cumulative READY pointer identifies MI03 diagnostics at `5601e27dd51f28eca6be290f9642e1cb0661d4c0`.
+
+## MI05 nuisance calibration checkpoint
+
+The width-8 LR-JS score stayed fixed across all three policies. A multiplier of 1.5 acted on ticks 81–144 before adding the same raw shift. Calibration used 16,384 bases, with 8,127 nuisance selections in the independently labeled mixture. HOLD used 16,384 paired bases; ALT used 1,024 paired bases, both signs and unchanged twins. The nominal changed-tick information for the raw shift is 0.125 nats in clean paths and 0.05556 in nuisance paths. The scale-adjusted comparison is secondary.
+
+| Policy | Cutoff | Clean HOLD | Nuisance HOLD | Equal-weight HOLD | Equal-weight raw-shift L64 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clean only | 4.1483 | 4.71% | 29.34% | 17.02% | 47.82 |
+| 50/50 mixture | 6.1103 | 0.57% | 9.58% | 5.08% | 56.91 |
+| Maximum of stratum cuts | 7.1708 | 0.16% | 5.06% | 2.61% | 59.51 |
+
+The nuisance cut binds the composite rule. At nominal α = .05, the rank guarantee is marginal over CAL draws under the clean law for the clean-only cut, under the mixture law for the mixture cut, and under each specified stratum for the composite cut. Observed HOLD and ALT summaries condition on the realized cuts. The mixture-minus-composite equal-weight raw-shift loss contrast is −2.60 ticks, with 95% paired interval [−2.85, −2.35], across policies with different risk targets. Under the composite cut within nuisance paths, the raw-shift loss relative to its unchanged twin is −4.70 ticks [−5.27, −4.13].
+
+The generator is `experiments/mechanism30_ia_mi05.py`. The 30 focused and reference tests passed. Twelve aggregate outputs and their digest manifest are in `results/mechanism30_ia/mi05/`. Past-only RMS and context-oracle variants remain pending.
