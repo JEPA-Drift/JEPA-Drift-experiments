@@ -1,0 +1,6072 @@
+{
+  "arms": {
+    "PCA20": {
+      "cost": {
+        "processed_ticks": 17640,
+        "scored_epochs": 98,
+        "seconds": 0.16134990006685257
+      },
+      "families": [
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "PC1": 0.0,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "PC1": 0.0,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "PC1": 0.0,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "PC1": 0.0,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.125
+        }
+      ],
+      "unchanged_twins": [
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        }
+      ],
+      "variants": [
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        }
+      ]
+    },
+    "PCA4": {
+      "cost": {
+        "processed_ticks": 17640,
+        "scored_epochs": 98,
+        "seconds": 0.08838112652301788
+      },
+      "families": [
+        {
+          "by_background": {
+            "B1": -0.5,
+            "B2": -0.125
+          },
+          "by_target": {
+            "PC1": -1.25,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -0.3125,
+            "smaller": 2
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": -4.5,
+            "B2": -4.125
+          },
+          "by_target": {
+            "PC1": -17.25,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -4.3125,
+            "smaller": 2
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": -1.375,
+            "B2": -2.75
+          },
+          "by_target": {
+            "PC1": -8.25,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -2.0625,
+            "smaller": 2
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": -7.375,
+            "B2": -10.75
+          },
+          "by_target": {
+            "PC1": -36.25,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -9.0625,
+            "smaller": 2
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.125
+        }
+      ],
+      "unchanged_twins": [
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        }
+      ],
+      "variants": [
+        {
+          "background": "B1",
+          "capped_loss": 28,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": -4,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 28
+        },
+        {
+          "background": "B2",
+          "capped_loss": 31,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": -1,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 31
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 28,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": -36,
+          "original_64_cap": {
+            "loss": 28,
+            "loss_minus_twin": -36
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 28
+        },
+        {
+          "background": "B2",
+          "capped_loss": 31,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": -33,
+          "original_64_cap": {
+            "loss": 31,
+            "loss_minus_twin": -33
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 31
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 64
+        },
+        {
+          "background": "B1",
+          "capped_loss": 21,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -11,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 21
+        },
+        {
+          "background": "B2",
+          "capped_loss": 15,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -17,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 15
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 27,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -5,
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 27
+        },
+        {
+          "background": "B1",
+          "capped_loss": 21,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -43,
+          "original_64_cap": {
+            "loss": 21,
+            "loss_minus_twin": -43
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 21
+        },
+        {
+          "background": "B2",
+          "capped_loss": 15,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -49,
+          "original_64_cap": {
+            "loss": 15,
+            "loss_minus_twin": -49
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 15
+        },
+        {
+          "background": "B1",
+          "capped_loss": 48,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -16,
+          "original_64_cap": {
+            "loss": 48,
+            "loss_minus_twin": -16
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 48
+        },
+        {
+          "background": "B2",
+          "capped_loss": 27,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -37,
+          "original_64_cap": {
+            "loss": 27,
+            "loss_minus_twin": -37
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 27
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        }
+      ]
+    },
+    "PCA8": {
+      "cost": {
+        "processed_ticks": 17640,
+        "scored_epochs": 98,
+        "seconds": 0.10177095979452133
+      },
+      "families": [
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "PC1": 0.0,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": -3.375
+          },
+          "by_target": {
+            "PC1": -6.75,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 1,
+            "larger": 0,
+            "mean_difference": -1.6875,
+            "smaller": 1
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": -1.25,
+            "B2": -3.5
+          },
+          "by_target": {
+            "PC1": -7.25,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": -2.25
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -2.375,
+            "smaller": 2
+          },
+          "duration": 32,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": -6.875,
+            "B2": -19.0
+          },
+          "by_target": {
+            "PC1": -34.5,
+            "PC12": 0.0,
+            "PC20": 0.0,
+            "PC8": -17.25
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 0,
+            "larger": 0,
+            "mean_difference": -12.9375,
+            "smaller": 2
+          },
+          "duration": 64,
+          "family": "PCA_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "RAW_COORDINATE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "RAW_AXIS",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.03125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 32,
+          "family": "DENSE",
+          "information_nats": 0.125
+        },
+        {
+          "by_background": {
+            "B1": 0.0,
+            "B2": 0.0
+          },
+          "by_target": {
+            "DENSE": 0.0
+          },
+          "contrast": {
+            "backgrounds": 2,
+            "equal": 2,
+            "larger": 0,
+            "mean_difference": 0.0,
+            "smaller": 0
+          },
+          "duration": 64,
+          "family": "DENSE",
+          "information_nats": 0.125
+        }
+      ],
+      "unchanged_twins": [
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "outcome": "miss",
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "outcome": "miss",
+          "useful_delay": null
+        }
+      ],
+      "variants": [
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "late",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 37,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": -27,
+          "original_64_cap": {
+            "loss": 37,
+            "loss_minus_twin": -27
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 37
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 22,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -10,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 22
+        },
+        {
+          "background": "B2",
+          "capped_loss": 17,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -15,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 17
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 28,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -4,
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 28
+        },
+        {
+          "background": "B1",
+          "capped_loss": 22,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -42,
+          "original_64_cap": {
+            "loss": 22,
+            "loss_minus_twin": -42
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 22
+        },
+        {
+          "background": "B2",
+          "capped_loss": 17,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -47,
+          "original_64_cap": {
+            "loss": 17,
+            "loss_minus_twin": -47
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 17
+        },
+        {
+          "background": "B1",
+          "capped_loss": 51,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -13,
+          "original_64_cap": {
+            "loss": 51,
+            "loss_minus_twin": -13
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 51
+        },
+        {
+          "background": "B2",
+          "capped_loss": 28,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -36,
+          "original_64_cap": {
+            "loss": 28,
+            "loss_minus_twin": -36
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC1",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 28
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 23,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": -9,
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 23
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "late",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 23,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -41,
+          "original_64_cap": {
+            "loss": 23,
+            "loss_minus_twin": -41
+          },
+          "outcome": "useful",
+          "sign": 1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 23
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 36,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": -28,
+          "original_64_cap": {
+            "loss": 36,
+            "loss_minus_twin": -28
+          },
+          "outcome": "useful",
+          "sign": -1,
+          "target": "PC8",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": 36
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC12",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "PC20",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "RAW_COORDINATE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.03125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 32,
+          "duration": 32,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 32,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": 1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B1",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        },
+        {
+          "background": "B2",
+          "capped_loss": 64,
+          "duration": 64,
+          "information_nats": 0.125,
+          "loss_minus_twin": 0,
+          "original_64_cap": {
+            "loss": 64,
+            "loss_minus_twin": 0
+          },
+          "outcome": "miss",
+          "sign": -1,
+          "target": "DENSE",
+          "twin": {
+            "capped_loss": 64,
+            "outcome": "miss",
+            "useful_delay": null
+          },
+          "useful_delay": null
+        }
+      ]
+    }
+  },
+  "backgrounds": 2,
+  "calibration_sha256": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_code_matches_pilot": true,
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "numpy": "2.4.4",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "group_digests": {
+      "derived": "dd84391368e41e59857ba5e599b131577d9c6d9529377d1d0f0c320d181140b8",
+      "design": "729a3c0bc05242989cc14cabf611592d5c9a2206876c29b1bd8b432d61d76941",
+      "fitted": "9d4ce63d8dde60587cafc2a37a7de1e7ab7e692ce5c94c88272efd21485937ce",
+      "source": "e38bb0a6a18c5b7c6fac6a6a828bb9324aca4d515eef1a4d00d15bfaebec4c9c"
+    },
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4",
+    "ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3"
+  },
+  "risk": {
+    "analytic_guarantee": "NONE",
+    "empirical": "Retrospective first-hit counts on the stated epochs only; the native null status is unknown",
+    "model_based_risk": "NOT_COMPUTED; TRAIN Gaussian information is a scale proxy and no native KL"
+  },
+  "role": "SENSITIVITY",
+  "schema": "R29_ECB29_I02_DIMENSION_SUPPORT_V1",
+  "unavailable_widths": {
+    "FULL26": "CONDITION_ABOVE_LIMIT"
+  },
+  "unit": "BACKGROUND_EPOCH"
+}
