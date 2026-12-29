@@ -1,9 +1,9 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI01–MI08 evidence, MI09 synthesis and the fresh MI04-R direction interaction",
+  "task": "MI01–MI08 evidence, MI09 synthesis, MI04-R and the 64-tick radial control",
   "status": "PARTIAL",
-  "payload_commit": "a978288d968a73e2c45a692387b018178c86e064",
+  "payload_commit": "ffec75b6d4f7dab5cea650b82d68693943e40f29",
   "synthesis_payload_commit": "4849458ad1afda31b97aff0cd5f78f24c242000c",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
@@ -133,7 +133,18 @@
     "results/mechanism30_ia/mi04_replication/SHARE_ALT_FIXED144.csv",
     "results/mechanism30_ia/mi04_replication/SHARE_ALT_FIXED144_GAP.csv",
     "results/mechanism30_ia/mi04_replication/SHARE_ALT_PARTITION.csv",
-    "results/mechanism30_ia/mi04_replication/STAGE_COST.csv"
+    "results/mechanism30_ia/mi04_replication/STAGE_COST.csv",
+    "experiments/mechanism30_ia_mi02_radial64.py",
+    "tests/test_mechanism30_ia_mi02_radial64.py",
+    "results/mechanism30_ia/mi02_radial64/ALT_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_radial64/ALT_PARTITION.csv",
+    "results/mechanism30_ia/mi02_radial64/CALIBRATION.csv",
+    "results/mechanism30_ia/mi02_radial64/DESIGN.json",
+    "results/mechanism30_ia/mi02_radial64/HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_radial64/HOLD_INTERACTION.csv",
+    "results/mechanism30_ia/mi02_radial64/HOLD_RISK.csv",
+    "results/mechanism30_ia/mi02_radial64/MANIFEST.json",
+    "results/mechanism30_ia/mi02_radial64/STAGE_COST.csv"
   ],
   "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
   "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
@@ -167,6 +178,7 @@
   },
   "direction_prior": "The weighted mixture lowered L64 under first-eight shifts by 5.29 ticks at pointwise equivalent HOLD risk. The full-sphere loss contrast was inconclusive.",
   "direction_replication": {
+    "payload_commit": "a978288d968a73e2c45a692387b018178c86e064",
     "completion_utc": "2026-12-29T22:50:45Z",
     "primary_estimand": "Mean D(full sphere) minus D(first eight) at CAL_A, D is weighted minus isotropic L64 averaged over both signs within base.",
     "sample_counts": {"CAL_per_draw": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2},
@@ -178,13 +190,30 @@
     "evidence_note": "results/mechanism30_ia/MI04_R_ARTICLE_FRAGMENT.md",
     "verification": {"focused_tests_passed": 23, "full_manifest_paths": 22, "primary_manifest_paths": 9}
   },
+  "radial64_control": {
+    "completion_utc": "2026-12-29T23:06:55Z",
+    "estimands": "L64 width 20 minus 8 for each score family, and the paired radial-minus-JS difference of width contrasts.",
+    "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2},
+    "radial_width_L64_ticks": {"estimate": 4.66748046875, "interval_95_percent": [4.136421251183973, 5.198539686316027]},
+    "JS_width_L64_ticks": {"estimate": 5.55517578125, "interval_95_percent": [4.931382571775633, 6.178968990724367]},
+    "interaction_L64_ticks": {"estimate": -0.8876953125, "interval_95_percent": [-1.5508704092020285, -0.22452021579797166]},
+    "interaction_L125_ticks": {"estimate": -0.11328125, "interval_95_percent": [-2.0416790261936866, 1.8151165261936866]},
+    "interaction_useful_probability": {"estimate": -0.0126953125, "interval_95_percent": [-0.037009773967647486, 0.011619148967647486]},
+    "HOLD": {
+      "alpha": 0.05, "radial8": 0.04986572265625, "radial20": 0.04620361328125, "JS8": 0.04498291015625, "JS20": 0.051025390625,
+      "equivalence": "EQUIVALENT_WITHIN_MARGIN for the two width and two within-width contrasts, pointwise",
+      "risk_table": "results/mechanism30_ia/mi02_radial64/HOLD_CONTRASTS.csv"
+    },
+    "loss_table": "results/mechanism30_ia/mi02_radial64/ALT_CONTRASTS.csv",
+    "verification": {"focused_tests_passed": 32, "manifest_paths": 8, "source_digests": 4}
+  },
   "calibration_spread": "At cutoffs 4.0647 and 4.2125 the common HOLD risk was 5.005% and 4.321%. Both cuts use independent 2,048-base CAL draws and the same evaluation bases.",
   "conditional_scale": "Fitted-minus-exact scale had paired HOLD equivalence and +0.574 ticks of L64 in the one revealed-state synthetic FIT and CAL configuration.",
   "verification": {"targeted_tests_passed": 145, "sha256_manifests_verified": 9, "synthesis_local_links_checked": 17},
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
     "The reference and factorial primary width contrasts use one standardized Gaussian law and one signed-axis shift family, with distinct calibration draws.",
-    "The 64-tick radial control, nuisance normalization and oracle, and joint covariance/training-size experiment remain pending. The published one-coordinate and fixed-window blocks are exploratory. Native reruns remain outside the scope.",
+    "Nuisance normalization and oracle and the joint covariance/training-size experiment remain pending. The published radial control uses a single CAL draw, fixed axis-1 alternative and stated clock. Native reruns remain outside the scope.",
     "AXIS1 is a privileged reference arm."
   ]
 }
