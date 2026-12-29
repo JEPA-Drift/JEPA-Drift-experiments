@@ -83,3 +83,5 @@ The width-8 LR-JS score stayed fixed across all three policies. A multiplier of 
 The nuisance cut binds the composite rule. At nominal α = .05, the rank guarantee is marginal over CAL draws under the clean law for the clean-only cut, under the mixture law for the mixture cut, and under each specified stratum for the composite cut. Observed HOLD and ALT summaries condition on the realized cuts. The mixture-minus-composite equal-weight raw-shift loss contrast is −2.60 ticks, with 95% paired interval [−2.85, −2.35], across policies with different risk targets. Under the composite cut within nuisance paths, the raw-shift loss relative to its unchanged twin is −4.70 ticks [−5.27, −4.13].
 
 The generator is `experiments/mechanism30_ia_mi05.py`. The 30 focused and reference tests passed. Twelve aggregate outputs and their digest manifest are in `results/mechanism30_ia/mi05/`. Past-only RMS and context-oracle variants remain pending.
+
+The cumulative READY pointer identifies MI05 calibration payload `7e330baa30cc9471999adeeb74ec188f3d2270bf`.
