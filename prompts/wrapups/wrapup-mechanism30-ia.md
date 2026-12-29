@@ -115,3 +115,5 @@ The [MI09 addendum](../../results/mechanism30_ia/MI09_ADDENDUM.md) summarizes th
 The dedicated MI02 radial sequential and estimated-covariance extensions, the MI04 one-coordinate law, the MI05 RMS and oracle extensions, the MI07 TRAIN-size comparison and native reruns remain outside the completed evidence.
 
 The combined MI01–MI08 targeted suite passed 145 tests. All nine result manifests passed SHA-256 verification.
+
+The cumulative READY pointer identifies the IA synthesis payload at `4849458ad1afda31b97aff0cd5f78f24c242000c`.
