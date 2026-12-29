@@ -97,3 +97,5 @@ The weighted-minus-isotropic Gaussian mixture scan reached an L64 difference of 
 The strict maximum of three exchangeable calibration maxima gives a 25% marginal upper bound. With continuous independent maxima the realized-cut risk follows Beta(1,3). The standard 5% rule instead uses an infinite cutoff at that sample size. The theoretical table also gives exact continuous-law reference quantiles at 512, 2,048, 8,192 and 16,384 bases.
 
 Two disjoint 2,048-base CAL draws for one fixed width-8 LR-JS score yielded cutoffs 4.0647 and 4.2125. On the shared 4,096 HOLD bases, observed risks were 5.005% and 4.321%. Their paired difference was +0.684 percentage points, with an asymptotic pointwise 90% interval [+0.502, +0.930] and one-sided discordance. On the same 256 ALT bases for both cuts, pairing the two signs within base gave an A-minus-B L64 estimate of −0.576 ticks [−0.835, −0.317]. This measures sensitivity to the two thresholds. The training-size extension is unmeasured. The 11 focused tests passed. Results and digests are in `results/mechanism30_ia/mi07/`.
+
+The cumulative READY pointer identifies MI04 and MI07 at `6e0962cd4ebcc9e440164904606b6ba441b7e4cc`.
