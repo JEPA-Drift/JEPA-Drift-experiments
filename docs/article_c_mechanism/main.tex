@@ -1,0 +1,193 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\makeatletter
+\renewcommand{\Notice@String}{Anonymous working draft. Author checks are pending.}
+\makeatother
+\hypersetup{pdfsubject={Anonymous working draft}}
+\icmltitlerunning{When Representation Rankings Change in Finite-Episode Monitoring}
+\begin{document}
+
+\twocolumn[
+\icmltitle{When Representation Rankings Change in Finite-Episode Monitoring}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.org}
+\icmlkeywords{change detection, representation learning, finite-episode monitoring}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+A detector of a transient change must alarm before the change disappears, and its apparent advantage can depend on the cost of a miss, the calibration sample and the tested directions. We compare linear projections, predictive joint embeddings, masked reconstruction and reflected representations under a common first-alarm endpoint. In a fitted Gaussian control, two nested projections retain the same information about a mean shift, yet the wider procedure incurs 2.22 more sessions of capped loss (standard error 0.90) at a higher observed false-alarm rate, conditional on one fit and calibration. In one of two synthetic panels, the sample ordering of predictive and reconstruction codes reverses when a missed episode costs 125 instead of 64 ticks, with both paired intervals including zero. On one of two retrospective foreign-exchange backgrounds, all 24 useful hits of a raw predictive code under a secondary calibration policy coincide with useful alarms of unchanged controls. The evidence supports conditional comparisons of monitoring procedures and leaves the general contribution of predictive pretraining unresolved.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Consider an unlabelled stream of vectors. The target of the monitor is a change in the distribution of those vectors, and our interventions shift a mean for a finite episode. We make no claim about a changing conditional label mechanism. Compression can leave model information intact while changing the estimation problem faced by a detector with limited memory. Decisions also depend on how much the user values earlier detection relative to missing the episode.
+
+We ask when the ranking of two representations changes although the stream and the first-alarm rule stay fixed. Three comparisons address this question. A fitted Gaussian control holds retained information equal and varies projection width (\cref{sec:gaussian}). Two synthetic panels vary the cost of a miss and the fitted world (\cref{sec:misscost}). A retrospective exchange-rate case separates useful alarms from the response to an injected shift (\cref{sec:fx}). We report the marginal losses, useful-hit counts, paired contrasts and observed null alarms together, including the comparisons that favor simpler controls. All analyses are secondary analyses of existing experiments.
+
+\section{Related Work}
+\citet{tartakovsky2021} and \citet{sokolov2022} study transient targets. Our endpoint is an unconditional first alarm within a fixed episode under a whole-path budget. \citet{cao2015} study sequential detection after sketching. \citet{chen2022} illustrate the role of high-dimensional structure. \citet{halme2025} analyze James--Stein shrinkage for Gaussian mean changes, with guarantees that depend on the specified detection procedure. \citet{song2026} organizes nonparametric change-point analysis around representation, scoring, search and calibration. We keep those components distinct when we interpret a ranking.
+
+A joint-embedding predictive architecture (JEPA) learns a representation by predicting latent targets from observed context. \citet{thimonier2025} study masked feature prediction on tabular data. \citet{mahns2026} report stronger associations with second moments than with market direction in a temporal equity model. Our question concerns a frozen representation followed by a first-alarm rule, so the input, masking task and downstream endpoint differ from theirs.
+
+Group averaging under approximate invariance has prior theoretical treatment \cite{chen2020}, and related moment bounds are given by \citet{stein2013}. We use a two-element reflection of a fixed encoder as a control, and we claim no general optimality for it.
+
+\section{Information, Risk and Utility}
+\label{sec:utility}
+Let $X_t$ denote observation $t$, $T$ the first scored threshold crossing, $H$ the horizon and $p_H=P_0(T\le H)$ the null risk. Set $T=\infty$ in the absence of a crossing. An episode starts at $\nu$ and lasts $h$ ticks. A useful alarm satisfies $\nu\le T<\nu+h$, and $p$ denotes its probability under the alternative. Define the loss $L_c$ as $T-\nu+1$ on that event and as $c\ge h$ otherwise. Alarms before $\nu$ consume the opportunity to detect. At $c=h$, the last useful hit and a miss have equal loss.
+
+For methods $A$ and $B$ let $\Delta(c)=E[L_c^A-L_c^B]$. Only non-useful outcomes change with the cost, so
+\begin{equation}
+\label{eq:cost}
+\Delta(c)=\Delta(h)-(c-h)(p_A-p_B).
+\end{equation}
+This identity gives an empirical sensitivity analysis from paired first alarms alone. We report the inherited endpoint, which assigns 125 ticks to a miss, and the episode-capped endpoint at 64 together.
+
+A paired intervention additionally uses $L_c^{\mathrm{shifted}}-L_c^{\mathrm{unchanged}}$ on a common background. This contrast can change when the useful indicator stays constant, and a procedure with poor control performance can show a large apparent response to an injection. We therefore retain the two marginal losses, the joint useful indicators and the observed null risk.
+
+Suppose independent Gaussian observations have covariance $\Sigma\succ0$ and mean shift $\delta$. For full-column-rank $A$, the information per changed tick in $A^\top X_t$ is
+\begin{equation}
+\label{eq:info}
+I_A=\tfrac12\delta^\top A(A^\top\Sigma A)^{-1}A^\top\delta\le I=\tfrac12\delta^\top\Sigma^{-1}\delta.
+\end{equation}
+Whitening expresses $I_A$ as a squared projection length divided by two. With known pre-change mean and metric, the squared norm of the standardized sum over a known changed window of length $n$ has a noncentral chi-square distribution with $d$ degrees of freedom and noncentrality $2nI_A$, where $d$ is the projected dimension. For $n=64$, $I_A=0.125$ and level 0.05, the power is 0.8294 in eight dimensions and 0.6483 in twenty.
+
+Alignment can reverse this ordering. If the direction is uniform in 26 whitened coordinates and independent of the subspace, the retained fraction follows a Beta distribution with parameters $d/2$ and $(26-d)/2$ for $d<26$. Integrating the power at $I=0.125$ then gives 0.2945 in eight dimensions and 0.5005 in twenty. The full radial test has power 0.5854. The unrestricted full observation can always compute the projected rule.
+
+A simple bound describes what any rule could achieve. For each $j\le h$, the event $\nu\le T<\nu+j$ uses at most $j$ changed observations, and its null probability is at most $\alpha$ whenever $p_H\le\alpha$ and the episode ends by $H$. For a fixed signed shift the most powerful level-$\alpha$ test uses the standardized sum in that direction. With $\Phi$ the standard normal distribution function,
+\begin{equation}
+\label{eq:bound}
+E[L_h]\ge h-\sum_{j=1}^{h-1}\Phi\bigl(\Phi^{-1}(\alpha)+\sqrt{2jI}\bigr).
+\end{equation}
+Each term grants a separate test privileged access to the episode, so the bound carries no claim of simultaneous attainability. \Cref{app:derivations} gives the derivations.
+
+\section{Representation, Scoring and Calibration}
+\label{sec:score}
+With a fixed center $m$ and encoder $\phi$, the odd code is $O(x)=[\phi(x)-\phi(2m-x)]/2$. Its local tangent is $D\phi(m)(x-m)$. The even component uses the corresponding sum. Under central symmetry about $m$ and an odd location score $s$, the even component is uncorrelated with both $O$ and $s$.
+
+For a square-integrable code with covariance $C$ and cross-moment $b=\operatorname{Cov}(\phi,s)$, the quantity $b^\top C^+b$ is the squared projection norm of $s$ onto the centered linear code span, with $C^+$ the Moore--Penrose inverse. The best squared linear signal-to-variance ratio cannot decrease under the odd transformation, because each linear numerator stays fixed and its variance weakly decreases. This argument concerns linear access under symmetry. A scale change, a center error or a finite displacement can give different results.
+
+The working detector uses strictly past means over 16, 32, 64 and 128 ticks, truncated to the available past. At each tick from 65 it computes a diagonal precision from a regularized second moment over the 64 previous rows. It shrinks each mean toward zero by a positive-part James--Stein factor and caps the resulting metric norm at one. With $M$ the working precision, $\theta$ the capped estimate and $x$ the current normalized code, the increment is $\theta^\top M(x-\theta/2)$. A Page recursion \cite{page1954} adds the increment to the previous statistic and truncates below at zero. The first crossing uses the maximum over windows, and calibration uses one joint maximum per path.
+
+Consider $n_{\mathrm{cal}}$ null calibration maxima that are jointly exchangeable with a further null maximum, conditional on the frozen fit. A strict cutoff at the $k$th largest calibration maximum bounds the marginal risk by $k/(n_{\mathrm{cal}}+1)$. This follows by ranking the new maximum, with ties conservative. Risk at a particular realized cutoff varies, so we estimate it on held-out null paths. For paired risks we use the asymptotic score comparison of \citet{tango1998}.
+
+\section{Controlled Comparisons}
+\label{sec:controlled}
+\subsection{Equal Retained Information in a Fitted Gaussian Law}
+\label{sec:gaussian}
+A 26-dimensional fitted Gaussian model receives a displacement of half a training standard deviation along its leading principal axis over ticks 81--144 of 180. The first 64 observations initialize the detector. We compare principal component analysis (PCA) at widths eight and twenty with a privileged procedure that receives the leading axis alone. The direction sign is withheld. All three retain 0.125 nats per changed tick. Each uses its own strict rank-488 threshold on 512 calibration epochs. Both signs share each of 128 alternative bases.
+
+\begin{table}[t]
+\caption{Fitted Gaussian control at equal retained information. Null alarms are out of 1,024 paths and useful hits out of 256 signed settings on 128 bases. Each row uses its own calibrated cutoff, and the observed null risks differ.}
+\label{tab:gaussian}
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrr}
+\toprule
+Procedure & Null alarms & Useful hits & Mean $L_{64}$ \\
+\midrule
+Leading axis supplied & 32 & 217 & 39.61 \\
+PCA8 & 32 & 99 & 56.11 \\
+PCA20 & 54 & 68 & 58.34 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+\Cref{tab:gaussian} reports the outcomes. The paired PCA20 minus PCA8 loss difference is 2.223 sessions with standard error 0.900, and a normal approximation gives a 95\% interval of [0.46, 3.99]. A second estimand subtracts each procedure's unchanged loss on the same base. That matched difference is 3.129 with standard error 0.804, for an interval of [1.55, 4.71]. Both estimates condition on one fit and one calibration. The wider procedure has more zero-gain updates in every window. The single-axis reference changes the estimation problem and the shrinkage dimension simultaneously, so its advantage cannot be assigned to either alone.
+
+In a secondary numerical audit, the Gaussian synthesis and standardized PCA maps cancel algebraically and leave prefixes of a common standard-normal vector. The standardized reconstruction reproduces the reported cutoffs to within $10^{-10}$ and the marginal alarm counts. It yields 43 null alarms exclusive to PCA20 and 21 exclusive to PCA8. The 90\% paired score interval for the risk difference spans 0.88 to 3.49 percentage points, which would not meet a one-point equivalence margin. The loss comparison is therefore a comparison at unequal observed risk, with the wider procedure worse on both readings.
+
+\subsection{Miss Cost and Fitted Worlds}
+\label{sec:misscost}
+Two synthetic panels have 64 coordinates with shared and private factors. The private scale doubles at tick 126 on both null and changed paths. A positive shared mean episode starts at the same tick and lasts through tick 189. Scoring runs from tick 65 through 375. Each world has one fitted encoder and one initialization. A common cutoff for each arm takes the larger of the clean and doubled-scale thresholds, calibrated on 2,048 bases per condition. There are 256 alternative and 4,096 held-out null bases per world and condition.
+
+\begin{table}[t]
+\caption{Two synthetic panels under the private-scale intervention. Hits are out of 256 alternative bases and null alarms out of 4,096 held-out bases. Losses are mean ticks at miss costs 64 and 125.}
+\label{tab:panels}
+\begin{center}
+\begin{small}
+\begin{tabular}{llrrrr}
+\toprule
+ & Code & Hits & Null & $L_{64}$ & $L_{125}$ \\
+\midrule
+A & Odd JEPA & 178 & 187 & 49.79 & 68.38 \\
+A & Odd reconstr. & 168 & 225 & 48.21 & 69.18 \\
+A & JEPA tangent & 97 & 183 & 56.99 & 94.88 \\
+\midrule
+B & Odd JEPA & 185 & 227 & 46.74 & 63.66 \\
+B & Odd reconstr. & 123 & 194 & 53.63 & 85.32 \\
+B & JEPA tangent & 218 & 195 & 41.56 & 50.61 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+\begin{figure*}[t]
+\begin{center}
+\includegraphics[width=0.85\textwidth]{miss_cost.pdf}
+\caption{Odd JEPA minus odd reconstruction at miss costs 64 through 125. Negative differences favor odd JEPA. Shading gives pointwise 95\% paired Wald intervals conditional on fit, calibration and score bank. Axes differ between panels. Both panels use the private-scale intervention.}
+\label{fig:misscost}
+\end{center}
+\end{figure*}
+
+On panel A, reconstruction has the lower sample loss at cost 64 and JEPA has the lower sample loss at cost 125 (\cref{tab:panels,fig:misscost}). The empirical predictive-minus-reconstruction difference changes sign at $c=104.4$ ticks. The paired 95\% intervals are $[-0.39, 3.55]$ at 64 and $[-5.69, 4.08]$ at 125, so neither endpoint separates the two codes.
+
+Let $a$ be the estimated difference at 64 and $b$ the estimated difference in useful-hit rates. The paired variances of $a$, $b$ and $a-61b$ determine the covariance of $a$ and $b$. Inverting the pointwise Wald tests for $a-(c-64)b=0$ leaves every $c\ge64$ compatible with indifference. The sample crossing does not locate a population transition.
+
+On panel B the corresponding intervals exclude zero at both endpoints and favor JEPA, which also has more observed null alarms (227 against 194). The tangent-minus-odd contrast changes sign between panels under both penalties. At cost 125 the paired differences are 26.50 [21.98, 31.02] ticks on panel A and $-13.04$ [$-16.86$, $-9.23$] on panel B, with pointwise 95\% intervals conditional on fit and calibration. World, training and calibration vary together, so the reversal has no single identified cause.
+
+Two controls limit a predictive interpretation. An odd code from the same architecture trained after independently permuting training rows within each input column records 179 and 158 useful hits on panels A and B with 185 and 204 null alarms. On panel A this is close to the 178 hits and 187 null alarms of odd JEPA. Width-four PCA, a dimension-unmatched reference, records 219 and 221 useful hits with 168 and 212 null alarms. It exceeds every code in \cref{tab:panels} in useful hits. Calibration also matters. In an earlier world with two independent calibrations and reused evaluation paths, the interval for the same predictive-minus-reconstruction loss excludes zero under one calibration and includes it under the other (\cref{app:synthetic}).
+
+\section{Retrospective Exchange-Rate Case}
+\label{sec:fx}
+Source: ECB statistics. All detector measures are derived calculations on indicative reference rates from a historical archive that can include revisions. The 2008--2019 study uses 26 currencies selected on 769 training returns. Neural models share width eight, 40 epochs and 120 updates. Counting matrix and attention products gives about 1.40 times more training work for JEPA than for reconstruction. The permutation control independently shuffles training columns and thus changes visible dependence. An affine predictor of frozen teacher outputs reduces development mean squared error by 41.6\% and 40.2\% relative to the original predictor at the two initializations. The targets differ across initializations.
+
+Each of 20 arms has a strict cutoff at the maximum of three calibration epochs. A 25\% marginal upper bound would require exchangeability with a further null epoch, and the dated epochs have unknown null status. One odd reconstruction arm alarms once on two common evaluation epochs of 116 scored sessions each. The other 19 arms record no alarm there, which leaves their population risks unresolved. Two separate backgrounds host all injected changes. Six targets, two sizes, two durations and two signs give 48 dependent settings per background.
+
+For the leading training axis, PCA4, PCA8 and PCA20 record 12, 8 and 0 useful hits out of 16 at their respective cutoffs, despite preserving the same fitted Gaussian proxy. Removing the most influential calibration epoch in a fixed diagnostic changes PCA20 from zero to four useful alarms out of four, with an alarm on one of two unchanged controls. The original cutoff remains primary. Retained information, the score response and the cutoff thus describe different parts of the decision.
+
+Odd reconstruction matches or exceeds odd JEPA in leading-axis counts in each primary comparison. At initialization zero on the second background both detect seven of eight settings, while their mean episode-capped losses differ by 1.00 session (18.75 and 19.75). Equal useful-hit counts can therefore hide a difference in delay.
+
+Under a secondary block-resampled calibration, raw JEPA has 24 useful hits on the second background and none on the first. All 24 are shared with useful alarms of the unchanged controls. Average losses are 40.25 sessions with the shift and 41.00 without it. The hit count alone would suggest a sensitivity that the paired contrast does not support.
+
+Under a separately recalibrated volatility intervention, odd reconstruction records 37 useful hits on the second background against 48 useful unchanged settings. The mean paired difference is $+5.83$ sessions, so the shift worsens its loss. Odd JEPA gains ten useful settings and loses none relative to its own unchanged control, with a paired difference of $-6.15$ sessions. These volatility contrasts reuse one background and method-specific thresholds. \Cref{app:fx} reports the remaining arms, both backgrounds and a third initialization.
+
+\section{Limitations and Implications}
+Information retention, a useful-hit count and a chosen loss answer different questions. Our comparisons rely on a specified score bank and few fits, and most intervals are pointwise and conditional on fit and calibration. The omission of a clean pairing-only control in the historical training comparison limits predictive attribution. Historical exposure cannot establish prospective false-alarm probabilities.
+
+For reporting, the results suggest showing the loss across a range of miss costs, the unchanged-background alarms and the observed null risk of each procedure next to its hit count. A wider range of independent worlds, matched training interventions and better-resolved operating points would be needed for general claims. The present results concern distributional monitoring and provide no trading or deployment recommendation.
+
+\section*{Impact Statement}
+A detector that reacts to nuisance changes may consume incident-response capacity or trigger premature actions. Reporting unchanged-background alarms and score-dependent uncertainty can reduce overinterpretation of retrospective demonstrations. Application-specific costs and prospective validation remain necessary.
+
+\section*{AI Disclosure Statement}
+Generative AI tools contributed to research planning, implementation proposals, analytical checks, numerical reanalysis, manuscript drafting and typesetting source. The experimental workflow used Codex for orchestration and Claude Code for scientific implementation and review. ChatGPT assisted with an earlier draft and the secondary audit. Author verification of the claims, proofs, code, references and data-use terms is pending, and this working statement does not report it as complete.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+\newpage
+\appendix
+\onecolumn
+\input{appendix}
+
+\end{document}

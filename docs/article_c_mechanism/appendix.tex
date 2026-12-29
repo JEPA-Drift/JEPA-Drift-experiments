@@ -1,0 +1,125 @@
+\section{Derivations}
+\label{app:derivations}
+\paragraph{Miss-cost identity.} Let $U$ indicate a useful alarm and $D=T-\nu+1$ its delay. Then $E[L_c]=E[DU]+c(1-p)$ and $E[L_c]-E[L_h]=(c-h)(1-p)$. Subtracting the expressions for two methods gives \cref{eq:cost}. The same algebra holds for paired sample means.
+
+\paragraph{Episode lower bound.} On a useful alarm $h-L_h=h-D$, and otherwise $h-L_h=0$. Hence $h-L_h=\sum_{j=1}^{h-1}\mathbf{1}\{\nu\le T<\nu+j\}$. Each event is determined by the observations before $\nu$, which have the same law under both hypotheses, by at most $j$ changed observations and by any randomization independent of the hypothesis. Its null probability is at most $p_H\le\alpha$. The Neyman--Pearson test for $j$ independent Gaussian observations with known shift has squared standardized separation $j\delta^\top\Sigma^{-1}\delta=2jI$, which bounds the probability of each event under the alternative. Summation gives \cref{eq:bound}.
+
+\paragraph{Radial power and alignment.} The standardized sum of $n$ changed observations has squared mean length $2nI_A$ in the projected space. At $n=64$ and $I_A=0.125$ the noncentrality is 16 in every dimension that retains the full shift, so the extra degrees of freedom alone lower the power. For a uniform direction in 26 whitened coordinates the retained fraction $R$ is $\mathrm{Beta}(d/2,(26-d)/2)$, and the reported averages integrate the power at noncentrality $16R$. These calculations assume a known mean, metric and window. They do not describe the adaptive detector of \cref{sec:score}.
+
+\paragraph{Reflected codes.} Write $\phi=O+E$ with $E$ the even component. Under central symmetry about $m$, products of odd and even square-integrable functions have mean zero. Since $O$ and $s$ also have mean zero, $\operatorname{Cov}(O,E)=0$ and $\operatorname{Cov}(E,s)=0$. Therefore $\operatorname{Cov}(\phi,s)=\operatorname{Cov}(O,s)$ and $\operatorname{Cov}(\phi)=\operatorname{Cov}(O)+\operatorname{Cov}(E)$. For each coefficient vector the numerator is unchanged and the variance weakly decreases, which gives the statement about the best linear ratio.
+
+\paragraph{Miss-cost interval.} With $V_a$, $V_b$ and $V_{ab}$ the paired variances and covariance of the estimates $a$ and $b$, $\operatorname{Var}(a-61b)=V_a-122V_{ab}+3721V_b$. The third reported variance therefore determines $V_{ab}$. A cost $c$ is retained when $|a-(c-64)b|$ is at most 1.96 times the resulting standard error. The set is pointwise in $c$ and conditional on fit and calibration.
+
+\section{Experimental Settings}
+\label{app:settings}
+\paragraph{Fitted Gaussian control.} The generator is one Gaussian law fitted to the 26-dimensional training returns. Calibration uses 512 epochs of 180 ticks, null evaluation 1,024 epochs and the alternative 128 bases with both signs. Scoring starts at tick 65. The rank-488 cutoff is the 25th largest calibration maximum, so the marginal bound is $25/513$, or 4.87\%. Observed null rates are 3.13\% for the supplied axis and PCA8 and 5.27\% for PCA20. Standard errors average the two signs within each base.
+
+\paragraph{Synthetic panels.} Each world has its own generator, fit, calibration and evaluation bases. The independent random base is the statistical unit. The clean condition keeps the background law fixed, and the private-scale condition doubles the private scale from tick 126 on null and changed paths alike. The nominal level of 0.05 gives the 102nd largest of 2,048 maxima and a marginal bound of $102/2049$, or 4.98\%, within each condition. Realized risk can exceed this average bound. Odd JEPA on panel B has 227 null alarms in 4,096 paths, or 5.54\%. A useful alarm falls in ticks 126--189, and all other outcomes receive the miss cost.
+
+\paragraph{Exchange-rate case.} The 20 arms comprise raw and odd mappings of eight neural states, two JEPA tangents, PCA8 and PCA20. The eight states are JEPA, reconstruction, column-permuted JEPA and frozen random weights at two initializations. PCA4 enters a separate linear comparison only. The reflection center is the training mean, and symmetry of the returns about it is not established. The targets are four training principal axes (PC1, PC8, PC12 and PC20), one raw coordinate and one dense direction. The shift sizes are 0.03125 and 0.125 nats per changed session under the fitted Gaussian proxy, and durations are 32 and 64 sessions.
+
+\section{Further Synthetic Comparisons}
+\label{app:synthetic}
+\Cref{tab:further} collects comparisons from earlier synthetic worlds under the 125-tick miss cost. They use different worlds, orientations and center access, so rows should not be pooled. The first three rows use a privileged known-zero center and an alarm on either sign. Rows four and five hold one world and its privileged known-zero center fixed and vary the calibration sample while reusing the evaluation paths.
+
+\begin{table}[ht]
+\caption{Loss differences in ticks with pointwise 95\% paired intervals where available. Positive values favor the second procedure. Null alarms are out of 1,024 and follow the order of the comparison.}
+\label{tab:further}
+\begin{center}
+\begin{small}
+\begin{tabular}{llrlr}
+\toprule
+Comparison & Setting & Difference & Interval & Null alarms \\
+\midrule
+Odd minus raw JEPA & Diagonal Page, doubled scale & $-59.64$ & Not listed & 49, 45 \\
+Odd minus raw JEPA & Kernel reference, doubled scale & $+20.35$ & Not listed & 59, 49 \\
+Detector interaction & Kernel minus Page & $+79.99$ & [69.50, 90.47] & As above \\
+Odd JEPA minus odd reconstruction & First calibration, doubled scale & $+10.70$ & [4.01, 17.40] & 37, 46 \\
+Odd JEPA minus odd reconstruction & Second calibration, doubled scale & $+5.34$ & [$-1.81$, 12.50] & 46, 43 \\
+Normal-score minus raw PCA8 & Nonlinear world, clean & $+5.93$ & [2.73, 9.13] & 1, 3 \\
+Normal-score minus raw PCA8 & Nonlinear world, doubled scale & $+5.74$ & [1.78, 9.71] & 47, 62 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+The effect of the odd projection changes sign with the detector. The calibration sample changes both the size of the predictive-minus-reconstruction difference and the order of the observed null risks. The point estimates in rows four and five favor reconstruction in both cases. The normal-score transform, a marginal alternative to a learned code, has higher loss and fewer null alarms than raw PCA8 in both conditions.
+
+\section{Further Exchange-Rate Comparisons}
+\label{app:fx}
+Source: ECB statistics, derived calculations. \Cref{tab:pc1} lists leading-axis hits under the maximum-of-three cutoff. The third initialization is a later addition on the same historical exposures and the same two backgrounds. Counts are paired across arms and dependent across settings.
+
+\begin{table}[ht]
+\caption{Useful leading-axis hits out of eight settings on the first and second backgrounds. The tangent was not evaluated at the third initialization.}
+\label{tab:pc1}
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrr}
+\toprule
+Arm & Initialization 0 & Initialization 1 & Initialization 2 \\
+\midrule
+Odd JEPA & 5 / 7 & 2 / 5 & 3 / 7 \\
+Odd reconstruction & 5 / 7 & 5 / 7 & 3 / 7 \\
+Odd column-permuted JEPA & 3 / 7 & 3 / 3 & 3 / 4 \\
+Odd frozen random & 3 / 3 & 3 / 4 & 2 / 3 \\
+JEPA tangent & 3 / 5 & 0 / 2 & -- \\
+Raw JEPA & 0 / 0 & 0 / 0 & 0 / 4 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+Few hits occur beyond the leading axis at the first two initializations. Odd reconstruction at initialization zero detects two PC12 settings on each background, PCA8 detects three PC8 settings on the second, and odd JEPA at initialization zero detects one raw-coordinate setting on the second. PC20 and the dense direction give no useful hit for any of the 20 arms. Over all 48 settings per background, the mean paired change in episode-capped loss at initialization zero is $-2.50$ and $-5.25$ sessions for odd JEPA and $-3.58$ and $-5.88$ for odd reconstruction.
+
+\begin{table}[ht]
+\caption{Two calibration policies applied to the same score paths at initialization zero. Max is the maximum of three calibration epochs. Block is the rank-974 cutoff from 1,024 block-resampled epochs. Evaluation counts are epochs with an alarm out of two, and useful hits are out of 48.}
+\label{tab:policy}
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Evaluation} & \multicolumn{2}{c}{First background} & \multicolumn{2}{c}{Second background} \\
+Arm & Max & Block & Max & Block & Max & Block \\
+\midrule
+Odd JEPA & 0 & 0 & 5 & 3 & 8 & 7 \\
+Raw JEPA & 0 & 0 & 0 & 0 & 0 & 24 \\
+Odd reconstruction & 1 & 0 & 7 & 5 & 9 & 7 \\
+PCA8 & 0 & 0 & 3 & 2 & 8 & 3 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+The block policy was a secondary analysis selected after the primary results (\cref{tab:policy}). Its marginal bound of $51/1025$ applies to a new draw from the resampling law, conditional on the calibration period, and does not transfer to a future market epoch. With this cutoff raw JEPA alarms on both unchanged backgrounds, at ticks 165 and 130. All 24 of its hits are 64-session settings whose unchanged control already has a useful alarm. The other three arms record no alarm on the unchanged backgrounds under either policy.
+
+\begin{table}[ht]
+\caption{Original returns (Orig.) against a 1.5-fold scaling of deviations from the training mean on ticks 81--144 (Vol.). Each arm is recalibrated under each treatment. Evaluation counts are out of two epochs and useful hits out of 48.}
+\label{tab:volatility}
+\begin{center}
+\begin{small}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Evaluation} & \multicolumn{2}{c}{First background} & \multicolumn{2}{c}{Second background} \\
+Arm & Orig. & Vol. & Orig. & Vol. & Orig. & Vol. \\
+\midrule
+Odd JEPA & 0 & 0 & 5 & 4 & 8 & 10 \\
+Raw JEPA & 0 & 0 & 0 & 0 & 0 & 0 \\
+Odd reconstruction & 1 & 1 & 7 & 7 & 9 & 37 \\
+Raw reconstruction & 0 & 0 & 0 & 0 & 0 & 0 \\
+PCA8 & 0 & 0 & 3 & 2 & 8 & 3 \\
+\bottomrule
+\end{tabular}
+\end{small}
+\end{center}
+\end{table}
+
+Under the volatility treatment (\cref{tab:volatility}), all 37 hits of odd reconstruction on the second background have a useful alarm on the matched unchanged control. Its mean paired loss there moves from $-5.88$ to $+5.83$ sessions. Odd JEPA moves from $-5.25$ to $-6.15$ with no alarm on the unchanged treated background. Raw JEPA also alarms on the unchanged second background. The null status of the transformed histories is unknown.
+
+At the third initialization all eight neural arms record no alarm on the two evaluation epochs. Across all targets, odd JEPA has 3 and 7 useful hits on the two backgrounds and odd reconstruction 3 and 9. The mean paired loss changes are $-0.98$ and $-3.94$ sessions for odd JEPA and $-1.56$ and $-4.81$ for odd reconstruction. Raw frozen random weights record 22 useful hits on the second background, all with a useful alarm on the unchanged control, and a mean paired change of only $-0.52$ sessions. This repeats the pattern of the raw predictive code without any training.
+
+Coordinates also affect the reading. Re-expressing the returns in US dollar coordinates with an invertible map and refitting PCA leaves the full information at 0.125 nats per changed session. PCA8 then retains 0.10915 nats for PC1 and 0.12077 for PC8. Its useful PC1 count stays at four of four variants, while its PC8 count rises from two to four of four with a refitted score and cutoff. PCA20 has no useful hit for either target in either frame. The euro frame remains primary.
+
+The masked prediction task offers limited support for the predictive objective. On 191 development dates and eight fixed masks, the frozen predictors have mean squared error 0.0356 and 0.0243 at the first two initializations. Constant baselines give 0.0408 and 0.0297, and affine least squares on the visible inputs gives 0.0208 and 0.0145. Each comparison uses the same teacher targets within one initialization.
