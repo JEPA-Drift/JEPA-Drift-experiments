@@ -2,13 +2,13 @@
 
 ## Context
 
-An editorial audit of the published I01–I04 aggregate records was admitted while the independently scheduled I05 Claude quota recovery remained pending. The input state is pinned at `33449f14d1265ac070d5638f31cb0c126ef5d39c`. Source: ECB statistics. All detector measures are derived calculations.
+The original editorial audit used I01–I04 at `33449f14d1265ac070d5638f31cb0c126ef5d39c`. The pre-freeze revision adds the published I05 fitted-Gaussian and I06 covariance nuisance exposures. Source: ECB statistics. All detector measures are derived calculations.
 
 ## Validated Results
 
-Role exposure was reconciled to the archived open sessions, embargoes, eligible intervals, 180-session epochs and unused tails. The historical HOLD record has two epochs and 232 scored sessions per width. The 96 registered variants per width reuse two SENSITIVITY backgrounds. For the fixed PC1 case, the audit independently reproduced the B1 and B2 paired loss differences and their mean across the historical, bootstrap and omit-third-epoch readings. The source links and table layout passed structural checks.
+Role exposure was reconciled to the archived open sessions, embargoes, eligible intervals, 180-session epochs and unused tails. The historical HOLD record has two epochs and 232 scored sessions per width. The 96 registered variants per width reuse two SENSITIVITY backgrounds. For the fixed PC1 case, the audit independently reproduced the B1 and B2 paired loss differences and their mean across the historical, bootstrap and omit-third-epoch readings. The revision distinguishes the Gaussian 25/513 strict rank bound averaged over CAL simulation from attained HOLD risk at the realized cutoff. It also checks the 128-base simulated ALT denominator and the 24 dependent nuisance paths per width drawn from two historical backgrounds. All 19 evidence links and 11 exposure rows were checked.
 
-`docs/sections/dec29_ia_ecb_exposure_audit.md` SHA-256 `b03ed301a6081e48cd6a718e0b2d30b51de88f441d0956398121d34ca213dc01`.
+`docs/sections/dec29_ia_ecb_exposure_audit.md` SHA-256 `b5b4d8c67029d874161eafc2d8e666b372d7ebdb3260c357696ef5b6a125bc99`. The original audit is pinned at `240e10ec6e236763966eac41741bfce58a6529a7` with SHA-256 `b03ed301a6081e48cd6a718e0b2d30b51de88f441d0956398121d34ca213dc01`.
 
 ## Errors and Dead Ends
 
