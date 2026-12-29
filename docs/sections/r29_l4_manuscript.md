@@ -69,7 +69,7 @@ The general finance transfer block remains in force. The D3 reader's 56 tests us
 
 ### ECB replay and conditional injection results
 
-The December 2026 archive contains indicative ECB reference rates through 2019 and can include historical revisions and backfills. The detector measures are derived calculations from ECB statistics. [IA statistical fragment](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/b23558359f9df7ed77fdb8121b1c5c23e2d43826/docs/sections/dec29_ia_ecb_final_statistics.md).
+The December 2026 archive contains indicative ECB reference rates through 2019 and can include historical revisions and backfills. The detector measures are derived calculations from ECB statistics. [IA statistical fragment](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/af776be3ad0841f738469cbeb22a3333ac362549/docs/sections/dec29_ia_ecb_final_statistics.md).
 
 The ECB comparison uses the frozen 2008–2019 roles and the 26 currencies selected on TRAIN. The historical evaluation periods have already been inspected. The L4 archive matched the independently attested wrapper digest, and all 39 published source digests matched, including the calendar, column order, observation masks and levels. The six independently recomputed role-local return digests differed. In the subsequent reconciliation, all 16 IA canonical arrays matched their published digests. The maximum absolute return difference was $4.44\times10^{-16}$ and the maximum difference scaled by the canonical TRAIN coordinate standard deviation was $7.96\times10^{-14}$, within the prespecified bounds of $10^{-12}$ and $10^{-8}$. This establishes numerical interoperability for the specified ECB comparison and retains the original bitwise mismatch. L4 admitted the ECB source for this local workflow using the canonical IA reference. [Published IA contract](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/4a909c7b1c913ce758253aee6edfd2834b9e84ed/results/ecb29_ia/i01/ECB_COMMON_READY.json) and [authenticated canonical archive notice](https://github.com/JEPA-Drift/JEPA-Drift-experiments/blob/c1857c5a971841103d827bbd12c4fb28fd050961/results/ecb29_ia/exchange/ECB_CANONICAL_CHECKSUM.json).
 
@@ -122,4 +122,4 @@ The opening draft, LaTeX source, core text and evidence map are preserved in the
 
 The [main evidence manifest](r29_l4_evidence_manifest.md) records accepted scope, provenance and excluded work. The [open-items memo](r29_l4_open_items.md) records the remaining review and evidence limits.
 
-The [2026-12-29 ECB reserve addendum](r29_l4_ecb_reserve_20261229.md) reports the preregistered third initialization and common volatility multiplier on the same historical exposures.
+The [2026-12-29 ECB reserve addendum](r29_l4_ecb_reserve_20261229.md) reports the preregistered third initialization, the common volatility multiplier and the IA EUR–USD numeraire diagnostic on the same historical exposures.
