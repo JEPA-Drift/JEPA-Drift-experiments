@@ -36,3 +36,5 @@ The generator `experiments/mechanism30_ia_mi01.py` and 17 focused tests cover th
 ## MI09 incremental statistics checkpoint
 
 The statistics fragment traces the historical simulation and the separate paired audit to the released aggregates, then reports the fresh reference contrast with the whole-path rank guarantee and the conditional paired equivalence reading. The two comparisons use the same standardized Gaussian law in exact arithmetic and independent calibration draws. The fragment attributes the historical TRAIN provenance to ECB statistics and documents direction privilege, reused retrospective histories and the pending controls. The cross of metric and gain remains the next scientific lot.
+
+The READY pointer identifies the cumulative payload at `28039c2ba9065fc6a94f582a90c934796e89fc0f` and retains the distinct primary MI02 result commit.
