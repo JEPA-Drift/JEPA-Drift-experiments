@@ -1,0 +1,244 @@
+{
+  "alpha": 0.05,
+  "alternative_interval": "Pointwise 95% t interval on one sign-averaged value per base",
+  "batch": 64,
+  "blocks": [
+    {
+      "alt": "ALT",
+      "arms": [
+        "GMIX26_WEIGHTED",
+        "GMIX26_ISO"
+      ],
+      "calibrations": [
+        "CAL_A",
+        "CAL_B"
+      ],
+      "contrasts": {
+        "PRIOR_ALLOCATION": [
+          "GMIX26_WEIGHTED",
+          "GMIX26_ISO"
+        ]
+      },
+      "geometry": "GEOMETRY",
+      "hold": "HOLD",
+      "laws": [
+        "UNIFORM_FIRST8",
+        "UNIFORM_SPHERE26"
+      ],
+      "name": "PRIMARY",
+      "shifts": "dense_shifts"
+    },
+    {
+      "alt": "COORD_ALT",
+      "arms": [
+        "GMIX26_WEIGHTED",
+        "GMIX26_ISO",
+        "COORDMAX26",
+        "RADIAL26"
+      ],
+      "calibrations": [
+        "COORD_CAL"
+      ],
+      "contrasts": {
+        "PRIOR_ALLOCATION": [
+          "GMIX26_WEIGHTED",
+          "GMIX26_ISO"
+        ],
+        "SPARSE_COMPARATOR": [
+          "COORDMAX26",
+          "RADIAL26"
+        ]
+      },
+      "geometry": "COORD_GEOMETRY",
+      "hold": "COORD_HOLD",
+      "laws": [
+        "ONE_COORDINATE"
+      ],
+      "name": "COORDINATE",
+      "shifts": "coordinate_shifts"
+    },
+    {
+      "alt": "SHARE_ALT",
+      "arms": [
+        "GMIX26_WEIGHTED",
+        "GMIX26_ISO"
+      ],
+      "calibrations": [
+        "CAL_A"
+      ],
+      "contrasts": {
+        "PRIOR_ALLOCATION": [
+          "GMIX26_WEIGHTED",
+          "GMIX26_ISO"
+        ]
+      },
+      "geometry": "SHARE_GEOMETRY",
+      "hold": "HOLD",
+      "laws": [
+        "FIXED_SHARE_0",
+        "FIXED_SHARE_8_OF_26",
+        "FIXED_SHARE_0.5",
+        "FIXED_SHARE_0.8",
+        "FIXED_SHARE_1"
+      ],
+      "name": "SHARE",
+      "shifts": "share_shifts"
+    }
+  ],
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "loss_caps": [
+      64.0,
+      125.0
+    ],
+    "onset": 81,
+    "read_tick": 144,
+    "shift_norm": 0.5,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "extension_counts": {
+    "ALT": 256,
+    "CAL": 2048,
+    "HOLD": 4096
+  },
+  "laws": {
+    "UNIFORM_FIRST8": 8,
+    "UNIFORM_SPHERE26": 26
+  },
+  "notes": {
+    "calibration": "CAL_A is primary; CAL_B is a precommitted sensitivity on the same HOLD and ALT, never pooled",
+    "conditioning": "HOLD and ALT intervals are conditional on the cutoffs of one CAL draw",
+    "endpoints": "L64 or L125 is T-80 for a first alarm in 81..144 and the cap otherwise; not a conditional delay",
+    "exclusions": "None: invalid CAL stops the run; an invalid HOLD or ALT path is counted and voids its paired interval",
+    "fixed_readout": "Window 64 at tick 144 on every ALT path regardless of alarms, against the whole-scan cutoff",
+    "orientation": "Negative L64 or L125 D favours weighted; positive USEFUL D favours weighted",
+    "pairing": "Signs, laws, arms and both CAL draws share bases; n is the number of independent ALT bases",
+    "primary": "D(UNIFORM_SPHERE26) - D(UNIFORM_FIRST8), D = weighted minus isotropic sign-averaged L64, CAL_A",
+    "risk_interval": "Asymptotic Tango score intervals, pointwise; no joint or finite-sample claim",
+    "shares": "Fixed first-eight energy shares with uniform block directions; share 8/26 is not the full-sphere law",
+    "stopping": "One tier per run, no sample extension, no ALT tuning, no restart after an alarm"
+  },
+  "numpy": "2.4.4",
+  "parent": "1bbadcd4b846a8fb0be4ec076fbfec29085046b9",
+  "primary_only": false,
+  "priors": {
+    "ISO": [
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616
+    ],
+    "WEIGHTED": [
+      0.025,
+      0.025,
+      0.025,
+      0.025,
+      0.025,
+      0.025,
+      0.025,
+      0.025,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778,
+      0.002777777777777778
+    ]
+  },
+  "schema": "MI04_R_LAW_INTERACTION_V1",
+  "seeds": {
+    "bases": "0 to count-1 in every role",
+    "dense_geometry_key": "(world, phase, role, law width, base)",
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "innovation_key": "(world, phase, role, base)",
+    "phases": {
+      "FINAL": 2,
+      "PILOT": 1
+    },
+    "roles": {
+      "ALT": 4,
+      "CAL_A": 1,
+      "CAL_B": 2,
+      "COORD_ALT": 13,
+      "COORD_CAL": 11,
+      "COORD_GEOMETRY": 14,
+      "COORD_HOLD": 12,
+      "GEOMETRY": 5,
+      "HOLD": 3,
+      "SHARE_ALT": 21,
+      "SHARE_GEOMETRY": 22
+    },
+    "root": 202612293104,
+    "training_draw": "NONE",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "0663c25681b4455d988934eb11985bac7d89dd5bea034e079d5d6e7050e0cf7a",
+    "intervals": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "mi02": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7",
+    "mi04": "8646a9fda4ce58654ef012bdca11521953c22ca542de8c6bb4e32ba9ef2f052c"
+  },
+  "shares": {
+    "FIXED_SHARE_0": 0.0,
+    "FIXED_SHARE_0.5": 0.5,
+    "FIXED_SHARE_0.8": 0.8,
+    "FIXED_SHARE_1": 1.0,
+    "FIXED_SHARE_8_OF_26": 0.3076923076923077
+  },
+  "tier": "PREFERRED",
+  "trace": 0.25
+}
