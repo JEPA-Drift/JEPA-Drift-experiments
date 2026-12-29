@@ -1,0 +1,58 @@
+{
+  "arms": {
+    "PCA20": {
+      "cutoff": 38.69840870255692,
+      "width": 20
+    },
+    "PCA4": {
+      "cutoff": 6.310899180058497,
+      "width": 4
+    },
+    "PCA8": {
+      "cutoff": 5.294040297299326,
+      "width": 8
+    }
+  },
+  "calibration_sha256": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "d22139d7d14160e0613cfb7566ee798c58f7aa24c44c6fbe5e4a31fca8302801",
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_code_matches_pilot": true,
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "numpy": "2.4.4",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "group_digests": {
+      "derived": "dd84391368e41e59857ba5e599b131577d9c6d9529377d1d0f0c320d181140b8",
+      "design": "729a3c0bc05242989cc14cabf611592d5c9a2206876c29b1bd8b432d61d76941",
+      "fitted": "9d4ce63d8dde60587cafc2a37a7de1e7ab7e692ce5c94c88272efd21485937ce",
+      "source": "e38bb0a6a18c5b7c6fac6a6a828bb9324aca4d515eef1a4d00d15bfaebec4c9c"
+    },
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_outputs_sha256": {
+      "CALIBRATION.json": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT.json": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "DIAGNOSTICS.json": "5f83a87c8305a48680f07e4cdcf3130cd60145624cf0d15ada83ce12f2ac751c",
+      "HOLD.json": "2ef5c3a2794e20cae31b9ab0cbe241ef500ad32a40a012fd4f62a72cf931bf0c",
+      "SENSITIVITY.json": "d559a06e9b3ee6b96eccf47c0e63b96f5491c82d9f8ddfe96e6fa6305fdcc554",
+      "STATUS.json": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4",
+    "threshold_code_sha256": "86b0ca64f52c9364da331e75a45530e82106bed5b85ff6b21bdc80553d18fb18"
+  },
+  "rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THREE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+  "schema": "R29_ECB29_I03_CALIBRATION_SENSITIVITY_V1"
+}

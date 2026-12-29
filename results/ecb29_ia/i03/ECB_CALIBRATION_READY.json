@@ -1,0 +1,60 @@
+{
+  "schema": "ECB_CALIBRATION_READY_V1",
+  "disposition": "ECB_CALIBRATION_READY",
+  "task": "ECB29-I03",
+  "scope": "L4_METADATA_CODE_AND_DERIVED_AGGREGATES",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "source": "Source: ECB statistics",
+  "values": "DERIVED",
+  "reading": "CONDITIONAL_CAL_REFERENCE_SENSITIVITY_AND_RETROSPECTIVE_NATIVE_BURDEN",
+  "runner": {
+    "module": "experiments.r29_ia_ecb_calibration",
+    "path": "experiments/r29_ia_ecb_calibration.py",
+    "sha256": "d22139d7d14160e0613cfb7566ee798c58f7aa24c44c6fbe5e4a31fca8302801",
+    "policy_callable": "bootstrap_policy",
+    "policy_type": "BootstrapPolicy"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_calibration.py",
+    "sha256": "94ce2bb30dc05987ce8ad19856dee981a946a43dcba28fa9726aa509795b82e6",
+    "focused_checks_passed": 105
+  },
+  "lineage": {
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_commit": "92cb8ad3d78d81222543a735ed73731485d5014a",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "f5801ea707d894b05c73b7585e20636354c361c382e1dfdf94a2930e78dfc6c6"
+  },
+  "design": {
+    "available_widths": [
+      "PCA4",
+      "PCA8",
+      "PCA20"
+    ],
+    "unavailable_widths": {
+      "FULL26": "CONDITION_ABOVE_LIMIT"
+    },
+    "variants_per_width": 96,
+    "paired_backgrounds": 2,
+    "nominal_block_length": 21,
+    "surrogates": 1024,
+    "rank": 974,
+    "alpha": 0.05,
+    "crossing": "STRICT_GREATER"
+  },
+  "policies_sha256": {
+    "HISTORICAL_POLICY.json": "5786397f2bfc6699c26cbd66973fa81f53249d87f6a999d21ea95d4374cb3389",
+    "BOOTSTRAP_POLICY.json": "853a85c6cf44d1de15872137f7beb796fb085eb50c75a26a52e19517333183fd"
+  },
+  "outputs_sha256": {
+    "HISTORICAL_POLICY.json": "5786397f2bfc6699c26cbd66973fa81f53249d87f6a999d21ea95d4374cb3389",
+    "BOOTSTRAP_POLICY.json": "853a85c6cf44d1de15872137f7beb796fb085eb50c75a26a52e19517333183fd",
+    "POLICY_RECEIPT.json": "03f03bfd066d87a1bed8b16f4b0cd6d44b6f59e1ef4704b969c6dc066f96b864",
+    "BOOTSTRAP_HOLD.json": "3401e26932524847f391d8960f01d752dd8278db5ee778984a61552d035af2a2",
+    "BOOTSTRAP_SENSITIVITY.json": "6534bba0811367387bfc410c40b8a169b8e013630054407bc88c7eff9dd6cff2",
+    "COMPARISON.json": "f39064b35e799f526fdd603ec5a2059434e93be0ecd53d6d8f8b83a2ef79aaf6",
+    "STATUS.json": "1510fafcf783c99e37ca846c86766aba3cb05679797e0aae1a4a9ea3c5967a03"
+  }
+}
