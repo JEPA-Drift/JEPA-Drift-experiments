@@ -1,0 +1,217 @@
+{
+  "alpha": 0.05,
+  "alternative_interval": "Pointwise 95% paired t interval on sign-averaged bases",
+  "arms": {
+    "PCA20_DIAGONAL_JS": {
+      "gain": "JS",
+      "metric": "diagonal",
+      "width": 20
+    },
+    "PCA20_DIAGONAL_MEAN": {
+      "gain": "MEAN",
+      "metric": "diagonal",
+      "width": 20
+    },
+    "PCA20_IDENTITY_JS": {
+      "gain": "JS",
+      "metric": "identity",
+      "width": 20
+    },
+    "PCA20_IDENTITY_MEAN": {
+      "gain": "MEAN",
+      "metric": "identity",
+      "width": 20
+    },
+    "PCA8_DIAGONAL_JS": {
+      "gain": "JS",
+      "metric": "diagonal",
+      "width": 8
+    },
+    "PCA8_DIAGONAL_MEAN": {
+      "gain": "MEAN",
+      "metric": "diagonal",
+      "width": 8
+    },
+    "PCA8_IDENTITY_JS": {
+      "gain": "JS",
+      "metric": "identity",
+      "width": 8
+    },
+    "PCA8_IDENTITY_MEAN": {
+      "gain": "MEAN",
+      "metric": "identity",
+      "width": 8
+    }
+  },
+  "batch": 64,
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "shift": 0.5
+  },
+  "contrasts": [
+    {
+      "effect": "width",
+      "expression": "+PCA20_DIAGONAL_JS -PCA8_DIAGONAL_JS",
+      "held": "metric=diagonal gain=JS"
+    },
+    {
+      "effect": "width",
+      "expression": "+PCA20_DIAGONAL_MEAN -PCA8_DIAGONAL_MEAN",
+      "held": "metric=diagonal gain=MEAN"
+    },
+    {
+      "effect": "width",
+      "expression": "+PCA20_IDENTITY_JS -PCA8_IDENTITY_JS",
+      "held": "metric=identity gain=JS"
+    },
+    {
+      "effect": "width",
+      "expression": "+PCA20_IDENTITY_MEAN -PCA8_IDENTITY_MEAN",
+      "held": "metric=identity gain=MEAN"
+    },
+    {
+      "effect": "metric",
+      "expression": "+PCA20_DIAGONAL_JS -PCA20_IDENTITY_JS",
+      "held": "width=20 gain=JS"
+    },
+    {
+      "effect": "metric",
+      "expression": "+PCA20_DIAGONAL_MEAN -PCA20_IDENTITY_MEAN",
+      "held": "width=20 gain=MEAN"
+    },
+    {
+      "effect": "metric",
+      "expression": "+PCA8_DIAGONAL_JS -PCA8_IDENTITY_JS",
+      "held": "width=8 gain=JS"
+    },
+    {
+      "effect": "metric",
+      "expression": "+PCA8_DIAGONAL_MEAN -PCA8_IDENTITY_MEAN",
+      "held": "width=8 gain=MEAN"
+    },
+    {
+      "effect": "gain",
+      "expression": "+PCA20_DIAGONAL_JS -PCA20_DIAGONAL_MEAN",
+      "held": "width=20 metric=diagonal"
+    },
+    {
+      "effect": "gain",
+      "expression": "+PCA20_IDENTITY_JS -PCA20_IDENTITY_MEAN",
+      "held": "width=20 metric=identity"
+    },
+    {
+      "effect": "gain",
+      "expression": "+PCA8_DIAGONAL_JS -PCA8_DIAGONAL_MEAN",
+      "held": "width=8 metric=diagonal"
+    },
+    {
+      "effect": "gain",
+      "expression": "+PCA8_IDENTITY_JS -PCA8_IDENTITY_MEAN",
+      "held": "width=8 metric=identity"
+    },
+    {
+      "effect": "width*metric",
+      "expression": "+PCA20_DIAGONAL_JS -PCA20_IDENTITY_JS -PCA8_DIAGONAL_JS +PCA8_IDENTITY_JS",
+      "held": "gain=JS"
+    },
+    {
+      "effect": "width*metric",
+      "expression": "+PCA20_DIAGONAL_MEAN -PCA20_IDENTITY_MEAN -PCA8_DIAGONAL_MEAN +PCA8_IDENTITY_MEAN",
+      "held": "gain=MEAN"
+    },
+    {
+      "effect": "width*gain",
+      "expression": "+PCA20_DIAGONAL_JS -PCA20_DIAGONAL_MEAN -PCA8_DIAGONAL_JS +PCA8_DIAGONAL_MEAN",
+      "held": "metric=diagonal"
+    },
+    {
+      "effect": "width*gain",
+      "expression": "+PCA20_IDENTITY_JS -PCA20_IDENTITY_MEAN -PCA8_IDENTITY_JS +PCA8_IDENTITY_MEAN",
+      "held": "metric=identity"
+    },
+    {
+      "effect": "metric*gain",
+      "expression": "+PCA20_DIAGONAL_JS -PCA20_DIAGONAL_MEAN -PCA20_IDENTITY_JS +PCA20_IDENTITY_MEAN",
+      "held": "width=20"
+    },
+    {
+      "effect": "metric*gain",
+      "expression": "+PCA8_DIAGONAL_JS -PCA8_DIAGONAL_MEAN -PCA8_IDENTITY_JS +PCA8_IDENTITY_MEAN",
+      "held": "width=8"
+    }
+  ],
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "endpoint": "L64",
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "factors": {
+    "gain": [
+      "JS",
+      "MEAN"
+    ],
+    "metric": [
+      "diagonal",
+      "identity"
+    ],
+    "width": [
+      20,
+      8
+    ]
+  },
+  "notes": {
+    "ablation": "MEAN sets the gain to one in the identical capped recursion; it is not a named published algorithm",
+    "contrasts": "Pointwise exploratory effects at stated levels of the other factors; no additive attribution",
+    "increments": "Pre-Page means over all changed ticks of valid paths; dependent ticks, no standard error",
+    "law": "Synthetic law modeled on I05: independent N(0, I_26) ticks, known centre 0 and scale 1, no native fit",
+    "loss": "L64 is T-80 for a useful alarm and 64 otherwise; it is not a conditional delay or a run length",
+    "omitted": "Three-way contrast, risk intervals for differences of differences, other alphas, radial benchmark and estimated covariance: UNMEASURED",
+    "risk_interval": "Asymptotic Tango score intervals for the 12 pairwise contrasts, conditional on one CAL draw",
+    "twin": "One unchanged path per base serves both signs and adds no independent history"
+  },
+  "numpy": "2.4.4",
+  "schema": "MI02_CROSS_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "bases": "0 to count-1 in every final role",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "reference_root": 202612293002,
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "HOLD": 3,
+      "PILOT": 1
+    },
+    "root": 202612293003,
+    "spawn_key": "(world, role code, calibration draw, base)",
+    "training_draw": "NONE",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "06e70d8a17972c4400aec8bd8f67cbf40eb92f16eda07c30711f45ab9c7b4451",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  },
+  "tier": "PREFERRED"
+}

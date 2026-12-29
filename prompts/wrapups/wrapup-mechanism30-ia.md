@@ -38,3 +38,16 @@ The generator `experiments/mechanism30_ia_mi01.py` and 17 focused tests cover th
 The statistics fragment traces the historical simulation and the separate paired audit to the released aggregates, then reports the fresh reference contrast with the whole-path rank guarantee and the conditional paired equivalence reading. The two comparisons use the same standardized Gaussian law in exact arithmetic and independent calibration draws. The fragment attributes the historical TRAIN provenance to ECB statistics and documents direction privilege, reused retrospective histories and the pending controls. The cross of metric and gain remains the next scientific lot.
 
 The READY pointer identifies the cumulative payload at `28039c2ba9065fc6a94f582a90c934796e89fc0f` and retains the distinct primary MI02 result commit.
+
+## MI02 factorial checkpoint
+
+The eight-arm design crossed width (20 or 8), metric (adaptive diagonal or identity) and gain (positive-part James–Stein or ordinary mean). All arms retained the same Page bank, cap, clock and shifted coordinate. Independent streams used 16,384 CAL, 16,384 HOLD and 1,024 ALT bases, with both signs and one unchanged twin per ALT base. This draw used a distinct seed from the published reference. Twenty-eight focused tests passed.
+
+| Metric and gain | Width 20 minus 8, L64, pointwise 95% interval | Paired HOLD risk difference, 90% interval in percentage points | Equivalence within ±1 point |
+| --- | ---: | ---: | --- |
+| Adaptive diagonal, James–Stein | +5.85 [5.24, 6.46] | [−1.56, −0.85] | Unestablished |
+| Identity, James–Stein | +5.89 [5.28, 6.50] | [−1.51, −0.79] | Unestablished |
+| Adaptive diagonal, ordinary mean | +5.34 [4.68, 6.00] | [−0.52, +0.20] | Established |
+| Identity, ordinary mean | +5.40 [4.74, 6.06] | [−0.54, +0.18] | Established |
+
+Within-width metric and gain contrasts met the risk-equivalence criterion. Adaptive diagonal minus identity raised mean loss by 0.12 to 0.20 ticks. James–Stein minus ordinary mean lowered mean loss by 0.47 to 0.99 ticks. All six L64 interaction intervals included zero. These paired estimates are conditional on this calibration draw and support no additive attribution. In the adaptive-diagonal James–Stein arms, changed minus unchanged twin loss was −5.12 ticks at width 20 and −10.61 at width 8. The aggregate bundle also records all pre-Page increment terms, observed increments and complete alarm partitions. The radial sequential benchmark and estimated-covariance extension are pending.
