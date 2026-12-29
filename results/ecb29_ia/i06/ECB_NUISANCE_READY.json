@@ -1,0 +1,167 @@
+{
+  "schema": "ECB_FINAL_IA_COVARIANCE_NUISANCE_READY_V1",
+  "task": "ECB29-I06",
+  "disposition": "ECB_NUISANCE_READY",
+  "scope": "L4_METADATA_CODE_OPERATORS_AND_APPROVED_AGGREGATES",
+  "reading": "NATIVE_HOLD_AND_TWO_BACKGROUND_SEMI_SYNTHETIC_CONDITIONAL_STRESS",
+  "source": "Source: ECB statistics",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "lineage": {
+    "source_parent": "8faed1c09f3f2f236f269d3881a6664eee40b59d",
+    "i01_ready_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_ready_commit": "92cb8ad3d78d81222543a735ed73731485d5014a",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "i02_stage_sha256": {
+      "CALIBRATION": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "STATUS": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "acquisition_manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "ia_source_admission_sha256": "957cd509bdafd6d4f2bf33b57b9a524f439d4b7be996be95afea4ba74bafa568",
+    "opus_source_snapshot_sha256": "150c8b490752aa482e0a55a3d2043189216a4a11bd1c862aa6c20722ee9fd2fd",
+    "native_source_snapshot_sha256": "f83b71e59687f931b70b3407340eb9d0c38bfd21c9ed717db9cd64ef5fe25818",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "dbb05cf20904081fec55cbb7c3844e307be611c96dc7ea54cf5ee89da9c09d42"
+  },
+  "runner": {
+    "path": "experiments/r29_ia_ecb_nuisance.py",
+    "sha256": "d2e0014da43af68b2beee30d69ff098eabd2cdd7f112ee6f6f4a9fc50da42894",
+    "host_scope": "IA_REVIEWED_READ_ONLY_OFFLINE_COVARIANCE_NUISANCE"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_nuisance.py",
+    "sha256": "1f3410949afc5fb1088728d1e511b5cfc400dcb3010ea4b52867a89050caf5f3",
+    "focused_checks_passed": 58,
+    "receipt_sha256": "1dfddfe86af3814e1263c0f2d4a751bd49124d15d0bc16c2faee5e1b659a11e8"
+  },
+  "operators": {
+    "constructor": "fitted_operators",
+    "application": [
+      "transformed",
+      "treated_paths"
+    ],
+    "fit_scope": "INDEPENDENTLY_ADMITTED_LOCAL_TRAIN_FIT",
+    "fixed_operators": {
+      "COMMON_SCALE_3_2": {
+        "covariance_factor": 2.25,
+        "return_factor": 1.5
+      },
+      "IDENTITY": {
+        "reference": true
+      },
+      "TRAIN_PC2_PC3_ROTATION_PI_6": {
+        "angle_radians": 0.5235987755982988,
+        "train_ranks": [
+          2,
+          3
+        ]
+      }
+    },
+    "shape_target": {
+      "identifier": "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH",
+      "return_factors": [
+        1.224744871391589,
+        0.816496580927726
+      ],
+      "train_ranks": [
+        4,
+        5
+      ]
+    }
+  },
+  "design": {
+    "arms": {
+      "PCA20": 20,
+      "PCA8": 8
+    },
+    "clock": {
+      "duration": 64,
+      "first_scored_tick": 65,
+      "horizon": 180,
+      "last_changed_tick": 144,
+      "onset_tick": 81
+    },
+    "original_location_case": {
+      "information_nats": 0.125,
+      "signs": {
+        "PC1_MINUS": -1.0,
+        "PC1_PLUS": 1.0
+      },
+      "target": "PC1"
+    },
+    "independent_historical_backgrounds_claim": "NONE",
+    "base_histories": 2,
+    "dependent_paths_per_width": 24,
+    "location_strength_scope": "0.125 nats under the original TRAIN information proxy; the additive raw shift is fixed under nuisance",
+    "train_witnesses": {
+      "nuisance_ratio_drift": 4.163336342344337E-16,
+      "rotation_commutator": 0.3261046286072824,
+      "shape_separation": {
+        "COMMON_SCALE_3_2": 0.8109302162163283,
+        "IDENTITY": 0.8109302162163292,
+        "TRAIN_PC2_PC3_ROTATION_PI_6": 0.8109302162163295
+      }
+    }
+  },
+  "historical_policy": {
+    "reading": "HISTORICAL_STRICT_MAX_OF_THREE_UNCHANGED",
+    "rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THREE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+    "original_i02_calibration_sha256": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f"
+  },
+  "stage_seals": {
+    "design_sha256": "1f55991adb4412f42b8d258be006dcb22c4234da502af989b46d29dafaaec0c6",
+    "seal_sha256": "00dbdbb6b259a01d4275737ddb5ce8698e7beab1e7ce10316efc5999622f618a",
+    "fenced_roles": {
+      "HOLD": "NOT_REACHED",
+      "SENSITIVITY": "NOT_REACHED"
+    }
+  },
+  "verification": {
+    "native_hold_replay": "EXACT_ALL_NON_TIMING_AGGREGATES",
+    "identity_pc1_endpoints_reconciled": 8,
+    "identity_unchanged_twins_reconciled": 4
+  },
+  "native_hold": {
+    "epochs": 2,
+    "scored_sessions_per_arm": 232,
+    "alarms": {
+      "PCA20": 0,
+      "PCA8": 0
+    },
+    "null_status": "UNKNOWN"
+  },
+  "transformed_hold": {
+    "alarms": {
+      "PCA20": {
+        "COMMON_SCALE_3_2": 0,
+        "TRAIN_PC2_PC3_ROTATION_PI_6": 0
+      },
+      "PCA8": {
+        "COMMON_SCALE_3_2": 0,
+        "TRAIN_PC2_PC3_ROTATION_PI_6": 0
+      }
+    },
+    "null_status": "UNKNOWN"
+  },
+  "shape_conditional_misses": {
+    "PCA20": 6,
+    "PCA8": 6
+  },
+  "interpretation": {
+    "limits": [
+      "Two historical backgrounds reused across treatments",
+      "Demeaned covariance changes are descriptive",
+      "No claim of native population false-alarm risk, exact covariance transport, or causal attribution"
+    ]
+  },
+  "outputs_sha256": {
+    "DESIGN.json": "1f55991adb4412f42b8d258be006dcb22c4234da502af989b46d29dafaaec0c6",
+    "HOLD.json": "99729a7321f06ec15cdc263acf07df546353052815d68a8b840ecfaff9327f7f",
+    "SEAL.json": "00dbdbb6b259a01d4275737ddb5ce8698e7beab1e7ce10316efc5999622f618a",
+    "SENSITIVITY.json": "2aea893bc058e82884bb114462c1bcbf25adeeb02b309cdbf60b2ebbd232bd82",
+    "STATUS.json": "558892e62cf36324001d22290ad1f66d0c5ac5abde697eafd4b41f50fe7be5f8"
+  }
+}

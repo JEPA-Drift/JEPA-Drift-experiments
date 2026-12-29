@@ -1,0 +1,623 @@
+{
+  "arms": {
+    "PCA20": {
+      "cost": {
+        "processed_ticks": 4320,
+        "scored_epochs": 24,
+        "seconds": 0.046535907313227654
+      },
+      "rows": [
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "IDENTITY",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        },
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "COMMON_SCALE_3_2",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        },
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "IDENTITY",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "COMMON_SCALE_3_2",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "PC1_PLUS": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 64.0
+        }
+      ]
+    },
+    "PCA8": {
+      "cost": {
+        "processed_ticks": 4320,
+        "scored_epochs": 24,
+        "seconds": 0.032760389149188995
+      },
+      "rows": [
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -13,
+            "PC1_PLUS": -42,
+            "PC1_SIGN_AVERAGED": -27.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "IDENTITY",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 51,
+              "outcome": "useful",
+              "useful_delay": 51
+            },
+            "PC1_PLUS": {
+              "capped_loss": 22,
+              "outcome": "useful",
+              "useful_delay": 22
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 36.5
+        },
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": -36,
+            "PC1_PLUS": -7,
+            "PC1_SIGN_AVERAGED": -21.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -49,
+            "PC1_PLUS": -49,
+            "PC1_SIGN_AVERAGED": -49.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "COMMON_SCALE_3_2",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 15,
+              "outcome": "useful",
+              "useful_delay": 15
+            },
+            "PC1_PLUS": {
+              "capped_loss": 15,
+              "outcome": "useful",
+              "useful_delay": 15
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 15.0
+        },
+        {
+          "background": "B1",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -13,
+            "PC1_PLUS": -42,
+            "PC1_SIGN_AVERAGED": -27.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 51,
+              "outcome": "useful",
+              "useful_delay": 51
+            },
+            "PC1_PLUS": {
+              "capped_loss": 22,
+              "outcome": "useful",
+              "useful_delay": 22
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 36.5
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": 0,
+            "PC1_PLUS": 0,
+            "PC1_SIGN_AVERAGED": 0.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -36,
+            "PC1_PLUS": -47,
+            "PC1_SIGN_AVERAGED": -41.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "IDENTITY",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 28,
+              "outcome": "useful",
+              "useful_delay": 28
+            },
+            "PC1_PLUS": {
+              "capped_loss": 17,
+              "outcome": "useful",
+              "useful_delay": 17
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 22.5
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": 27,
+            "PC1_PLUS": -2,
+            "PC1_SIGN_AVERAGED": 12.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -9,
+            "PC1_PLUS": -49,
+            "PC1_SIGN_AVERAGED": -29.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "COMMON_SCALE_3_2",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 55,
+              "outcome": "useful",
+              "useful_delay": 55
+            },
+            "PC1_PLUS": {
+              "capped_loss": 15,
+              "outcome": "useful",
+              "useful_delay": 15
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 35.0
+        },
+        {
+          "background": "B2",
+          "loss_minus_identity": {
+            "PC1_MINUS": -2,
+            "PC1_PLUS": -2,
+            "PC1_SIGN_AVERAGED": -2.0,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0,
+            "TWIN": 0
+          },
+          "loss_minus_twin": {
+            "PC1_MINUS": -38,
+            "PC1_PLUS": -49,
+            "PC1_SIGN_AVERAGED": -43.5,
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": 0
+          },
+          "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+          "outcomes": {
+            "PC1_MINUS": {
+              "capped_loss": 26,
+              "outcome": "useful",
+              "useful_delay": 26
+            },
+            "PC1_PLUS": {
+              "capped_loss": 15,
+              "outcome": "useful",
+              "useful_delay": 15
+            },
+            "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            },
+            "TWIN": {
+              "capped_loss": 64,
+              "outcome": "miss",
+              "useful_delay": null
+            }
+          },
+          "sign_averaged_loss": 20.5
+        }
+      ]
+    }
+  },
+  "base_histories": 2,
+  "delivered_covariance": [
+    {
+      "background": "B1",
+      "nuisance": "IDENTITY",
+      "nuisance_against_raw": {
+        "relative_change": 0.0,
+        "trace_ratio": 1.0
+      },
+      "shape_against_twin": {
+        "relative_change": 0.039465978420767316,
+        "trace_ratio": 1.0171698212889073
+      }
+    },
+    {
+      "background": "B1",
+      "nuisance": "COMMON_SCALE_3_2",
+      "nuisance_against_raw": {
+        "relative_change": 0.3846153846153846,
+        "trace_ratio": 2.25
+      },
+      "shape_against_twin": {
+        "relative_change": 0.03946597842076733,
+        "trace_ratio": 1.0171698212889073
+      }
+    },
+    {
+      "background": "B1",
+      "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+      "nuisance_against_raw": {
+        "relative_change": 0.1288633684942561,
+        "trace_ratio": 0.9999999999999999
+      },
+      "shape_against_twin": {
+        "relative_change": 0.03946597842076733,
+        "trace_ratio": 1.0171698212889078
+      }
+    },
+    {
+      "background": "B2",
+      "nuisance": "IDENTITY",
+      "nuisance_against_raw": {
+        "relative_change": 0.0,
+        "trace_ratio": 1.0
+      },
+      "shape_against_twin": {
+        "relative_change": 0.03628439061059573,
+        "trace_ratio": 1.0124419563167266
+      }
+    },
+    {
+      "background": "B2",
+      "nuisance": "COMMON_SCALE_3_2",
+      "nuisance_against_raw": {
+        "relative_change": 0.38461538461538464,
+        "trace_ratio": 2.2500000000000004
+      },
+      "shape_against_twin": {
+        "relative_change": 0.03628439061059574,
+        "trace_ratio": 1.0124419563167264
+      }
+    },
+    {
+      "background": "B2",
+      "nuisance": "TRAIN_PC2_PC3_ROTATION_PI_6",
+      "nuisance_against_raw": {
+        "relative_change": 0.10236473577245671,
+        "trace_ratio": 1.0
+      },
+      "shape_against_twin": {
+        "relative_change": 0.03628439061059572,
+        "trace_ratio": 1.0124419563167266
+      }
+    }
+  ],
+  "dependent_paths": 24,
+  "design_sha256": "1f55991adb4412f42b8d258be006dcb22c4234da502af989b46d29dafaaec0c6",
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "labels": {
+    "identity_twin": "NATIVE_HISTORICAL_UNCHANGED",
+    "other_paths": "SEMI_SYNTHETIC_TRANSFORMED_HISTORICAL"
+  },
+  "null_status": "UNKNOWN",
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "d2e0014da43af68b2beee30d69ff098eabd2cdd7f112ee6f6f4a9fc50da42894",
+    "commits": {
+      "i01": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+      "i02": "92cb8ad3d78d81222543a735ed73731485d5014a",
+      "source_parent": "8faed1c09f3f2f236f269d3881a6664eee40b59d"
+    },
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "i02_stage_sha256": {
+      "CALIBRATION": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "STATUS": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4"
+  },
+  "risk": {
+    "analytic_guarantee": "NONE",
+    "empirical": "Retrospective first-hit counts on the stated epochs only; the native null status is unknown",
+    "model_based_risk": "NOT_COMPUTED; TRAIN Gaussian information is a scale proxy and no native KL"
+  },
+  "role": "SENSITIVITY",
+  "schema": "R29_ECB29_I06_COVARIANCE_NUISANCE_V1",
+  "seal_sha256": "00dbdbb6b259a01d4275737ddb5ce8698e7beab1e7ce10316efc5999622f618a"
+}

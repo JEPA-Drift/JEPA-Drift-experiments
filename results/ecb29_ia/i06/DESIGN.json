@@ -1,0 +1,121 @@
+{
+  "design": {
+    "arms": {
+      "PCA20": 20,
+      "PCA8": 8
+    },
+    "base_histories": 2,
+    "clock": {
+      "duration": 64,
+      "first_scored_tick": 65,
+      "horizon": 180,
+      "last_changed_tick": 144,
+      "onset_tick": 81
+    },
+    "conventions": {
+      "attribution": "Contrasts are descriptive and carry no causal attribution",
+      "commutator": "Commutator norm of rotated and frozen TRAIN covariance over the squared norm of the PC2-PC3 block",
+      "delivered": "Covariance change norm of demeaned changed windows over the sum of both norms, and their trace ratio",
+      "location": "The frozen raw PC1 shift is added after the nuisance and is never rescaled by it",
+      "map": "Centred rows y about the frozen TRAIN centre become y M on ticks 81 to 144 inclusive, raw elsewhere",
+      "scale": "The common factor multiplies centred returns, so a covariance is multiplied by its square",
+      "scope": "TRAIN witnesses claim no covariance transport to later epochs; no shape detection is guaranteed",
+      "separation": "Change of the TRAIN log variance ratio of PC4 to PC5 from each nuisance to the stretched nuisance",
+      "shape": "The stretch acts before the nuisance without a separate shift; the centred window mean is mapped too",
+      "units": "Two base histories; signs, nuisances, treatments and widths are dependent readings without pooled errors"
+    },
+    "cutoff_rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THREE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+    "location": {
+      "information_nats": 0.125,
+      "signs": {
+        "PC1_MINUS": -1.0,
+        "PC1_PLUS": 1.0
+      },
+      "target": "PC1"
+    },
+    "loss_cap": 64,
+    "monitor": "CAUSAL_DIAGONAL_C02_LR_JS",
+    "nuisances": {
+      "COMMON_SCALE_3_2": {
+        "covariance_factor": 2.25,
+        "return_factor": 1.5
+      },
+      "IDENTITY": {
+        "reference": true
+      },
+      "TRAIN_PC2_PC3_ROTATION_PI_6": {
+        "angle_radians": 0.5235987755982988,
+        "train_ranks": [
+          2,
+          3
+        ]
+      }
+    },
+    "path_limit": 64,
+    "shape": {
+      "identifier": "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH",
+      "return_factors": [
+        1.224744871391589,
+        0.816496580927726
+      ],
+      "train_ranks": [
+        4,
+        5
+      ]
+    },
+    "tolerance": 1e-09,
+    "treatments": [
+      "TWIN",
+      "PC1_PLUS",
+      "PC1_MINUS",
+      "TRAIN_PC4_PC5_UNIT_DETERMINANT_STRETCH"
+    ],
+    "witness_floor": 1e-06
+  },
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "d2e0014da43af68b2beee30d69ff098eabd2cdd7f112ee6f6f4a9fc50da42894",
+    "commits": {
+      "i01": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+      "i02": "92cb8ad3d78d81222543a735ed73731485d5014a",
+      "source_parent": "8faed1c09f3f2f236f269d3881a6664eee40b59d"
+    },
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "i02_stage_sha256": {
+      "CALIBRATION": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "STATUS": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4"
+  },
+  "schema": "R29_ECB29_I06_COVARIANCE_NUISANCE_V1",
+  "scoring_plan": {
+    "hold_epochs": 2,
+    "hold_paths": 6,
+    "sensitivity_paths": 24
+  },
+  "train_witnesses": {
+    "nuisance_ratio_drift": 4.163336342344337e-16,
+    "rotation_commutator": 0.3261046286072824,
+    "shape_separation": {
+      "COMMON_SCALE_3_2": 0.8109302162163283,
+      "IDENTITY": 0.8109302162163292,
+      "TRAIN_PC2_PC3_ROTATION_PI_6": 0.8109302162163295
+    }
+  }
+}
