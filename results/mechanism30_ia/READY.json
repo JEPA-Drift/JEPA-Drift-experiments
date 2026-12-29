@@ -1,9 +1,9 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI01–MI08 evidence, MI09 synthesis, MI04-R and the 64-tick radial control",
+  "task": "MI01–MI08 evidence, MI09 synthesis, MI04-R, radial64 and MI05 nuisance controls",
   "status": "PARTIAL",
-  "payload_commit": "ffec75b6d4f7dab5cea650b82d68693943e40f29",
+  "payload_commit": "799c7a0a2f3b88dc6dfd674c4f23fd53d0568b27",
   "synthesis_payload_commit": "4849458ad1afda31b97aff0cd5f78f24c242000c",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
@@ -144,7 +144,25 @@
     "results/mechanism30_ia/mi02_radial64/HOLD_INTERACTION.csv",
     "results/mechanism30_ia/mi02_radial64/HOLD_RISK.csv",
     "results/mechanism30_ia/mi02_radial64/MANIFEST.json",
-    "results/mechanism30_ia/mi02_radial64/STAGE_COST.csv"
+    "results/mechanism30_ia/mi02_radial64/STAGE_COST.csv",
+    "experiments/mechanism30_ia_mi05_nuisance_controls.py",
+    "tests/test_mechanism30_ia_mi05_nuisance_controls.py",
+    "results/mechanism30_ia/mi05_nuisance_controls/ADAPTATION_LAGS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/ALT_CONTRASTS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/ALT_ESTIMATES.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/ALT_PARTITION.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/CALIBRATION.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/DESIGN.json",
+    "results/mechanism30_ia/mi05_nuisance_controls/DIVISOR_CURVES.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/FLOOR_COUNTS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/HOLD_MARGINAL_CONTRASTS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/HOLD_PARTITION.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/HOLD_RISK.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/INFORMATION.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/MANIFEST.json",
+    "results/mechanism30_ia/mi05_nuisance_controls/POLICY_BOUNDS.csv",
+    "results/mechanism30_ia/mi05_nuisance_controls/STAGE_COST.csv"
   ],
   "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
   "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
@@ -191,6 +209,7 @@
     "verification": {"focused_tests_passed": 23, "full_manifest_paths": 22, "primary_manifest_paths": 9}
   },
   "radial64_control": {
+    "payload_commit": "ffec75b6d4f7dab5cea650b82d68693943e40f29",
     "completion_utc": "2026-12-29T23:06:55Z",
     "estimands": "L64 width 20 minus 8 for each score family, and the paired radial-minus-JS difference of width contrasts.",
     "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2},
@@ -207,13 +226,33 @@
     "loss_table": "results/mechanism30_ia/mi02_radial64/ALT_CONTRASTS.csv",
     "verification": {"focused_tests_passed": 32, "manifest_paths": 8, "source_digests": 4}
   },
+  "nuisance_controls": {
+    "completion_utc": "2026-12-29T23:20:11Z",
+    "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_changed_base": 2},
+    "primary_estimand": "Mean equal-weight CLEAN/NUISANCE L64 contrast of past-only scalar RMS minus original composite procedure, with the fixed raw shift.",
+    "RMS_marginal_L64": {"estimate": -1.342529296875, "interval_95_percent": [-1.5885270622405492, -1.0965315315094508]},
+    "RMS_clean_L64": {"estimate": -2.50537109375, "interval_95_percent": [-2.794261091580709, -2.216481095919291]},
+    "RMS_nuisance_L64": {"estimate": -0.1796875, "interval_95_percent": [-0.5573573573473047, 0.1979823573473048]},
+    "RMS_offset_stress_L64": {"estimate": 1.16162109375, "interval_95_percent": [0.8378587339383572, 1.485383453561642], "risk_scope": "Observed at frozen cuts outside the calibrated nuisance schedule"},
+    "HOLD": {
+      "RMS_equivalence": "EQUIVALENT_WITHIN_MARGIN in CLEAN and NUISANCE separately. Marginal equivalence unassessed.",
+      "RMS_marginal_difference": 0.00372314453125,
+      "oracle_clean": {"original_risk": 0.001708984375, "oracle_risk": 0.0494384765625, "difference_90_percent": [0.04506375002161292, 0.05054457950499765], "equivalence": "MISMATCH"},
+      "oracle_nuisance": "Original score and cutoff coincide with the unnormalized composite procedure.",
+      "risk_table": "results/mechanism30_ia/mi05_nuisance_controls/HOLD_CONTRASTS.csv"
+    },
+    "oracle_clean_L64": {"estimate": -8.90869140625, "interval_95_percent": [-9.459616687531495, -8.357766124968505]},
+    "adaptation": {"midpoint": 1.25, "rise_lag_HOLD_ticks": 29, "offset_fall_lag_HOLD_ticks": 36, "floor_count": 0},
+    "loss_table": "results/mechanism30_ia/mi05_nuisance_controls/ALT_CONTRASTS.csv",
+    "verification": {"focused_tests_passed": 25, "manifest_paths": 15, "source_digests": 5}
+  },
   "calibration_spread": "At cutoffs 4.0647 and 4.2125 the common HOLD risk was 5.005% and 4.321%. Both cuts use independent 2,048-base CAL draws and the same evaluation bases.",
   "conditional_scale": "Fitted-minus-exact scale had paired HOLD equivalence and +0.574 ticks of L64 in the one revealed-state synthetic FIT and CAL configuration.",
   "verification": {"targeted_tests_passed": 145, "sha256_manifests_verified": 9, "synthesis_local_links_checked": 17},
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
     "The reference and factorial primary width contrasts use one standardized Gaussian law and one signed-axis shift family, with distinct calibration draws.",
-    "Nuisance normalization and oracle and the joint covariance/training-size experiment remain pending. The published radial control uses a single CAL draw, fixed axis-1 alternative and stated clock. Native reruns remain outside the scope.",
+    "The joint covariance/training-size experiment remains pending. The MI05 oracle has mismatched CLEAN risk. The radial control and MI05 controls each condition on one CAL draw. Native reruns remain outside the scope.",
     "AXIS1 is a privileged reference arm."
   ]
 }
