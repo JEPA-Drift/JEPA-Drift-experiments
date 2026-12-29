@@ -1,6 +1,6 @@
 # R29 L4 main evidence manifest
 
-This working manifest lists the audited synthetic evidence and the published IA ECB pilot cited for context. The main evidence freeze is 2026-12-29 16:30 UTC. Later findings belong in a dated addendum. The manuscript carries the claims and their qualifications. The mapping identifies the specific published result fields. [Manuscript](r29_l4_manuscript.md) and [mapping](../MAPPING.md).
+This manifest lists the audited synthetic evidence and the admitted ECB case study. The researcher authorized early evidence closure and draft delivery on 2026-12-29 ahead of the scheduled 16:30 and 20:00 UTC milestones. Reserve findings remain in the dated addendum. The mapping identifies the specific published result fields. [Manuscript](r29_l4_manuscript.md), [independent review](r29_l4_ecb_final_review.md) and [mapping](../MAPPING.md).
 
 ## Accepted evidence
 
@@ -47,4 +47,4 @@ The ECB evidence figure shows the ten attribution arms and two canonical PCA arm
 - R29-L08 stayed closed at entry after the R29-I04 DEV gate. No further direction-learning latency or final outcomes were opened.
 - The general finance transfer block remains in force. ECB receiving admission on L4 followed agreement of the 39 source digests, exact verification of the 16 canonical IA arrays and passage of the two prespecified return tolerances. The initial mismatch in the six locally recomputed return digests remains in the audit record. The ECB training, replay and injection results are recorded in the evidence table. The D3 replay, injections and model training are `NOT_RUN`.
 - The archived finite-bank, regularization, HMM, size, parity and calibration-panel sweeps remain in their original scopes. The draft keeps the adverse and inconclusive promotion and detector findings.
-- Originality and any broader claim about learned predictive structure await the independent theory and evidence review. The paired-world experiment supplies no world-level interval.
+- The independent ECB review leaves the contribution of predictive learning unresolved. The paired-world experiment supplies no world-level interval.
