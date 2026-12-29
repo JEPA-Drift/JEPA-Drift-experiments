@@ -1,0 +1,239 @@
+{
+  "alpha": 0.05,
+  "arm_pairs": [
+    [
+      "PAST_RMS",
+      "NO_NORMALIZATION"
+    ],
+    [
+      "STRATUM_ORACLE",
+      "NO_NORMALIZATION"
+    ],
+    [
+      "PAST_RMS",
+      "STRATUM_ORACLE"
+    ]
+  ],
+  "arms": {
+    "NO_NORMALIZATION": {
+      "access": "ORDINARY",
+      "score": "ORIGINAL"
+    },
+    "PAST_RMS": {
+      "access": "ORDINARY",
+      "score": "PAST_RMS"
+    },
+    "STRATUM_ORACLE": {
+      "access": "PRIVILEGED",
+      "score": "ORIGINAL"
+    }
+  },
+  "batch": 64,
+  "calibration_fits": 1,
+  "cell": "(stratum index, raw shift)",
+  "cells": {
+    "ALT": [
+      [
+        0,
+        0.5
+      ],
+      [
+        0,
+        -0.5
+      ],
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.5
+      ],
+      [
+        1,
+        -0.5
+      ],
+      [
+        1,
+        0.75
+      ],
+      [
+        1,
+        -0.75
+      ],
+      [
+        1,
+        0.0
+      ],
+      [
+        2,
+        0.5
+      ],
+      [
+        2,
+        -0.5
+      ],
+      [
+        2,
+        0.0
+      ]
+    ],
+    "CAL": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ]
+    ],
+    "HOLD": [
+      [
+        0,
+        0.0
+      ],
+      [
+        1,
+        0.0
+      ],
+      [
+        2,
+        0.0
+      ]
+    ]
+  },
+  "change": {
+    "multiplier": 1.5,
+    "raw_shift": 0.5,
+    "scale_adjusted_shift": 0.75
+  },
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "nuisance_ticks": {
+      "NUISANCE": [
+        81,
+        144
+      ],
+      "STRESS_65_128": [
+        65,
+        128
+      ]
+    },
+    "onset": 81,
+    "reset": "NONE"
+  },
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "estimation": 0.95,
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "families": {
+    "RAW_SHIFT": "PRIMARY",
+    "SCALE_ADJUSTED_SHIFT": "SECONDARY",
+    "TWIN": "REFERENCE"
+  },
+  "loss_caps": {
+    "L125": 125.0,
+    "L64": 64.0
+  },
+  "normalizer": {
+    "floor": 1e-12,
+    "lag_midpoint": 1.25,
+    "memory": 64,
+    "startup_factor": 1.0
+  },
+  "notes": {
+    "adaptation": "Lags read the mean divisor curve at the midpoint 1.25; descriptive, no standard error on a lag",
+    "chance": "TWIN and HOLD useful rates are chance references; ARM_INCREMENT compares changed-minus-twin gains",
+    "composite": "Each ordinary arm uses the larger of its CLEAN and NUISANCE cutoffs; no single-stratum Beta law",
+    "conditioning": "HOLD and ALT results are conditional on one CAL draw; repeated arms and strata share bases",
+    "invalid": "An invalid CAL path aborts the run; invalid HOLD and ALT paths are counted, never dropped silently",
+    "law": "Synthetic N(0, I_26) ticks modeled on I05, first 8 coordinates scored, known centre; no native-risk claim",
+    "loss": "L64 and L125 equal T-80 for a useful alarm and 64 or 125 otherwise; neither is a conditional delay",
+    "marginal": "Equal weights on the CLEAN and NUISANCE copies of each base; the base is the independent unit",
+    "nesting": "The oracle cutoff never exceeds that of NO_NORMALIZATION, so its alarm paths contain that arm's",
+    "normalizer": "Row t over the RMS of raw rows max(1, t-64) to t-1, factor 1 at t=1, frozen on arrival",
+    "nuisance": "Deviations times 1.5 on ticks 81 to 144; shifts are added on axis one after the scaling",
+    "oracle": "Original score; the revealed stratum only selects its own cutoff; no sign, target label, onset or reset",
+    "stress": "Nuisance on ticks 65 to 128, target still 81 to 144, frozen cutoffs, no bound; excluded from MARGINAL",
+    "stress_oracle": "Under stress the oracle keeps the NUISANCE cutoff calibrated on the 81 to 144 clock"
+  },
+  "numpy": "2.4.4",
+  "parent": "a36db302861d7bfa96b9817fa45c1fbc8cea07e7",
+  "primary": {
+    "contrast": [
+      "PAST_RMS",
+      "NO_NORMALIZATION"
+    ],
+    "endpoint": "L64",
+    "family": "RAW_SHIFT",
+    "scope": "MARGINAL"
+  },
+  "schema": "MI05_NUISANCE_CONTROLS_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "metric": "diagonal",
+    "width": 8,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "bases": "0 to count-1 in every final role",
+    "calibration_draw": 0,
+    "generator": "PCG64",
+    "geometry": "NONE",
+    "initialization": "NONE",
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "HOLD": 3,
+      "PILOT": 1
+    },
+    "root": 2026122930051,
+    "spawn_key": "(world, role code, calibration draw, base)",
+    "training_draw": "NONE",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "622273af1d2579ff3e4191fe2b564955cdc5b94c1a96abb4a42e36ac38c427ad",
+    "intervals": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "mi02": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7",
+    "mi05": "ac4b53889aac3e17f220d3329dd96fb72db74c0d5e08e5a71f8d6338c0b2df34"
+  },
+  "strata": [
+    "CLEAN",
+    "NUISANCE",
+    "STRESS_65_128"
+  ],
+  "stratum_pairs": [
+    [
+      "NUISANCE",
+      "CLEAN"
+    ],
+    [
+      "STRESS_65_128",
+      "CLEAN"
+    ],
+    [
+      "STRESS_65_128",
+      "NUISANCE"
+    ]
+  ],
+  "tier": "PREFERRED"
+}
