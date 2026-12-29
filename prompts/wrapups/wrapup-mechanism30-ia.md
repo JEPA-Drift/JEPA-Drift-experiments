@@ -67,3 +67,5 @@ The 26-dimensional synthetic test used 4,096 FIT rows, 256 shared CAL bases, a s
 At nominal α = .05, replacing shared CAL with a separate CAL draw changed the transported PCA8 cutoff from 4.2010 to 3.8746 and changed five HOLD alarm classifications. Under shared CAL, fitting a new PCA8 plane changed nine of 256 HOLD classifications and lowered retained information share from 0.3348 to 0.2917. Extracting the diagonal after rotation changed scores and cutoffs, with no HOLD classification change in this sample at α = .05. Shrinking before whitening changed 17 HOLD alarm classifications at the same α. These are diagnostic counts from one synthetic configuration.
 
 The generator is `experiments/mechanism30_ia_mi03.py`. All 15 focused tests and the numerical transport checks passed. The seven tables and their hash manifest are in `results/mechanism30_ia/mi03/`.
+
+The cumulative READY pointer identifies MI03 diagnostics at `5601e27dd51f28eca6be290f9642e1cb0661d4c0`.

@@ -1,9 +1,9 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI02 reference and factorial, MI01 theory, MI06 local access and incremental MI09 statistics",
+  "task": "MI02 reference and factorial, MI01 theory, MI03 transport, MI06 local access and incremental MI09 statistics",
   "status": "PARTIAL",
-  "payload_commit": "fb7def983415458e823fe5a6e95b0bffa97a18b1",
+  "payload_commit": "5601e27dd51f28eca6be290f9642e1cb0661d4c0",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
     "docs/sections/mechanism30_ia_statistics.md",
@@ -11,10 +11,12 @@
     "experiments/mechanism30_ia_mi01.py",
     "experiments/mechanism30_ia_mi02.py",
     "experiments/mechanism30_ia_mi02_cross.py",
+    "experiments/mechanism30_ia_mi03.py",
     "experiments/mechanism30_ia_mi06.py",
     "tests/test_mechanism30_ia_mi01.py",
     "tests/test_mechanism30_ia_mi02.py",
     "tests/test_mechanism30_ia_mi02_cross.py",
+    "tests/test_mechanism30_ia_mi03.py",
     "tests/test_mechanism30_ia_mi06.py",
     "prompts/wrapups/wrapup-mechanism30-ia.md",
     "results/mechanism30_ia/mi01/SHA256SUMS",
@@ -42,6 +44,14 @@
     "results/mechanism30_ia/mi02_reference/HOLD_RISK.csv",
     "results/mechanism30_ia/mi02_reference/SHA256SUMS",
     "results/mechanism30_ia/mi02_reference/STAGE_COST.csv",
+    "results/mechanism30_ia/mi03/ALARM_CONTRASTS.csv",
+    "results/mechanism30_ia/mi03/CUTOFFS.csv",
+    "results/mechanism30_ia/mi03/DESIGN.csv",
+    "results/mechanism30_ia/mi03/GEOMETRY_CHECKS.csv",
+    "results/mechanism30_ia/mi03/GEOMETRY_QUANTITIES.csv",
+    "results/mechanism30_ia/mi03/RADIAL_CHECKS.csv",
+    "results/mechanism30_ia/mi03/SCORE_GAPS.csv",
+    "results/mechanism30_ia/mi03/SHA256SUMS",
     "results/mechanism30_ia/mi06/NOTE.md",
     "results/mechanism30_ia/mi06/SHA256SUMS",
     "results/mechanism30_ia/mi06/local_access.csv"
@@ -68,6 +78,7 @@
     "risk_table": "results/mechanism30_ia/mi02_cross/HOLD_CONTRASTS.csv"
   },
   "local_access": "Analytic Gaussian references and a conditional held-out linear probe. This evidence concerns local linear score access, without a sequential alarm claim.",
+  "transport": "Covariant arms preserve scores and shared-CAL alarms in one synthetic configuration. Refit and independent-CAL disagreement counts are diagnostic.",
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
     "One standardized Gaussian law and one signed-axis shift family. Reference and factorial use distinct calibration draws.",
