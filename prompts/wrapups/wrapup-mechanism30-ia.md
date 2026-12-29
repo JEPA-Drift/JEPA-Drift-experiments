@@ -32,3 +32,7 @@ Retain the matched risk and loss reporting when adding the specified metric and 
 The finite-episode theory fragment derives retained information, the signed Gaussian envelope, radial power under fixed or random retention, and the penalty identity. The signed fixed-sample oracle reaches power .8 at 99 or 25 changed ticks for per-tick information 0.03125 or 0.125. The analogous retained one-dimensional unsigned radial test requires 126 or 32 ticks. The finite-episode bounds use the probability space of the null-risk guarantee. The individual Neyman–Pearson envelopes are unattainable jointly for more than one positive-information look.
 
 The generator `experiments/mechanism30_ia_mi01.py` and 17 focused tests cover the power, crossover and envelope calculations. The derived tables and figure are in `results/mechanism30_ia/mi01/`, with a SHA-256 manifest. The tables consume no observed data.
+
+## MI09 incremental statistics checkpoint
+
+The statistics fragment traces the historical simulation and the separate paired audit to the released aggregates, then reports the fresh reference contrast with the whole-path rank guarantee and the conditional paired equivalence reading. The two comparisons use the same standardized Gaussian law in exact arithmetic and independent calibration draws. The fragment attributes the historical TRAIN provenance to ECB statistics and documents direction privilege, reused retrospective histories and the pending controls. The cross of metric and gain remains the next scientific lot.
