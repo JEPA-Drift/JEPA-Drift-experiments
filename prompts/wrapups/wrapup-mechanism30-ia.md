@@ -26,3 +26,9 @@ The rank bound is marginal over calibration. The Tango and loss intervals descri
 ## Recommendations
 
 Retain the matched risk and loss reporting when adding the specified metric and shrinkage contrasts. An unchanged ALT twin and a radial benchmark are pending.
+
+## MI01 analytical checkpoint
+
+The finite-episode theory fragment derives retained information, the signed Gaussian envelope, radial power under fixed or random retention, and the penalty identity. The signed fixed-sample oracle reaches power .8 at 99 or 25 changed ticks for per-tick information 0.03125 or 0.125. The analogous retained one-dimensional unsigned radial test requires 126 or 32 ticks. The finite-episode bounds use the probability space of the null-risk guarantee. The individual Neyman–Pearson envelopes are unattainable jointly for more than one positive-information look.
+
+The generator `experiments/mechanism30_ia_mi01.py` and 17 focused tests cover the power, crossover and envelope calculations. The derived tables and figure are in `results/mechanism30_ia/mi01/`, with a SHA-256 manifest. The tables consume no observed data.
