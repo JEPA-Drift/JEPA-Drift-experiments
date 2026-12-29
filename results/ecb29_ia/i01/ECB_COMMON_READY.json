@@ -1,0 +1,244 @@
+{
+  "schema": "ECB_COMMON_READY_V1",
+  "disposition": "ECB_COMMON_READY",
+  "task": "ECB29-I01",
+  "scope": "L4_METADATA_AND_CODE",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "comparison": "L4 must independently admit the authenticated receive copy and reconcile the contract before native fitting or scoring.",
+  "runner": {
+    "module": "experiments.r29_ia_ecb_contract",
+    "path": "experiments/r29_ia_ecb_contract.py",
+    "sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+    "entrypoint": "load_contract",
+    "injection_callable": "injected_epoch",
+    "endpoint_callable": "episode_partition"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_contract.py",
+    "sha256": "e8e6bbf0f3c88463b632a3c82d10040865be8a2b52cfd9729d92aeea58035ee9",
+    "focused_checks_passed": 81
+  },
+  "lineage": {
+    "baseline_commit": "2460645edcbeffe88505e42d8599b699a3d3725b",
+    "admission_commit": "2c774b6bddbf2d67550cadaa091a3d3c53126d13",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "2534d1b8439618cd82b5039465818bd5d243d25f2c2f2ccdd52e32098e2ed62f",
+    "opus_correction_diff_sha256": "aac866148cdf9b91f366154dc49b21077878e80a4c522782719316f13585e625",
+    "native_contract_sha256": "6ea0cebc1a39f596b998edbb3e3f18f46b1c4ef14919f1aeee597069f1e084e2",
+    "ia_source_admission_sha256": "957cd509bdafd6d4f2bf33b57b9a524f439d4b7be996be95afea4ba74bafa568"
+  },
+  "contract": {
+    "attribution": "Source: ECB statistics",
+    "clock": {
+      "durations": [
+        32,
+        64
+      ],
+      "first_score_tick": 65,
+      "horizon": 180,
+      "onset_tick": 81,
+      "signs": [
+        1,
+        -1
+      ]
+    },
+    "comparison_rule": "Groups source and design are portable. Groups derived and fitted are bitwise only for one NumPy, BLAS and CPU build. A differing derived role-return digest leaves cross-host return equivalence unestablished until the role returns are independently reconciled locally; matching calendar and source masks alone is insufficient. A difference confined to fitted arrays leaves their equivalence unestablished until they are compared locally.",
+    "conventions": {
+      "anchor": "PC1 at 0.125 nats for 64 sessions is the historical pilot probe of 0.5 TRAIN PC1 standard deviations",
+      "dense": "Unit PCG64 standard normal draw of SeedSequence(20261229) in raw coordinates, signed to a nonnegative sum",
+      "information": "Half the squared TRAIN Mahalanobis norm of the raw shift, in nats per changed session",
+      "linear_map": "z = (x - c) A with A = V_k diag(1 / s_k), TRAIN mean c, leading signed loadings V_k and TRAIN standard deviations s_k; a raw mean shift d becomes d A and a raw covariance S becomes A' S A",
+      "norm_seed": "NORM coordinatewise mean squares after the TRAIN map at the chosen width; never an input of the grid",
+      "other_hits": "Prealarm before tick 81, late after the last changed tick, miss without a hit; counted separately",
+      "pca": "TRAIN n-1 covariance, decreasing eigenvalues, every loading signed to a nonnegative sum, PC1 first",
+      "raw_coordinate": "Acquisition manifest SHA-256 as a big-endian unsigned integer modulo 26, positive sign",
+      "returns": "Log end level minus log start level of consecutive open sessions inside one usable role",
+      "score": "Causal LR-JS scores reset at every 180-session epoch; the first valid score is one-based tick 65",
+      "useful": "First hit from tick 81 to the last changed tick inclusive; delay is hit - 81 + 1"
+    },
+    "counts": {
+      "backgrounds": 2,
+      "columns": 26,
+      "roles": {
+        "CAL": {
+          "eligible_intervals": 700,
+          "embargoed_sessions": 65,
+          "open_sessions": 766,
+          "refused_intervals": 0,
+          "usable_sessions": 701
+        },
+        "DEV": {
+          "eligible_intervals": 191,
+          "embargoed_sessions": 65,
+          "open_sessions": 257,
+          "refused_intervals": 0,
+          "usable_sessions": 192
+        },
+        "HOLD": {
+          "eligible_intervals": 446,
+          "embargoed_sessions": 65,
+          "open_sessions": 512,
+          "refused_intervals": 0,
+          "usable_sessions": 447
+        },
+        "NORM": {
+          "eligible_intervals": 190,
+          "embargoed_sessions": 65,
+          "open_sessions": 256,
+          "refused_intervals": 0,
+          "usable_sessions": 191
+        },
+        "SENSITIVITY": {
+          "eligible_intervals": 444,
+          "embargoed_sessions": 65,
+          "open_sessions": 510,
+          "refused_intervals": 0,
+          "usable_sessions": 445
+        },
+        "TRAIN": {
+          "eligible_intervals": 769,
+          "embargoed_sessions": 0,
+          "open_sessions": 770,
+          "refused_intervals": 0,
+          "usable_sessions": 770
+        }
+      },
+      "variants": 96
+    },
+    "covariance_rule": "RAW_TRAIN_SAMPLE_COVARIANCE",
+    "digests": {
+      "derived": {
+        "CAL/returns": "1045c18b6a11ab2e30de3f7b72fcc619a11aa72b94774780f5582a22aac055d4",
+        "DEV/returns": "8e046ed1840133393d9497463dd450326f2637b5d4b01cd57b1229ce2c1c2828",
+        "HOLD/returns": "fe7ea62e029245f9f3f29c7186f386b21e14127c96eb92ac806b608c8fd34d0e",
+        "NORM/returns": "b0778bcdafb78fa64ad44df7c4d66807597b2e5caa4992c7c435c4beaa902e3c",
+        "SENSITIVITY/returns": "78f87cc2e8c32227cedc1464dd8f82d3ac01cde8252bf37950af9ed7ed7098e5",
+        "TRAIN/returns": "c023d5b22081bf667a4a30934e7073e908ec5864ffa9af2a3608a4d14684bad8"
+      },
+      "design": {
+        "variants": "9c3505ced31b62d0a6c8ce122692d7bcc875d62125ba9b0515f6877a40cf66c6"
+      },
+      "fitted": {
+        "amplitudes": "c1ffa7dce535be068d7fec6ea19075ebe717ce43f5a0b1ba8765283a257ba895",
+        "centre": "c3b65a387e4bb13d91f2f94a75fff48c018e3360431debb3eeb83ef4d488ead5",
+        "covariance": "b8e47d145bf0fd86f64155fc64f80f99cb11f42cc528624ee830870b874f5967",
+        "deviations": "4ba4d61f3a7b35c4f35249ca0a264d7c4d3e8b1c71b588ee04e22a864254fb22",
+        "directions": "afe3b888c3ec1212b62cfa6075df554f75a5793f6c971cf54b374d354d4dd404",
+        "loadings": "5dbdb613736a8327f5118e5b961c7893d2b23ec72c16706157cf82e467d8fda4",
+        "norm_seed": "f8b06baf6d13443688a1b8c6289ca379f0d982003ea861bacb745fc529359b49",
+        "retained/PCA20": "7b2b0534633d35779747c7ad231d7c2ad931c0b8eb4b2b5de3e7e6a3d2fe62c3",
+        "retained/PCA8": "31240f535fdf68616a6eab64e4d8534dc31a62cbbc1555563ae7f006e4d01671",
+        "shifts": "e37dadb36a18a0916845e1c8e1830e0c45286bb56102468a0a9e4e9ce5759031"
+      },
+      "source": {
+        "CAL/common": "80c7bfe6c4f9b6ad666af0d39884ba4d77911f39e6aa2b91c4bcc88e390bf3b4",
+        "CAL/days": "db76b6e0085af9a8101442f018648497788b5bc4e9b929a4b3aeea00fc81ccec",
+        "CAL/eligible": "ca6d2291de07986ce6f63868cdf0b97bc86866790e9f610c1eae4deadb5c9d17",
+        "CAL/eligible_dates": "ca118a43aac4897b87979ca199d78f4b378654426d438d7322c365ca015e1ee0",
+        "CAL/levels": "a8b9b67757c0204211d6354d828e4e1d60074c7c1b20dab0cd2c4bce622423a3",
+        "CAL/valid": "a8f7f244f4a014457ce38de81a5c8cb013ccaa159a92e5f660ff775115fa354b",
+        "DEV/common": "3be5c6151c9e106537bb52ea3bc8cbf6468ed610b1d977bedaa9df4b17a94847",
+        "DEV/days": "296b2a752c47bd5af6c94d7896aab4e2a00a26365db370df42c038d63ebc4afb",
+        "DEV/eligible": "9a45bb0cca89168225d5730fa7ffd1bf01fd0541c380405130797913bcbabf83",
+        "DEV/eligible_dates": "285700f5e500d017cf4820315981fc09ab7dcb9bf7ad5e8cc10eaf9c84a85b43",
+        "DEV/levels": "5b8267c539cfa7ac48a63fc496dcc9f9e6b464545b7be12f1aa5d284b32f6d41",
+        "DEV/valid": "a1f7fcfb2e37c857b162dc3046b5a423c5c44b345bff463a83f1afdff7820a45",
+        "HOLD/common": "7b61b0353235919c2672c2d47ea53c14de2beeb833b911182ed428dd075488f9",
+        "HOLD/days": "3cbde5974b232ad37b6298ba9cc8d8d56be431436d60cb8101bd404528d3f97c",
+        "HOLD/eligible": "fce105efd3b8c8d3c161c09a8925df11c206053972468cd70ff0cac7465356c8",
+        "HOLD/eligible_dates": "6055e39ed2d187a52746b7580ace3ea98c0a1a4a1d81072147c657b899c8760c",
+        "HOLD/levels": "9043218d361667fa5e852ab80e6a104edc5fa6d69a94458a53df13d1eeffaa19",
+        "HOLD/valid": "3759aa46ad23ec3c33dd167a51de9938d70da10c97244e377e49f4db899f5b93",
+        "NORM/common": "76c7e22f30a81b71ffaa918b50aa948b515ad51104b78b4ad326b36b74217ced",
+        "NORM/days": "02a4712a88cff2e82baf22a3297bc67ae25eeae37a5465a9ca7bd4d7d888e54c",
+        "NORM/eligible": "dffe3ea46edff78e1a63214b8ebdd2aebef536e13956321172cd15fa8f3d9f2a",
+        "NORM/eligible_dates": "844889b93baad4fed16a36ac945495aa1a32a7f2c5c4d628f9e0e179369bee84",
+        "NORM/levels": "cb62543917ff934970937edbf0454f3dfdfd3721123bf605013ee7422ab0da37",
+        "NORM/valid": "bc9b589fb144be9d8517648a5be73e287cb26a6be985d9f8870cd8655a959d5c",
+        "SENSITIVITY/common": "bca0572a160738849cbaa5c99642e6b2dfcde1a70f1a34ce711996e3e42c848e",
+        "SENSITIVITY/days": "7f47a5adcbe5afcbf49a8b54856b9f43d7496fb1156052fdfb6c8a6d598e8449",
+        "SENSITIVITY/eligible": "5285971481ef850c225fe450625ab215b36e9fe5a8162388468081b452f124c4",
+        "SENSITIVITY/eligible_dates": "fb05fad1cb0fdc850270d040e292136519ec34a2b630684d625dcddb7cd19ee6",
+        "SENSITIVITY/levels": "219a4549e8c7c1cfd331bcdfd3a337d5c36df3674aa486ebca28b1f3a69c800e",
+        "SENSITIVITY/valid": "785b29e34fcc8e950271b5f77b2d0023391969431b872f03cb795a5d57a9629c",
+        "TRAIN/common": "a9e20379751e9d0f01d7638a7ffb0bac335ae6e7d5315a25db7775ec757263a1",
+        "TRAIN/days": "3db02a6a8d1ee660c4da74e78405547e5dcf795cd726df345ff72a6a59fde25b",
+        "TRAIN/eligible": "931d2b998f310bdcf69634bab9a9338618179d3d93eb3b1c94fcb2480829e537",
+        "TRAIN/eligible_dates": "e367ec358bd10b319a44cbc25e53685113407c821260d613b169d3db62c2ecb4",
+        "TRAIN/levels": "169b0c9392025436f67b31ffe3834ec90ece06893e95ae181d616a79d99d07fc",
+        "TRAIN/valid": "d5a12570fecefa0b13471b78f12b134bdbe6f5d864a7141f3569be4c886c0c5c",
+        "calendar": "9b96fd2aaca17e6d7007fb64e8768a9b89944a403bd616ec279b3b659bc8ba30",
+        "columns": "71399147ea2f185132f7eec6d4975817181dd7090647aa7e79c972fe62db16b3",
+        "roles": "80349370966b28778ee194746e12b86d8eb463324a200cc17fe2790a9e5eb8d8"
+      }
+    },
+    "encoding": "R29_ECB_CONTRACT_DIGEST_V1",
+    "encoding_rule": "SHA-256 of an 8-byte little-endian header length, the compact ASCII JSON header [encoding, label, dtype, shape] and the C-order body. Masks are |b1, integers <i8 and reals finite <f8 with negative zero made positive. Strings are UTF-8, each after its 8-byte little-endian length. Dates are <i8 days since 1970-01-01 without a time zone. Roles are one-based in the order TRAIN, DEV, NORM, CAL, HOLD, SENSITIVITY, beside an embargo flag. Invalid levels and returns of refused intervals are zero beside their masks.",
+    "exposure": "COMPLETE_MATCH",
+    "gates": {
+      "global_finance": "CLOSED",
+      "receiving_copy_l4": "SEPARATE_INDEPENDENT_ADMISSION_REQUIRED"
+    },
+    "group_digests": {
+      "derived": "dd84391368e41e59857ba5e599b131577d9c6d9529377d1d0f0c320d181140b8",
+      "design": "729a3c0bc05242989cc14cabf611592d5c9a2206876c29b1bd8b432d61d76941",
+      "fitted": "9d4ce63d8dde60587cafc2a37a7de1e7ab7e692ce5c94c88272efd21485937ce",
+      "source": "e38bb0a6a18c5b7c6fac6a6a828bb9324aca4d515eef1a4d00d15bfaebec4c9c"
+    },
+    "information_nats": [
+      0.03125,
+      0.125
+    ],
+    "projections": [
+      "PCA8",
+      "PCA20"
+    ],
+    "provenance": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_code_matches_pilot": true,
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "limitations": "Source: ECB statistics. Derived retrospective research calculations. Native alarm burden has unknown null status. The pilot makes no native 5% population FPR, lifetime guarantee, equal-risk dominance, exact native KL, deployment or JEPA financial performance claim.",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "numpy": "2.4.4",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a",
+      "vintage": "2026-12-28 retrospective ECB EXR retrieval"
+    },
+    "risk": {
+      "analytic_guarantee": "NONE",
+      "empirical_risk": "NOT_COMPUTED; historical first-hit accounting on two SENSITIVITY backgrounds only",
+      "model_based_risk": "NOT_COMPUTED; fitted TRAIN Gaussian information scales shifts and is no native KL"
+    },
+    "schema": "R29_ECB29_I01_CONTRACT_V1",
+    "status": "LOCALLY_RECONCILED",
+    "targets": {
+      "DENSE": {
+        "alignment": "DENSE",
+        "reading": "INFORMATION_CONTRAST"
+      },
+      "PC1": {
+        "alignment": "PCA_AXIS",
+        "reading": "ACCESS_DIAGNOSTIC"
+      },
+      "PC12": {
+        "alignment": "PCA_AXIS",
+        "reading": "ACCESS_DIAGNOSTIC"
+      },
+      "PC20": {
+        "alignment": "PCA_AXIS",
+        "reading": "ACCESS_DIAGNOSTIC"
+      },
+      "PC8": {
+        "alignment": "PCA_AXIS",
+        "reading": "ACCESS_DIAGNOSTIC"
+      },
+      "RAW_COORDINATE": {
+        "alignment": "RAW_AXIS",
+        "reading": "ACCESS_DIAGNOSTIC"
+      }
+    },
+    "values": "DERIVED"
+  }
+}
