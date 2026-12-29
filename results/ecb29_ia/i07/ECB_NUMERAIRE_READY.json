@@ -1,0 +1,447 @@
+{
+  "schema": "ECB_FINAL_IA_NUMERAIRE_READY_V1",
+  "task": "ECB29-I07",
+  "disposition": "ECB_NUMERAIRE_READY",
+  "scope": "L4_METADATA_CODE_AND_APPROVED_RESERVE_AGGREGATES",
+  "reading": "PAIRED_EUR_USD_NUMERAIRE_DIAGNOSTIC",
+  "source": "Source: ECB statistics",
+  "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+  "l4_receiving_admission_required": true,
+  "dated_reserve_addendum": {
+    "path": "docs/sections/dec29_ia_ecb_reserve_20261229.md",
+    "sha256": "92c3c93e8f55998e3c347e85d347ebd004dde7483f4d9bd38108c3c2616b5fc5"
+  },
+  "lineage": {
+    "source_parent": "bdd1bc5e49324a94895d346ed4c0a50af310cdde",
+    "publication_parent": "bdd1bc5e49324a94895d346ed4c0a50af310cdde",
+    "i01_ready_commit": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_ready_commit": "92cb8ad3d78d81222543a735ed73731485d5014a",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "i02_stage_sha256": {
+      "CALIBRATION": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "STATUS": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+    "acquisition_manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+    "ia_source_admission_sha256": "957cd509bdafd6d4f2bf33b57b9a524f439d4b7be996be95afea4ba74bafa568",
+    "source_snapshot_sha256": "28a8b9cd26cdefb7349ff321d6e3151e79f67b066484b088b79c4fe7db43af23",
+    "implementer": "claude-opus-5-6",
+    "opus_diff_sha256": "9e984154d5558fda5ff13393ebfb82cb19937ed25b43d726212395e651a671b3",
+    "opus_correction_diff_sha256": "2e52d6ec6c779f41491f5ce1006a8c4f81cd03baf69b0ed8534d19a81abcaaec",
+    "opus_combined_diff_sha256": "e85483c581740d58b39bfe0528ba78601a3789edb09342636714b9d48a9cd7a9"
+  },
+  "runner": {
+    "path": "experiments/r29_ia_ecb_numeraire.py",
+    "sha256": "d3eaf21b5d47246c71d9e65b2ba2df1e4828bc998571ef7daa41ebabc6e83f33",
+    "host_scope": "IA_REVIEWED_READ_ONLY_OFFLINE_NUMERAIRE_RESERVE"
+  },
+  "tests": {
+    "path": "tests/test_r29_ia_ecb_numeraire.py",
+    "sha256": "565b7a6e06cede3bd616ea30bd3fabaeca19dcd42ab1781ef82661f2eac61a7a",
+    "focused_checks_passed": 50,
+    "receipt_sha256": "3bf58e709432631d5cc475e7262c46e2e967b2e815eafc599064a0e5cccae830",
+    "independent_zero_centre_and_mismatch_sha256": "db4facd7dc42dcc90d52b83c874bd4c3221d5b983e05b77e794da9de5b9ba48c"
+  },
+  "design": {
+    "usd_membership": {
+      "frozen_dimension": 26,
+      "usd_occurrences": 1
+    },
+    "clock": {
+      "duration": 64,
+      "first_scored_tick": 65,
+      "horizon": 180,
+      "last_changed_tick": 144,
+      "onset_tick": 81
+    },
+    "arm_support": {
+      "matched_widths": [
+        "PCA8",
+        "PCA20"
+      ],
+      "raw_detector": {
+        "states": {
+          "EUR": "CONDITION_ABOVE_LIMIT",
+          "USD": "CONDITION_ABOVE_LIMIT"
+        },
+        "status": "UNAVAILABLE_AT_MATCHED_COMPARISON"
+      },
+      "widths": {
+        "EUR": {
+          "FULL26": {
+            "condition": 94436054.42733273,
+            "state": "CONDITION_ABOVE_LIMIT",
+            "width": 26
+          },
+          "PCA20": {
+            "condition": 67.3972904938228,
+            "state": "SUPPORTED",
+            "width": 20
+          },
+          "PCA8": {
+            "condition": 14.61121096150601,
+            "state": "SUPPORTED",
+            "width": 8
+          }
+        },
+        "USD": {
+          "FULL26": {
+            "condition": 418990782.04684573,
+            "state": "CONDITION_ABOVE_LIMIT",
+            "width": 26
+          },
+          "PCA20": {
+            "condition": 127.42921939524491,
+            "state": "SUPPORTED",
+            "width": 20
+          },
+          "PCA8": {
+            "condition": 32.32635946103704,
+            "state": "SUPPORTED",
+            "width": 8
+          }
+        }
+      }
+    },
+    "targets": [
+      "PC1",
+      "PC8"
+    ],
+    "information_nats": 0.125,
+    "scoring_plan": {
+      "final_scored_paths": 48,
+      "frame_width_scorings": 4,
+      "hold_epochs": 2,
+      "sensitivity_paths": 10,
+      "usd_cal_paths": 6
+    },
+    "base_histories": 2,
+    "dependent_paths_per_frame_and_width": 10
+  },
+  "information": {
+    "reading": "TRAIN_GAUSSIAN_MODEL_PROXY",
+    "full_raw_nats": {
+      "EUR": {
+        "PC1": 0.12500000000000003,
+        "PC8": 0.125
+      },
+      "USD": {
+        "PC1": 0.125,
+        "PC8": 0.12500000000000006
+      }
+    },
+    "retained_by_frame": {
+      "EUR": {
+        "PCA20": {
+          "status": "SUPPORTED",
+          "targets": {
+            "PC1": {
+              "retained_nats": 0.125,
+              "retained_share": 1.0
+            },
+            "PC8": {
+              "retained_nats": 0.12500000000000006,
+              "retained_share": 1.0000000000000004
+            }
+          },
+          "train_variance_share": 0.991041338198037
+        },
+        "PCA8": {
+          "status": "SUPPORTED",
+          "targets": {
+            "PC1": {
+              "retained_nats": 0.125,
+              "retained_share": 1.0
+            },
+            "PC8": {
+              "retained_nats": 0.12500000000000006,
+              "retained_share": 1.0000000000000004
+            }
+          },
+          "train_variance_share": 0.8449064468415562
+        }
+      },
+      "USD": {
+        "PCA20": {
+          "status": "SUPPORTED",
+          "targets": {
+            "PC1": {
+              "retained_nats": 0.12339122153203873,
+              "retained_share": 0.9871297722563098
+            },
+            "PC8": {
+              "retained_nats": 0.12490923071638746,
+              "retained_share": 0.9992738457310997
+            }
+          },
+          "train_variance_share": 0.9932887667138007
+        },
+        "PCA8": {
+          "status": "SUPPORTED",
+          "targets": {
+            "PC1": {
+              "retained_nats": 0.10914821416248885,
+              "retained_share": 0.8731857132999108
+            },
+            "PC8": {
+              "retained_nats": 0.12076970141745375,
+              "retained_share": 0.96615761133963
+            }
+          },
+          "train_variance_share": 0.8840497462113984
+        }
+      }
+    },
+    "witnesses": {
+      "covariance_rank": {
+        "EUR": 26,
+        "USD": 26
+      },
+      "map_self_inverse": true,
+      "relative_gaps": {
+        "eur_information": 2.220446049250313E-16,
+        "refit_centre": 4.3220195988908535E-17,
+        "refit_covariance": 3.327499304365727E-15,
+        "usd_information": 4.440892098500626E-16
+      }
+    }
+  },
+  "historical_policy": {
+    "reading": "EUR_ARCHIVED_AND_USD_RECALIBRATED_USING_THE_SAME_STRICT_RULE",
+    "rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THREE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+    "i02_calibration_sha256": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f"
+  },
+  "stage_seals": {
+    "design_sha256": "80cb2269e0f820fc1fc07014bf53164e54a50e0d62802fe87d205ab5e110cf6f",
+    "seal_sha256": "f12fae6bae1f9c433577fdb2364838f8e9ab62020b39ab16aa1f5aac38e79633",
+    "sealed_sha256": {
+      "DESIGN": "80cb2269e0f820fc1fc07014bf53164e54a50e0d62802fe87d205ab5e110cf6f",
+      "EUR_POLICY": "0f3534bd55f02181d0c55ca2d210a4d7dd2875cd8629b352a1049882e2e170b5",
+      "INFORMATION": "0cbedfd7f1c98ff1fd5adc2af208970ce83c27afd3c00dbad721619c372dca0b",
+      "USD_POLICY": "fb33b302b73e92f3ead945ecdcfccad96af64d0abf0ea903faafff35bfe7f0e3"
+    },
+    "fenced_roles": {
+      "HOLD": "NOT_REACHED",
+      "SENSITIVITY": "NOT_REACHED"
+    }
+  },
+  "verification": {
+    "eur_hold_replay": "EXACT_ALL_NON_TIMING_AGGREGATES",
+    "eur_injected_endpoints_reconciled": 16,
+    "eur_unchanged_twin_endpoints_reconciled": 4
+  },
+  "native_hold": {
+    "shared_epochs": 2,
+    "scored_sessions_per_arm": 232,
+    "alarms": {
+      "EUR": {
+        "PCA20": 0,
+        "PCA8": 0
+      },
+      "USD": {
+        "PCA20": 0,
+        "PCA8": 0
+      }
+    },
+    "null_status": "UNKNOWN"
+  },
+  "conditional_useful_hits": {
+    "EUR": {
+      "PCA20": {
+        "PC1": 0,
+        "PC8": 0
+      },
+      "PCA8": {
+        "PC1": 4,
+        "PC8": 2
+      }
+    },
+    "USD": {
+      "PCA20": {
+        "PC1": 0,
+        "PC8": 0
+      },
+      "PCA8": {
+        "PC1": 4,
+        "PC8": 4
+      }
+    }
+  },
+  "conditional_matched_contrasts": {
+    "PCA20": [
+      {
+        "background": "B1",
+        "eur": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "target": "PC1",
+        "usd": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": 0.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B1",
+        "eur": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "target": "PC8",
+        "usd": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": 0.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B2",
+        "eur": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "target": "PC1",
+        "usd": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": 0.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B2",
+        "eur": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "target": "PC8",
+        "usd": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": 0.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 0
+        }
+      }
+    ],
+    "PCA8": [
+      {
+        "background": "B1",
+        "eur": {
+          "sign_averaged_loss": 36.5,
+          "sign_averaged_loss_minus_twin": -27.5,
+          "twin_loss": 64
+        },
+        "target": "PC1",
+        "usd": {
+          "sign_averaged_loss": 34.5,
+          "sign_averaged_loss_minus_twin": -29.5,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": -2.0,
+          "sign_averaged_loss_minus_twin": -2.0,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B1",
+        "eur": {
+          "sign_averaged_loss": 64.0,
+          "sign_averaged_loss_minus_twin": 0.0,
+          "twin_loss": 64
+        },
+        "target": "PC8",
+        "usd": {
+          "sign_averaged_loss": 25.5,
+          "sign_averaged_loss_minus_twin": -38.5,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": -38.5,
+          "sign_averaged_loss_minus_twin": -38.5,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B2",
+        "eur": {
+          "sign_averaged_loss": 22.5,
+          "sign_averaged_loss_minus_twin": -41.5,
+          "twin_loss": 64
+        },
+        "target": "PC1",
+        "usd": {
+          "sign_averaged_loss": 24.0,
+          "sign_averaged_loss_minus_twin": -40.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": 1.5,
+          "sign_averaged_loss_minus_twin": 1.5,
+          "twin_loss": 0
+        }
+      },
+      {
+        "background": "B2",
+        "eur": {
+          "sign_averaged_loss": 29.5,
+          "sign_averaged_loss_minus_twin": -34.5,
+          "twin_loss": 64
+        },
+        "target": "PC8",
+        "usd": {
+          "sign_averaged_loss": 29.0,
+          "sign_averaged_loss_minus_twin": -35.0,
+          "twin_loss": 64
+        },
+        "usd_minus_eur": {
+          "sign_averaged_loss": -0.5,
+          "sign_averaged_loss_minus_twin": -0.5,
+          "twin_loss": 0
+        }
+      }
+    ]
+  },
+  "interpretation": {
+    "limits": [
+      "Two historical backgrounds reused across frames and thresholds",
+      "The calculation concerns fitted-model information",
+      "Population risk and equal-risk dominance remain unresolved"
+    ]
+  },
+  "outputs_sha256": {
+    "DESIGN.json": "80cb2269e0f820fc1fc07014bf53164e54a50e0d62802fe87d205ab5e110cf6f",
+    "EUR_POLICY.json": "0f3534bd55f02181d0c55ca2d210a4d7dd2875cd8629b352a1049882e2e170b5",
+    "HOLD.json": "13a77c0088e76be6d2886fecdff12af327a9aa8a3b7a8bcfbf6b84e43329b669",
+    "INFORMATION.json": "0cbedfd7f1c98ff1fd5adc2af208970ce83c27afd3c00dbad721619c372dca0b",
+    "SEAL.json": "f12fae6bae1f9c433577fdb2364838f8e9ab62020b39ab16aa1f5aac38e79633",
+    "SENSITIVITY.json": "b8b4dc892c62e04a52fd4d1deee649ffd88780784c403d7b6c17b3c47d228ddb",
+    "USD_POLICY.json": "fb33b302b73e92f3ead945ecdcfccad96af64d0abf0ea903faafff35bfe7f0e3",
+    "STATUS.json": "7d55cdd0741abc87ac13b21c89dd200a350886406d2cea079976a6ed5be17a49"
+  }
+}

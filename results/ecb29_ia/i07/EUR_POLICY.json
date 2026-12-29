@@ -1,0 +1,57 @@
+{
+  "arms": {
+    "PCA20": {
+      "cal_maxima": [
+        2.014583837887571,
+        1.7663675090848954,
+        38.69840870255692
+      ],
+      "cutoff": 38.69840870255692,
+      "width": 20
+    },
+    "PCA8": {
+      "cal_maxima": [
+        1.7123575380300706,
+        0.2831127125866859,
+        5.294040297299326
+      ],
+      "cutoff": 5.294040297299326,
+      "width": 8
+    }
+  },
+  "gates": {
+    "finance_gate": "FINANCE_TRANSFER_BLOCKED",
+    "l4_receiving_admission_required": true
+  },
+  "origin": "ARCHIVED_I02_CALIBRATION",
+  "provenance": {
+    "attribution": "Source: ECB statistics",
+    "code_sha256": "d3eaf21b5d47246c71d9e65b2ba2df1e4828bc998571ef7daa41ebabc6e83f33",
+    "commits": {
+      "i01": "4a909c7b1c913ce758253aee6edfd2834b9e84ed",
+      "i02": "92cb8ad3d78d81222543a735ed73731485d5014a",
+      "source_parent": "bdd1bc5e49324a94895d346ed4c0a50af310cdde"
+    },
+    "contract": {
+      "archive_sha256": "b5d17f9c2054527565b99161bd77c00f5b848cec08b141a6b0eaf73ad588607a",
+      "code_sha256": "7d56eafde215c5735199117ac5e02fd789f44bd224c3bfcbacecd9750dd7a31e",
+      "exposure_sha256": "94dbc7210255d214c184177928990b1c0375d7e14bdeccbb13df6f4850df67a6",
+      "manifest_sha256": "e008e2a353df0a3a98307941df056d956d7d21966f77e600099576112cc24795",
+      "pilot_code_sha256": "eef764287da13cb467f092c9fcda231991e4963bf0a42f1caacaccbd571941d5",
+      "protocol_sha256": "0462dd6a2b52480d8dae8a155ebf92084065e0c377e63d4b1e17911d4ea9937a"
+    },
+    "i01_ready_sha256": "0d9a977015e385ffe330d6319d7019912f386e81414ac80a059ff6d92c4d57e3",
+    "i02_code_sha256": "882f1137d2ae12571a4bce2997d98c06039873bb4476e1b33f278052888bade4",
+    "i02_ready_sha256": "e72379333322ff60cf9a3507d643be8c65e2e4379ce8c1d35d43e69b714bb678",
+    "i02_stage_sha256": {
+      "CALIBRATION": "ec6442d3c63c39e195cef69a7b34e8bca8843d40c7e7d1888ba6e389b98b505f",
+      "CAL_RECEIPT": "b855ea84aafa2ec0c8a96fbd70c87e32a3e905033d1e7c506de36ece3cef57ee",
+      "STATUS": "7d7107f7e5ecde90541759b5d46cce2642d49a1ab6c7dcfdbe0fe65defb8a8a5"
+    },
+    "i06_code_sha256": "d2e0014da43af68b2beee30d69ff098eabd2cdd7f112ee6f6f4a9fc50da42894",
+    "kernel_sha256": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "numpy": "2.4.4"
+  },
+  "rule": "SCORE STRICTLY ABOVE THE MAXIMUM OF THREE DISJOINT CAL EPOCH MAXIMA; DESCRIPTIVE HISTORICAL REFERENCE",
+  "schema": "R29_ECB29_I07_NUMERAIRE_V1"
+}
