@@ -1,0 +1,52 @@
+{
+  "schema": "MECHANISM30_L4_ML05_RELEASE_V1",
+  "scope": "DESCRIPTIVE_ONE_WORLD_ONE_DRAW_ONE_INITIALIZATION",
+  "producer": "experiments/dec29_l4_ml05_run.py",
+  "producer_sha256": "99b7907df9e8a70408a41c8f39d2e1a158f5c01f698f62daadcae9e58e1f2a77",
+  "trainer_sha256": "6ff6a7ed3510705235058a370a8cc08edd213a57a0938cba724d30e91927305f",
+  "base_revision": "48b27bfff8029346e5ab7faf6e4c9d93d4a41c9a",
+  "design_sha256": "afca1b5abc557085884da72292ed2bf24ae9cf9cc150ab61fe52bd2d1204b4cb",
+  "completed_utc": "2026-12-30T02:04:51Z",
+  "world_ids": [
+    153
+  ],
+  "training_cells": 1,
+  "cal_bases_per_stratum": 2048,
+  "hold_bases_per_stratum": 4096,
+  "alt_bases_per_stratum": 256,
+  "clock": {
+    "cap": 64,
+    "first_changed_tick": 81,
+    "first_score_tick": 65,
+    "last_changed_tick": 144,
+    "ticks": 180
+  },
+  "control": "TOTAL_RECIPE_ONLY",
+  "inference": "one fitted cell and realized cutoff; total recipe effect; no matched-risk ordering",
+  "tables": {
+    "alt_arms.csv": {
+      "rows": 12,
+      "sha256": "c0688d38e297f89dd3743b1f81e38ec65b8457e820db8f45c14aa4d2a90adf14"
+    },
+    "alt_contrasts.csv": {
+      "rows": 12,
+      "sha256": "a634003d6a1d71fe06142f936a23a150d19850e919a51688e86d7622e1c9454e"
+    },
+    "hold_arms.csv": {
+      "rows": 12,
+      "sha256": "7f7db38ff693437549ac96786cdf9c1daf32ff414eeb71512cf94abe12be2417"
+    },
+    "hold_contrasts.csv": {
+      "rows": 12,
+      "sha256": "392b65d13083c93ab1abedcfc50e40dd0d1357d3f010b30947982f2f44bb43df"
+    },
+    "cal_cuts.csv": {
+      "rows": 6,
+      "sha256": "0ca6f9795659589dd08026c7a2c665289c397478afb88089f603629f1198e77d"
+    },
+    "fit_diagnostics.csv": {
+      "rows": 4,
+      "sha256": "46cdb7254d141aea3c41969ab8a6a8f4734fd8f9b7e88dbfb0d57f5fc6a8a88c"
+    }
+  }
+}
