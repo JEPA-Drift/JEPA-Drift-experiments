@@ -163,3 +163,7 @@ The size study uses prefixes of 256, 769 and 4,096 rows within each of eight ind
 All 40 focused tests passed. The audit matched twelve output digests and four executed source pins, independently recomputed 96 fitted covariances and spectra, and checked rank, signed partitions, paired contrast arithmetic and spread summaries. The aggregate bundle is in `results/mechanism30_ia/mi02_mi07_covariance/`.
 
 The cumulative READY pointer names joint covariance payload `6300caf2a1fddd5eb779ab9b6fa55b7ac94726ba`. MI04-R and all six amended synthetic extensions have final aggregates. The paper review and delivery remain separate checkpoints.
+
+## MI09 amendment synthesis checkpoint
+
+The independent review checked the scope of first-alarm capped loss, the CAL_A gate, sign pairing, fixed-window calculations, and shared evaluation at varying TRAIN sizes. The public MI09 addendum now includes the approved replication and six extensions. MI08's opening summarizes its already measured revealed-state result. The scalar estimates and scientific CSVs are preserved. The private reviewer output and manuscript remain in the IA handover.

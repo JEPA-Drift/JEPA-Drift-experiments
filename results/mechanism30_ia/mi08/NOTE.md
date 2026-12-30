@@ -1,6 +1,6 @@
 # MI08: exact versus past-only fitted predictable scale
 
-Status: design and proof only. No MI08 result has been measured in this note.
+Status: measured for one revealed-state FIT draw and one CAL draw. Fitted-minus-exact HOLD risk met pointwise paired equivalence (90% interval [−0.010, +0.419] percentage points), while L64 rose by 0.574 ticks (95% interval [+0.256, +0.892]).
 
 ## Question
 
