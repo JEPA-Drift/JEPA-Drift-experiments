@@ -1,10 +1,18 @@
 {
   "host": "l4",
   "generation_label": "mechanism30-l4",
-  "task": "ML04 predictor and budget diagnostics",
+  "task": "ML01-P matched pairing and ML04 predictor diagnostics",
   "status": "PARTIAL",
-  "payload_commit": "16b706a2cbc956022fa31b78480092962fe7ee61",
+  "payload_commit": "7e2eb9c76b7de30f387a4b03658a599e6612c60a",
   "approved_paths": [
+    "results/mechanism30_l4/ml01p/READINGS.json",
+    "results/mechanism30_l4/ml01p/REPORT.md",
+    "results/mechanism30_l4/ml01p/SHA256SUMS",
+    "results/mechanism30_l4/ml01p/alt_arms.csv",
+    "results/mechanism30_l4/ml01p/alt_contrasts.csv",
+    "results/mechanism30_l4/ml01p/cal_cuts.csv",
+    "results/mechanism30_l4/ml01p/hold_arms.csv",
+    "results/mechanism30_l4/ml01p/hold_contrasts.csv",
     "results/mechanism30_l4/ml04/READINGS.json",
     "results/mechanism30_l4/ml04/REPORT.md",
     "results/mechanism30_l4/ml04/SHA256SUMS",
@@ -14,18 +22,24 @@
     "results/mechanism30_l4/ml04/work.csv"
   ],
   "clock": {
+    "pairing_completed_utc": "2026-12-30T00:42:09Z",
     "budget_completed_utc": "2026-12-29T20:46:25Z",
-    "measurement_clock": "DEV prediction MSE"
+    "pairing_horizon": 375,
+    "first_score_tick": 65,
+    "episode_ticks_inclusive": [126, 189],
+    "predictor_measurement_clock": "DEV prediction MSE"
   },
-  "primary_estimand": "Paired affine minus original prediction MSE against the frozen JEPA teacher, and paired 120 minus 40 epoch prediction MSE within each common reference target.",
+  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML04 compares DEV MSE with fixed targets.",
   "sample_counts": {
-    "worlds": 1,
-    "training_draws": 1,
-    "initializations": 1,
-    "training_bases": 8192,
-    "independent_dev_bases_per_stage": 8192
+    "pairing_worlds": 2,
+    "pairing_training_cells": 8,
+    "cal_bases_per_stratum": 2048,
+    "hold_bases_per_stratum": 4096,
+    "alt_bases_per_stratum": 256,
+    "predictor_training_cells": 1,
+    "predictor_dev_bases_per_stage": 8192
   },
-  "observed_risks": null,
-  "inference_scope": "Pointwise paired intervals conditional on one synthetic world, draw and initialization. Reference targets have separate scales.",
-  "limitations": "Predictor diagnostics only. ML02 stopped at the tangent consistency gate before CAL, HOLD or ALT. Detection risks and pooled conclusions across fitted states are unavailable."
+  "observed_risks": "Observed HOLD risks and paired intervals are in ml01p/hold_contrasts.csv. Both-stratum risk equivalence was unestablished in all eight primary cells.",
+  "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales.",
+  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL."
 }
