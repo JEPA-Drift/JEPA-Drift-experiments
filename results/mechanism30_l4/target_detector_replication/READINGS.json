@@ -1,0 +1,1595 @@
+{
+  "HOLD_equivalence_margin": 0.01,
+  "calibration_alpha": 0.05,
+  "clock": [
+    375,
+    65,
+    126,
+    189
+  ],
+  "clock_fields": [
+    "horizon",
+    "first_score_tick",
+    "first_target_tick",
+    "last_target_tick"
+  ],
+  "companions": [
+    "CLEAN",
+    "L64"
+  ],
+  "counts": {
+    "ALT": 256,
+    "CAL": 2048,
+    "HOLD": 4096
+  },
+  "engine": "NVIDIA L4",
+  "evidence_freeze_utc": "2026-12-30T14:30:00Z",
+  "limitations": [
+    "Asymptotic pointwise risk intervals and conditional paired loss intervals.",
+    "The joint risk gate is not established within either replication or the original cell.",
+    "No pooled estimate, matched-risk detector ordering, world-level uncertainty or field performance inference."
+  ],
+  "method": "Paired target-only minus full-row, conditional on each synthetic world, training draw, initialization and realized composite cuts.",
+  "original_reference": {
+    "contrasts": {
+      "CLEAN": {
+        "L125": {
+          "deff": 1.0,
+          "delta": -11.33984375,
+          "hi95": -7.005590365290355,
+          "lo95": -15.674097134709644,
+          "n_base": 256,
+          "se": 2.2008988582436007
+        },
+        "L64": {
+          "deff": 1.0,
+          "delta": -3.4765625,
+          "hi95": -2.0650690766813966,
+          "lo95": -4.888055923318603,
+          "n_base": 256,
+          "se": 0.7167449588340982
+        },
+        "hold_risk": {
+          "alarms": {
+            "both": 26,
+            "left_only": 135,
+            "neither": 3824,
+            "right_only": 111
+          },
+          "calibration": "ASYMPTOTIC_POINTWISE",
+          "n_pairs": 4096,
+          "p_left": 0.039306640625,
+          "p_right": 0.033447265625,
+          "reading": "EQUIVALENCE_UNESTABLISHED",
+          "risk_difference": 0.005859375,
+          "sparse_discordance": false,
+          "status": "COMPLETE",
+          "tango90": [
+            -0.0004413618221372127,
+            0.012212289014762187
+          ],
+          "tango95": [
+            -0.0016576738364979893,
+            0.01345010313229706
+          ]
+        },
+        "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+      },
+      "PRIVATE_SCALE_X2": {
+        "L125": {
+          "deff": 1.0,
+          "delta": -17.71875,
+          "hi95": -12.86188036604215,
+          "lo95": -22.57561963395785,
+          "n_base": 256,
+          "se": 2.4662791681091214
+        },
+        "L64": {
+          "deff": 1.0,
+          "delta": -6.28125,
+          "hi95": -4.642215038087208,
+          "lo95": -7.920284961912792,
+          "n_base": 256,
+          "se": 0.8322887141349873
+        },
+        "hold_risk": {
+          "alarms": {
+            "both": 35,
+            "left_only": 164,
+            "neither": 3737,
+            "right_only": 160
+          },
+          "calibration": "ASYMPTOTIC_POINTWISE",
+          "n_pairs": 4096,
+          "p_left": 0.048583984375,
+          "p_right": 0.047607421875,
+          "reading": "EQUIVALENT_WITHIN_ONE_POINT",
+          "risk_difference": 0.0009765625,
+          "sparse_discordance": false,
+          "status": "COMPLETE",
+          "tango90": [
+            -0.006274001192678505,
+            0.008233279608991447
+          ],
+          "tango95": [
+            -0.0076749468237529836,
+            0.009636769714943157
+          ]
+        },
+        "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+      }
+    },
+    "risk_equivalence_both_conditions": false,
+    "seed": 19099152,
+    "world_id": 151
+  },
+  "primary": [
+    "PRIVATE_SCALE_X2",
+    "L125"
+  ],
+  "reference_payload": "ccd0766333bcc093d88ad81bd12db3dc59c43af1",
+  "replications": [
+    {
+      "alt_arms": [
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 64.01953125,
+            "hi95": 68.93821350395041,
+            "lo95": 59.1008489960496,
+            "n_base": 256,
+            "se": 2.4976671172416256
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 46.86328125,
+            "hi95": 48.81544582039603,
+            "lo95": 44.91111667960397,
+            "n_base": 256,
+            "se": 0.9912933999764432
+          },
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 10,
+          "n_miss": 60,
+          "n_prealarm": 2,
+          "n_useful": 184,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "p_useful": 0.71875,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -60.31640625,
+            "hi95": -55.33640828140639,
+            "lo95": -65.29640421859361,
+            "n_base": 256,
+            "se": 2.5288027418515515
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -16.94921875,
+            "hi95": -14.96550566272667,
+            "lo95": -18.93293183727333,
+            "n_base": 256,
+            "se": 1.0073134820093679
+          },
+          "twin_net_useful": 182,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 6,
+            "n_miss": 246,
+            "n_prealarm": 2,
+            "n_useful": 2
+          },
+          "twin_timing_change": 10.0,
+          "twin_useful": {
+            "both": 2,
+            "left_only": 182,
+            "neither": 72,
+            "right_only": 0
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 90.72265625,
+            "hi95": 95.65011392587606,
+            "lo95": 85.79519857412394,
+            "n_base": 256,
+            "se": 2.5021232056108307
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 56.171875,
+            "hi95": 57.639788741681116,
+            "lo95": 54.703961258318884,
+            "n_base": 256,
+            "se": 0.745394740755909
+          },
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 23,
+          "n_miss": 119,
+          "n_prealarm": 3,
+          "n_useful": 111,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "p_useful": 0.43359375,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -33.3359375,
+            "hi95": -28.33823352995796,
+            "lo95": -38.33364147004204,
+            "n_base": 256,
+            "se": 2.5377937063644698
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -7.6015625,
+            "hi95": -6.105608441850887,
+            "lo95": -9.097516558149113,
+            "n_base": 256,
+            "se": 0.7596333869589466
+          },
+          "twin_net_useful": 108,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 9,
+            "n_miss": 241,
+            "n_prealarm": 3,
+            "n_useful": 3
+          },
+          "twin_timing_change": -12.5,
+          "twin_useful": {
+            "both": 2,
+            "left_only": 109,
+            "neither": 144,
+            "right_only": 1
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 58.546875,
+            "hi95": 63.28625368980161,
+            "lo95": 53.80749631019839,
+            "n_base": 256,
+            "se": 2.4066182157154126
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 44.48828125,
+            "hi95": 46.508548008200776,
+            "lo95": 42.468014491799224,
+            "n_base": 256,
+            "se": 1.0258751408391562
+          },
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 8,
+          "n_miss": 49,
+          "n_prealarm": 2,
+          "n_useful": 197,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "p_useful": 0.76953125,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -66.0546875,
+            "hi95": -61.259060548872924,
+            "lo95": -70.85031445112708,
+            "n_base": 256,
+            "se": 2.435180628463623
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -19.3515625,
+            "hi95": -17.297895881246447,
+            "lo95": -21.405229118753553,
+            "n_base": 256,
+            "se": 1.0428353202360094
+          },
+          "twin_net_useful": 196,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 5,
+            "n_miss": 248,
+            "n_prealarm": 2,
+            "n_useful": 1
+          },
+          "twin_timing_change": 29.0,
+          "twin_useful": {
+            "both": 1,
+            "left_only": 196,
+            "neither": 59,
+            "right_only": 0
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 88.72265625,
+            "hi95": 93.62447514402956,
+            "lo95": 83.82083735597044,
+            "n_base": 256,
+            "se": 2.489104039289873
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 56.078125,
+            "hi95": 57.5217163103797,
+            "lo95": 54.6345336896203,
+            "n_base": 256,
+            "se": 0.7330440066087438
+          },
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 15,
+          "n_miss": 119,
+          "n_prealarm": 3,
+          "n_useful": 119,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "p_useful": 0.46484375,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -35.71484375,
+            "hi95": -30.839377970954974,
+            "lo95": -40.59030952904503,
+            "n_base": 256,
+            "se": 2.4757221403715377
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -7.8359375,
+            "hi95": -6.404150452761283,
+            "lo95": -9.267724547238718,
+            "n_base": 256,
+            "se": 0.727049897136268
+          },
+          "twin_net_useful": 117,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 5,
+            "n_miss": 246,
+            "n_prealarm": 3,
+            "n_useful": 2
+          },
+          "twin_timing_change": -15.0,
+          "twin_useful": {
+            "both": 2,
+            "left_only": 117,
+            "neither": 137,
+            "right_only": 0
+          }
+        }
+      ],
+      "cell": 1,
+      "composite_cuts": [
+        {
+          "binding": [
+            "PRIVATE_SCALE_X2"
+          ],
+          "boundary": 7.587181646831038,
+          "cal": "CAL",
+          "marginal_bound_per_stratum": 0.04978038067349927,
+          "n_cal": 2048,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "rank": 102,
+          "stratum_boundaries": {
+            "CLEAN": 7.194463965192254,
+            "PRIVATE_SCALE_X2": 7.587181646831038
+          }
+        },
+        {
+          "binding": [
+            "CLEAN"
+          ],
+          "boundary": 7.890384885161169,
+          "cal": "CAL",
+          "marginal_bound_per_stratum": 0.04978038067349927,
+          "n_cal": 2048,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "rank": 102,
+          "stratum_boundaries": {
+            "CLEAN": 7.890384885161169,
+            "PRIVATE_SCALE_X2": 7.620085004466136
+          }
+        }
+      ],
+      "contrasts": {
+        "CLEAN": {
+          "L125": {
+            "deff": 1.0,
+            "delta": -26.703125,
+            "hi95": -21.87709379749261,
+            "lo95": -31.52915620250739,
+            "n_base": 256,
+            "se": 2.450619661720136
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": -9.30859375,
+            "hi95": -7.646007325353844,
+            "lo95": -10.971180174646156,
+            "n_base": 256,
+            "se": 0.8442479566708966
+          },
+          "hold_risk": {
+            "alarms": {
+              "both": 41,
+              "left_only": 94,
+              "neither": 3804,
+              "right_only": 157
+            },
+            "calibration": "ASYMPTOTIC_POINTWISE",
+            "n_pairs": 4096,
+            "p_left": 0.032958984375,
+            "p_right": 0.04833984375,
+            "reading": "EQUIVALENCE_UNESTABLISHED",
+            "risk_difference": -0.015380859375,
+            "sparse_discordance": false,
+            "status": "COMPLETE",
+            "tango90": [
+              -0.021826488013159326,
+              -0.009069475946417166
+            ],
+            "tango95": [
+              -0.023090407583459524,
+              -0.007860935996277066
+            ]
+          },
+          "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+        },
+        "PRIVATE_SCALE_X2": {
+          "L125": {
+            "deff": 1.0,
+            "delta": -30.17578125,
+            "hi95": -25.30152861908229,
+            "lo95": -35.05003388091771,
+            "n_base": 256,
+            "se": 2.475106113551853
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": -11.58984375,
+            "hi95": -9.870529324257475,
+            "lo95": -13.309158175742525,
+            "n_base": 256,
+            "se": 0.8730539773996097
+          },
+          "hold_risk": {
+            "alarms": {
+              "both": 31,
+              "left_only": 147,
+              "neither": 3794,
+              "right_only": 124
+            },
+            "calibration": "ASYMPTOTIC_POINTWISE",
+            "n_pairs": 4096,
+            "p_left": 0.04345703125,
+            "p_right": 0.037841796875,
+            "reading": "EQUIVALENCE_UNESTABLISHED",
+            "risk_difference": 0.005615234375,
+            "sparse_discordance": false,
+            "status": "COMPLETE",
+            "tango90": [
+              -0.0010001410832514495,
+              0.01227502350373255
+            ],
+            "tango95": [
+              -0.002276696396539143,
+              0.013569905916836978
+            ]
+          },
+          "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+        }
+      },
+      "design": {
+        "alpha": 0.05,
+        "architecture": {
+          "depth": 2,
+          "heads": 4,
+          "latent": 8,
+          "predictor_width": 32,
+          "use_reg": true,
+          "width": 64
+        },
+        "arms": [
+          "TARGET_ONLY-ODD_JEPA8",
+          "FULL_ROW-ODD_JEPA8"
+        ],
+        "caps": [
+          125,
+          64
+        ],
+        "clock": [
+          375,
+          65,
+          126,
+          189
+        ],
+        "companions": [
+          "CLEAN",
+          "L64"
+        ],
+        "delta": "LEFT_MINUS_RIGHT",
+        "detector": "DIAGONAL_LR_JS",
+        "margin": 0.01,
+        "policy": "LARGER_OF_BOTH_CONDITION_CUTS_WITHOUT_CONDITION_INPUT",
+        "primary": [
+          "PRIVATE_SCALE_X2",
+          "L125"
+        ],
+        "recipe": {
+          "batch_size": 256,
+          "epochs": 40,
+          "learning_rate": 0.001,
+          "mask": {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39
+              ],
+              [
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47
+              ]
+            ],
+            "mode": "WHOLE_GROUPS",
+            "n_grouped_target": 16,
+            "n_private_target": 4,
+            "private_columns": [
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          "momentum": 0.996,
+          "n_dev_masks": 8,
+          "n_pre_dev": 2048,
+          "n_pretrain": 8192,
+          "weight_decay": 0.01
+        },
+        "sources": {
+          "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+          "bridge_scores.py": null,
+          "dec26_l4_l01.py": "3899d8627a234ad63cce4c1e24386ccc97e7b8c77b0be36b7ab6882df6b7f744",
+          "dec26_l4_l03.py": "6fb78a1d8bb4afdc63ff3d956d1f6e17855fe46a15e33e9089a827a558d66282",
+          "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+          "dec26_l4_l13.py": "952b0b63943da44b589aaa44fa6b8e5467a43ceabd105f52903e82e600efd44e",
+          "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+          "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+          "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+          "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+          "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+          "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+          "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+          "dec27_l4_b10k.py": "46fa7db6027077f18555474223273f969335a454a36e6d60a1ec87e13b339b2e",
+          "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+          "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+          "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+          "dec27_l4_parity.py": "91975bdd55ad16b30a24d5f831c2f86986deb997e668f11c18edc425385419bf",
+          "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+          "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+          "dec27_l4_parity_transfer.py": "ac881a176dbe376acd028674e23d96c9fd4a6b1c1422f5831841a1fc42acf289",
+          "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+          "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+          "dec28_l4_f28_l04.py": "fbc458c22eaf95434e535b522cd9885f131752ae58e6f5237bf140cabffeb377",
+          "dec28_l4_frontier.py": "a0439ab5f87c2f3d152d9d8846eb9680d1cc492c188842fd1aac4ef7fe23912b",
+          "dec28_l4_r29_l07.py": "3e85255ecd6f4f5459249bc80095a7ee2e377bdea656b83b9db7c33935e01968",
+          "dec28_l4_tangent.py": "ff741a2bca5d15e433c176406773c66599aa90d213712c78d326d6b454894c7f",
+          "dec28_l4_tangent_power.py": "4a632e8e08d7c90674b10ea5c58711b2aebb71822a2ec268bb0a87de4bf24222",
+          "dec29_l4_ml01.py": "67e8ad4597b8543fd4caf7ce4a361bcdff6b5abab6a57be64c0f928e36f641c1",
+          "dec29_l4_ml01p.py": "6ae2ccf6e6837610fd8524c5f6de2f956b820d79409533af97e0cc4ef26a9d69",
+          "dec29_l4_ml02.py": "fcc3215d6d1cf3e9cad05024677089388aea3bcd36f03a979c242d6ddb2e6167",
+          "jepa_gaussian_eval.py": "75c878e6148b522d93a09927c1ec34a094fd456fce17a74348a44bd527f43d91",
+          "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+          "masked_night_jepa.py": "e35c0c339f6e9d796943d67485da83f1fb5eb148874c113414f00a341144e440",
+          "masked_night_linear.py": "f43a4d877dcdd1fcc475151d9175354272b4593e616c83e41758263e969c3d5e",
+          "masked_night_mask_ablation.py": "7f637304198796bdd00e5bc9220d19cf17a745993ae82edc68d39f8c3cad9672",
+          "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+          "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+          "masked_night_readout_ablation.py": "9d349c087175321cb97bc4e0617f824d727737d930d2cc1f943151abfb624686",
+          "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38",
+          "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+          "masked_night_target_canary.py": "8854ddb169970a90403e3c9a69d1b877ef28fb8f470c7e1e48cfcbb02f17ba0b",
+          "masked_night_target_control.py": "09881d47185888c3056448467330d7fdfe3cbb865fa247e77ce23e26a3f5c635",
+          "masked_night_target_detector.py": "c6b0f719e4ce9bd7f0b7c08cdcae685279e322680766e2114b804b43c7b5adb2",
+          "masked_night_target_detector_replication.py": "b0981bcb702baac070add613e881be8f9933ef95382fb3c2f471bf7f8ce10b26",
+          "masked_night_target_readout.py": "d9e165cbe25c361c812f9221d85f16b0abaeca489a72ec7402ee43924655c87a",
+          "masked_night_tokens.py": "eff79d560e2181281c8f8072dd5bd7d4833d2a640e2e729ad5032fa3067518f4",
+          "masked_night_train.py": "40b92d6e9124909f427f4dfff9dc85f218fffd634076243800fc9b76feb697dd",
+          "pca_info_online.py": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f"
+        },
+        "tier": "AIM"
+      },
+      "evidence_completed_utc": "2026-12-30T14:07:20Z",
+      "excluded_timing": {
+        "chunk_bases": 32,
+        "chunk_seconds": {
+          "ALT": 1.259939644485712,
+          "CAL": 1.2361190058290958
+        },
+        "setup_seconds": 77.4538711309433,
+        "status": "EXCLUDED_COSTS_ONLY"
+      },
+      "excluded_timing_cell": {
+        "init_id": 0,
+        "nonlinear": true,
+        "seed": 19299154,
+        "world_id": 19200104
+      },
+      "hold_arms": [
+        {
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_alarm": 135,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "risk": 0.032958984375
+        },
+        {
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_alarm": 198,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "risk": 0.04833984375
+        },
+        {
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_alarm": 178,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "risk": 0.04345703125
+        },
+        {
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_alarm": 155,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "risk": 0.037841796875
+        }
+      ],
+      "initialization_updates": 1280,
+      "pre_outcome_lock_sha256": "b20cd760867a96679c09bab723bda39b4416a5d1586a467c40dd58a234e042dc",
+      "production": {
+        "init_id": 0,
+        "nonlinear": true,
+        "seed": 19299153,
+        "world_id": 19200103
+      },
+      "production_fit": {
+        "FULL_ROW": {
+          "fit_seconds": 38.654607862234116,
+          "initial_sha256": "20239cd4c7a9566671f950051396585988fb5af03e2ea5404862a5efa3d49ab2",
+          "schedule_sha256": "4fefdb9e00df55d853674549b2a8ae5d8ab73b164d1e5529383e9dae3dce5c8e",
+          "status": "COMPLETE",
+          "updates": 1280
+        },
+        "TARGET_ONLY": {
+          "fit_seconds": 34.86563600972295,
+          "initial_sha256": "20239cd4c7a9566671f950051396585988fb5af03e2ea5404862a5efa3d49ab2",
+          "schedule_sha256": "4fefdb9e00df55d853674549b2a8ae5d8ab73b164d1e5529383e9dae3dce5c8e",
+          "status": "COMPLETE",
+          "updates": 1280
+        }
+      },
+      "registry_sha256": "58dcc95adf9668c44c5d4dfecc2ffeff325b2fc8417cddc4b4071ab7a500385d",
+      "risk_equivalence_both_conditions": false,
+      "role_streams": {
+        "final": {
+          "ALT": [
+            "ALT",
+            19209000,
+            256
+          ],
+          "CAL": [
+            "CAL",
+            19201000,
+            2048
+          ],
+          "CENTER_FIT": [
+            "DIAG",
+            19200000,
+            1
+          ],
+          "HOLD": [
+            "HOLD",
+            19204000,
+            4096
+          ],
+          "NORM": [
+            "NORM",
+            19200100,
+            32
+          ],
+          "PRETRAIN": [
+            "PRETRAIN",
+            19200020,
+            1
+          ],
+          "PRE_DEV": [
+            "PRE_DEV",
+            19200030,
+            1
+          ],
+          "PROBE": [
+            "DIAG",
+            19200010,
+            2
+          ]
+        },
+        "probe": {
+          "ALT": [
+            "ALT",
+            19219000,
+            64
+          ],
+          "CAL": [
+            "DIAG",
+            19211000,
+            64
+          ],
+          "CENTER_FIT": [
+            "DIAG",
+            19210000,
+            1
+          ],
+          "HOLD": [
+            "DIAG",
+            19214000,
+            1
+          ],
+          "NORM": [
+            "NORM",
+            19210100,
+            32
+          ],
+          "PRETRAIN": [
+            "PRETRAIN",
+            19210020,
+            1
+          ],
+          "PRE_DEV": [
+            "PRE_DEV",
+            19210030,
+            1
+          ],
+          "PROBE": [
+            "DIAG",
+            19210010,
+            2
+          ]
+        }
+      },
+      "status": "COMPLETE_CONDITIONAL_CELL",
+      "tier_projection": [
+        {
+          "affordable": true,
+          "projected_bytes": 1266506,
+          "projected_seconds": 334.9477545619011,
+          "tier": "AIM"
+        },
+        {
+          "affordable": true,
+          "projected_bytes": 1110858,
+          "projected_seconds": 146.8671005666256,
+          "tier": "PILOT"
+        }
+      ]
+    },
+    {
+      "alt_arms": [
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 76.921875,
+            "hi95": 82.03197601688,
+            "lo95": 71.81177398312,
+            "n_base": 256,
+            "se": 2.594868018846593
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 51.90234375,
+            "hi95": 53.69554629522765,
+            "lo95": 50.10914120477235,
+            "n_base": 256,
+            "se": 0.9105737676329784
+          },
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 10,
+          "n_miss": 94,
+          "n_prealarm": 1,
+          "n_useful": 151,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "p_useful": 0.58984375,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -46.57421875,
+            "hi95": -41.30993771940239,
+            "lo95": -51.83849978059761,
+            "n_base": 256,
+            "se": 2.673159384402694
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -11.78515625,
+            "hi95": -9.975552838896004,
+            "lo95": -13.594759661103996,
+            "n_base": 256,
+            "se": 0.9189019948447977
+          },
+          "twin_net_useful": 146,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 8,
+            "n_miss": 242,
+            "n_prealarm": 1,
+            "n_useful": 5
+          },
+          "twin_timing_change": -16.0,
+          "twin_useful": {
+            "both": 3,
+            "left_only": 148,
+            "neither": 103,
+            "right_only": 2
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 92.05078125,
+            "hi95": 96.81614225652575,
+            "lo95": 87.28542024347425,
+            "n_base": 256,
+            "se": 2.4198118262722925
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 57.26171875,
+            "hi95": 58.56951755149765,
+            "lo95": 55.95391994850235,
+            "n_base": 256,
+            "se": 0.6640896674806074
+          },
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 11,
+          "n_miss": 135,
+          "n_prealarm": 0,
+          "n_useful": 110,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "p_useful": 0.4296875,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -32.671875,
+            "hi95": -27.917759174392,
+            "lo95": -37.425990825608004,
+            "n_base": 256,
+            "se": 2.4141016142367113
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -6.69921875,
+            "hi95": -5.395187239879409,
+            "lo95": -8.003250260120591,
+            "n_base": 256,
+            "se": 0.6621766673501378
+          },
+          "twin_net_useful": 109,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 3,
+            "n_miss": 252,
+            "n_prealarm": 0,
+            "n_useful": 1
+          },
+          "twin_timing_change": -10.0,
+          "twin_useful": {
+            "both": 1,
+            "left_only": 109,
+            "neither": 146,
+            "right_only": 0
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 64.33984375,
+            "hi95": 69.28627891578182,
+            "lo95": 59.39340858421817,
+            "n_base": 256,
+            "se": 2.511759821691764
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 46.9453125,
+            "hi95": 48.922199066957546,
+            "lo95": 44.968425933042454,
+            "n_base": 256,
+            "se": 1.0038470301351456
+          },
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 12,
+          "n_miss": 60,
+          "n_prealarm": 1,
+          "n_useful": 183,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "p_useful": 0.71484375,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -59.72265625,
+            "hi95": -54.56243348050499,
+            "lo95": -64.88287901949501,
+            "n_base": 256,
+            "se": 2.6203194399593284
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -16.83203125,
+            "hi95": -14.808711306339875,
+            "lo95": -18.855351193660123,
+            "n_base": 256,
+            "se": 1.0274255237528973
+          },
+          "twin_net_useful": 180,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 10,
+            "n_miss": 242,
+            "n_prealarm": 1,
+            "n_useful": 3
+          },
+          "twin_timing_change": -26.0,
+          "twin_useful": {
+            "both": 1,
+            "left_only": 182,
+            "neither": 71,
+            "right_only": 2
+          }
+        },
+        {
+          "L125": {
+            "deff": 1.0,
+            "delta": 78.640625,
+            "hi95": 83.70089071887352,
+            "lo95": 73.58035928112648,
+            "n_base": 256,
+            "se": 2.5695620570701934
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": 52.66796875,
+            "hi95": 54.34659596616814,
+            "lo95": 50.98934153383186,
+            "n_base": 256,
+            "se": 0.8523933410341188
+          },
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_base": 256,
+          "n_invalid": 0,
+          "n_late": 9,
+          "n_miss": 100,
+          "n_prealarm": 0,
+          "n_useful": 147,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "p_useful": 0.57421875,
+          "status": "COMPLETE",
+          "twin_L125": {
+            "deff": 1.0,
+            "delta": -45.8515625,
+            "hi95": -40.784073376182015,
+            "lo95": -50.919051623817985,
+            "n_base": 256,
+            "se": 2.573230043752971
+          },
+          "twin_L64": {
+            "deff": 1.0,
+            "delta": -11.30078125,
+            "hi95": -9.623622300497141,
+            "lo95": -12.977940199502859,
+            "n_base": 256,
+            "se": 0.8516477670816098
+          },
+          "twin_net_useful": 145,
+          "twin_partition": {
+            "n_invalid": 0,
+            "n_late": 4,
+            "n_miss": 250,
+            "n_prealarm": 0,
+            "n_useful": 2
+          },
+          "twin_timing_change": -8.5,
+          "twin_useful": {
+            "both": 2,
+            "left_only": 145,
+            "neither": 109,
+            "right_only": 0
+          }
+        }
+      ],
+      "cell": 2,
+      "composite_cuts": [
+        {
+          "binding": [
+            "CLEAN"
+          ],
+          "boundary": 7.576802631040254,
+          "cal": "CAL",
+          "marginal_bound_per_stratum": 0.04978038067349927,
+          "n_cal": 2048,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "rank": 102,
+          "stratum_boundaries": {
+            "CLEAN": 7.576802631040254,
+            "PRIVATE_SCALE_X2": 7.562928449712919
+          }
+        },
+        {
+          "binding": [
+            "PRIVATE_SCALE_X2"
+          ],
+          "boundary": 9.734788530771278,
+          "cal": "CAL",
+          "marginal_bound_per_stratum": 0.04978038067349927,
+          "n_cal": 2048,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "rank": 102,
+          "stratum_boundaries": {
+            "CLEAN": 8.660040184295054,
+            "PRIVATE_SCALE_X2": 9.734788530771278
+          }
+        }
+      ],
+      "contrasts": {
+        "CLEAN": {
+          "L125": {
+            "deff": 1.0,
+            "delta": -15.12890625,
+            "hi95": -10.805705590464372,
+            "lo95": -19.45210690953563,
+            "n_base": 256,
+            "se": 2.1952863736801023
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": -5.359375,
+            "hi95": -3.980777067981111,
+            "lo95": -6.737972932018889,
+            "n_base": 256,
+            "se": 0.7000408940698379
+          },
+          "hold_risk": {
+            "alarms": {
+              "both": 44,
+              "left_only": 121,
+              "neither": 3882,
+              "right_only": 49
+            },
+            "calibration": "ASYMPTOTIC_POINTWISE",
+            "n_pairs": 4096,
+            "p_left": 0.040283203125,
+            "p_right": 0.022705078125,
+            "reading": "RISK_MISMATCH",
+            "risk_difference": 0.017578125,
+            "sparse_discordance": false,
+            "status": "COMPLETE",
+            "tango90": [
+              0.012450227804386892,
+              0.022949217015208617
+            ],
+            "tango95": [
+              0.011477958470234884,
+              0.024021389011702855
+            ]
+          },
+          "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+        },
+        "PRIVATE_SCALE_X2": {
+          "L125": {
+            "deff": 1.0,
+            "delta": -14.30078125,
+            "hi95": -9.915548004404243,
+            "lo95": -18.686014495595757,
+            "n_base": 256,
+            "se": 2.2267860198049165
+          },
+          "L64": {
+            "deff": 1.0,
+            "delta": -5.72265625,
+            "hi95": -4.144417757165219,
+            "lo95": -7.300894742834781,
+            "n_base": 256,
+            "se": 0.8014167582287912
+          },
+          "hold_risk": {
+            "alarms": {
+              "both": 53,
+              "left_only": 107,
+              "neither": 3845,
+              "right_only": 91
+            },
+            "calibration": "ASYMPTOTIC_POINTWISE",
+            "n_pairs": 4096,
+            "p_left": 0.0390625,
+            "p_right": 0.03515625,
+            "reading": "EQUIVALENT_WITHIN_ONE_POINT",
+            "risk_difference": 0.00390625,
+            "sparse_discordance": false,
+            "status": "COMPLETE",
+            "tango90": [
+              -0.0017556181883301263,
+              0.009613059053399799
+            ],
+            "tango95": [
+              -0.0028525463333695616,
+              0.01072843967677289
+            ]
+          },
+          "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING"
+        }
+      },
+      "design": {
+        "alpha": 0.05,
+        "architecture": {
+          "depth": 2,
+          "heads": 4,
+          "latent": 8,
+          "predictor_width": 32,
+          "use_reg": true,
+          "width": 64
+        },
+        "arms": [
+          "TARGET_ONLY-ODD_JEPA8",
+          "FULL_ROW-ODD_JEPA8"
+        ],
+        "caps": [
+          125,
+          64
+        ],
+        "clock": [
+          375,
+          65,
+          126,
+          189
+        ],
+        "companions": [
+          "CLEAN",
+          "L64"
+        ],
+        "delta": "LEFT_MINUS_RIGHT",
+        "detector": "DIAGONAL_LR_JS",
+        "margin": 0.01,
+        "policy": "LARGER_OF_BOTH_CONDITION_CUTS_WITHOUT_CONDITION_INPUT",
+        "primary": [
+          "PRIVATE_SCALE_X2",
+          "L125"
+        ],
+        "recipe": {
+          "batch_size": 256,
+          "epochs": 40,
+          "learning_rate": 0.001,
+          "mask": {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              [
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31
+              ],
+              [
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39
+              ],
+              [
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47
+              ]
+            ],
+            "mode": "WHOLE_GROUPS",
+            "n_grouped_target": 16,
+            "n_private_target": 4,
+            "private_columns": [
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63
+            ]
+          },
+          "momentum": 0.996,
+          "n_dev_masks": 8,
+          "n_pre_dev": 2048,
+          "n_pretrain": 8192,
+          "weight_decay": 0.01
+        },
+        "sources": {
+          "audit_metrics.py": "7b5fd3860e6f04205609c50dec99fdeaf710d12826f7107e983255c844966430",
+          "bridge_scores.py": null,
+          "dec26_l4_l01.py": "3899d8627a234ad63cce4c1e24386ccc97e7b8c77b0be36b7ab6882df6b7f744",
+          "dec26_l4_l03.py": "6fb78a1d8bb4afdc63ff3d956d1f6e17855fe46a15e33e9089a827a558d66282",
+          "dec26_l4_l12.py": "2ca0c544d078938355c790b18468aa74e817591cd8fdf2edb4738710b039e382",
+          "dec26_l4_l13.py": "952b0b63943da44b589aaa44fa6b8e5467a43ceabd105f52903e82e600efd44e",
+          "dec26_l4_l24.py": "7cb338b10f5004176241a63be7aecda29c304f680b40f2861afe7b0fa63175c1",
+          "dec26_l4_risk.py": "744f69e9d6109211b267fff3118da8ae84e41f8f5296ae8d35758756f2758ab0",
+          "dec27_l4_b01.py": "27b2c38137ed9799bca7718c8a42365f3e69ec788c1f22bd68084501637b2e2e",
+          "dec27_l4_b02.py": "6ac6dc417a2303953c230c5f22641cc46a25f61379bee438ac43f9ed96133906",
+          "dec27_l4_b03.py": "b5791c7ca25fc1796c88465cdb2a202de85a311bfddecca663f8277533a72c56",
+          "dec27_l4_b03_scores.py": "bb8ab769d9b71119c435d468362db1ddd64af4faa5bf13d44cd891c67c480c20",
+          "dec27_l4_b06.py": "08ceb3aea2f686c827ed1febff7c9b92e9fd9202cee3bc9f4f5e85c3582162ae",
+          "dec27_l4_b10k.py": "46fa7db6027077f18555474223273f969335a454a36e6d60a1ec87e13b339b2e",
+          "dec27_l4_b15.py": "a1978c75466f1c5be18d14dfd0dd0bbb83c894576d41d8aab05a7503e3e518e5",
+          "dec27_l4_f28_l03.py": "41ea661951d01807c8d5fb91eebd8ee12aabef63bb5e24738424e5ba61ba1189",
+          "dec27_l4_input_center.py": "ce988ce5fc514caa56a41bd4532b40fd16186e836f0d6277a786fbb090b9e484",
+          "dec27_l4_parity.py": "91975bdd55ad16b30a24d5f831c2f86986deb997e668f11c18edc425385419bf",
+          "dec27_l4_parity_control.py": "59b3a76967ac396e5b537f93d87849ab24a3c86af58adc1c555e91258515f7ef",
+          "dec27_l4_parity_outcomes.py": "cc643bb64eefd95a6069f0ff5733eaffa47d5c6817c12b6d94d291c30887a02c",
+          "dec27_l4_parity_transfer.py": "ac881a176dbe376acd028674e23d96c9fd4a6b1c1422f5831841a1fc42acf289",
+          "dec28_l4_center_risk.py": "0eca1e7fc0e1a177f749d7b798f4acfb430c6cf0ecbbca988772772a9544b6b2",
+          "dec28_l4_f28_l03_outcomes.py": "7e754da102bad7df8c31c91f3e7cfe6d632368c6a18af4b4e8d46aca9da9c7e2",
+          "dec28_l4_f28_l04.py": "fbc458c22eaf95434e535b522cd9885f131752ae58e6f5237bf140cabffeb377",
+          "dec28_l4_frontier.py": "a0439ab5f87c2f3d152d9d8846eb9680d1cc492c188842fd1aac4ef7fe23912b",
+          "dec28_l4_r29_l07.py": "3e85255ecd6f4f5459249bc80095a7ee2e377bdea656b83b9db7c33935e01968",
+          "dec28_l4_tangent.py": "ff741a2bca5d15e433c176406773c66599aa90d213712c78d326d6b454894c7f",
+          "dec28_l4_tangent_power.py": "4a632e8e08d7c90674b10ea5c58711b2aebb71822a2ec268bb0a87de4bf24222",
+          "dec29_l4_ml01.py": "67e8ad4597b8543fd4caf7ce4a361bcdff6b5abab6a57be64c0f928e36f641c1",
+          "dec29_l4_ml01p.py": "6ae2ccf6e6837610fd8524c5f6de2f956b820d79409533af97e0cc4ef26a9d69",
+          "dec29_l4_ml02.py": "fcc3215d6d1cf3e9cad05024677089388aea3bcd36f03a979c242d6ddb2e6167",
+          "jepa_gaussian_eval.py": "75c878e6148b522d93a09927c1ec34a094fd456fce17a74348a44bd527f43d91",
+          "masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+          "masked_night_jepa.py": "e35c0c339f6e9d796943d67485da83f1fb5eb148874c113414f00a341144e440",
+          "masked_night_linear.py": "f43a4d877dcdd1fcc475151d9175354272b4593e616c83e41758263e969c3d5e",
+          "masked_night_mask_ablation.py": "7f637304198796bdd00e5bc9220d19cf17a745993ae82edc68d39f8c3cad9672",
+          "masked_night_monitor.py": "e70bfd01087b3049dd3f89256b5ce93923c648b3a1e3750c01759f014940fcf4",
+          "masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+          "masked_night_readout_ablation.py": "9d349c087175321cb97bc4e0617f824d727737d930d2cc1f943151abfb624686",
+          "masked_night_reconstruction.py": "f1c3369004e675f8a166734dbd1893541de6f4a8cf9a533b7666756bce957b38",
+          "masked_night_run.py": "9c7ce21a0bbebdd3540249856fb40a5e23f079c24dc64bc3677762c96fa86337",
+          "masked_night_target_canary.py": "8854ddb169970a90403e3c9a69d1b877ef28fb8f470c7e1e48cfcbb02f17ba0b",
+          "masked_night_target_control.py": "09881d47185888c3056448467330d7fdfe3cbb865fa247e77ce23e26a3f5c635",
+          "masked_night_target_detector.py": "c6b0f719e4ce9bd7f0b7c08cdcae685279e322680766e2114b804b43c7b5adb2",
+          "masked_night_target_detector_replication.py": "b0981bcb702baac070add613e881be8f9933ef95382fb3c2f471bf7f8ce10b26",
+          "masked_night_target_readout.py": "d9e165cbe25c361c812f9221d85f16b0abaeca489a72ec7402ee43924655c87a",
+          "masked_night_tokens.py": "eff79d560e2181281c8f8072dd5bd7d4833d2a640e2e729ad5032fa3067518f4",
+          "masked_night_train.py": "40b92d6e9124909f427f4dfff9dc85f218fffd634076243800fc9b76feb697dd",
+          "pca_info_online.py": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f"
+        },
+        "tier": "AIM"
+      },
+      "evidence_completed_utc": "2026-12-30T14:20:58Z",
+      "excluded_timing": {
+        "chunk_bases": 32,
+        "chunk_seconds": {
+          "ALT": 1.2657989636063576,
+          "CAL": 1.230932381004095
+        },
+        "setup_seconds": 75.90778304636478,
+        "status": "EXCLUDED_COSTS_ONLY"
+      },
+      "excluded_timing_cell": {
+        "init_id": 0,
+        "nonlinear": true,
+        "seed": 19299156,
+        "world_id": 19200106
+      },
+      "hold_arms": [
+        {
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_alarm": 165,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "risk": 0.040283203125
+        },
+        {
+          "cal": "CAL",
+          "condition": "CLEAN",
+          "n_alarm": 93,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "risk": 0.022705078125
+        },
+        {
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_alarm": 160,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "TARGET_ONLY-ODD_JEPA8",
+          "risk": 0.0390625
+        },
+        {
+          "cal": "CAL",
+          "condition": "PRIVATE_SCALE_X2",
+          "n_alarm": 144,
+          "n_base": 4096,
+          "n_invalid": 0,
+          "owner": "FULL_ROW-ODD_JEPA8",
+          "risk": 0.03515625
+        }
+      ],
+      "initialization_updates": 1280,
+      "pre_outcome_lock_sha256": "3d713634675b03bef3cbec3141c4790df2d59350648e49c009ae23be6b8b13c5",
+      "production": {
+        "init_id": 0,
+        "nonlinear": true,
+        "seed": 19299155,
+        "world_id": 19200105
+      },
+      "production_fit": {
+        "FULL_ROW": {
+          "fit_seconds": 38.43581818416715,
+          "initial_sha256": "f6682fefd769ca2f7bc3ac0d99877be9be10d3a79b80f114b423b7fe35048f6c",
+          "schedule_sha256": "f0779f7f52b36d42a802b479ee96dd3f93a5c4e0264656f41d31054f8083eae8",
+          "status": "COMPLETE",
+          "updates": 1280
+        },
+        "TARGET_ONLY": {
+          "fit_seconds": 34.88928309455514,
+          "initial_sha256": "f6682fefd769ca2f7bc3ac0d99877be9be10d3a79b80f114b423b7fe35048f6c",
+          "schedule_sha256": "f0779f7f52b36d42a802b479ee96dd3f93a5c4e0264656f41d31054f8083eae8",
+          "status": "COMPLETE",
+          "updates": 1280
+        }
+      },
+      "registry_sha256": "8a1766071be5fd086abd8434550cd50623b3f47c883fb0c1a2c09cf3d99b286c",
+      "risk_equivalence_both_conditions": false,
+      "role_streams": {
+        "final": {
+          "ALT": [
+            "ALT",
+            19239000,
+            256
+          ],
+          "CAL": [
+            "CAL",
+            19231000,
+            2048
+          ],
+          "CENTER_FIT": [
+            "DIAG",
+            19230000,
+            1
+          ],
+          "HOLD": [
+            "HOLD",
+            19234000,
+            4096
+          ],
+          "NORM": [
+            "NORM",
+            19230100,
+            32
+          ],
+          "PRETRAIN": [
+            "PRETRAIN",
+            19230020,
+            1
+          ],
+          "PRE_DEV": [
+            "PRE_DEV",
+            19230030,
+            1
+          ],
+          "PROBE": [
+            "DIAG",
+            19230010,
+            2
+          ]
+        },
+        "probe": {
+          "ALT": [
+            "ALT",
+            19249000,
+            64
+          ],
+          "CAL": [
+            "DIAG",
+            19241000,
+            64
+          ],
+          "CENTER_FIT": [
+            "DIAG",
+            19240000,
+            1
+          ],
+          "HOLD": [
+            "DIAG",
+            19244000,
+            1
+          ],
+          "NORM": [
+            "NORM",
+            19240100,
+            32
+          ],
+          "PRETRAIN": [
+            "PRETRAIN",
+            19240020,
+            1
+          ],
+          "PRE_DEV": [
+            "PRE_DEV",
+            19240030,
+            1
+          ],
+          "PROBE": [
+            "DIAG",
+            19240010,
+            2
+          ]
+        }
+      },
+      "status": "COMPLETE_CONDITIONAL_CELL",
+      "tier_projection": [
+        {
+          "affordable": true,
+          "projected_bytes": 1266506,
+          "projected_seconds": 332.49958361685276,
+          "tier": "AIM"
+        },
+        {
+          "affordable": true,
+          "projected_bytes": 1110858,
+          "projected_seconds": 145.1189290434122,
+          "tier": "PILOT"
+        }
+      ]
+    }
+  ],
+  "scope": "SEPARATE_FIXED_SYNTHETIC_NONLINEAR_CELLS_NO_POOLING",
+  "tier": "AIM"
+}
