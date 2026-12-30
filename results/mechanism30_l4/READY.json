@@ -1,10 +1,11 @@
 {
   "host": "l4",
   "generation_label": "mechanism30-l4",
-  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders, and paired teacher prediction, and paired teacher detection",
+  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders, and paired teacher prediction, and paired teacher detection, and two frozen nonlinear teacher-detector replications",
   "status": "PARTIAL",
-  "payload_commit": "ccd0766333bcc093d88ad81bd12db3dc59c43af1",
+  "payload_commit": "8eaad63d5d2a0e47f2247d05707470c47861d517",
   "approved_paths": [
+    "experiments/masked_night_target_detector_replication.py",
     "results/mechanism30_l4/ml01p/READINGS.json",
     "results/mechanism30_l4/ml01p/REPORT.md",
     "results/mechanism30_l4/ml01p/SHA256SUMS",
@@ -41,9 +42,13 @@
     "results/mechanism30_l4/target_detector/READINGS.json",
     "results/mechanism30_l4/target_detector/REPORT.md",
     "results/mechanism30_l4/target_detector/SHA256SUMS",
+    "results/mechanism30_l4/target_detector_replication/READINGS.json",
+    "results/mechanism30_l4/target_detector_replication/REPORT.md",
+    "results/mechanism30_l4/target_detector_replication/SHA256SUMS",
     "results/mechanism30_l4/target_readout/READINGS.json",
     "results/mechanism30_l4/target_readout/REPORT.md",
-    "results/mechanism30_l4/target_readout/SHA256SUMS"
+    "results/mechanism30_l4/target_readout/SHA256SUMS",
+    "tests/test_masked_night_target_detector_replication.py"
   ],
   "clock": {
     "pairing_completed_utc": "2026-12-30T00:42:09Z",
@@ -63,7 +68,12 @@
     ],
     "predictor_measurement_clock": "DEV prediction MSE",
     "teacher_prediction_completed_utc": "2026-12-30T04:37:35Z",
-    "teacher_detector_completed_utc": "2026-12-30T05:10:18Z"
+    "teacher_detector_completed_utc": "2026-12-30T05:10:18Z",
+    "teacher_replication_completed_utc": [
+      "2026-12-30T14:07:20Z",
+      "2026-12-30T14:20:58Z"
+    ],
+    "main_evidence_freeze_utc": "2026-12-30T14:30:00Z"
   },
   "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in W151. ML04 compares DEV MSE with fixed targets. ML05 compares odd VAE minus odd AE L64 in W153. The teacher diagnostic pairs target-only minus full-row teacher training by standardized HEAD_DEV MSE. The separate teacher detector diagnostic compares target-only minus full-row odd JEPA loss in one fixed nonlinear cell.",
   "sample_counts": {
@@ -93,9 +103,15 @@
       2048,
       4096,
       256
+    ],
+    "teacher_replication_training_cells": 2,
+    "teacher_replication_cal_hold_alt_pairs_per_condition_cell": [
+      2048,
+      4096,
+      256
     ]
   },
-  "observed_risks": "ML01-P did not establish both-stratum risk equivalence in any primary cell. ML03-R and ML05 each found a CLEAN risk mismatch and unestablished X2 risk equivalence. The corresponding hold_contrasts.csv files contain observed risks and intervals. Teacher-detector HOLD risk equivalence is pointwise supported in X2 and unestablished in CLEAN.",
-  "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales.",
-  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell. The teacher prediction interval includes zero and conditions on one new synthetic cell. That prediction contrast does not measure detection or risk. The separate teacher-detector comparison did not establish the predeclared two-condition equivalence criterion and supports no matched-risk ordering."
+  "observed_risks": "ML01-P did not establish both-stratum risk equivalence in any primary cell. ML03-R and ML05 each found a CLEAN risk mismatch and unestablished X2 risk equivalence. The corresponding hold_contrasts.csv files contain observed risks and intervals. Teacher-detector HOLD risk equivalence is pointwise supported in X2 and unestablished in CLEAN. Replication 1 X2 4.35% vs 3.78%, CLEAN 3.30% vs 4.83%. Replication 2 X2 3.91% vs 3.52%, CLEAN 4.03% vs 2.27%. Risks are target-only then full-row. Neither cell establishes equivalence in both conditions.",
+  "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales. Replicated detector intervals condition separately on each nonlinear cell, its paired fits and realized composite cuts.",
+  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell. The teacher prediction interval includes zero and conditions on one new synthetic cell. That prediction contrast does not measure detection or risk. The separate teacher-detector comparison did not establish the predeclared two-condition equivalence criterion and supports no matched-risk ordering. Both replications support only descriptive loss differences under the unchanged both-condition Tango gate. There is no pooled contrast or inference across training draws, initializations or worlds. The prospective ML02 target-mask candidate has CPU fixture coverage only and no production canary or admission."
 }
