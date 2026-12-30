@@ -1,12 +1,13 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI01–MI09 evidence, MI04-R and all six authorized synthetic extensions",
+  "task": "MI01–MI09 evidence, MI04-R, six synthetic extensions and targeted fixed-cut audits",
   "status": "PARTIAL",
-  "payload_commit": "1a79c0f996ca1b81a039f2809e573ad3eaf8a0b2",
+  "payload_commit": "5f85177be6c618c092c2ef136e98d37608d19a4c",
   "amended_science_status": "COMPLETE",
   "synthesis_payload_commit": "4849458ad1afda31b97aff0cd5f78f24c242000c",
   "amended_synthesis": {
+    "payload_commit": "1a79c0f996ca1b81a039f2809e573ad3eaf8a0b2",
     "path": "results/mechanism30_ia/MI09_ADDENDUM.md",
     "links_verified": 25,
     "conditional_scale_note": "results/mechanism30_ia/mi08/NOTE.md",
@@ -184,7 +185,28 @@
     "results/mechanism30_ia/mi02_mi07_covariance/HOLD_RISK.csv",
     "results/mechanism30_ia/mi02_mi07_covariance/HOLD_RISK_SPREAD.csv",
     "results/mechanism30_ia/mi02_mi07_covariance/MANIFEST.json",
-    "results/mechanism30_ia/mi02_mi07_covariance/STAGE_COST.csv"
+    "results/mechanism30_ia/mi02_mi07_covariance/STAGE_COST.csv",
+    "experiments/mechanism30_ia_mi04_replay_audit.py",
+    "experiments/mechanism30_ia_paired_risk_audit.py",
+    "tests/test_mechanism30_ia_mi04_replay_audit.py",
+    "tests/test_mechanism30_ia_paired_risk_audit.py",
+    "results/mechanism30_ia/MI04_ISOTROPIC_PROOF.md",
+    "results/mechanism30_ia/MI09_TARGETED_AUDIT_FRAGMENTS.md",
+    "results/mechanism30_ia/mi04_replay_audit/AUDIT.json",
+    "results/mechanism30_ia/mi04_replay_audit/LAW_COST.csv",
+    "results/mechanism30_ia/mi04_replay_audit/MANIFEST.json",
+    "results/mechanism30_ia/mi04_replay_audit/PUBLISHED_HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi04_replay_audit/RECONCILIATION.csv",
+    "results/mechanism30_ia/mi04_replay_audit/ROTATION.csv",
+    "results/mechanism30_ia/paired_risk_audit/AUDIT.json",
+    "results/mechanism30_ia/paired_risk_audit/INPUTS.csv",
+    "results/mechanism30_ia/paired_risk_audit/MANIFEST.json",
+    "results/mechanism30_ia/paired_risk_audit/MI02_ESTIMATE.csv",
+    "results/mechanism30_ia/paired_risk_audit/MI02_RECONCILIATION.csv",
+    "results/mechanism30_ia/paired_risk_audit/MI02_SUPPORT.csv",
+    "results/mechanism30_ia/paired_risk_audit/MI05_ESTIMATE.csv",
+    "results/mechanism30_ia/paired_risk_audit/MI05_RECONCILIATION.csv",
+    "results/mechanism30_ia/paired_risk_audit/MI05_SUPPORT.csv"
   ],
   "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
   "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
@@ -295,6 +317,22 @@
   },
   "calibration_spread": "At cutoffs 4.0647 and 4.2125 the common HOLD risk was 5.005% and 4.321%. Both cuts use independent 2,048-base CAL draws and the same evaluation bases.",
   "conditional_scale": "Fitted-minus-exact scale had paired HOLD equivalence and +0.574 ticks of L64 in the one revealed-state synthetic FIT and CAL configuration.",
+  "targeted_audits": {
+    "status": "COMPLETE",
+    "orthogonal_invariance": "A common rotation of the entire path preserves each isotropic window score and the strict first alarm. The isotropic alarm distributions under the two shift-direction laws agree.",
+    "weighted_l64_full_sphere_minus_first8_ticks": {
+      "MI04_original": {"estimate": 5.969, "paired_95": [5.118, 6.820], "bases": 256},
+      "MI04_R_CAL_A": {"estimate": 6.587, "paired_95": [6.155, 7.019], "bases": 1024},
+      "MI04_R_CAL_B_sensitivity": {"estimate": 6.598, "paired_95": [6.167, 7.029], "bases": 1024}
+    },
+    "MI04_R_CAL_A_primary": {"interaction_ticks": 6.527, "paired_95": [6.067, 6.987], "hold_equivalence": "UNESTABLISHED", "hold_tango_90_pp": [-1.013, -0.380]},
+    "paired_hold_risk_pp": {
+      "MI05_marginal_past_rms_minus_no_normalization": {"estimate": 0.372, "paired_95": [0.238, 0.506], "bases": 16384},
+      "MI02_interaction_radial_minus_js_of_width20_minus_width8": {"estimate": -0.970, "paired_95": [-1.462, -0.479], "bases": 16384}
+    },
+    "fragments": "results/mechanism30_ia/MI09_TARGETED_AUDIT_FRAGMENTS.md",
+    "verification": {"combined_tests_passed": 82, "manifest_members_verified": 13, "fragment_links_checked": 6}
+  },
   "verification": {"targeted_tests_passed": 145, "sha256_manifests_verified": 9, "synthesis_local_links_checked": 17},
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
