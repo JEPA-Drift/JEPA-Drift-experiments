@@ -1,0 +1,42 @@
+{
+  "schema": "MECHANISM30_L4_ML01P_RELEASE_V1",
+  "scope": "TWO_SEPARATE_WORLD_BLOCKS",
+  "producer": "experiments/dec29_l4_ml01p.py",
+  "producer_sha256": "6ae2ccf6e6837610fd8524c5f6de2f956b820d79409533af97e0cc4ef26a9d69",
+  "base_revision": "409218eeba8df894f20b3b9e4559c8b5c84fc3ac",
+  "design_sha256": "a8c2303709e547eb3de7ce1c50876296f3dd8aab3d459544ab98f7641498c81c",
+  "completed_utc": "2026-12-30T00:42:09Z",
+  "world_ids": [
+    151,
+    152
+  ],
+  "training_cells": 8,
+  "cal_bases_per_stratum": 2048,
+  "hold_bases_per_stratum": 4096,
+  "alt_bases_per_stratum": 256,
+  "reused_archive_cells": 1,
+  "calibration_B": "first cell per world; same HOLD and ALT paths",
+  "inference": "cell- and cutoff-conditional; no pooled SE; W151 draw zero changes training rows and initialization together",
+  "tables": {
+    "alt_arms.csv": {
+      "rows": 108,
+      "sha256": "2f6fe82e388eb8455d51dbb287ca18ded867e91a93c751b24f9925a6964db145"
+    },
+    "alt_contrasts.csv": {
+      "rows": 100,
+      "sha256": "28227694d9e321ffb2d037718b90829607986dcfb77111d5ff119c09d30176f8"
+    },
+    "hold_arms.csv": {
+      "rows": 108,
+      "sha256": "a20d46ffcd455cf655af874c215f03045bd6460145ec982a7c383986cdd99c42"
+    },
+    "hold_contrasts.csv": {
+      "rows": 100,
+      "sha256": "8074b5eb0c74afd690d05185536fd9b0cb9d16a7d59739b6c217c86ec746656c"
+    },
+    "cal_cuts.csv": {
+      "rows": 54,
+      "sha256": "0fb1a73a489d0645617e8660a65808dba5f75e833b51cd753abd2ac900717048"
+    }
+  }
+}
