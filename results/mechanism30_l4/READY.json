@@ -1,9 +1,9 @@
 {
   "host": "l4",
   "generation_label": "mechanism30-l4",
-  "task": "ML01-P matched pairing and ML04 predictor diagnostics",
+  "task": "ML01-P matched pairing, ML03-R geometry and ML04 predictor diagnostics",
   "status": "PARTIAL",
-  "payload_commit": "7e2eb9c76b7de30f387a4b03658a599e6612c60a",
+  "payload_commit": "7075390435691f68f561d4ae60a5eb4f83ed90ec",
   "approved_paths": [
     "results/mechanism30_l4/ml01p/READINGS.json",
     "results/mechanism30_l4/ml01p/REPORT.md",
@@ -13,6 +13,15 @@
     "results/mechanism30_l4/ml01p/cal_cuts.csv",
     "results/mechanism30_l4/ml01p/hold_arms.csv",
     "results/mechanism30_l4/ml01p/hold_contrasts.csv",
+    "results/mechanism30_l4/ml03r/READINGS.json",
+    "results/mechanism30_l4/ml03r/REPORT.md",
+    "results/mechanism30_l4/ml03r/SHA256SUMS",
+    "results/mechanism30_l4/ml03r/alt_arms.csv",
+    "results/mechanism30_l4/ml03r/alt_contrasts.csv",
+    "results/mechanism30_l4/ml03r/cal_cuts.csv",
+    "results/mechanism30_l4/ml03r/geometry.csv",
+    "results/mechanism30_l4/ml03r/hold_arms.csv",
+    "results/mechanism30_l4/ml03r/hold_contrasts.csv",
     "results/mechanism30_l4/ml04/READINGS.json",
     "results/mechanism30_l4/ml04/REPORT.md",
     "results/mechanism30_l4/ml04/SHA256SUMS",
@@ -23,23 +32,26 @@
   ],
   "clock": {
     "pairing_completed_utc": "2026-12-30T00:42:09Z",
+    "geometry_completed_utc": "2026-12-30T00:49:33Z",
     "budget_completed_utc": "2026-12-29T20:46:25Z",
     "pairing_horizon": 375,
     "first_score_tick": 65,
     "episode_ticks_inclusive": [126, 189],
     "predictor_measurement_clock": "DEV prediction MSE"
   },
-  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML04 compares DEV MSE with fixed targets.",
+  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in one W151 cell. ML04 compares DEV MSE with fixed targets.",
   "sample_counts": {
     "pairing_worlds": 2,
     "pairing_training_cells": 8,
     "cal_bases_per_stratum": 2048,
     "hold_bases_per_stratum": 4096,
     "alt_bases_per_stratum": 256,
+    "geometry_training_cells": 1,
+    "geometry_cal_hold_alt_bases_per_stratum": [512, 1024, 128],
     "predictor_training_cells": 1,
     "predictor_dev_bases_per_stage": 8192
   },
-  "observed_risks": "Observed HOLD risks and paired intervals are in ml01p/hold_contrasts.csv. Both-stratum risk equivalence was unestablished in all eight primary cells.",
+  "observed_risks": "For ML01-P both-stratum risk equivalence was unestablished in every primary cell. For ML03-R CLEAN risk was mismatched and X2 risk equivalence was unestablished. The corresponding hold_contrasts.csv files contain observed risks and intervals.",
   "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales.",
   "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL."
 }
