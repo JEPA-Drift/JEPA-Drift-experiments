@@ -1,0 +1,43 @@
+{
+  "schema": "MECHANISM30_L4_ML03R_RELEASE_V1",
+  "scope": "DESCRIPTIVE_ONE_CELL_W151_D0_I0",
+  "producer": "experiments/dec29_l4_ml03r.py",
+  "producer_sha256": "87923e0681ae0e007be9f6662f4f90365241eae69aab3e9432f4549c26f7b90a",
+  "base_revision": "409218eeba8df894f20b3b9e4559c8b5c84fc3ac",
+  "design_sha256": "ed3ddf853505dd85dc530fa2ee80eee0d5723c51e78cff89c1969f9f87a411aa",
+  "completed_utc": "2026-12-30T00:49:33Z",
+  "world_ids": [
+    151
+  ],
+  "training_cells": 1,
+  "cal_bases_per_stratum": 512,
+  "hold_bases_per_stratum": 1024,
+  "alt_bases_per_stratum": 128,
+  "inference": "descriptive pilot; cell- and cutoff-conditional; unmatched CLEAN risk and unestablished X2 equivalence",
+  "tables": {
+    "alt_arms.csv": {
+      "rows": 16,
+      "sha256": "bb8999b6514e8068faad568ed818f3ad309b1a574aa5e3b9cc054197d4628e1a"
+    },
+    "alt_contrasts.csv": {
+      "rows": 8,
+      "sha256": "89750dbf727de3cfe8bfa91889350320fbad0d102e4bfd6e2d7c4a50cf0df630"
+    },
+    "hold_arms.csv": {
+      "rows": 16,
+      "sha256": "09ea5389f78eecb03a148f982434d377c6b7904a7db1292aa13493e921c708ed"
+    },
+    "hold_contrasts.csv": {
+      "rows": 8,
+      "sha256": "75dc415df52e0a46ccac5f9f7e96647c17707314936cadbe46afba285c0aeb87"
+    },
+    "cal_cuts.csv": {
+      "rows": 8,
+      "sha256": "4c781dd28af5028cd2962e13c366c391627a1e942152b5e87727b0ee59bac39a"
+    },
+    "geometry.csv": {
+      "rows": 26,
+      "sha256": "d32a8b3dea207e0d51f1767985e1e4fee85fc5272e4f4faa9ce3acec6b67a7a0"
+    }
+  }
+}
