@@ -1,9 +1,10 @@
 {
   "host": "ia",
   "generation": "mechanism-v2-ia",
-  "task": "MI01–MI08 evidence, MI09 synthesis, MI04-R, radial64 and MI05 nuisance controls",
+  "task": "MI01–MI09 evidence, MI04-R and all six authorized synthetic extensions",
   "status": "PARTIAL",
-  "payload_commit": "799c7a0a2f3b88dc6dfd674c4f23fd53d0568b27",
+  "payload_commit": "6300caf2a1fddd5eb779ab9b6fa55b7ac94726ba",
+  "amended_science_status": "COMPLETE",
   "synthesis_payload_commit": "4849458ad1afda31b97aff0cd5f78f24c242000c",
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
@@ -162,7 +163,22 @@
     "results/mechanism30_ia/mi05_nuisance_controls/INFORMATION.csv",
     "results/mechanism30_ia/mi05_nuisance_controls/MANIFEST.json",
     "results/mechanism30_ia/mi05_nuisance_controls/POLICY_BOUNDS.csv",
-    "results/mechanism30_ia/mi05_nuisance_controls/STAGE_COST.csv"
+    "results/mechanism30_ia/mi05_nuisance_controls/STAGE_COST.csv",
+    "experiments/mechanism30_ia_mi02_mi07_covariance.py",
+    "tests/test_mechanism30_ia_mi02_mi07_covariance.py",
+    "results/mechanism30_ia/mi02_mi07_covariance/ALT_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/ALT_CONTRAST_SPREAD.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/ALT_PARTITION.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/CALIBRATION.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/DESIGN.json",
+    "results/mechanism30_ia/mi02_mi07_covariance/EIGENVALUES.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/FITS.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/HOLD_CONTRASTS.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/HOLD_CONTRAST_SPREAD.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/HOLD_RISK.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/HOLD_RISK_SPREAD.csv",
+    "results/mechanism30_ia/mi02_mi07_covariance/MANIFEST.json",
+    "results/mechanism30_ia/mi02_mi07_covariance/STAGE_COST.csv"
   ],
   "clock": {"completion_utc": "2026-12-29T17:22:06Z", "horizon": 180, "first_score": 65, "onset": 81, "duration": 64},
   "primary_estimand": "Mean PCA20 minus PCA8 L64, paired across independent ALT bases after averaging both signs",
@@ -227,6 +243,7 @@
     "verification": {"focused_tests_passed": 32, "manifest_paths": 8, "source_digests": 4}
   },
   "nuisance_controls": {
+    "payload_commit": "799c7a0a2f3b88dc6dfd674c4f23fd53d0568b27",
     "completion_utc": "2026-12-29T23:20:11Z",
     "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_changed_base": 2},
     "primary_estimand": "Mean equal-weight CLEAN/NUISANCE L64 contrast of past-only scalar RMS minus original composite procedure, with the fixed raw shift.",
@@ -246,13 +263,36 @@
     "loss_table": "results/mechanism30_ia/mi05_nuisance_controls/ALT_CONTRASTS.csv",
     "verification": {"focused_tests_passed": 25, "manifest_paths": 15, "source_digests": 5}
   },
+  "covariance_training": {
+    "completion_utc": "2026-12-30T01:40:45Z",
+    "estimand": "Mean width 20 minus 8 L64, paired over sign-averaged bases, conditional on a specific fitted precision and its realized cutoff.",
+    "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2, "independent_TRAIN_draws": 8, "nested_TRAIN_sizes": [256, 769, 4096]},
+    "lead_fit": {"train_draw": 0, "rows": 769},
+    "lead_L64_ticks": {
+      "EMPIRICAL": {"estimate": 5.99853515625, "interval_95_percent": [5.358894370286127, 6.638175942213874]},
+      "LEDOIT_WOLF": {"estimate": 5.8564453125, "interval_95_percent": [5.252088940106765, 6.460801684893235]},
+      "ORACLE": {"estimate": 5.90673828125, "interval_95_percent": [5.305774781963212, 6.507701780536788]},
+      "ADAPTIVE": {"estimate": 5.94384765625, "interval_95_percent": [5.337452271731658, 6.550243040768343]}
+    },
+    "width_HOLD": "All four lead contrasts and all 48 fitted width contrasts met pointwise paired equivalence at nominal .05.",
+    "fitted_width_L64_between_fit_SD_ticks_ordered_by_size": {
+      "EMPIRICAL": [0.4860738285304154, 0.5031003834305041, 0.19087183558371007],
+      "LEDOIT_WOLF": [0.17123212351092132, 0.1330153094852218, 0.01811429896416508]
+    },
+    "spread_scope": "Evaluation paths are common to all fits and sizes. The descriptive SD includes the fit-specific recalibration.",
+    "fit_table": "results/mechanism30_ia/mi02_mi07_covariance/FITS.csv",
+    "loss_table": "results/mechanism30_ia/mi02_mi07_covariance/ALT_CONTRASTS.csv",
+    "risk_table": "results/mechanism30_ia/mi02_mi07_covariance/HOLD_CONTRASTS.csv",
+    "spread_table": "results/mechanism30_ia/mi02_mi07_covariance/ALT_CONTRAST_SPREAD.csv",
+    "verification": {"focused_tests_passed": 40, "manifest_paths": 12, "source_digests": 4, "independently_recomputed_fits": 96}
+  },
   "calibration_spread": "At cutoffs 4.0647 and 4.2125 the common HOLD risk was 5.005% and 4.321%. Both cuts use independent 2,048-base CAL draws and the same evaluation bases.",
   "conditional_scale": "Fitted-minus-exact scale had paired HOLD equivalence and +0.574 ticks of L64 in the one revealed-state synthetic FIT and CAL configuration.",
   "verification": {"targeted_tests_passed": 145, "sha256_manifests_verified": 9, "synthesis_local_links_checked": 17},
   "inference_scope": "Exploratory synthetic contrast under the fixed cuts and specified horizon. The whole-path rank bound is marginal over CAL draws.",
   "limitations": [
     "The reference and factorial primary width contrasts use one standardized Gaussian law and one signed-axis shift family, with distinct calibration draws.",
-    "The joint covariance/training-size experiment remains pending. The MI05 oracle has mismatched CLEAN risk. The radial control and MI05 controls each condition on one CAL draw. Native reruns remain outside the scope.",
+    "The MI05 oracle has mismatched CLEAN risk. The radial control, MI05 controls and covariance block each condition on one CAL draw. The covariance block reuses evaluation paths across fits. Native reruns remain outside the scope.",
     "AXIS1 is a privileged reference arm."
   ]
 }
