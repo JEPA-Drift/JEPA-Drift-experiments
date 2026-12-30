@@ -1,0 +1,554 @@
+{
+  "alt_arms": [
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": 78.17578125,
+        "hi95": 83.35675310714517,
+        "lo95": 72.99480939285483,
+        "n_base": 256,
+        "se": 2.6308556590645473
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": 51.96484375,
+        "hi95": 53.80313439725035,
+        "lo95": 50.12655310274965,
+        "n_base": 256,
+        "se": 0.9334691416349288
+      },
+      "cal": "CAL",
+      "condition": "CLEAN",
+      "n_base": 256,
+      "n_invalid": 0,
+      "n_late": 16,
+      "n_miss": 91,
+      "n_prealarm": 3,
+      "n_useful": 146,
+      "owner": "TARGET_ONLY-ODD_JEPA8",
+      "p_useful": 0.5703125,
+      "status": "COMPLETE",
+      "twin_L125": {
+        "deff": 1.0,
+        "delta": -46.51953125,
+        "hi95": -41.34422236089335,
+        "lo95": -51.69484013910665,
+        "n_base": 256,
+        "se": 2.6279800496379706
+      },
+      "twin_L64": {
+        "deff": 1.0,
+        "delta": -11.96875,
+        "hi95": -10.136235981103576,
+        "lo95": -13.801264018896424,
+        "n_base": 256,
+        "se": 0.9305358164182908
+      },
+      "twin_net_useful": 145,
+      "twin_partition": {
+        "n_invalid": 0,
+        "n_late": 9,
+        "n_miss": 243,
+        "n_prealarm": 3,
+        "n_useful": 1
+      },
+      "twin_timing_change": -14.0,
+      "twin_useful": {
+        "both": 1,
+        "left_only": 145,
+        "neither": 110,
+        "right_only": 0
+      }
+    },
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": 89.515625,
+        "hi95": 94.54631883509232,
+        "lo95": 84.48493116490768,
+        "n_base": 256,
+        "se": 2.554545693356948
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": 55.44140625,
+        "hi95": 57.017456445927486,
+        "lo95": 53.865356054072514,
+        "n_base": 256,
+        "se": 0.800305558735527
+      },
+      "cal": "CAL",
+      "condition": "CLEAN",
+      "n_base": 256,
+      "n_invalid": 0,
+      "n_late": 18,
+      "n_miss": 124,
+      "n_prealarm": 1,
+      "n_useful": 113,
+      "owner": "FULL_ROW-ODD_JEPA8",
+      "p_useful": 0.44140625,
+      "status": "COMPLETE",
+      "twin_L125": {
+        "deff": 1.0,
+        "delta": -34.79296875,
+        "hi95": -29.797994113755436,
+        "lo95": -39.787943386244564,
+        "n_base": 256,
+        "se": 2.5364077727086696
+      },
+      "twin_L64": {
+        "deff": 1.0,
+        "delta": -8.34375,
+        "hi95": -6.813783595366381,
+        "lo95": -9.873716404633619,
+        "n_base": 256,
+        "se": 0.7769045817644962
+      },
+      "twin_net_useful": 111,
+      "twin_partition": {
+        "n_invalid": 0,
+        "n_late": 5,
+        "n_miss": 248,
+        "n_prealarm": 1,
+        "n_useful": 2
+      },
+      "twin_timing_change": -4.0,
+      "twin_useful": {
+        "both": 2,
+        "left_only": 111,
+        "neither": 143,
+        "right_only": 0
+      }
+    },
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": 73.3671875,
+        "hi95": 78.59002922027923,
+        "lo95": 68.14434577972077,
+        "n_base": 256,
+        "se": 2.6521168373546025
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": 49.77734375,
+        "hi95": 51.688171357367544,
+        "lo95": 47.866516142632456,
+        "n_base": 256,
+        "se": 0.9703028240554311
+      },
+      "cal": "CAL",
+      "condition": "PRIVATE_SCALE_X2",
+      "n_base": 256,
+      "n_invalid": 0,
+      "n_late": 16,
+      "n_miss": 80,
+      "n_prealarm": 3,
+      "n_useful": 157,
+      "owner": "TARGET_ONLY-ODD_JEPA8",
+      "p_useful": 0.61328125,
+      "status": "COMPLETE",
+      "twin_L125": {
+        "deff": 1.0,
+        "delta": -50.98828125,
+        "hi95": -45.78174518803712,
+        "lo95": -56.19481731196288,
+        "n_base": 256,
+        "se": 2.64383695577269
+      },
+      "twin_L64": {
+        "deff": 1.0,
+        "delta": -14.0546875,
+        "hi95": -12.165388082341636,
+        "lo95": -15.943986917658364,
+        "n_base": 256,
+        "se": 0.9593709832179436
+      },
+      "twin_net_useful": 155,
+      "twin_partition": {
+        "n_invalid": 0,
+        "n_late": 8,
+        "n_miss": 243,
+        "n_prealarm": 3,
+        "n_useful": 2
+      },
+      "twin_timing_change": -18.5,
+      "twin_useful": {
+        "both": 2,
+        "left_only": 155,
+        "neither": 99,
+        "right_only": 0
+      }
+    },
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": 91.0859375,
+        "hi95": 96.06833710534617,
+        "lo95": 86.10353789465383,
+        "n_base": 256,
+        "se": 2.530022273594966
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": 56.05859375,
+        "hi95": 57.648324225825135,
+        "lo95": 54.468863274174865,
+        "n_base": 256,
+        "se": 0.8072522943632608
+      },
+      "cal": "CAL",
+      "condition": "PRIVATE_SCALE_X2",
+      "n_base": 256,
+      "n_invalid": 0,
+      "n_late": 21,
+      "n_miss": 125,
+      "n_prealarm": 1,
+      "n_useful": 109,
+      "owner": "FULL_ROW-ODD_JEPA8",
+      "p_useful": 0.42578125,
+      "status": "COMPLETE",
+      "twin_L125": {
+        "deff": 1.0,
+        "delta": -32.7578125,
+        "hi95": -27.846817444978477,
+        "lo95": -37.66880755502152,
+        "n_base": 256,
+        "se": 2.493763619719921
+      },
+      "twin_L64": {
+        "deff": 1.0,
+        "delta": -7.5,
+        "hi95": -5.998009063347743,
+        "lo95": -9.001990936652257,
+        "n_base": 256,
+        "se": 0.7626988650991486
+      },
+      "twin_net_useful": 106,
+      "twin_partition": {
+        "n_invalid": 0,
+        "n_late": 9,
+        "n_miss": 243,
+        "n_prealarm": 1,
+        "n_useful": 3
+      },
+      "twin_timing_change": -1.0,
+      "twin_useful": {
+        "both": 3,
+        "left_only": 106,
+        "neither": 147,
+        "right_only": 0
+      }
+    }
+  ],
+  "alt_contrasts": [
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": -11.33984375,
+        "hi95": -7.005590365290355,
+        "lo95": -15.674097134709644,
+        "n_base": 256,
+        "se": 2.2008988582436007
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": -3.4765625,
+        "hi95": -2.0650690766813966,
+        "lo95": -4.888055923318603,
+        "n_base": 256,
+        "se": 0.7167449588340982
+      },
+      "both_useful_timing": -3.7450980392156863,
+      "condition": "CLEAN",
+      "crossover": {
+        "c_star": 37.03030303030303,
+        "status": "NO_SIGN_CHANGE_ABOVE_H"
+      },
+      "hold_risk": {
+        "alarms": {
+          "both": 26,
+          "left_only": 135,
+          "neither": 3824,
+          "right_only": 111
+        },
+        "calibration": "ASYMPTOTIC_POINTWISE",
+        "n_pairs": 4096,
+        "p_left": 0.039306640625,
+        "p_right": 0.033447265625,
+        "reading": "EQUIVALENCE_UNESTABLISHED",
+        "risk_difference": 0.005859375,
+        "sparse_discordance": false,
+        "status": "COMPLETE",
+        "tango90": [
+          -0.0004413618221372127,
+          0.012212289014762187
+        ],
+        "tango95": [
+          -0.0016576738364979893,
+          0.01345010313229706
+        ]
+      },
+      "left": "TARGET_ONLY-ODD_JEPA8",
+      "n_pairs": 256,
+      "net_useful": 33,
+      "reading_role": "COMPANION",
+      "right": "FULL_ROW-ODD_JEPA8",
+      "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING",
+      "status": "COMPLETE",
+      "useful": {
+        "both": 102,
+        "left_only": 44,
+        "neither": 99,
+        "right_only": 11
+      },
+      "useful_difference": 0.12890625
+    },
+    {
+      "L125": {
+        "deff": 1.0,
+        "delta": -17.71875,
+        "hi95": -12.86188036604215,
+        "lo95": -22.57561963395785,
+        "n_base": 256,
+        "se": 2.4662791681091214
+      },
+      "L64": {
+        "deff": 1.0,
+        "delta": -6.28125,
+        "hi95": -4.642215038087208,
+        "lo95": -7.920284961912792,
+        "n_base": 256,
+        "se": 0.8322887141349873
+      },
+      "both_useful_timing": -6.459183673469388,
+      "condition": "PRIVATE_SCALE_X2",
+      "crossover": {
+        "c_star": 30.5,
+        "status": "NO_SIGN_CHANGE_ABOVE_H"
+      },
+      "hold_risk": {
+        "alarms": {
+          "both": 35,
+          "left_only": 164,
+          "neither": 3737,
+          "right_only": 160
+        },
+        "calibration": "ASYMPTOTIC_POINTWISE",
+        "n_pairs": 4096,
+        "p_left": 0.048583984375,
+        "p_right": 0.047607421875,
+        "reading": "EQUIVALENT_WITHIN_ONE_POINT",
+        "risk_difference": 0.0009765625,
+        "sparse_discordance": false,
+        "status": "COMPLETE",
+        "tango90": [
+          -0.006274001192678505,
+          0.008233279608991447
+        ],
+        "tango95": [
+          -0.0076749468237529836,
+          0.009636769714943157
+        ]
+      },
+      "left": "TARGET_ONLY-ODD_JEPA8",
+      "n_pairs": 256,
+      "net_useful": 48,
+      "reading_role": "PRIMARY",
+      "right": "FULL_ROW-ODD_JEPA8",
+      "statement": "RISK_EQUIVALENCE_NOT_ESTABLISHED_NO_ORDERING",
+      "status": "COMPLETE",
+      "useful": {
+        "both": 98,
+        "left_only": 59,
+        "neither": 88,
+        "right_only": 11
+      },
+      "useful_difference": 0.1875
+    }
+  ],
+  "base_revision": "1a9e16e1e4b8a8868b5ad09c9748d6fd01bc3733",
+  "calibration_marginal_bound_per_condition": 0.04978038067349927,
+  "calibration_policy": "LARGER_OF_BOTH_CONDITION_CUTS_WITHOUT_CONDITION_INPUT",
+  "clock": {
+    "first_score": 65,
+    "last_changed": 189,
+    "onset": 126,
+    "ticks": 375
+  },
+  "counts": {
+    "ALT": 256,
+    "CAL": 2048,
+    "HOLD": 4096,
+    "NORM": 32
+  },
+  "cuts": [
+    {
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "boundary": 7.702635122180757,
+      "cal": "CAL",
+      "marginal_bound_per_stratum": 0.04978038067349927,
+      "n_cal": 2048,
+      "owner": "TARGET_ONLY-ODD_JEPA8",
+      "rank": 102,
+      "stratum_boundaries": {
+        "CLEAN": 7.6153982273444445,
+        "PRIVATE_SCALE_X2": 7.702635122180757
+      }
+    },
+    {
+      "binding": [
+        "PRIVATE_SCALE_X2"
+      ],
+      "boundary": 7.747734726570966,
+      "cal": "CAL",
+      "marginal_bound_per_stratum": 0.04978038067349927,
+      "n_cal": 2048,
+      "owner": "FULL_ROW-ODD_JEPA8",
+      "rank": 102,
+      "stratum_boundaries": {
+        "CLEAN": 7.190837059676663,
+        "PRIVATE_SCALE_X2": 7.747734726570966
+      }
+    }
+  ],
+  "evidence_completed_utc": "2026-12-30T05:10:18Z",
+  "hold_arms": [
+    {
+      "cal": "CAL",
+      "condition": "CLEAN",
+      "n_alarm": 161,
+      "n_base": 4096,
+      "n_invalid": 0,
+      "owner": "TARGET_ONLY-ODD_JEPA8",
+      "risk": 0.039306640625
+    },
+    {
+      "cal": "CAL",
+      "condition": "CLEAN",
+      "n_alarm": 137,
+      "n_base": 4096,
+      "n_invalid": 0,
+      "owner": "FULL_ROW-ODD_JEPA8",
+      "risk": 0.033447265625
+    },
+    {
+      "cal": "CAL",
+      "condition": "PRIVATE_SCALE_X2",
+      "n_alarm": 199,
+      "n_base": 4096,
+      "n_invalid": 0,
+      "owner": "TARGET_ONLY-ODD_JEPA8",
+      "risk": 0.048583984375
+    },
+    {
+      "cal": "CAL",
+      "condition": "PRIVATE_SCALE_X2",
+      "n_alarm": 195,
+      "n_base": 4096,
+      "n_invalid": 0,
+      "owner": "FULL_ROW-ODD_JEPA8",
+      "risk": 0.047607421875
+    }
+  ],
+  "hold_risks": {
+    "CLEAN": {
+      "alarms": {
+        "both": 26,
+        "left_only": 135,
+        "neither": 3824,
+        "right_only": 111
+      },
+      "calibration": "ASYMPTOTIC_POINTWISE",
+      "n_pairs": 4096,
+      "p_left": 0.039306640625,
+      "p_right": 0.033447265625,
+      "reading": "EQUIVALENCE_UNESTABLISHED",
+      "risk_difference": 0.005859375,
+      "sparse_discordance": false,
+      "status": "COMPLETE",
+      "tango90": [
+        -0.0004413618221372127,
+        0.012212289014762187
+      ],
+      "tango95": [
+        -0.0016576738364979893,
+        0.01345010313229706
+      ]
+    },
+    "PRIVATE_SCALE_X2": {
+      "alarms": {
+        "both": 35,
+        "left_only": 164,
+        "neither": 3737,
+        "right_only": 160
+      },
+      "calibration": "ASYMPTOTIC_POINTWISE",
+      "n_pairs": 4096,
+      "p_left": 0.048583984375,
+      "p_right": 0.047607421875,
+      "reading": "EQUIVALENT_WITHIN_ONE_POINT",
+      "risk_difference": 0.0009765625,
+      "sparse_discordance": false,
+      "status": "COMPLETE",
+      "tango90": [
+        -0.006274001192678505,
+        0.008233279608991447
+      ],
+      "tango95": [
+        -0.0076749468237529836,
+        0.009636769714943157
+      ]
+    }
+  },
+  "nominal_alpha": 0.05,
+  "producer": "experiments/masked_night_target_detector.py",
+  "risk_equivalence_both_conditions": false,
+  "risk_margin": 0.01,
+  "role_streams": {
+    "ALT": [
+      "ALT",
+      19109000,
+      256
+    ],
+    "CAL": [
+      "CAL",
+      19101000,
+      2048
+    ],
+    "CENTER_FIT": [
+      "DIAG",
+      19100000,
+      1
+    ],
+    "HOLD": [
+      "HOLD",
+      19104000,
+      4096
+    ],
+    "NORM": [
+      "NORM",
+      19100100,
+      32
+    ],
+    "PROBE": [
+      "DIAG",
+      19100010,
+      2
+    ]
+  },
+  "scope": "ONE_SYNTHETIC_CELL_W151_ID_FRESH_NONLINEAR_GENERATOR",
+  "seed": 19099152,
+  "source_sha256": {
+    "experiments/dec29_l4_ml01p.py": "6ae2ccf6e6837610fd8524c5f6de2f956b820d79409533af97e0cc4ef26a9d69",
+    "experiments/dec29_l4_ml02.py": "fcc3215d6d1cf3e9cad05024677089388aea3bcd36f03a979c242d6ddb2e6167",
+    "experiments/masked_night_data.py": "279b4e2d56f84a963abcdb45973d77185cc465797466b3022fbca9720ccc1496",
+    "experiments/masked_night_monitor_run.py": "f32e5e8e2cd1df9183a9e0f4c20eb14735b7741e4d23ed1ef1c89c8f470e31a1",
+    "experiments/masked_night_target_control.py": "09881d47185888c3056448467330d7fdfe3cbb865fa247e77ce23e26a3f5c635",
+    "experiments/masked_night_target_detector.py": "c6b0f719e4ce9bd7f0b7c08cdcae685279e322680766e2114b804b43c7b5adb2"
+  },
+  "tier": "AIM",
+  "world_id": 151
+}
