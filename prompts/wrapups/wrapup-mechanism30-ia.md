@@ -151,3 +151,13 @@ The oracle lowered CLEAN L64 by 8.909 ticks [8.358, 9.460], while CLEAN HOLD ris
 The focused suite passed 25 tests. Verification matched 15 result digests, five executed source digests, the calibration policies, partitions, paired contrast arithmetic and the recorded divisor lags. Tables are in `results/mechanism30_ia/mi05_nuisance_controls/`.
 
 The cumulative READY pointer names MI05 controls payload `799c7a0a2f3b88dc6dfd674c4f23fd53d0568b27` and marks the oracle's CLEAN risk mismatch and the exploratory offset result.
+
+## MI02 and MI07 known-center covariance checkpoint
+
+The fixed comparison held the raw shift at ±0.5 on coordinate one and used nested widths 8 and 20 with known center zero. The static JS gain, cap norm and increment use the same precision. The empirical estimate uses XᵀX/n, and Ledoit–Wolf shrinks it toward the scalar identity target. The oracle uses identity precision. The original adaptive diagonal score is a separate reference. CAL used 16,384 bases, HOLD used 16,384 and ALT used 1,024. The designs share these evaluation bases across fits and arms.
+
+At the locked 769-row fit, the 20-minus-8 paired L64 estimates in ticks were +5.999 [5.359, 6.638] with empirical covariance, +5.856 [5.252, 6.461] with Ledoit–Wolf, +5.907 [5.306, 6.508] with identity precision and +5.944 [5.337, 6.550] with adaptive diagonal JS. All four pointwise paired HOLD intervals were within ±1 percentage point. Ledoit–Wolf minus empirical L64 at widths 8 and 20 was +0.164 [−0.057, 0.384] and +0.021 [−0.255, 0.298]. Both intervals include zero. The fitted shrinkage weights were 1.000 at width 8 and 0.920 at width 20.
+
+The size study uses prefixes of 256, 769 and 4,096 rows within each of eight independently generated TRAIN draws. The 48 fitted width contrasts had positive L64 estimates and met the pointwise HOLD equivalence criterion. The observed between-fit SDs of the L64 width estimates were 0.486, 0.503 and 0.191 ticks for empirical covariance, and 0.171, 0.133 and 0.018 for Ledoit–Wolf. These distributions reuse one set of CAL, HOLD and ALT paths. The between-fit spread is descriptive and includes the response of each fit's calibrated cutoff. No independent CAL redraw or training-population variance decomposition was run.
+
+All 40 focused tests passed. The audit matched twelve output digests and four executed source pins, independently recomputed 96 fitted covariances and spectra, and checked rank, signed partitions, paired contrast arithmetic and spread summaries. The aggregate bundle is in `results/mechanism30_ia/mi02_mi07_covariance/`.

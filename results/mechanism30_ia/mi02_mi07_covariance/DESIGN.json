@@ -1,0 +1,3438 @@
+{
+  "alpha": 0.05,
+  "alternative_interval": "Pointwise 95% paired t interval on sign-averaged bases",
+  "arms": {
+    "PCA20_ADAPTIVE": {
+      "covariance": "ADAPTIVE",
+      "train_draw": -1,
+      "train_size": 0,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N256_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N4096_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_EMPIRICAL_N769_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N256_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 256,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N4096_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 4096,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_LEDOIT_WOLF_N769_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 769,
+      "width": 20
+    },
+    "PCA20_ORACLE": {
+      "covariance": "ORACLE",
+      "train_draw": -1,
+      "train_size": 0,
+      "width": 20
+    },
+    "PCA8_ADAPTIVE": {
+      "covariance": "ADAPTIVE",
+      "train_draw": -1,
+      "train_size": 0,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N256_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N4096_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D0": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D1": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D2": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D3": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D4": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D5": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D6": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_EMPIRICAL_N769_D7": {
+      "covariance": "EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N256_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 256,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N4096_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 4096,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D0": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 0,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D1": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 1,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D2": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 2,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D3": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 3,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D4": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 4,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D5": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 5,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D6": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 6,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_LEDOIT_WOLF_N769_D7": {
+      "covariance": "LEDOIT_WOLF",
+      "train_draw": 7,
+      "train_size": 769,
+      "width": 8
+    },
+    "PCA8_ORACLE": {
+      "covariance": "ORACLE",
+      "train_draw": -1,
+      "train_size": 0,
+      "width": 8
+    }
+  },
+  "batch": 64,
+  "clock": {
+    "duration": 64,
+    "first_score": 65,
+    "horizon": 180,
+    "onset": 81,
+    "shift": 0.5
+  },
+  "contrasts": [
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D0",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D0",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D0",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D1",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D1",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D1",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D2",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D2",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D2",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D3",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D3",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D3",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D4",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D4",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D4",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D5",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D5",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D5",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D6",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D6",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D6",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA8_LEDOIT_WOLF_N256_D7",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA8_LEDOIT_WOLF_N769_D7",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA8_LEDOIT_WOLF_N4096_D7",
+      "effect": "WIDTH",
+      "held": "LEDOIT_WOLF",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D0",
+      "arm_b": "PCA8_EMPIRICAL_N769_D0",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D0",
+      "arm_b": "PCA8_EMPIRICAL_N256_D0",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D0",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D0",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D1",
+      "arm_b": "PCA8_EMPIRICAL_N256_D1",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D1",
+      "arm_b": "PCA8_EMPIRICAL_N769_D1",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D1",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D1",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D2",
+      "arm_b": "PCA8_EMPIRICAL_N256_D2",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D2",
+      "arm_b": "PCA8_EMPIRICAL_N769_D2",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D2",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D2",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D3",
+      "arm_b": "PCA8_EMPIRICAL_N256_D3",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D3",
+      "arm_b": "PCA8_EMPIRICAL_N769_D3",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D3",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D3",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D4",
+      "arm_b": "PCA8_EMPIRICAL_N256_D4",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D4",
+      "arm_b": "PCA8_EMPIRICAL_N769_D4",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D4",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D4",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D5",
+      "arm_b": "PCA8_EMPIRICAL_N256_D5",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D5",
+      "arm_b": "PCA8_EMPIRICAL_N769_D5",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D5",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D5",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D6",
+      "arm_b": "PCA8_EMPIRICAL_N256_D6",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D6",
+      "arm_b": "PCA8_EMPIRICAL_N769_D6",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D6",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D6",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D7",
+      "arm_b": "PCA8_EMPIRICAL_N256_D7",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D7",
+      "arm_b": "PCA8_EMPIRICAL_N769_D7",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D7",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D7",
+      "effect": "WIDTH",
+      "held": "EMPIRICAL",
+      "pair": "PCA20-PCA8",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_ORACLE",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "WIDTH",
+      "held": "ORACLE",
+      "pair": "PCA20-PCA8",
+      "train_draw": -1,
+      "train_size": 0
+    },
+    {
+      "arm_a": "PCA20_ADAPTIVE",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "WIDTH",
+      "held": "ADAPTIVE",
+      "pair": "PCA20-PCA8",
+      "train_draw": -1,
+      "train_size": 0
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA8_EMPIRICAL_N769_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA8_EMPIRICAL_N256_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA8_EMPIRICAL_N256_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA8_EMPIRICAL_N769_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA8_EMPIRICAL_N256_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA8_EMPIRICAL_N769_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA8_EMPIRICAL_N256_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA8_EMPIRICAL_N769_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA8_EMPIRICAL_N256_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA8_EMPIRICAL_N769_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA8_EMPIRICAL_N256_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA8_EMPIRICAL_N769_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA8_EMPIRICAL_N256_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA8_EMPIRICAL_N769_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA8_EMPIRICAL_N256_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA8_EMPIRICAL_N769_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA8_EMPIRICAL_N4096_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D0",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D1",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D2",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D3",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D4",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D5",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D6",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D7",
+      "arm_b": "PCA8_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D0",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D1",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D2",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D3",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D4",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D5",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D6",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N256_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N769_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA8_EMPIRICAL_N4096_D7",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA8_ORACLE",
+      "arm_b": "PCA8_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA8",
+      "pair": "ORACLE-ADAPTIVE",
+      "train_draw": -1,
+      "train_size": 0
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA20_EMPIRICAL_N769_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA20_EMPIRICAL_N256_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D0",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA20_EMPIRICAL_N256_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA20_EMPIRICAL_N769_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D1",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA20_EMPIRICAL_N256_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA20_EMPIRICAL_N769_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D2",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA20_EMPIRICAL_N256_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA20_EMPIRICAL_N769_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D3",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA20_EMPIRICAL_N256_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA20_EMPIRICAL_N769_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D4",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA20_EMPIRICAL_N256_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA20_EMPIRICAL_N769_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D5",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA20_EMPIRICAL_N256_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA20_EMPIRICAL_N769_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D6",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA20_EMPIRICAL_N256_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA20_EMPIRICAL_N769_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA20_EMPIRICAL_N4096_D7",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-EMPIRICAL",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ORACLE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N256_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N769_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_LEDOIT_WOLF_N4096_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "LEDOIT_WOLF-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D0",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D1",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D2",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D3",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D4",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D5",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D6",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D7",
+      "arm_b": "PCA20_ORACLE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ORACLE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D0",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 0,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D1",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 1,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D2",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 2,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D3",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 3,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D4",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 4,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D5",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 5,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D6",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 6,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N256_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 256
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N769_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 769
+    },
+    {
+      "arm_a": "PCA20_EMPIRICAL_N4096_D7",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "EMPIRICAL-ADAPTIVE",
+      "train_draw": 7,
+      "train_size": 4096
+    },
+    {
+      "arm_a": "PCA20_ORACLE",
+      "arm_b": "PCA20_ADAPTIVE",
+      "effect": "COVARIANCE",
+      "held": "PCA20",
+      "pair": "ORACLE-ADAPTIVE",
+      "train_draw": -1,
+      "train_size": 0
+    }
+  ],
+  "counts": {
+    "ALT": 1024,
+    "CAL": 16384,
+    "HOLD": 16384
+  },
+  "deff": 1.0,
+  "equivalence": {
+    "interval": 0.9,
+    "margin": 0.01,
+    "sparse_below": 10
+  },
+  "excluded_roles": [
+    "PILOT",
+    "PILOT_TRAIN"
+  ],
+  "losses": {
+    "L125": 125.0,
+    "L64": 64.0
+  },
+  "notes": {
+    "arms": "LEDOIT_WOLF, EMPIRICAL and ORACLE use one static precision in gain, norm and score; ADAPTIVE is the unchanged past-64 diagonal kernel and differs from them in more than the covariance estimate",
+    "calibration": "The Beta range describes redrawing CAL for one arm with continuous maxima, not redrawing TRAIN",
+    "fit": "TRAIN only, uncentred: X'X/n, or Ledoit-Wolf towards (trace/p) I; sizes are prefixes of one draw",
+    "law": "Synthetic independent N(0, I_26) ticks with known centre 0; raw shift +/- 0.5 on coordinate 1, not rotated",
+    "loss": "L64 and L125 equal T-80 for a useful alarm and 64 or 125 otherwise; neither is a conditional delay",
+    "omitted": "Differences of differences, other alphas, centre estimation, rotated bases, correlated laws and HOLD or CAL redraws: UNMEASURED",
+    "risk_interval": "Asymptotic Tango score intervals, pointwise and exploratory, conditional on the fit and CAL draw",
+    "sentinel": "train_draw -1 and train_size 0 mark arms or contrasts without a TRAIN fit",
+    "sharing": "All arms and fits share CAL, HOLD and ALT bases; each fit and arm has its own cutoff",
+    "sizes": "Nested sizes and shared bases are dependent; spread rows are descriptive and carry no interval",
+    "spread": "within_fit_se is evaluation sampling error at fixed fit and cutoff; between_fit_sd is the observed spread over TRAIN draws on one shared CAL, HOLD and ALT draw, not a pure variance component"
+  },
+  "numpy": "2.4.4",
+  "parent": "b3741ab30f8c358fdcae0f07ab7ae3230eedd067",
+  "primary": {
+    "covariances": [
+      "LEDOIT_WOLF",
+      "EMPIRICAL",
+      "ORACLE",
+      "ADAPTIVE"
+    ],
+    "effect": "WIDTH",
+    "endpoint": "L64",
+    "fit": [
+      0,
+      769
+    ],
+    "pair": "PCA20-PCA8"
+  },
+  "schema": "MI02_MI07_COVARIANCE_V1",
+  "score": {
+    "cap": 1.0,
+    "memory": 64,
+    "windows": [
+      16,
+      32,
+      64,
+      128
+    ]
+  },
+  "seeds": {
+    "bases": "0 to count-1 in every final role; base 0 of draws 0 to 7 in TRAIN",
+    "evaluation_draw": 0,
+    "generator": "PCG64",
+    "initialization": "NONE",
+    "role_codes": {
+      "ALT": 4,
+      "CAL": 2,
+      "HOLD": 3,
+      "PILOT": 1,
+      "PILOT_TRAIN": 6,
+      "TRAIN": 5
+    },
+    "root": 202612293207,
+    "spawn_key": "(world, role code, draw, base)",
+    "world": 0
+  },
+  "sha256": {
+    "adapter": "90af52afe5789cdccbdbd1ec3a19cbd7122c0c611ca4bb55eba7f72b4821468f",
+    "intervals": "09a88d3c8946ab68d6612735ba93c0c8dd10a80f2c101d07f40f11a4406bc20f",
+    "kernel": "7d475e2c2cb98171ff97802d94ba1afb29e6bd14180ed9a5ad8879599f1224f1",
+    "reference": "c91d503d75f5b0edc2e16553eba1e6041cb983e8dd71d989b1006af685bbd4b7"
+  },
+  "strata": [
+    "N(0, I_26)"
+  ],
+  "tier": "PREFERRED",
+  "training": {
+    "draws": 8,
+    "nested": "first n rows of one draw",
+    "schedule": [
+      [
+        0,
+        769
+      ],
+      [
+        0,
+        256
+      ],
+      [
+        0,
+        4096
+      ],
+      [
+        1,
+        256
+      ],
+      [
+        1,
+        769
+      ],
+      [
+        1,
+        4096
+      ],
+      [
+        2,
+        256
+      ],
+      [
+        2,
+        769
+      ],
+      [
+        2,
+        4096
+      ],
+      [
+        3,
+        256
+      ],
+      [
+        3,
+        769
+      ],
+      [
+        3,
+        4096
+      ],
+      [
+        4,
+        256
+      ],
+      [
+        4,
+        769
+      ],
+      [
+        4,
+        4096
+      ],
+      [
+        5,
+        256
+      ],
+      [
+        5,
+        769
+      ],
+      [
+        5,
+        4096
+      ],
+      [
+        6,
+        256
+      ],
+      [
+        6,
+        769
+      ],
+      [
+        6,
+        4096
+      ],
+      [
+        7,
+        256
+      ],
+      [
+        7,
+        769
+      ],
+      [
+        7,
+        4096
+      ]
+    ],
+    "sizes": [
+      256,
+      769,
+      4096
+    ]
+  }
+}
