@@ -1,9 +1,9 @@
 {
   "host": "l4",
   "generation_label": "mechanism30-l4",
-  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders",
+  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders, and paired teacher prediction",
   "status": "PARTIAL",
-  "payload_commit": "f69484e381f0e42a628bb3b33f3de17d0c120413",
+  "payload_commit": "ece74ad6a0d0b6ea449e02a36e58cb239e100302",
   "approved_paths": [
     "results/mechanism30_l4/ml01p/READINGS.json",
     "results/mechanism30_l4/ml01p/REPORT.md",
@@ -37,21 +37,31 @@
     "results/mechanism30_l4/ml05/cal_cuts.csv",
     "results/mechanism30_l4/ml05/fit_diagnostics.csv",
     "results/mechanism30_l4/ml05/hold_arms.csv",
-    "results/mechanism30_l4/ml05/hold_contrasts.csv"
+    "results/mechanism30_l4/ml05/hold_contrasts.csv",
+    "results/mechanism30_l4/target_readout/READINGS.json",
+    "results/mechanism30_l4/target_readout/REPORT.md",
+    "results/mechanism30_l4/target_readout/SHA256SUMS"
   ],
   "clock": {
     "pairing_completed_utc": "2026-12-30T00:42:09Z",
     "geometry_completed_utc": "2026-12-30T00:49:33Z",
     "autoencoder_completed_utc": "2026-12-30T02:04:51Z",
     "autoencoder_horizon": 180,
-    "autoencoder_episode_ticks_inclusive": [81, 144],
+    "autoencoder_episode_ticks_inclusive": [
+      81,
+      144
+    ],
     "budget_completed_utc": "2026-12-29T20:46:25Z",
     "pairing_horizon": 375,
     "first_score_tick": 65,
-    "episode_ticks_inclusive": [126, 189],
-    "predictor_measurement_clock": "DEV prediction MSE"
+    "episode_ticks_inclusive": [
+      126,
+      189
+    ],
+    "predictor_measurement_clock": "DEV prediction MSE",
+    "teacher_prediction_completed_utc": "2026-12-30T04:37:35Z"
   },
-  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in W151. ML04 compares DEV MSE with fixed targets. ML05 compares odd VAE minus odd AE L64 in W153.",
+  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in W151. ML04 compares DEV MSE with fixed targets. ML05 compares odd VAE minus odd AE L64 in W153. The teacher diagnostic pairs target-only minus full-row teacher training by standardized HEAD_DEV MSE.",
   "sample_counts": {
     "pairing_worlds": 2,
     "pairing_training_cells": 8,
@@ -59,13 +69,23 @@
     "hold_bases_per_stratum": 4096,
     "alt_bases_per_stratum": 256,
     "geometry_training_cells": 1,
-    "geometry_cal_hold_alt_bases_per_stratum": [512, 1024, 128],
+    "geometry_cal_hold_alt_bases_per_stratum": [
+      512,
+      1024,
+      128
+    ],
     "predictor_training_cells": 1,
     "predictor_dev_bases_per_stage": 8192,
     "autoencoder_training_cells": 1,
-    "autoencoder_cal_hold_alt_bases_per_stratum": [2048, 4096, 256]
+    "autoencoder_cal_hold_alt_bases_per_stratum": [
+      2048,
+      4096,
+      256
+    ],
+    "teacher_prediction_training_cells": 1,
+    "teacher_prediction_head_dev_rows": 8192
   },
   "observed_risks": "ML01-P did not establish both-stratum risk equivalence in any primary cell. ML03-R and ML05 each found a CLEAN risk mismatch and unestablished X2 risk equivalence. The corresponding hold_contrasts.csv files contain observed risks and intervals.",
   "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales.",
-  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell."
+  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell. The teacher prediction interval includes zero and conditions on one new synthetic cell. It provides no detector or risk comparison."
 }
