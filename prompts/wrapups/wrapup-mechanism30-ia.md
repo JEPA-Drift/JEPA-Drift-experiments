@@ -167,3 +167,5 @@ The cumulative READY pointer names joint covariance payload `6300caf2a1fddd5eb77
 ## MI09 amendment synthesis checkpoint
 
 The independent review checked the scope of first-alarm capped loss, the CAL_A gate, sign pairing, fixed-window calculations, and shared evaluation at varying TRAIN sizes. The public MI09 addendum now includes the approved replication and six extensions. MI08's opening summarizes its already measured revealed-state result. The scalar estimates and scientific CSVs are preserved. The private reviewer output and manuscript remain in the IA handover.
+
+The public synthesis payload is `1a79c0f996ca1b81a039f2809e573ad3eaf8a0b2`. The update checks all 25 addendum links and the MI08 result manifest. The READY pointer keeps the original synthesis and covariance payloads traceable.

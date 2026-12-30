@@ -3,9 +3,15 @@
   "generation": "mechanism-v2-ia",
   "task": "MI01–MI09 evidence, MI04-R and all six authorized synthetic extensions",
   "status": "PARTIAL",
-  "payload_commit": "6300caf2a1fddd5eb779ab9b6fa55b7ac94726ba",
+  "payload_commit": "1a79c0f996ca1b81a039f2809e573ad3eaf8a0b2",
   "amended_science_status": "COMPLETE",
   "synthesis_payload_commit": "4849458ad1afda31b97aff0cd5f78f24c242000c",
+  "amended_synthesis": {
+    "path": "results/mechanism30_ia/MI09_ADDENDUM.md",
+    "links_verified": 25,
+    "conditional_scale_note": "results/mechanism30_ia/mi08/NOTE.md",
+    "conditional_scale_manifest_verified": true
+  },
   "primary_result_commit": "97a42a3237d6c28242e9ba40f2bed0d86c694079",
   "approved_paths": [
     "docs/sections/mechanism30_ia_statistics.md",
@@ -264,6 +270,7 @@
     "verification": {"focused_tests_passed": 25, "manifest_paths": 15, "source_digests": 5}
   },
   "covariance_training": {
+    "payload_commit": "6300caf2a1fddd5eb779ab9b6fa55b7ac94726ba",
     "completion_utc": "2026-12-30T01:40:45Z",
     "estimand": "Mean width 20 minus 8 L64, paired over sign-averaged bases, conditional on a specific fitted precision and its realized cutoff.",
     "counts": {"CAL": 16384, "HOLD": 16384, "ALT_bases": 1024, "signs_per_ALT_base": 2, "independent_TRAIN_draws": 8, "nested_TRAIN_sizes": [256, 769, 4096]},
