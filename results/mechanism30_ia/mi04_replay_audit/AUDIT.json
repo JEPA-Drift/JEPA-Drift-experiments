@@ -1,0 +1,110 @@
+{
+  "alpha": 0.05,
+  "audit_sha256": "e3cbfe22b720913bccf7f31f1b419d43e305c95a05b520ca7f395ab96378e5bb",
+  "challenge_bases": 64,
+  "notes": {
+    "calibration": "CAL_A and CAL_B cuts are applied to the same MI04-R ALT bases: two readings, not two samples",
+    "estimand": "Sign-averaged L64 under UNIFORM_SPHERE26 minus UNIFORM_FIRST8, one value per innovation base",
+    "isotropic": "The ISO expectation is zero at any fixed cut; its finite paired estimate need not be zero",
+    "risk": "Published HOLD contrasts are carried over unchanged; the failed CAL_A equivalence stands",
+    "roles": "GMIX26_WEIGHTED is the primary diagnostic, GMIX26_ISO its companion; intervals are pointwise paired t",
+    "rotation": "Rotating whole paths preserves ISO scores; sharing unrotated noise across laws does not",
+    "standing": "Post hoc replay of published ALT bases at published cuts: not a fresh sample and not matched risk",
+    "studies": "MI04 and MI04-R are reported separately and never pooled"
+  },
+  "numpy": "2.4.4",
+  "schema": "MI04_REPLAY_AUDIT_V1",
+  "standing": "POST_HOC_REPLAY",
+  "studies": {
+    "mi04": {
+      "alt_bases": 256,
+      "cutoffs": {
+        "CAL": {
+          "COORDMAX26": 18.565902726923294,
+          "GMIX26_ISO": 3.70675845640616,
+          "GMIX26_WEIGHTED": 3.9762862350681463,
+          "JS26": 4.109411307168719,
+          "JS8": 4.224213343472121,
+          "RADIAL26": 56.306483036112446,
+          "RADIAL8": 28.357746213906402
+        }
+      },
+      "inputs": {
+        "ALT_LAW_COST.csv": "e829e2bc727e4369ded258226f250836477245d567bb3b10a5d953f2fcc4f426",
+        "ALT_PARTITION.csv": "2236ed3cd10447e532a8edfc7bb48dcad65d38b6030a51635f93317a014e2391",
+        "CALIBRATION.csv": "6fd0729f07ae56bae464802414bb7e257c465e664d5cb7fbd7c977e178585cc0",
+        "DESIGN.json": "fe8e09fb03392baefb339fe537c131abe802cc797e79bb402ecea5d0fda7def3",
+        "HOLD_CONTRASTS.csv": "d2170371a3c59463502d8bbef6da1e19b3192e8d9c63527d777ee288d782f8a4"
+      },
+      "published_numpy": "2.4.4",
+      "seeds": {
+        "bases": "0 to count-1 in every final role",
+        "calibration_draw": 0,
+        "generator": "PCG64",
+        "geometry_key": "(world, role code, calibration draw, law width, base)",
+        "initialization": "NONE",
+        "innovation_key": "(world, role code, calibration draw, base)",
+        "role_codes": {
+          "ALT": 4,
+          "CAL": 2,
+          "GEOMETRY": 6,
+          "HOLD": 3,
+          "PILOT": 1,
+          "PILOT_GEOMETRY": 5
+        },
+        "root": 202612293004,
+        "training_draw": "NONE",
+        "world": 0
+      }
+    },
+    "mi04_replication": {
+      "alt_bases": 1024,
+      "cutoffs": {
+        "CAL_A": {
+          "GMIX26_ISO": 3.6631530704890043,
+          "GMIX26_WEIGHTED": 3.8838302276865573
+        },
+        "CAL_B": {
+          "GMIX26_ISO": 3.7042675595883257,
+          "GMIX26_WEIGHTED": 3.8779363826029805
+        }
+      },
+      "inputs": {
+        "DESIGN.json": "e28b72daae34509a8da33f240c3ab90eb820b8247014e56464a64f1230c9b015",
+        "PRIMARY_ALT_INTERACTION.csv": "fad9222f83f498bb7968f699a3759f98a438a0893ae31a6e870d03d7b25e2565",
+        "PRIMARY_ALT_PARTITION.csv": "e81985e6fbb9a3ff25241d203b73aab7412fb74887222d126723ad05a7a3c7e4",
+        "PRIMARY_CALIBRATION.csv": "083bfa385b5ef73baab814af25e9c5b5c9912872b4a8139e8c721bdfedd6d5a3",
+        "PRIMARY_HOLD_CONTRASTS.csv": "be47dbf7330767dfd1483d9cb9ec3aa9b9c5e385184ab998bdbc17b34a6ad3f3"
+      },
+      "published_numpy": "2.4.4",
+      "seeds": {
+        "bases": "0 to count-1 in every role",
+        "dense_geometry_key": "(world, phase, role, law width, base)",
+        "generator": "PCG64",
+        "initialization": "NONE",
+        "innovation_key": "(world, phase, role, base)",
+        "phases": {
+          "FINAL": 2,
+          "PILOT": 1
+        },
+        "roles": {
+          "ALT": 4,
+          "CAL_A": 1,
+          "CAL_B": 2,
+          "COORD_ALT": 13,
+          "COORD_CAL": 11,
+          "COORD_GEOMETRY": 14,
+          "COORD_HOLD": 12,
+          "GEOMETRY": 5,
+          "HOLD": 3,
+          "SHARE_ALT": 21,
+          "SHARE_GEOMETRY": 22
+        },
+        "root": 202612293104,
+        "training_draw": "NONE",
+        "world": 0
+      }
+    }
+  },
+  "tolerance": 1e-09
+}

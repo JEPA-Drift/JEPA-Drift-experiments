@@ -1,0 +1,35 @@
+{
+  "adapter_sha256": "1e5a80c89ddc0b018edb2a00df3acf1e3a948788e26f5dcdc1cc584552b8b947",
+  "notes": {
+    "conditioning": "Every interval is conditional on one CAL draw",
+    "interval90": "Post hoc pointwise paired t interval for estimation only; not an equivalence criterion",
+    "interval95": "Pointwise paired t interval, compared with the published one",
+    "mi02": "Only the published HOLD_INTERACTION histogram at alpha 0.05 is used; no path is simulated",
+    "mi05": "The published HOLD bases are regenerated and rescored at the composite cutoffs read from POLICY_BOUNDS",
+    "namespaces": "MI05 and MI02 use independent HOLD streams; no statistic combines them",
+    "risk": "Attained HOLD risks are observed; calibration rank bounds are not attained risks and are not used",
+    "scope": "Audit of two existing null-risk estimands; no new draw, fit, cutoff or estimand",
+    "unit": "The HOLD base is the independent unit; the MI05 value pools two strata, so it is not a binary pair"
+  },
+  "numpy": "2.4.4",
+  "schema": "IA_PAIRED_RISK_AUDIT_V1",
+  "studies": {
+    "MI02": {
+      "definition": "(I_RADIAL20 - I_RADIAL8) - (I_JS20 - I_JS8) per HOLD base",
+      "estimand": "INTERACTION_RADIAL_MINUS_JS_OF_WIDTH_20_MINUS_8",
+      "hold_bases": 16384,
+      "hold_namespace": "root=202612293064;world=1;role=13;draw=0",
+      "published_numpy": "2.4.4",
+      "tier": "PREFERRED"
+    },
+    "MI05": {
+      "definition": "(I_RMS_clean + I_RMS_nuisance - I_original_clean - I_original_nuisance) / 2 per HOLD base",
+      "estimand": "MARGINAL_PAST_RMS_MINUS_NO_NORMALIZATION",
+      "hold_bases": 16384,
+      "hold_namespace": "root=2026122930051;world=0;role=3;draw=0",
+      "published_numpy": "2.4.4",
+      "tier": "PREFERRED"
+    }
+  },
+  "tolerance": 1e-12
+}
