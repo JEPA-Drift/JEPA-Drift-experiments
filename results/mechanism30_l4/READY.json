@@ -1,9 +1,9 @@
 {
   "host": "l4",
   "generation_label": "mechanism30-l4",
-  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders, and paired teacher prediction",
+  "task": "ML01-P matched pairing, ML03-R geometry, ML04 predictor diagnostics and ML05 autoencoders, and paired teacher prediction, and paired teacher detection",
   "status": "PARTIAL",
-  "payload_commit": "ece74ad6a0d0b6ea449e02a36e58cb239e100302",
+  "payload_commit": "ccd0766333bcc093d88ad81bd12db3dc59c43af1",
   "approved_paths": [
     "results/mechanism30_l4/ml01p/READINGS.json",
     "results/mechanism30_l4/ml01p/REPORT.md",
@@ -38,6 +38,9 @@
     "results/mechanism30_l4/ml05/fit_diagnostics.csv",
     "results/mechanism30_l4/ml05/hold_arms.csv",
     "results/mechanism30_l4/ml05/hold_contrasts.csv",
+    "results/mechanism30_l4/target_detector/READINGS.json",
+    "results/mechanism30_l4/target_detector/REPORT.md",
+    "results/mechanism30_l4/target_detector/SHA256SUMS",
     "results/mechanism30_l4/target_readout/READINGS.json",
     "results/mechanism30_l4/target_readout/REPORT.md",
     "results/mechanism30_l4/target_readout/SHA256SUMS"
@@ -59,9 +62,10 @@
       189
     ],
     "predictor_measurement_clock": "DEV prediction MSE",
-    "teacher_prediction_completed_utc": "2026-12-30T04:37:35Z"
+    "teacher_prediction_completed_utc": "2026-12-30T04:37:35Z",
+    "teacher_detector_completed_utc": "2026-12-30T05:10:18Z"
   },
-  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in W151. ML04 compares DEV MSE with fixed targets. ML05 compares odd VAE minus odd AE L64 in W153. The teacher diagnostic pairs target-only minus full-row teacher training by standardized HEAD_DEV MSE.",
+  "primary_estimand": "Odd intact minus odd row-deranged JEPA capped L125 in positive PRIVATE_SCALE_X2, paired within one fitted cell at the first calibration. ML03-R compares centered raw minus odd at fixed scales in W151. ML04 compares DEV MSE with fixed targets. ML05 compares odd VAE minus odd AE L64 in W153. The teacher diagnostic pairs target-only minus full-row teacher training by standardized HEAD_DEV MSE. The separate teacher detector diagnostic compares target-only minus full-row odd JEPA loss in one fixed nonlinear cell.",
   "sample_counts": {
     "pairing_worlds": 2,
     "pairing_training_cells": 8,
@@ -83,9 +87,15 @@
       256
     ],
     "teacher_prediction_training_cells": 1,
-    "teacher_prediction_head_dev_rows": 8192
+    "teacher_prediction_head_dev_rows": 8192,
+    "teacher_detector_training_cells": 1,
+    "teacher_detector_cal_hold_alt_bases_per_stratum": [
+      2048,
+      4096,
+      256
+    ]
   },
-  "observed_risks": "ML01-P did not establish both-stratum risk equivalence in any primary cell. ML03-R and ML05 each found a CLEAN risk mismatch and unestablished X2 risk equivalence. The corresponding hold_contrasts.csv files contain observed risks and intervals.",
+  "observed_risks": "ML01-P did not establish both-stratum risk equivalence in any primary cell. ML03-R and ML05 each found a CLEAN risk mismatch and unestablished X2 risk equivalence. The corresponding hold_contrasts.csv files contain observed risks and intervals. Teacher-detector HOLD risk equivalence is pointwise supported in X2 and unestablished in CLEAN.",
   "inference_scope": "Pointwise paired intervals conditional on synthetic world, fit and cut. The primary loss contrast changes sign across cells. ML04 conditions on one fitted cell and uses distinct reference-target scales.",
-  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell. The teacher prediction interval includes zero and conditions on one new synthetic cell. It provides no detector or risk comparison."
+  "limitations": "No matched-risk ordering. The W151 split draw changes training rows and initialization together. The original ML02 tangent contrast remains blocked before CAL. ML05 compares total recipes in one cell. The teacher prediction interval includes zero and conditions on one new synthetic cell. That prediction contrast does not measure detection or risk. The separate teacher-detector comparison did not establish the predeclared two-condition equivalence criterion and supports no matched-risk ordering."
 }
