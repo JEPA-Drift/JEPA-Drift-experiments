@@ -1,0 +1,14 @@
+{
+  "algorithm": "NumPy SeedSequence with fixed spawn key",
+  "entropy_hex": "f91ac7c818f445e983d54f00844b97d0",
+  "namespace": "jepa-r4-ia-20261231",
+  "namespace_prefix": [20261231, 4, 1, 21],
+  "spawn_key": ["date", "revision", "host", "task", "world", "training", "initialization", "calibration", "role", "base", "component"],
+  "training": 0,
+  "initialization": 0,
+  "world": {"shared": 1, "independent": 2, "transfer": 3, "variance": 4},
+  "calibration": {"shared": 1, "independent": 2},
+  "role": {"FIT": 1, "DEV": 2, "PILOT": 3, "CAL": 4, "HOLD": 5, "ALT": 6},
+  "component": {"gaussian": 0, "x_scale": 1, "v_scale": 2, "signs": 3},
+  "base_origin": 0
+}
