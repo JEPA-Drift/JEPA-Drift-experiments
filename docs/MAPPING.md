@@ -713,6 +713,10 @@ The preparation record traces the proposed role ranges and synthetic offset qual
 
 The consolidated CSV traces the shared-scale primary comparison, the independent-scale and variance controls, and the retrospective Student archive estimates. The threshold bundles bind each realized cutoff to the synthetic seed registry and the evaluated code. [Results and checksums](../results/revision4_ia/) [Evaluation driver](../experiments/r4_ia_student_eval.py) [Archive verifier](../experiments/r4_ia_archive.py) [English supplement](../results/revision4_ia/IA_R4_METHODS.tex)
 
+## Revision 5 IA unknown onset and signed US replay
+
+`IA_R5_TABLES.csv` traces the CAL1 and CAL2 cutoffs, paired risks, episode counts and capped losses in C2, exposure and first-alarm contrasts in C3, and chronological transport in C4. The table identifies each study, background, policy and comparison. `PROVENANCE.json` binds the scientific implementations and the sealed local receipts by digest. [Report](../results/revision5_ia/IA_R5_REPORT.md) · [Aggregate CSV](../results/revision5_ia/IA_R5_TABLES.csv) · [Synthetic evaluation](../experiments/r5_ia_student_eval.py) · [Paired summaries](../experiments/r5_ia_student_summary.py) · [Volatility diagnostic](../experiments/r5_ia_variance.py) · [Signed replay adapter](../experiments/r5_ia_signed.py) · [Provenance](../results/revision5_ia/PROVENANCE.json)
+
 ## IA bounded ECB EXR pre-2020 pilot
 
 `EXPOSURE.json` records fixed TRAIN attrition, interval denominators, refusals and disjoint capacities at 180 and 375 sessions. `CALIBRATION.json` records TRAIN conditioning, archived thresholds, and the exchangeability-only rank resolution. `REPLAY.json` records chronological HOLD burden, clustering and cost. `SENSITIVITY.json` records first-hit partitions, capped losses, background-level paired contrasts and costs. `STATUS.json` records stage order and output hashes. [Aggregates](../results/r29_ia/ecb/pilot/) [Runner](../experiments/r29_ia_ecb_pilot.py) [Focused fixtures](../tests/test_r29_ia_ecb_pilot.py) [Manuscript fragment](sections/dec28_ia_ecb_pilot.md)

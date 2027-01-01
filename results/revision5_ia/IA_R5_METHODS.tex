@@ -1,0 +1,21 @@
+\subsection{Unknown-onset Student mixtures}
+We use a 250-day horizon and 16 equiprobable shifts $a\in\{-\sqrt{0.5/4},\sqrt{0.5/4}\}^4$. On each day the monitored block $x$ has four coordinates and the side block $v$ has sixteen. Write $b(x)=5+\lVert x\rVert^2$. The daily marginal and conditional log factors are
+\[
+ \ell_M(x,a)=5.5\log\frac{b(x)}{b(x-a)},\qquad
+ \ell_C(x,v,a)=13.5\log\frac{b(x)+\lVert v\rVert^2}{b(x-a)+\lVert v\rVert^2}.
+\]
+For either log factor $\ell$ and joint observation $y=(x,v)$, the reflected log factor is $\log 2+\ell(y)-\log\{\exp\ell(y)+\exp\ell(-y)\}$, giving SM and SC respectively. The Gaussian reference G uses $a^\mathsf{T}x-0.25$. For each of these five arms the recursion is $S_{0,a}=0$, $S_{t,a}=\exp(\ell_{t,a})(1+S_{t-1,a})$, and
+\[
+ E_t=\frac{H-t}{H}+\frac{1}{16H}\sum_a S_{t,a}.
+\]
+The sixth arm P averages the entire SM and SC processes. The start mixture retains the same shift inside every product over days. Detectors retain their state and the evaluation records their first crossing.
+
+Under the shared Student law, a single independent $U\sim\chi^2_7$ multiplies 20 standard normal innovations by $\sqrt{5/U}$ on each day. Under independent scales the two blocks use independent draws of $U$. The synthetic change adds one persistent $a$ after scaling to $x$ for 64 days, starting uniformly on integer days 33--187. Its unchanged twin uses the exact same background. Each Monte Carlo base has independently keyed streams for innovations, scales, onset and direction. Cohorts are independent within each law, and the two laws use distinct bases. Within a cohort all arms and readings use the same bases.
+
+Under each law each of two independent calibration samples and the held-out null contain 32,768 paths. Each alternative sample contains 4,096 changed paths and their unchanged twins. The empirical threshold is the $\lfloor (m+1)/20\rfloor$-th largest calibration maximum with strict crossing. At rank zero the threshold is $+\infty$. The bound for same-law calibration is marginal under exchangeability conditional on any frozen fit. Risk on independent held-out paths uses one-sided 95\% exact binomial upper limits. For a paired contrast the two-sided 90\% Tango score interval must be strictly contained in $(-0.01,0.01)$ and both exact upper limits must be at most 0.06 to report matched risk. We also evaluate the fixed inclusive threshold $E_t\ge20$ for SM, SC and P. This uses the reflected mean-one property under independent fair joint signs and the corresponding finite-horizon maximal inequality. The Gaussian reference has no such claim.
+
+An alarm is useful if it lies in the 64-day change window, with delay 1 on the onset day. Loss $L_c$ equals this delay for a useful alarm and $c$ otherwise, for $c\in\{64,125\}$. A day-250 crossing is an alarm. The primary contrast is mean $L_{125}(C)-L_{125}(M)$ under shared-scale CAL1. The risk conditions above and a negative upper endpoint of the two-sided 95\% paired $t$ interval are required to report improvement. All paired loss intervals use base-level differences and are pointwise. CAL2 is a sensitivity analysis on the same held-out and changed paths. The independent-scale evaluation applies both transported shared CAL1 thresholds and within-law thresholds to the same paths.
+
+The volatility diagnostic compares synchronized copies with and without a $1.5$ multiplier on both noise blocks on days 81--144. Its alternative adds the same shift on those days to both copies after noise scaling. The known-start R4 likelihood is evaluated using its original shared thresholds for diagnostic comparison. We report at-risk counts and whole-horizon first-alarm risk separately from post-day-80 alarms conditional on reaching day 81.
+
+The optional signed historical replay uses three frozen pre-2020 US blocks, a recorded zero-offset PCA transform, and PC2--5 for $x$ and PC6--21 for $v$. Each base draws one contiguous 250-day window with replacement from 151 admissible starts and one independent fair sign per day for the whole raw cross-section. Standardized changes are synthetic and are added after sign randomization. Chronological transport from the earlier calibration block is evaluated descriptively on each later block. Uncertainty concerns repeated randomizations of these fixed histories.

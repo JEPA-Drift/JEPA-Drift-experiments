@@ -1,0 +1,19 @@
+{
+  "algorithm": "NumPy SeedSequence with PCG64 and a fixed spawn key",
+  "namespace": "jepa-r5-ia-20270101",
+  "entropy_hex": "822de5dbba26b701187abc4cffee05a3",
+  "namespace_prefix": [20270101, 5, 1],
+  "spawn_key_suffix": ["study", "world", "split", "fit", "calibration", "base", "component"],
+  "study": {"C2": 2, "C3": 3, "C4": 4},
+  "world": {"shared": 1, "independent": 2, "signed_us": 3},
+  "split": {"PILOT_CAL": 1, "PILOT_HOLD": 2, "PILOT_ALT": 3, "CAL": 4, "HOLD": 5, "ALT": 6, "HOLD_2016_17": 7, "ALT_2016_17": 8, "HOLD_2018_19": 9, "ALT_2018_19": 10},
+  "fit": {"none": 0, "sealed_d6_pc2_pc21": 1},
+  "calibration": {"not_a_calibration_draw": 0, "CAL1": 1, "CAL2": 2},
+  "component": {"innovations": 1, "x_scale": 2, "v_scale": 3, "direction": 4, "onset": 5, "window": 6, "day_signs": 7},
+  "paths": {
+    "C2": {"PILOT_CAL": 139, "PILOT_HOLD": 131, "PILOT_ALT": 37, "CAL1": 32768, "CAL2": 32768, "HOLD": 32768, "ALT": 4096},
+    "C3": {"HOLD": 16384, "ALT": 2048},
+    "C4": {"CAL1": 8192, "HOLD_2016_17": 8192, "ALT_2016_17": 2048, "HOLD_2018_19": 8192, "ALT_2018_19": 2048}
+  },
+  "base_origin": 0
+}
