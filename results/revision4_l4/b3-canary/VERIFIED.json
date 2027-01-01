@@ -1,0 +1,59 @@
+{
+  "bases_done": {
+    "ALT": 16,
+    "ALT_TWIN": 16,
+    "CAL-0": 32,
+    "CAL-1": 32,
+    "HOLD": 32
+  },
+  "capacity": {
+    "fixed_seconds": 78.54655911028385,
+    "headroom": 1.25,
+    "projected_seconds": 2728.757564559579,
+    "required_seconds": 3410.9469556994736,
+    "seconds_per_base": {
+      "ALT": 0.08207217347808182,
+      "CAL": 0.07821959001012146,
+      "HOLD": 0.07840694196056575
+    }
+  },
+  "completed_stages": [
+    "FIT",
+    "NORM",
+    "CAL-0",
+    "CAL-1",
+    "SPLIT",
+    "CUTS",
+    "HOLD",
+    "ALT",
+    "ALT_TWIN",
+    "REPORT"
+  ],
+  "mask_sha256": "1e1d941edbe0ce2db5d95feac14e064168e6e9ac35a4bf51fea99100810f06b9",
+  "production_cells": 0,
+  "resource_usage": {
+    "peak_cuda_bytes": 381402624,
+    "peak_rss_kib": 1410232,
+    "seconds": 93.92885111272335
+  },
+  "split_gap": 0,
+  "stage_seconds": {
+    "ALT": 1.3131547756493092,
+    "ALT_TWIN": 1.299411617219448,
+    "CAL-0": 2.503026880323887,
+    "CAL-1": 2.4890069849789143,
+    "CUTS": 0.007070917636156082,
+    "FIT": 77.35651345923543,
+    "HOLD": 2.509022142738104,
+    "NORM": 1.1515701450407505,
+    "REPORT": 0.031404588371515274,
+    "SPLIT": 5.249223180115223
+  },
+  "status": "VERIFIED_EXCLUDED_CANARY",
+  "summary_sha256": "d9825d4828a24decad94a5ccd75a81232d833a8d70681f4f2a8588c9fb1b6b2f",
+  "teacher_columns": {
+    "FULL_ROW": 64,
+    "TARGET_ONLY": 20
+  },
+  "updates_per_arm": 1280
+}
